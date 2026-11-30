@@ -1,7 +1,7 @@
 {
   "sport": "NBL",
   "season": "2026-27",
-  "generated": "2026-11-27T19:24:30Z",
+  "generated": "2026-11-30T00:45:00Z",
   "cats": [
     "Win% top-2",
     "Home win% top-2",
@@ -30,23 +30,19 @@
         "91.1 #1"
       ],
       "index": 91.1,
-      "rtg": 6.46,
+      "rtg": 6.45,
       "reg": null,
       "pos": 2,
-      "minor_pct": 68.8,
+      "minor_pct": 68.9,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 58.0,
-      "fair_odds": "-138",
+      "fair_pct": 58.5,
+      "fair_odds": "-141",
       "read": null,
-      "mk": 250,
-      "market": "+250",
-      "ev": 103,
-      "verdict": {
-        "kind": "best",
-        "label": "BEST VALUE",
-        "ev": 103
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Melbourne United",
@@ -65,23 +61,19 @@
         "73.0 #3"
       ],
       "index": 73,
-      "rtg": 3.9,
+      "rtg": 3.89,
       "reg": null,
       "pos": 4,
-      "minor_pct": 18.7,
+      "minor_pct": 18.9,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 24.6,
-      "fair_odds": "+306",
+      "fair_pct": 24.4,
+      "fair_odds": "+310",
       "read": null,
-      "mk": 300,
-      "market": "+300",
-      "ev": -2,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -2
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Tasmania JackJumpers",
@@ -100,23 +92,19 @@
         "90.4 #2"
       ],
       "index": 90.4,
-      "rtg": 1.82,
+      "rtg": 1.81,
       "reg": null,
       "pos": 1,
-      "minor_pct": 11.7,
+      "minor_pct": 11.4,
       "premier": false,
       "bet_ok": true,
       "fair_pct": 10.4,
-      "fair_odds": "+864",
+      "fair_odds": "+861",
       "read": null,
-      "mk": 350,
-      "market": "+350",
-      "ev": -53,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -53
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Adelaide 36ers",
@@ -141,17 +129,13 @@
       "minor_pct": 0.6,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 3.8,
-      "fair_odds": "+2567",
+      "fair_pct": 3.6,
+      "fair_odds": "+2705",
       "read": null,
-      "mk": 470,
-      "market": "+470",
-      "ev": -79,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -79
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "South East Melbourne Phoenix",
@@ -170,23 +154,19 @@
         "20.0 #9"
       ],
       "index": 20,
-      "rtg": 1.57,
+      "rtg": 1.56,
       "reg": null,
       "pos": 9,
       "minor_pct": 0.0,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 2.0,
-      "fair_odds": "+5002",
+      "fair_pct": 1.9,
+      "fair_odds": "+5191",
       "read": null,
-      "mk": 2700,
-      "market": "+2700",
-      "ev": -45,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -45
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Perth Wildcats",
@@ -211,17 +191,13 @@
       "minor_pct": 0.1,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 0.9,
-      "fair_odds": "+11199",
+      "fair_pct": 0.8,
+      "fair_odds": "+12170",
       "read": null,
-      "mk": 1900,
-      "market": "+1900",
-      "ev": -82,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -82
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "New Zealand Breakers",
@@ -246,17 +222,13 @@
       "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 0.3,
-      "fair_odds": "+36937",
+      "fair_pct": 0.2,
+      "fair_odds": "+39900",
       "read": null,
-      "mk": 5000,
-      "market": "+5000",
-      "ev": -86,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -86
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Cairns Taipans",
@@ -281,52 +253,13 @@
       "minor_pct": 0.1,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 0.1,
+      "fair_pct": 0.2,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 1100,
-      "market": "+1100",
-      "ev": -98,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -98
-      }
-    },
-    {
-      "name": "Illawarra Hawks",
-      "conf": "8th",
-      "rec": "6-11 \u00b7 -116",
-      "gp": 17,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.353 #8",
-        "0.333 #10",
-        "9.2 #10"
-      ],
-      "index": 9.2,
-      "rtg": -3.67,
-      "reg": null,
-      "pos": 8,
-      "minor_pct": null,
-      "premier": false,
-      "bet_ok": true,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 4500,
-      "market": "+4500",
-      "ev": -99,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -99
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Brisbane Bullets",
@@ -345,28 +278,55 @@
         "36.7 #7"
       ],
       "index": 36.7,
-      "rtg": -5.68,
+      "rtg": -5.67,
       "reg": null,
       "pos": 7,
-      "minor_pct": 0.0,
+      "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
+      "fair_pct": null,
+      "fair_odds": null,
       "read": null,
-      "mk": 2700,
-      "market": "+2700",
-      "ev": -100,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -100
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Illawarra Hawks",
+      "conf": "8th",
+      "rec": "6-11 \u00b7 -116",
+      "gp": 17,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "0.353 #8",
+        "0.333 #10",
+        "9.2 #10"
+      ],
+      "index": 9.2,
+      "rtg": -3.66,
+      "reg": null,
+      "pos": 8,
+      "minor_pct": null,
+      "premier": false,
+      "bet_ok": true,
+      "fair_pct": null,
+      "fair_odds": null,
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     }
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Nov 27",
+  "market_asof": null,
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -377,7 +337,7 @@
   "sig": 11,
   "prediction": {
     "pick": "Sydney Kings",
-    "why": "<b>Sydney Kings</b> is the model's #1: 58.0% to win the NBL championship (fair -138). 90 regular-season games left are simulated, then the finals (20,000 runs). Bet window open until the first final."
+    "why": "<b>Sydney Kings</b> is the model's #1: 58.5% to win the NBL championship (fair -141). 90 regular-season games left are simulated, then the finals (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 47,
   "gp_min": 14,
@@ -393,14 +353,7 @@
     "label": "Trust the board",
     "note": "17 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
-  "value_plays": [
-    {
-      "name": "Sydney Kings",
-      "ev": 103,
-      "market": "+250",
-      "fair_odds": "-138"
-    }
-  ],
+  "value_plays": [],
   "alias": {
     "sydney": "sydney kings",
     "kings": "sydney kings",
