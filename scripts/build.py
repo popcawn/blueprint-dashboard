@@ -195,6 +195,17 @@ def _value_plays(teams, maxcat, sport=None):
                 out.append({"name": t["name"], "ev": t["ev"], "market": t.get("market"), "fair_odds": t.get("fair_odds")})
         out.sort(key=lambda x: -x["ev"])
         return out
+    if sport == "nba":
+        # NBA (2026-12-01, user: "switch"): the value play is the board's #1 by fair title odds at EV >= +10% and <= +2500 (like CFB's #1).
+        # Price test vs real FanDuel prices every Monday before the playoffs, 2021-22..2025-26, $10 a bet (baseball-blueprint/study/
+        # nba-price-test.py, 1,220 credits): this rule 55 bets / 17 won / +$834 (2021-23 +$653, 2023-26 +$181, no losing season; +$695..
+        # +$1002 at EV 0-30%), backed all 5 champions; the old rule (biggest value in the top 3) 109 / 10 / +$35 (≈ breakeven).
+        # 5 seasons, weekly bets on one team are correlated, index built on champions incl. these seasons -> some in-sample.
+        top = max((t for t in teams if t.get("fair_pct")), key=lambda t: t["fair_pct"], default=None)
+        p = _price_num(top.get("market")) if top else None
+        if top and top.get("bet_ok", True) and (top.get("ev") or 0) >= 10 and p is not None and p <= 2500:
+            out.append({"name": top["name"], "ev": top["ev"], "market": top.get("market"), "fair_odds": top.get("fair_odds")})
+        return out
     if sport in ("cbb", "wcbb"):
         # College hoops has no trust reads. Value = the backtested shortlist (by fair title odds: men top-5 —
         # champion top-5 in 11/15; women top-3 — top-3 in 8/9) + EV >= +10% at <= +5000 (college futures run
