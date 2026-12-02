@@ -1,18 +1,18 @@
 {
   "sport": "NBA",
   "season": "2026-27",
-  "generated": "2026-12-01T13:08:51Z",
-  "odds_remaining": "99505",
+  "generated": "2026-12-02T00:00:39Z",
+  "odds_remaining": "92270",
   "prediction": {
     "pick": "Boston Celtics",
-    "why": "<b>Boston Celtics</b> is the pick \u2014 the best title odds on the board (fair +470). The Read: Elite defense (#1) \u2014 the one trait that shows up every single playoff night. Offense slumps in a series; defense doesn't. The playoff-proof profile."
+    "why": "<b>Boston Celtics</b> is the pick \u2014 the best title odds on the board (fair +403). The Read: Elite defense (#1) \u2014 the one trait that shows up every single playoff night. Offense slumps in a series; defense doesn't. The playoff-proof profile."
   },
   "season_pct": 25,
   "gp_min": 19,
   "gp_max": 22,
   "has_depth": true,
   "vs500_on": false,
-  "avail_on": false,
+  "avail_on": true,
   "cats": [
     "Win% \u2265.600",
     "Net/g top-5",
@@ -45,17 +45,17 @@
         "106.7 #5"
       ],
       "rtg": 10.5,
-      "fair_pct": 11.5,
-      "fair_odds": "+770",
+      "fair_pct": 13.9,
+      "fair_odds": "+621",
       "market": "+270",
       "books": {
         "FanDuel": 270
       },
-      "ev": -57,
+      "ev": -49,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -57
+        "ev": -49
       },
       "read": {
         "v": "trust",
@@ -63,7 +63,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.932
     },
     {
       "name": "Minnesota Timberwolves",
@@ -84,17 +84,17 @@
         "105.8 #3"
       ],
       "rtg": 10.0,
-      "fair_pct": 10.5,
-      "fair_odds": "+855",
+      "fair_pct": 10.1,
+      "fair_odds": "+891",
       "market": "+1200",
       "books": {
         "FanDuel": 1200
       },
-      "ev": 36,
+      "ev": 31,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 36
+        "ev": 31
       },
       "read": {
         "v": "trust",
@@ -102,7 +102,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.833
     },
     {
       "name": "Houston Rockets",
@@ -123,17 +123,17 @@
         "108.9 #6"
       ],
       "rtg": 9.4,
-      "fair_pct": 10.1,
-      "fair_odds": "+893",
+      "fair_pct": 9.7,
+      "fair_odds": "+929",
       "market": "+1100",
       "books": {
         "FanDuel": 1100
       },
-      "ev": 21,
+      "ev": 17,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 21
+        "ev": 17
       },
       "read": {
         "v": "trust",
@@ -141,7 +141,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.834
     },
     {
       "name": "Memphis Grizzlies",
@@ -162,17 +162,17 @@
         "110.2 #8"
       ],
       "rtg": 8.3,
-      "fair_pct": 8.5,
-      "fair_odds": "+1074",
-      "market": "+20000",
+      "fair_pct": 7.7,
+      "fair_odds": "+1192",
+      "market": "+17500",
       "books": {
-        "FanDuel": 20000
+        "FanDuel": 17500
       },
-      "ev": 1613,
+      "ev": 1263,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 1613
+        "ev": 1263
       },
       "read": {
         "v": "trust",
@@ -180,7 +180,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.809
     },
     {
       "name": "Boston Celtics",
@@ -201,17 +201,17 @@
         "103.1 #1"
       ],
       "rtg": 8.2,
-      "fair_pct": 17.5,
-      "fair_odds": "+470",
+      "fair_pct": 19.9,
+      "fair_odds": "+403",
       "market": "+800",
       "books": {
         "FanDuel": 800
       },
-      "ev": 58,
+      "ev": 79,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 58
+        "ev": 79
       },
       "read": {
         "v": "trust",
@@ -219,7 +219,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.894
     },
     {
       "name": "Portland Trail Blazers",
@@ -240,17 +240,17 @@
         "109.5 #7"
       ],
       "rtg": 7.0,
-      "fair_pct": 5.2,
-      "fair_odds": "+1805",
+      "fair_pct": 4.4,
+      "fair_odds": "+2185",
       "market": "+3000",
       "books": {
         "FanDuel": 3000
       },
-      "ev": 63,
+      "ev": 36,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 63
+        "ev": 36
       },
       "read": {
         "v": "caution",
@@ -258,7 +258,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.775
     },
     {
       "name": "Los Angeles Lakers",
@@ -279,17 +279,17 @@
         "111.1 #13"
       ],
       "rtg": 5.7,
-      "fair_pct": 3.3,
-      "fair_odds": "+2954",
-      "market": "+2200",
+      "fair_pct": 3.4,
+      "fair_odds": "+2834",
+      "market": "+2500",
       "books": {
-        "FanDuel": 2200
+        "FanDuel": 2500
       },
-      "ev": -25,
+      "ev": -11,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -25
+        "ev": -11
       },
       "read": {
         "v": "caution",
@@ -297,7 +297,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.866
     },
     {
       "name": "Detroit Pistons",
@@ -318,17 +318,17 @@
         "106.4 #4"
       ],
       "rtg": 5.8,
-      "fair_pct": 9.2,
-      "fair_odds": "+983",
+      "fair_pct": 6.6,
+      "fair_odds": "+1411",
       "market": "+2000",
       "books": {
         "FanDuel": 2000
       },
-      "ev": 94,
+      "ev": 39,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 94
+        "ev": 39
       },
       "read": {
         "v": "trust",
@@ -336,7 +336,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.711
     },
     {
       "name": "New York Knicks",
@@ -357,17 +357,17 @@
         "104.8 #2"
       ],
       "rtg": 4.5,
-      "fair_pct": 7.7,
-      "fair_odds": "+1205",
+      "fair_pct": 8.0,
+      "fair_odds": "+1144",
       "market": "+800",
       "books": {
         "FanDuel": 800
       },
-      "ev": -31,
+      "ev": -28,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -31
+        "ev": -28
       },
       "read": {
         "v": "trust",
@@ -375,7 +375,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.86
     },
     {
       "name": "Atlanta Hawks",
@@ -396,17 +396,17 @@
         "111.8 #15"
       ],
       "rtg": 4.1,
-      "fair_pct": 7.5,
-      "fair_odds": "+1237",
+      "fair_pct": 7.7,
+      "fair_odds": "+1199",
       "market": "+8000",
       "books": {
         "FanDuel": 8000
       },
-      "ev": 506,
+      "ev": 524,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 506
+        "ev": 524
       },
       "read": {
         "v": "caution",
@@ -414,7 +414,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.852
     },
     {
       "name": "Miami Heat",
@@ -436,7 +436,7 @@
       ],
       "rtg": 1.1,
       "fair_pct": 4.4,
-      "fair_odds": "+2194",
+      "fair_odds": "+2187",
       "market": "+4000",
       "books": {
         "FanDuel": 4000
@@ -453,7 +453,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.841
     },
     {
       "name": "Philadelphia 76ers",
@@ -474,17 +474,17 @@
         "112.6 #17"
       ],
       "rtg": 1.2,
-      "fair_pct": 1.9,
-      "fair_odds": "+5220",
+      "fair_pct": 1.7,
+      "fair_odds": "+5761",
       "market": "+900",
       "books": {
         "FanDuel": 900
       },
-      "ev": -81,
+      "ev": -83,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -81
+        "ev": -83
       },
       "read": {
         "v": "caution",
@@ -492,7 +492,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.8
     },
     {
       "name": "Oklahoma City Thunder",
@@ -513,17 +513,17 @@
         "110.3 #9"
       ],
       "rtg": 2.4,
-      "fair_pct": 0.5,
-      "fair_odds": "+19516",
+      "fair_pct": 0.3,
+      "fair_odds": "+30824",
       "market": "+650",
       "books": {
         "FanDuel": 650
       },
-      "ev": -96,
+      "ev": -98,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -96
+        "ev": -98
       },
       "read": {
         "v": "caution",
@@ -531,7 +531,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.676
     },
     {
       "name": "Dallas Mavericks",
@@ -552,17 +552,17 @@
         "112.3 #16"
       ],
       "rtg": -0.1,
-      "fair_pct": 0.4,
-      "fair_odds": "+24606",
-      "market": "+17500",
+      "fair_pct": 0.5,
+      "fair_odds": "+20883",
+      "market": "+20000",
       "books": {
-        "FanDuel": 17500
+        "FanDuel": 20000
       },
-      "ev": -29,
+      "ev": -4,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -29
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -4
       },
       "read": {
         "v": "caution",
@@ -570,7 +570,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.921
     },
     {
       "name": "Cleveland Cavaliers",
@@ -591,17 +591,17 @@
         "117.3 #24"
       ],
       "rtg": 0.1,
-      "fair_pct": 0.9,
-      "fair_odds": "+11424",
+      "fair_pct": 0.8,
+      "fair_odds": "+12660",
       "market": "+4000",
       "books": {
         "FanDuel": 4000
       },
-      "ev": -64,
+      "ev": -68,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -64
+        "ev": -68
       },
       "read": {
         "v": "fools_gold",
@@ -609,7 +609,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.798
     },
     {
       "name": "Orlando Magic",
@@ -630,17 +630,17 @@
         "110.6 #10"
       ],
       "rtg": -2.7,
-      "fair_pct": 0.7,
-      "fair_odds": "+14707",
+      "fair_pct": 0.6,
+      "fair_odds": "+16336",
       "market": "+8000",
       "books": {
         "FanDuel": 8000
       },
-      "ev": -45,
+      "ev": -51,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -45
+        "ev": -51
       },
       "read": {
         "v": "caution",
@@ -648,7 +648,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.797
     },
     {
       "name": "Chicago Bulls",
@@ -670,16 +670,16 @@
       ],
       "rtg": -5.8,
       "fair_pct": 0.2,
-      "fair_odds": "+48200",
+      "fair_odds": "+48745",
       "market": "+200000",
       "books": {
         "FanDuel": 200000
       },
-      "ev": 314,
+      "ev": 310,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 314
+        "ev": 310
       },
       "read": {
         "v": "caution",
@@ -687,7 +687,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.835
     },
     {
       "name": "Charlotte Hornets",
@@ -710,15 +710,15 @@
       "rtg": -8.2,
       "fair_pct": 0.1,
       "fair_odds": "+50000+",
-      "market": "+50000",
+      "market": "+40000",
       "books": {
-        "FanDuel": 50000
+        "FanDuel": 40000
       },
-      "ev": -44,
+      "ev": -59,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -44
+        "ev": -59
       },
       "read": {
         "v": "caution",
@@ -726,7 +726,7 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": null
+      "avail": 0.799
     }
   ],
   "rtgs": {
@@ -771,9 +771,9 @@
   "value_plays": [
     {
       "name": "Boston Celtics",
-      "ev": 58,
+      "ev": 79,
       "market": "+800",
-      "fair_odds": "+470"
+      "fair_odds": "+403"
     }
   ],
   "alias": {}
