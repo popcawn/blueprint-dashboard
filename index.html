@@ -297,7 +297,11 @@
   .ck-car{font-style:normal;margin-left:auto;transition:transform .15s} details:not([open])>summary .ck-car{transform:rotate(-90deg)}
   details.blwf>summary{display:flex;align-items:center;gap:6px}
   .blk{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);margin-top:12px}
-  .blw{font-size:12.5px;color:var(--ink2);margin-top:2px}
+  .blw{margin-top:6px;line-height:1.3}
+  .blw1{display:flex;align-items:baseline;gap:6px;font-size:13px;color:var(--ink)} .blw1 b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .blw1 i{font-style:normal;font-size:10.5px;color:var(--ink3);white-space:nowrap} .blw1 span{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
+  .blw2{font-size:11.5px;color:var(--ink3)}
+  .blwg{font-size:11px;font-weight:600;color:var(--ink2);margin-top:12px;padding-bottom:2px;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}
   .blsl{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
   .blsl>summary{cursor:pointer;list-style:none;font-size:12.5px;color:var(--ink2)} .blsl>summary::-webkit-details-marker{display:none}
   .blsl>summary::before{content:"\25B8  ";color:var(--ink3)} .blsl[open]>summary::before{content:"\25BE  "}
@@ -1462,12 +1466,16 @@ function blendsHTML(){
     ${c.age>BL_STALE?`<div class="blcov old">Prices are ${Math.round(c.age)} days old. Check them against the floor first.</div>`:""}
     <button class="btn sm bllog" onclick="logBlend(${i})">Placed it — log this bet</button></div>`; }).join("");
   else h+=`<div class="blst"><b>Nothing to place</b><span>${!R.legs.length?"No steady value play on an open board right now.":R.disc.bestStake>0?`The best blend left${R.disc.bestName?` (${esc(R.disc.bestName)})`:""} is worth ${money(R.disc.bestStake)} of your ${money(R.disc.bank)} bankroll, under the minimum (${money(BL_MINSTAKE)}, or ${money(BL_MINLONG)} for 3 or more legs).`:R.disc.payOnly?"Every blend left only adds payout to seasons your slips already cash. None adds a new way to cash.":"With the slips you already hold, no blend grows your bankroll."}</span></div>`;
-  const W=[...R.thin.map(c=>`${esc(blNm(c.sp,c.t.name))} (${SPORTS[c.sp]}) · value ${fmtEV(c.t.ev)} on the board, but no edge once the book's price is weighed in${BL_TRUST[c.sp]!=null&&BL_TRUST[c.sp]<BL_TRUST0?` (this board has lost to real prices)`:""}`),
-    ...R.unsteady.map(u=>`${esc(blNm(u.sp,u.t.name))} (${SPORTS[u.sp]}) · value ${fmtEV(u.t.ev)} today, but ${u.sd.n<4?`only ${u.sd.n} round${u.sd.n===1?"":"s"} of games this season so far (needs 4 to judge steadiness)`:`top 3 after only ${u.sd.k} of the last ${u.sd.n} rounds of games`}. Wait for it to hold.`),
-    ...R.brief.map(u=>`${esc(blNm(u.sp,u.t.name))} (${SPORTS[u.sp]}) · value ${fmtEV(u.t.ev)} today, but ${u.sv.isBest?`a value play on only ${Math.round(100*u.sv.pct)}% of the season's days`:`not the best value: it held that tag on only ${Math.round(100*u.sv.best)}% of the season's days`} (needs half)`),
-    ...R.watch.map(w=>`${esc(blNm(w.sp,w.t.name))} (${SPORTS[w.sp]})${w.sd&&w.sd.ok?` · steady (top 3 after ${w.sd.k} of the last ${w.sd.n} rounds of games)`:""} · value at ${fmtA(w.need)} or longer${w.t.market?` (now ${w.t.market})`:""}`),
-    ...R.early.map(e=>`${esc(blNm(e.sp,e.v[0].name))} ${fmtEV(e.v[0].ev)}${e.v.length>1?` +${e.v.length-1} more`:""} (${SPORTS[e.sp]}) · waiting: ${e.st==="wait"?"value plays from "+({"03-01":"Mar 1","03-16":"mid-March"}[BL_FROM[e.sp]]||BL_FROM[e.sp]):`board still ${e.st==="firming"?"firming up":"too early"} (${e.pct!=null?Math.round(e.pct)+"% of season":"few games"})`}`)];
-  if(W.length) h+=`<details class="blwf"${BL_WOPEN?" open":""} ontoggle="BL_WOPEN=this.open"><summary class="blk">Not yet · ${W.length}<i class="ck-car">▾</i></summary>`+W.map(x=>`<div class="blw">${x}</div>`).join("")+`</details>`;   // (2026-11-24, user) folded by default
+  // Not yet (2026-12-02, user: "this is hard to read"): grouped by reason; each team = name + league + number on one line, the reason below
+  const wr=(sp,nm,num,why)=>`<div class="blw"><div class="blw1"><b title="${esc(nm)}">${esc(nm)}</b><i>${SPORTS[sp]}</i><span>${num}</span></div><div class="blw2">${why}</div></div>`;
+  const WG=[
+    ["Price too short",R.watch.map(w=>wr(w.sp,blNm(w.sp,w.t.name),w.t.market?`now ${w.t.market}`:"",`Needs ${fmtA(w.need)} or longer${w.sd&&w.sd.ok?" · steady":""}`))],
+    ["Not steady yet",R.unsteady.map(u=>wr(u.sp,blNm(u.sp,u.t.name),fmtEV(u.t.ev),u.sd.n<4?`Only ${u.sd.n} round${u.sd.n===1?"":"s"} played · needs 4`:`Top 3 in only ${u.sd.k} of the last ${u.sd.n} rounds`))],
+    ["Value today, not most of the season",R.brief.map(u=>wr(u.sp,blNm(u.sp,u.t.name),fmtEV(u.t.ev),u.sv.isBest?`Value play ${Math.round(100*u.sv.pct)}% of days · needs 50%`:`Best value ${Math.round(100*u.sv.best)}% of days · needs 50%`))],
+    ["Too early in the season",R.early.map(e=>wr(e.sp,blNm(e.sp,e.v[0].name)+(e.v.length>1?` +${e.v.length-1}`:""),fmtEV(e.v[0].ev),e.st==="wait"?`Value plays from ${({"03-01":"Mar 1","03-16":"mid-March"}[BL_FROM[e.sp]]||BL_FROM[e.sp])}`:(e.pct!=null?`${Math.round(e.pct)}% of season played`:"Few games played")))],
+    ["No edge after the book's price",R.thin.map(c=>wr(c.sp,blNm(c.sp,c.t.name),fmtEV(c.t.ev),(BL_TRUST[c.sp]!=null&&BL_TRUST[c.sp]<BL_TRUST0?"This board has lost to real prices":"Edge gone at the book's price")))]].filter(g=>g[1].length);
+  const WN=WG.reduce((n,g)=>n+g[1].length,0);
+  if(WN) h+=`<details class="blwf"${BL_WOPEN?" open":""} ontoggle="BL_WOPEN=this.open"><summary class="blk">Not yet · ${WN}<i class="ck-car">▾</i></summary>`+WG.map(g=>`<div class="blwg">${g[0]}</div>`+g[1].join("")).join("")+`</details>`;   // (2026-11-24, user) folded by default
   // Season value: per open board, the teams that were a value play on half the season's days or more (2 a board at most), longest first
   { const SV=[]; for(const sp of Object.keys(SPORTS)){ if(!DATA[sp]||boardOpen(sp)==="closed") continue; const v=seasonVal(sp); if(!v) continue;
       for(const r of v.rows.filter(r=>r.pct>=BL_SEASON||r.best>=BL_SEASON).slice(0,2)) SV.push({sp,r,days:v.days,est:v.est}); }
