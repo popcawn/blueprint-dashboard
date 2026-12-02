@@ -1,11 +1,11 @@
 {
   "sport": "CFB",
   "season": "2026",
-  "generated": "2026-11-30T00:46:05Z",
-  "odds_remaining": "14627",
+  "generated": "2026-12-02T03:02:04Z",
+  "odds_remaining": "92249",
   "prediction": {
-    "pick": "Georgia Bulldogs",
-    "why": "<b>Georgia Bulldogs</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +277), the order that picked 10 of 12 CFP champions. Committee has it <b>#1</b> (99% to make the field). The genuine article \u2014 complete (worst spot: total defense #3) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
+    "pick": "Miami Hurricanes",
+    "why": "<b>Miami Hurricanes</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +290), the order that picked 10 of 12 CFP champions. Committee has it <b>#6</b> (97% to make the field). Leads with its #3 offense; the #21 scoring defense is the crack a playoff-caliber opponent widens \u2014 and SRS #10 says the schedule hasn't fully tested it yet."
   },
   "gp_min": 11,
   "gp_max": 13,
@@ -49,25 +49,25 @@
         "+30.2 #1"
       ],
       "rtg": 42.6,
-      "fair_pct": 26.5,
-      "fair_odds": "+277",
-      "market": "+150",
+      "fair_pct": 24.8,
+      "fair_odds": "+304",
+      "market": "+140",
       "books": {
-        "FanDuel": 125,
-        "DraftKings": 150
+        "FanDuel": 130,
+        "DraftKings": 140
       },
-      "ev": -34,
+      "ev": -41,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -34
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -41
       },
       "read": {
         "v": "trust",
         "why": "The genuine article \u2014 complete (worst spot: total defense #3) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
       },
-      "mw": 29.08,
-      "held": 3,
+      "mw": 27.22,
+      "held": 0,
       "cfp": 1,
       "infield": 99
     },
@@ -95,24 +95,24 @@
         "+26.1 #3"
       ],
       "rtg": 35.5,
-      "fair_pct": 25.8,
-      "fair_odds": "+287",
+      "fair_pct": 24.1,
+      "fair_odds": "+314",
       "market": "+350",
       "books": {
-        "FanDuel": 320,
+        "FanDuel": 330,
         "DraftKings": 350
       },
-      "ev": 16,
+      "ev": 9,
       "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 16
+        "kind": "small",
+        "label": "small value",
+        "ev": 9
       },
       "read": {
         "v": "trust",
         "why": "The genuine article \u2014 complete (worst spot: offense #6) and SRS #4 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
       },
-      "mw": 28.36,
+      "mw": 26.54,
       "held": 0,
       "cfp": 4,
       "infield": 99
@@ -141,27 +141,27 @@
         "+27.8 #2"
       ],
       "rtg": 34.0,
-      "fair_pct": 15.1,
-      "fair_odds": "+560",
+      "fair_pct": 16.4,
+      "fair_odds": "+509",
       "market": "+2200",
       "books": {
         "FanDuel": 1800,
         "DraftKings": 2200
       },
-      "ev": 248,
+      "ev": 278,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 248
+        "ev": 278
       },
       "read": {
         "v": "caution",
         "why": "Leads with its #1 offense; the #24 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #9 says the schedule hasn't fully tested it yet."
       },
-      "mw": 16.62,
+      "mw": 18.06,
       "held": 0,
-      "cfp": 8,
-      "infield": 83
+      "cfp": 7,
+      "infield": 97
     },
     {
       "name": "Miami Hurricanes",
@@ -187,28 +187,28 @@
         "+23.7 #4"
       ],
       "rtg": 31.8,
-      "fair_pct": 23.6,
-      "fair_odds": "+323",
-      "market": "+1000",
+      "fair_pct": 25.6,
+      "fair_odds": "+290",
+      "market": "+900",
       "books": {
-        "FanDuel": 900,
-        "DraftKings": 1000
+        "FanDuel": 850,
+        "DraftKings": 900
       },
-      "ev": 160,
+      "ev": 156,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE \u00b7 price only",
-        "ev": 160,
+        "ev": 156,
         "norule": true
       },
       "read": {
         "v": "caution",
         "why": "Leads with its #3 offense; the #21 scoring defense is the crack a playoff-caliber opponent widens \u2014 and SRS #10 says the schedule hasn't fully tested it yet."
       },
-      "mw": 25.94,
-      "held": 0,
-      "cfp": 7,
-      "infield": 83
+      "mw": 28.19,
+      "held": 1,
+      "cfp": 6,
+      "infield": 97
     },
     {
       "name": "New Mexico Lobos",
@@ -241,11 +241,11 @@
         "FanDuel": 125000,
         "DraftKings": 150000
       },
-      "ev": -43,
+      "ev": -47,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -43
+        "ev": -47
       },
       "read": {
         "v": "caution",
@@ -280,18 +280,18 @@
         "+19.8 #7"
       ],
       "rtg": 30.3,
-      "fair_pct": 3.9,
-      "fair_odds": "+2457",
+      "fair_pct": 3.7,
+      "fair_odds": "+2635",
       "market": "+2300",
       "books": {
         "FanDuel": 2200,
         "DraftKings": 2300
       },
-      "ev": -6,
+      "ev": -12,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -6
+        "kind": "fade",
+        "label": "fade",
+        "ev": -12
       },
       "read": {
         "v": "caution",
@@ -326,18 +326,18 @@
         "+16.6 #13"
       ],
       "rtg": 29.8,
-      "fair_pct": 3.1,
-      "fair_odds": "+3174",
-      "market": "+2100",
+      "fair_pct": 3.3,
+      "fair_odds": "+2917",
+      "market": "+2000",
       "books": {
         "FanDuel": 1700,
-        "DraftKings": 2100
+        "DraftKings": 2000
       },
-      "ev": -33,
+      "ev": -30,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -33
+        "ev": -30
       },
       "read": {
         "v": "caution",
@@ -346,7 +346,7 @@
       "mw": null,
       "held": 0,
       "cfp": 5,
-      "infield": 83
+      "infield": 97
     },
     {
       "name": "James Madison Dukes",
@@ -450,18 +450,18 @@
         "+14.8 #14"
       ],
       "rtg": 24.9,
-      "fair_pct": 1.8,
-      "fair_odds": "+5416",
+      "fair_pct": 1.9,
+      "fair_odds": "+5154",
       "market": "+5000",
       "books": {
-        "FanDuel": 4500,
+        "FanDuel": 4000,
         "DraftKings": 5000
       },
-      "ev": -8,
+      "ev": -3,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": -8
+        "ev": -3
       },
       "read": {
         "v": "caution",
@@ -469,8 +469,8 @@
       },
       "mw": null,
       "held": 0,
-      "cfp": 11,
-      "infield": 72
+      "cfp": 9,
+      "infield": 81
     },
     {
       "name": "Wisconsin Badgers",
@@ -508,8 +508,8 @@
       },
       "mw": null,
       "held": 0,
-      "cfp": null,
-      "infield": 1
+      "cfp": 25,
+      "infield": 2
     }
   ],
   "gauntlet": [
@@ -538,7 +538,7 @@
       "srsrank": 8
     }
   ],
-  "cfp_week": 13,
+  "cfp_week": 14,
   "rel_tops": {
     "1": {
       "top": "Miami Hurricanes",
@@ -559,11 +559,16 @@
       "top": "Georgia Bulldogs",
       "week": 13,
       "date": "2026-11-25"
+    },
+    "5": {
+      "top": "Miami Hurricanes",
+      "week": 14,
+      "date": "2026-12-02"
     }
   },
   "held_top": {
-    "name": "Georgia Bulldogs",
-    "releases": 3
+    "name": "Miami Hurricanes",
+    "releases": 1
   },
   "rtgs": {
     "Georgia Bulldogs": 42.6,
