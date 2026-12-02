@@ -80,6 +80,11 @@ jobs:
           TMPDIR: /tmp                                      # the Node engines cache under os.tmpdir() -- pinned so the cache step below finds it
         run: python scripts/build.py
 
+      # 2026-12-02: the site's Games calendar needs ESPN team ids (ESPN's team list sends no CORS header). Never fails the run.
+      - name: ESPN team ids (Games calendar)
+        if: steps.pick.outputs.leagues != ''
+        run: python scripts/espn_ids.py || echo "espn ids failed -- keeping data/espn_ids.json"
+
       # 2026-11-22, user: "When running refresh, pasted odds should be removed". A price list pasted from the site (the 📷 box) is used by
       # the build it triggers, then deleted here, so the next refresh shows only the odds feed (or no prices). A board already frozen
       # for the playoffs (window_closed) keeps its file: its EV is against the last pre-playoff screenshot. Only after a good build.

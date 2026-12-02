@@ -318,6 +318,23 @@
   .blexp .slk{text-decoration:underline dotted;text-underline-offset:2px}
   .slf{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--ink2);margin-top:6px}
   .slf button{margin-left:auto;border:0;background:none;color:var(--accent);cursor:pointer;font-size:11.5px;padding:0}
+  /* games calendar (2026-12-02) */
+  .gcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px}
+  .gwd{font-size:10px;color:var(--ink3);text-align:center}
+  .gcd{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:38px;padding:4px 0 3px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);cursor:pointer;font:inherit}
+  .gcd b{font:600 11px var(--mono);white-space:nowrap} .gcd i{display:flex;gap:2px;font-style:normal;font-size:9px;line-height:5px;color:var(--ink3);min-height:5px}
+  .gcd u{display:block;width:5px;height:5px;border-radius:50%;background:var(--accent)} .gcd u.w{background:var(--good)} .gcd u.l{background:var(--bad)} .gcd u.lv{background:var(--warn)}
+  .gcd.z{border-color:transparent} .gcd.z b,.gcd.past b{color:var(--ink3);font-weight:400} .gcd.td{box-shadow:inset 0 0 0 1px var(--ink3)}
+  .gcd.on{background:var(--accent);border-color:var(--accent)} .gcd.on b{color:var(--onacc);font-weight:600} .gcd.on u{box-shadow:0 0 0 1px var(--onacc)}
+  .gcd:hover:not(.on){border-color:var(--ink3)}
+  .gdh{font-size:11px;font-weight:600;color:var(--ink2);margin-top:10px;padding-bottom:2px;border-bottom:1px solid var(--line)}
+  .gcr{font-size:11px;color:var(--ink3);margin-top:4px}
+  .gml{margin-top:6px;line-height:1.3}
+  .gml .g1{display:flex;align-items:baseline;gap:5px;font-size:12.5px;color:var(--ink2)} .gml .g1 b{color:var(--ink);font-weight:600;white-space:nowrap}
+  .gml .gm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gml .g2{font-size:11px;color:var(--ink3)} .gml .g2 .lv{color:var(--warn)} .gml em{color:var(--warn);font-style:normal}
+  .gml .gr{margin-left:auto;font:600 11px var(--mono);white-space:nowrap;color:var(--ink2)} .gml .gr.w{color:var(--good)} .gml .gr.l{color:var(--bad)}
+  .gnote{margin-top:8px}
   .slp.lost{opacity:.55} .slp .stt{font-size:11px;font-weight:700} .slp.won .stt{color:var(--good)} .slp.lost .stt{color:var(--bad)}
   .bladd{margin-top:10px;width:100%}
   #blendsm{display:none}
@@ -1491,6 +1508,7 @@ function blendsHTML(){
   // live slips first, likeliest to cash on top (2026-11-24, user: "Rank all")
   const chOf=x=>R.slipCh[x.s.id]||0, order=[...shown].sort((a,b)=>({live:0,won:1,lost:2}[a.st]-{live:0,won:1,lost:2}[b.st])||chOf(b)-chOf(a));
   const fName=SL_FILT?SL_FILT.slice(SL_FILT.indexOf("|")+1):"", fMoney=SL_FILT?shown.filter(x=>x.st==="live").reduce((m,x)=>m+(+x.s.stake||0),0):0;
+  h+=calHTML();
   h+=`<details class="blsl"><summary>Your slips · ${live.length} live · ${money(Math.round(live.reduce((m,x)=>m+(+x.s.stake||0),0)))} in</summary>`
     +(live.length&&R.cov?`<div class="blexp">Something cashes <b>${covP(R.cov.any)}</b></div>`:"")
     +(R.disc.bankSet?`<div class="blexp">Futures bankroll <b>${money(R.disc.bank)}</b> left to stake · <button class="lnk" onclick="setBank()">change</button></div>`:"")
@@ -1510,6 +1528,94 @@ const covP=p=>p==null?"—":p>=0.001?(100*p).toFixed(1)+"%":"<0.1%";
 let BL_MOPEN=false, SL_FILT=null;
 // tap a team in Your slips -> only the slips with that team; tap it again (or Show all) -> every slip
 function slFilt(el){ const k=el&&el.dataset?el.dataset.k:null; SL_FILT=k&&k!==SL_FILT?k:null; renderBlends(); }
+// ---- Games calendar (2026-12-02, user: "for my playoff picks, add a calendar to the screen that shows games") ----
+// The teams on your live slips: their games from the start of this week through the next two weeks, loaded live in the browser
+// (ESPN team schedules by id, ESPN daily scoreboards for rugby, liiga.fi, nationalleague.ch, and HockeyTech by JSONP for the AHL, which sends no CORS header).
+const GM_ESPN={nfl:"football/nfl",cfb:"football/college-football",fcs:"football/college-football",nba:"basketball/nba",wnba:"basketball/wnba",nhl:"hockey/nhl",
+  mlb:"baseball/mlb",cbb:"basketball/mens-college-basketball",wcbb:"basketball/womens-college-basketball",mls:"soccer/usa.1",nwsl:"soccer/usa.nwsl",
+  ligamx:"soccer/mex.1",aleague:"soccer/aus.1",nbl:"basketball/nbl"};
+const GM_POST=new Set(["nfl","cfb","fcs","nba","wnba","nhl","mlb","cbb","wcbb"]);   // their playoff games sit in ESPN's postseason schedule
+const GM_DAYSB={urc:"rugby/270557",superrugby:"rugby/242041"};                     // ESPN has no team schedule for rugby -> one scoreboard a day
+const GM_ESPNB="https://site.api.espn.com/apis/site/v2/sports/";
+let GM={key:null,games:[],miss:[],fail:[],busy:false}, GM_DAY=null, BL_COPEN=true;
+const gmK=d=>d.toLocaleDateString("en-CA");
+function gmWin(){ const s=new Date(); s.setHours(0,0,0,0); s.setDate(s.getDate()-s.getDay()); const e=new Date(s); e.setDate(e.getDate()+21); return {s,e}; }   // Sunday of this week + 3 weeks
+async function gmJ(u){ const r=await fetch(u,{signal:AbortSignal.timeout(20e3)}); if(!r.ok) throw new Error(r.status); return r.json(); }
+function gmJsonp(u){ return new Promise((ok,no)=>{ const cb="__gm"+Math.random().toString(36).slice(2), s=document.createElement("script"), done=()=>{ delete window[cb]; s.remove(); clearTimeout(t); };
+  const t=setTimeout(()=>{ done(); no(new Error("timeout")); },20e3);
+  window[cb]=j=>{ done(); ok(j); }; s.onerror=()=>{ done(); no(new Error("load")); }; s.src=u+"&callback="+cb; document.head.appendChild(s); }); }
+const gmEq=(a,b)=>_nrm(a)===_nrm(b);
+// ESPN's team list sends no CORS header, so the ids come from data/espn_ids.json (scripts/espn_ids.py, rebuilt by the bot)
+let GM_IDS=null; const gmIds=()=>GM_IDS||(GM_IDS=fetch("data/espn_ids.json?"+Math.floor(Date.now()/36e5)).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{ if(!Object.keys(j).length) GM_IDS=null; return j; }));
+// one ESPN event -> a game for the held team with ESPN id `tid` (or name `nm` on scoreboards)
+function gmEspn(e,sp,team,tid,nm){ const c=(e.competitions||[])[0]; if(!c) return null;
+  const me=c.competitors.find(x=>tid?x.team&&x.team.id==tid:gmEq(x.team&&x.team.displayName,nm)); if(!me) return null;
+  const op=c.competitors.find(x=>x!==me), st=(c.status||e.status||{}).type||{}, sc=x=>x&&x.score!=null?+(typeof x.score==="object"?x.score.value:x.score):null;
+  const state=st.state||"pre", us=sc(me), them=sc(op);
+  return {id:sp+e.id,sp,team,t:Date.parse(e.date),tbd:c.timeValid===false||e.timeValid===false,opp:op&&op.team?(op.team.shortDisplayName||op.team.displayName):"TBD",home:me.homeAway==="home",
+    st:state,us,them,win:state==="post"&&us!=null&&them!=null?(me.winner===true?true:op&&op.winner===true?false:us>them?true:us<them?false:null):null,
+    note:/postpon|cancel|delay|suspend/i.test(st.name||st.description||"")?(st.shortDetail||st.description):""}; }
+async function gmLeague(sp,teams,W,cx){ const out=[];
+  if(GM_ESPN[sp]){ const P=GM_ESPN[sp], ids=(await gmIds())[sp]||{};
+    const idOf=n=>{ if(ids[n]) return ids[n]; const q=_nrm(n), k=Object.keys(ids); const m=k.find(x=>_nrm(x)===q)||k.find(x=>_nrm(x).startsWith(q+" ")); return m&&ids[m]; };
+    await Promise.all(teams.map(async team=>{ const id=idOf(team); if(!id){ cx.miss.push(`${blNm(sp,team)} (${SPORTS[sp]})`); return; }
+      const urls=[`${GM_ESPNB}${P}/teams/${id}/schedule`].concat(GM_POST.has(sp)?[`${GM_ESPNB}${P}/teams/${id}/schedule?seasontype=3`]:[]);
+      const rs=await Promise.allSettled(urls.map(gmJ)); if(rs[0].status!=="fulfilled") throw new Error("schedule");
+      for(const r of rs) if(r.status==="fulfilled") for(const e of r.value.events||[]){ const g=gmEspn(e,sp,team,id); if(g) out.push(g); } })); }
+  else if(GM_DAYSB[sp]){ const days=[]; for(let d=new Date(W.s);d<W.e;d.setDate(d.getDate()+1)) days.push(gmK(d).replace(/-/g,""));
+    for(const r of await Promise.allSettled(days.map(d=>gmJ(`${GM_ESPNB}${GM_DAYSB[sp]}/scoreboard?dates=${d}`)))) if(r.status==="fulfilled")
+      for(const e of r.value.events||[]) for(const team of teams){ const g=gmEspn(e,sp,team,null,team); if(g) out.push(g); } }
+  else if(sp==="liiga"||sp==="swissnl"){ const Y=new Date().getMonth()>=6?new Date().getFullYear()+1:new Date().getFullYear();   // season 2027 = 2026-27
+    const urls=sp==="liiga"?["runkosarja","playoffs"].map(t=>`https://liiga.fi/api/v2/games?tournament=${t}&season=${Y}`):[`https://www.nationalleague.ch/api/games?season=${Y}`,`https://www.nationalleague.ch/api/games/playoffs?season=${Y}`];
+    // nationalleague.ch's CDN can hand back a cached copy without its CORS header: a fresh query string skips that copy, and a failure retries once
+    const get=u=>sp==="swissnl"?gmJ(u+"&_="+Date.now()).catch(()=>gmJ(u+"&_="+Date.now()+"r")):gmJ(u);
+    const rs=await Promise.allSettled(urls.map(get)); if(rs[0].status!=="fulfilled") throw new Error("feed");
+    for(const r of rs) if(r.status==="fulfilled"&&Array.isArray(r.value)) for(const x of r.value){
+      const L=sp==="liiga", hn=L?x.homeTeam&&x.homeTeam.teamName:x.homeTeamName, an=L?x.awayTeam&&x.awayTeam.teamName:x.awayTeamName;
+      if(!L&&x.isExhibition) continue;
+      for(const team of teams){ const home=gmEq(hn,team); if(!home&&!gmEq(an,team)) continue;
+        const done=L?!!x.ended:/finished|end/i.test(x.status||""), live=L?!!x.started&&!x.ended:!done&&!/before/i.test(x.status||"");
+        const hs=L?x.homeTeam.goals:x.homeTeamResult, as=L?x.awayTeam.goals:x.awayTeamResult, us=home?hs:as, them=home?as:hs;
+        out.push({id:sp+(x.id||x.gameId),sp,team,t:Date.parse(L?x.start:x.date),opp:(home?an:hn)||"TBD",home,st:done?"post":live?"in":"pre",
+          us:done||live?+us:null,them:done||live?+them:null,win:done?us>them:null}); } } }
+  else if(sp==="ahl"){ const j=await gmJsonp("https://lscluster.hockeytech.com/feed/index.php?feed=modulekit&view=schedule&key=ccb91f29d6744675&client_code=ahl&fmt=json");
+    for(const x of (j.SiteKit&&j.SiteKit.Schedule)||[]) for(const team of teams){ const home=gmEq(x.home_team_name,team); if(!home&&!gmEq(x.visiting_team_name,team)) continue;
+      const done=x.final==="1", live=!done&&x.started==="1", hs=+x.home_goal_count, as=+x.visiting_goal_count;
+      out.push({id:"ahl"+x.game_id,sp,team,t:Date.parse(x.GameDateISO8601),tbd:x.time_tbd==="1",opp:home?x.visiting_team_nickname||x.visiting_team_name:x.home_team_nickname||x.home_team_name,home,
+        st:done?"post":live?"in":"pre",us:done||live?(home?hs:as):null,them:done||live?(home?as:hs):null,win:done?(home?hs>as:as>hs):null}); } }
+  else cx.miss.push(...teams.map(t=>`${blNm(sp,t)} (${SPORTS[sp]})`));
+  return out.filter(g=>g.t>=+W.s&&g.t<+W.e); }
+// the games on screen stay up while a reload runs; the new list replaces them in one go
+async function loadGames(held,key){ const run=Symbol(), cx={miss:[],fail:[]}, W=gmWin(), by={}; let games=null;
+  GM.run=run; GM.busy=true; if(GM.key!==key){ GM.games=[]; GM.key=key; }
+  try{ for(const k of held){ const i=k.indexOf("|"); (by[k.slice(0,i)]=by[k.slice(0,i)]||[]).push(k.slice(i+1)); }
+    const rs=await Promise.all(Object.entries(by).map(([sp,ts])=>gmLeague(sp,ts,W,cx).catch(e=>{ cx.fail.push(SPORTS[sp]); return []; })));
+    const seen=new Set(); games=rs.flat().filter(g=>!seen.has(g.id+g.team)&&seen.add(g.id+g.team)).sort((a,b)=>a.t-b.t);
+  }catch(e){ console.warn("games",e); }
+  if(GM.run!==run) return;   // a newer load (slips changed) owns GM
+  if(games) Object.assign(GM,{games,miss:cx.miss,fail:cx.fail}); GM.busy=false; GM.at=Date.now(); renderBlends(); }
+function gmPick(k){ GM_DAY=k; renderBlends(); }
+function calHTML(){ const held=[...heldSet()].sort(); if(!held.length) return "";
+  const W=gmWin(), key=held.join(",")+"|"+gmK(W.s);
+  if(!GM.busy&&(GM.key!==key||Date.now()-(GM.at||0)>15*60e3)) loadGames(held,key);   // reload every 15 min for scores and new playoff games
+  const today=gmK(new Date()), by={}; for(const g of GM.games){ const k=gmK(new Date(g.t)); (by[k]=by[k]||[]).push(g); }
+  const days=[]; for(let d=new Date(W.s);d<W.e;d.setDate(d.getDate()+1)) days.push(new Date(d));
+  let sel=GM_DAY&&days.some(d=>gmK(d)===GM_DAY)?GM_DAY:null;
+  if(!sel){ const nx=days.map(gmK).find(k=>k>=today&&by[k]); sel=nx||today; }
+  const up=GM.games.filter(g=>g.st!=="post"&&g.t>=Date.now()-5*3600e3&&g.t<Date.now()+14*864e5).length, md=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const tm=g=>g.st==="in"?'<b class="lv">LIVE</b>':g.st==="post"?"Final":g.tbd?"TBD":new Date(g.t).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+  const res=g=>g.us==null?"":`<span class="gr ${g.win===true?"w":g.win===false?"l":""}">${g.st==="post"?(g.win===true?"W ":g.win===false?"L ":"T "):""}${g.us}–${g.them}</span>`;
+  let h=`<details class="blwf blcal"${BL_COPEN?" open":""} ontoggle="BL_COPEN=this.open"><summary class="blk">Games · ${GM.busy&&!GM.games.length?"loading…":`${up} in the next 2 weeks`}<i class="ck-car">▾</i></summary>`
+    +`<div class="gcr">${md(W.s)} – ${md(new Date(+W.e-864e5))}</div><div class="gcal">${["S","M","T","W","T","F","S"].map(x=>`<span class="gwd">${x}</span>`).join("")}`
+    +days.map(d=>{ const k=gmK(d), gs=by[k]||[];
+      return `<button class="gcd${k===today?" td":""}${k===sel?" on":""}${gs.length?"":" z"}${k<today?" past":""}" onclick="gmPick('${k}')" title="${d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}${gs.length?" · "+gs.map(g=>blNm(g.sp,g.team)).join(", "):""}">`
+        +`<b>${d.getDate()}</b><i>${gs.slice(0,4).map(g=>`<u class="${g.win===true?"w":g.win===false?"l":g.st==="in"?"lv":""}"></u>`).join("")}${gs.length>4?"+":""}</i></button>`; }).join("")+`</div>`;
+  const sg=by[sel]||[], sd=new Date(sel+"T12:00:00");
+  h+=`<div class="gdh">${sel===today?"Today · ":""}${sd.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})}</div>`
+    +(sg.length?sg.map(g=>`<div class="gml"><div class="g1"><b>${esc(blNm(g.sp,g.team))}</b><span class="gm" title="${esc(g.opp)}">${g.home?"vs":"@"} ${esc(g.opp)}</span>${res(g)}</div><div class="g2">${tm(g)} · ${SPORTS[g.sp]}${g.note?` · <em>${esc(g.note)}</em>`:""}</div></div>`).join("")
+      :`<div class="blw2">${GM.busy?"Loading games…":"None of your teams play this day."}</div>`);
+  if(!GM.busy&&(GM.miss.length||GM.fail.length)) h+=`<div class="blw2 gnote">${GM.fail.length?`Couldn't load ${[...new Set(GM.fail)].join(", ")} right now. `:""}${GM.miss.length?`No schedule feed for ${GM.miss.join(", ")}.`:""}</div>`;
+  return h+`</details>`; }
 function renderBlends(){ const el=document.getElementById("blends"), m=document.getElementById("blendsm"); if(!el&&!m) return;
   if(!Object.keys(DATA).length){ if(el) el.innerHTML=""; if(m) m.innerHTML=""; return; }
   const keep=el&&el.querySelector(".blsl"), slOpen=!!(keep&&keep.open), keepm=m&&m.querySelector(".blm .blsl"), slOpenM=!!(keepm&&keepm.open);
