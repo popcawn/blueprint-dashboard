@@ -1,8 +1,8 @@
 {
   "sport": "NBA",
   "season": "2026-27",
-  "generated": "2026-12-03T16:12:00Z",
-  "odds_remaining": "90309",
+  "generated": "2026-12-03T19:36:51Z",
+  "odds_remaining": "89932",
   "prediction": {
     "pick": "Boston Celtics",
     "why": "<b>Boston Celtics</b> is the pick \u2014 the best title odds on the board (fair +332). The Read: Elite defense (#1) \u2014 the one trait that shows up every single playoff night. Offense slumps in a series; defense doesn't. The playoff-proof profile."
@@ -632,15 +632,15 @@
       "rtg": -8.1,
       "fair_pct": 0.1,
       "fair_odds": "+50000+",
-      "market": "+75000",
+      "market": "+70000",
       "books": {
-        "FanDuel": 75000
+        "FanDuel": 70000
       },
-      "ev": -11,
+      "ev": -17,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -11
+        "ev": -17
       },
       "read": {
         "v": "caution",
@@ -684,10 +684,10 @@
     "Sacramento Kings": -13.0
   },
   "signal": {
-    "status": "trust",
-    "emoji": "\ud83d\udfe2",
-    "label": "Trust the board",
-    "note": "23 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
+    "status": "firming",
+    "emoji": "\ud83d\udfe1",
+    "label": "Firming up",
+    "note": "23 games in \u2014 directional, but records still carry schedule noise. Lean on point differential."
   },
   "market_name": "FanDuel",
   "value_plays": [
