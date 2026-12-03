@@ -32,9 +32,10 @@ def season_pct(rows, sport):
 # (2026-12-03, user: "move all") re-timed from when past champions actually showed up on the board (5-season weekly rewinds,
 #  baseball-blueprint/study/trust-vs-champ.py): LATER for MLB 50->81 (champ found ~50% of the season), AFL 10->16 (~70%), NBA 15->25
 #  (shakiest at ~20%; 25 = when the index adds record vs .500+); EARLIER where the board was steady long before the old mark:
-#  WCBB 15->8, NRL 10->5, Super League 10->5, NBL 16->10, WNBA 14->10. Firming moved with each. A-League/Liiga/Liga MX/Super Rugby/
-#  URC/AHL/Swiss NL are untested defaults (50%).
-SIGNAL_THRESH = {"nfl": (8, 5), "cfb": (6, 4), "nhl": (20, 12), "nba": (25, 15), "wnba": (10, 6), "mlb": (81, 50), "cbb": (15, 8), "wcbb": (8, 5), "mls": (30, 17), "fcs": (6, 4), "chk": (12, 8), "cfl": (9, 5), "nwsl": (15, 9), "afl": (16, 10), "nrl": (5, 3), "superleague": (5, 3), "euroleague": (19, 12), "nbl": (10, 6), "aleague": (13, 8), "liiga": (30, 18), "ligamx": (9, 6), "superrugby": (7, 4), "urc": (9, 5), "ahl": (36, 20), "swissnl": (26, 15)}
+#  WCBB 15->8, NRL 10->5, Super League 10->5, NBL 16->10, WNBA 14->10. Firming moved with each.
+#  Same day, the 7 later boards (weekly5-new7.py rewinds): A-League 13->11 (champ top 3 from ~40%), Liiga 30->24 (~40%), Liga MX 9->4
+#  (steady from ~20%), Super Rugby 7->6, Swiss NL 26->10 (steady from ~10%); URC and AHL kept (URC firms ~50-80%; AHL never sharp).
+SIGNAL_THRESH = {"nfl": (8, 5), "cfb": (6, 4), "nhl": (20, 12), "nba": (25, 15), "wnba": (10, 6), "mlb": (81, 50), "cbb": (15, 8), "wcbb": (8, 5), "mls": (30, 17), "fcs": (6, 4), "chk": (12, 8), "cfl": (9, 5), "nwsl": (15, 9), "afl": (16, 10), "nrl": (5, 3), "superleague": (5, 3), "euroleague": (19, 12), "nbl": (10, 6), "aleague": (11, 7), "liiga": (24, 15), "ligamx": (4, 2), "superrugby": (6, 4), "urc": (9, 5), "ahl": (36, 20), "swissnl": (10, 5)}
 
 def _price_num(mk):
     """Parse a stored American-odds string like '+1500' / '-120' to int, or None."""
