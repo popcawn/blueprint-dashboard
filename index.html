@@ -268,6 +268,9 @@
   .clock{top:64px;margin-top:14px;border-radius:12px;box-shadow:none}
   .clock h4 span,.ck-gh,.ck-m,.ck .pb,.ck .n i{font-size:11px}
   .ck .pb>span:first-child>i,.dot.open{background:var(--accent)}
+  /* (2026-12-03, user: "color coordinate the blue bar ... trust the board, too early, firming up") open rows' bars take the board's signal colour */
+  .ck.t-trust .pb>span:first-child>i{background:var(--good)} .ck.t-firming .pb>span:first-child>i{background:var(--warn)} .ck.t-early .pb>span:first-child>i{background:var(--bad)}
+  .ck-key{display:flex;flex-wrap:wrap;gap:8px;margin:0 4px 6px;font-size:10.5px;color:var(--ink3)} .ck-key b{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
   .tl-reg{background:color-mix(in srgb,var(--accent) 16%,transparent)} .tl-reg>i{background:var(--accent)}
   .tl{margin:8px 0 4px;max-width:640px} .tl-bar{height:6px}
   /* right column (2026-11-23): Blends panel on top, season clock under it; both scroll together. Under 1200px the column is hidden
@@ -973,6 +976,10 @@ function renderTabs(){
   sbShow();
 }
 let CK_OPEN={po:false,off:false}, BL_WOPEN=false, BL_SOPEN=false;   // (2026-11-24) folds: clock's playoff / offseason groups, Blends' Watching list
+// (2026-12-03) the board's signal for an open clock row: trust / firming / early (a board waiting for its value-play date = firming)
+const CK_SIG={trust:"Trust the board",firming:"Firming up",early:"Too early"};
+function ckSig(k){ const d=DATA[k], g=d&&d.signal&&d.signal.status; if(!g) return null; if(g==="closed") return null;
+  try{ if(boardOpen(k)==="wait") return "firming"; }catch(e){} return CK_SIG[g]?g:null; }
 function renderClock(){
   const el=document.getElementById("clock"); if(!el) return; if(!SEASONS.length){ el.innerHTML=""; return; }
   const keep=el.querySelector(".ck-wrap"), sl=keep?keep.scrollLeft:0;   // phone strip keeps its scroll across tab switches
@@ -984,12 +991,15 @@ function renderClock(){
     // (2026-11-24, user: "collapse offseason, playoff section") the closed-window groups are folds, shut by default; they stay as you left them until reload
     const fold=k!=="open", gh=`<span class="dot ${k}"></span>${lab} · ${rs.length}`;
     h+=fold?`<details class="ck-g ck-f" data-k="${k}"${CK_OPEN[k]?" open":""}><summary class="ck-gh">${gh}<i class="ck-car">▾</i></summary>`:`<div class="ck-g"><div class="ck-gh">${gh}</div>`; let m="";
+    if(k==="open") h+=`<div class="ck-key" title="The bar's colour is the board's own read (the same signal as its header chip)."><span><b style="background:var(--good)"></b>Trust</span><span><b style="background:var(--warn)"></b>Firming up</span><span><b style="background:var(--bad)"></b>Too early</span></div>`;
     for(const {L,p} of rs){
       if(k==="open"){ const mo=D0(L.final).toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"}); if(mo!==m){ h+=`<div class="ck-m" title="Titles decided in ${D0(L.final).toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"})}">${mo}</div>`; m=mo; } }
-      const tip=`${L.name} — ${k==="open"?`bet window open, ${p.pct}% of the regular season played`:k==="po"?"playoffs, window closed":p.over?"season over":"offseason"}.`
+      const sg0=k==="open"&&L.site?ckSig(L.key):null;
+      const tip=`${L.name} — ${k==="open"?`bet window open, ${p.pct}% of the regular season played${sg0?` · board: ${CK_SIG[sg0]}`:""}`:k==="po"?"playoffs, window closed":p.over?"season over":"offseason"}.`
         +` Season ${fD(L,"start")} · ${L.po?`playoffs ${fD(L,"po")}`:"no playoffs"} · ${L.title} ${fD(L,"final")}${L.site?"":" · chat-only blueprint (not a tab)"}${(L.approx||[]).length?" · ~ = estimated date":""}`;
       const right=k==="off"?(p.over?(L.next?`next ${fD(L,"next")}`:`✓ ${fD(L,"final")}`):`starts ${fD(L,"start")}`):fD(L,"final");   // offseason rows show when it comes back (title date in the tooltip)
-      h+=`<div class="ck ${k}${L.site?" site":""}${L.key===cur?" on":""}"${L.site?` data-s="${L.key}"`:""} title="${esc(tip)}">`
+      const sg=k==="open"&&L.site?ckSig(L.key):null;
+      h+=`<div class="ck ${k}${sg?" t-"+sg:""}${L.site?" site":""}${L.key===cur?" on":""}"${L.site?` data-s="${L.key}"`:""} title="${esc(tip)}">`
         +`<span class="n"><span class="dot ${k}"></span>${esc(lgName(L))}${L.site?"":"<i>chat</i>"}</span><span class="d">${right}</span>`
         +(k==="open"?`<span class="pb"><span><i style="width:${p.pct}%"></i></span><span>${p.pct}% · ${L.po?`playoffs ${fD(L,"po")}`:`ends ${fD(L,"final")}`}</span></span>`:"")+`</div>`;
     }
