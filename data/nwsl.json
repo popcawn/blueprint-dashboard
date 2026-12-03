@@ -1,7 +1,7 @@
 {
   "sport": "NWSL",
   "season": "2026",
-  "generated": "2026-11-25T22:53:21Z",
+  "generated": "2026-12-03T16:12:17Z",
   "cats": [
     "Goal diff/game top-5",
     "Form (last 8) top-8",
@@ -38,7 +38,7 @@
         "0.17 #1"
       ],
       "index": 91.2,
-      "rtg": 0.419,
+      "rtg": 0.418,
       "alive": false,
       "next": null,
       "seed": 1,
@@ -72,7 +72,7 @@
         "0.30 #5"
       ],
       "index": 82.4,
-      "rtg": 0.684,
+      "rtg": 0.681,
       "alive": true,
       "next": null,
       "seed": 4,
@@ -106,7 +106,7 @@
         "0.27 #2"
       ],
       "index": 85.5,
-      "rtg": 0.29,
+      "rtg": 0.289,
       "alive": false,
       "next": null,
       "seed": 2,
@@ -140,7 +140,7 @@
         "0.30 #5"
       ],
       "index": 82,
-      "rtg": 0.388,
+      "rtg": 0.386,
       "alive": false,
       "next": null,
       "seed": 3,
@@ -174,7 +174,7 @@
         "0.27 #2"
       ],
       "index": 90.3,
-      "rtg": 0.41,
+      "rtg": 0.408,
       "alive": false,
       "next": null,
       "seed": 5,
@@ -242,7 +242,7 @@
         "0.37 #7"
       ],
       "index": 69.9,
-      "rtg": 0.083,
+      "rtg": 0.082,
       "alive": false,
       "next": null,
       "seed": 8,
@@ -310,7 +310,7 @@
         "0.50 #11"
       ],
       "index": 49.7,
-      "rtg": -0.259,
+      "rtg": -0.258,
       "alive": false,
       "next": null,
       "seed": 13,
@@ -344,7 +344,7 @@
         "0.37 #7"
       ],
       "index": 69.8,
-      "rtg": 0.299,
+      "rtg": 0.298,
       "alive": false,
       "next": null,
       "seed": 10,
@@ -378,7 +378,7 @@
         "0.43 #10"
       ],
       "index": 64.4,
-      "rtg": 0.214,
+      "rtg": 0.213,
       "alive": false,
       "next": null,
       "seed": 9,
@@ -412,7 +412,7 @@
         "0.50 #11"
       ],
       "index": 50.4,
-      "rtg": -0.218,
+      "rtg": -0.217,
       "alive": false,
       "next": null,
       "seed": 12,
@@ -480,7 +480,7 @@
         "0.67 #15"
       ],
       "index": 23.3,
-      "rtg": -0.536,
+      "rtg": -0.534,
       "alive": false,
       "next": null,
       "seed": 15,
@@ -514,7 +514,7 @@
         "0.57 #14"
       ],
       "index": 38.9,
-      "rtg": -0.483,
+      "rtg": -0.481,
       "alive": false,
       "next": null,
       "seed": 14,
@@ -548,7 +548,7 @@
         "0.77 #16"
       ],
       "index": 0,
-      "rtg": -1.266,
+      "rtg": -1.261,
       "alive": false,
       "next": null,
       "seed": 16,
@@ -580,5 +580,6 @@
     "label": "Season over",
     "note": "The season is decided \u2014 the board shows the fair odds frozen at the start of the playoffs, for the record."
   },
-  "value_plays": []
+  "value_plays": [],
+  "alias": {}
 }

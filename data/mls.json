@@ -1,7 +1,7 @@
 {
   "sport": "MLS",
   "season": "2026",
-  "generated": "2026-11-25T22:53:16Z",
+  "generated": "2026-12-03T16:12:12Z",
   "cats": [
     "Attack rating top-12",
     "Form (pts/g, last 8) \u2265 1.25",
@@ -38,27 +38,27 @@
         "1.69 #2"
       ],
       "rtg": 0.681,
-      "conf_pct": 38.0,
+      "conf_pct": 38.4,
       "index": 76.7,
       "alive": true,
       "next": {
-        "round": "Round One",
-        "opp": "Real Salt Lake",
-        "site": "away",
-        "date": "2026-11-28"
+        "round": "Conf. semifinal",
+        "opp": "San Jose Earthquakes",
+        "site": "home",
+        "date": "2026-12-06"
       },
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 22.7,
-      "fair_odds": "+340",
+      "fair_pct": 23.4,
+      "fair_odds": "+328",
       "read": null,
       "mk": 450,
       "market": "+450",
-      "ev": 25,
+      "ev": 29,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE \u00b7 price only",
-        "ev": 25,
+        "ev": 29,
         "norule": true
       }
     },
@@ -83,27 +83,22 @@
         "1.83 #1"
       ],
       "rtg": 0.495,
-      "conf_pct": 30.2,
+      "conf_pct": 29.8,
       "index": 87.3,
-      "alive": true,
-      "next": {
-        "round": "Round One",
-        "opp": "FC Cincinnati",
-        "site": "away",
-        "date": "2026-11-28"
-      },
+      "alive": false,
+      "next": null,
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 19.2,
-      "fair_odds": "+420",
+      "fair_pct": 18.7,
+      "fair_odds": "+435",
       "read": null,
       "mk": 400,
       "market": "+400",
-      "ev": -4,
+      "ev": -7,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": -4
+        "ev": -7
       }
     },
     {
@@ -127,27 +122,22 @@
         "1.42 #3"
       ],
       "rtg": 0.443,
-      "conf_pct": 19.8,
+      "conf_pct": 19.3,
       "index": 68.5,
-      "alive": true,
-      "next": {
-        "round": "Round One",
-        "opp": "Columbus Crew",
-        "site": "away",
-        "date": "2026-11-28"
-      },
+      "alive": false,
+      "next": null,
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 10.3,
-      "fair_odds": "+868",
+      "fair_pct": 10.1,
+      "fair_odds": "+886",
       "read": null,
       "mk": 450,
       "market": "+450",
-      "ev": -43,
+      "ev": -44,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -43
+        "ev": -44
       }
     },
     {
@@ -171,27 +161,22 @@
         "1.15 #8"
       ],
       "rtg": 0.359,
-      "conf_pct": 14.2,
+      "conf_pct": 15.1,
       "index": 53.9,
-      "alive": true,
-      "next": {
-        "round": "Round One",
-        "opp": "Charlotte FC",
-        "site": "away",
-        "date": "2026-11-28"
-      },
+      "alive": false,
+      "next": null,
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 6.8,
-      "fair_odds": "+1362",
+      "fair_pct": 7.4,
+      "fair_odds": "+1251",
       "read": null,
       "mk": 1400,
       "market": "+1400",
-      "ev": 3,
+      "ev": 11,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 3
+        "kind": "value",
+        "label": "value",
+        "ev": 11
       }
     },
     {
@@ -219,23 +204,23 @@
       "index": 52.4,
       "alive": true,
       "next": {
-        "round": "Round One",
-        "opp": "Chicago Fire FC",
+        "round": "Conf. semifinal",
+        "opp": "FC Cincinnati",
         "site": "home",
-        "date": "2026-11-28"
+        "date": "2026-12-06"
       },
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 2.3,
-      "fair_odds": "+4201",
+      "fair_pct": 2.4,
+      "fair_odds": "+4111",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": -40,
+      "ev": -38,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -40
+        "kind": "fade",
+        "label": "fade",
+        "ev": -38
       }
     },
     {
@@ -259,27 +244,27 @@
         "1.10 #10"
       ],
       "rtg": 0.153,
-      "conf_pct": 15.9,
+      "conf_pct": 15.8,
       "index": 51.5,
       "alive": true,
       "next": {
-        "round": "Round One",
-        "opp": "Portland Timbers",
-        "site": "away",
-        "date": "2026-11-29"
+        "round": "Conf. semifinal",
+        "opp": "St. Louis CITY SC",
+        "site": "home",
+        "date": "2026-12-06"
       },
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 7.4,
-      "fair_odds": "+1249",
+      "fair_pct": 7.2,
+      "fair_odds": "+1293",
       "read": null,
       "mk": 1400,
       "market": "+1400",
-      "ev": 11,
+      "ev": 8,
       "verdict": {
         "kind": "trap",
         "label": "fails profile",
-        "ev": 11
+        "ev": 8
       }
     },
     {
@@ -307,23 +292,23 @@
       "index": 63.3,
       "alive": true,
       "next": {
-        "round": "Round One",
-        "opp": "Inter Miami CF",
-        "site": "home",
-        "date": "2026-11-28"
+        "round": "Conf. semifinal",
+        "opp": "New England Revolution",
+        "site": "away",
+        "date": "2026-12-06"
       },
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 2.5,
-      "fair_odds": "+3900",
+      "fair_pct": 2.4,
+      "fair_odds": "+4049",
       "read": null,
       "mk": 6500,
       "market": "+6500",
-      "ev": 65,
+      "ev": 59,
       "verdict": {
         "kind": "trap",
         "label": "fails profile",
-        "ev": 65
+        "ev": 59
       }
     },
     {
@@ -347,27 +332,22 @@
         "1.38 #4"
       ],
       "rtg": 0.542,
-      "conf_pct": 15.6,
+      "conf_pct": 15.4,
       "index": 54.3,
-      "alive": true,
-      "next": {
-        "round": "Round One",
-        "opp": "New England Revolution",
-        "site": "home",
-        "date": "2026-11-28"
-      },
+      "alive": false,
+      "next": null,
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 7.5,
-      "fair_odds": "+1233",
+      "fair_pct": 7.6,
+      "fair_odds": "+1223",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": 95,
+      "ev": 97,
       "verdict": {
         "kind": "trap",
         "label": "fails profile",
-        "ev": 95
+        "ev": 97
       }
     },
     {
@@ -391,27 +371,27 @@
         "1.09 #11"
       ],
       "rtg": 0.086,
-      "conf_pct": 9.2,
+      "conf_pct": 9.5,
       "index": 41.4,
       "alive": true,
       "next": {
-        "round": "Round One",
-        "opp": "LAFC",
+        "round": "Conf. semifinal",
+        "opp": "FC Dallas",
         "site": "away",
-        "date": "2026-11-29"
+        "date": "2026-12-06"
       },
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 3.5,
-      "fair_odds": "+2774",
+      "fair_pct": 3.6,
+      "fair_odds": "+2666",
       "read": null,
       "mk": 1600,
       "market": "+1600",
-      "ev": -41,
+      "ev": -39,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -41
+        "kind": "fade",
+        "label": "fade",
+        "ev": -39
       }
     },
     {
@@ -435,19 +415,19 @@
         "1.07 #12"
       ],
       "rtg": -0.066,
-      "conf_pct": 6.0,
+      "conf_pct": 6.1,
       "index": 50.5,
       "alive": true,
       "next": {
-        "round": "Round One",
-        "opp": "Philadelphia Union",
-        "site": "away",
-        "date": "2026-11-28"
+        "round": "Conf. semifinal",
+        "opp": "Columbus Crew",
+        "site": "home",
+        "date": "2026-12-06"
       },
       "champion": false,
       "bet_ok": false,
       "fair_pct": 2.5,
-      "fair_odds": "+3837",
+      "fair_odds": "+3845",
       "read": null,
       "mk": 1400,
       "market": "+1400",
@@ -483,23 +463,23 @@
       "index": 45.1,
       "alive": true,
       "next": {
-        "round": "Round One",
-        "opp": "Nashville SC",
-        "site": "home",
-        "date": "2026-11-28"
+        "round": "Conf. semifinal",
+        "opp": "Charlotte FC",
+        "site": "away",
+        "date": "2026-12-06"
       },
       "champion": false,
       "bet_ok": false,
       "fair_pct": 0.5,
-      "fair_odds": "+20519",
+      "fair_odds": "+19131",
       "read": null,
       "mk": 6500,
       "market": "+6500",
-      "ev": -68,
+      "ev": -66,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -68
+        "ev": -66
       }
     },
     {
@@ -523,22 +503,22 @@
         "0.96 #19"
       ],
       "rtg": -0.161,
-      "conf_pct": 1.4,
+      "conf_pct": 1.3,
       "index": 45.6,
       "alive": false,
       "next": null,
       "champion": false,
       "bet_ok": false,
       "fair_pct": 0.4,
-      "fair_odds": "+22122",
+      "fair_odds": "+23996",
       "read": null,
       "mk": 8000,
       "market": "+8000",
-      "ev": -64,
+      "ev": -66,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -64
+        "ev": -66
       }
     },
     {
@@ -597,27 +577,22 @@
         "0.97 #16"
       ],
       "rtg": -0.093,
-      "conf_pct": 4.1,
+      "conf_pct": 4.2,
       "index": 48.6,
-      "alive": true,
-      "next": {
-        "round": "Round One",
-        "opp": "FC Dallas",
-        "site": "home",
-        "date": "2026-11-29"
-      },
+      "alive": false,
+      "next": null,
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 1.3,
-      "fair_odds": "+7774",
+      "fair_pct": 1.4,
+      "fair_odds": "+7199",
       "read": null,
       "mk": 6500,
       "market": "+6500",
-      "ev": -16,
+      "ev": -10,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -16
+        "ev": -10
       }
     },
     {
@@ -643,25 +618,20 @@
       "rtg": -0.08,
       "conf_pct": 1.4,
       "index": 45.4,
-      "alive": true,
-      "next": {
-        "round": "Round One",
-        "opp": "Vancouver Whitecaps",
-        "site": "home",
-        "date": "2026-11-28"
-      },
+      "alive": false,
+      "next": null,
       "champion": false,
       "bet_ok": false,
       "fair_pct": 0.4,
-      "fair_odds": "+25541",
+      "fair_odds": "+26216",
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -61,
+      "ev": -62,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -61
+        "ev": -62
       }
     },
     {
@@ -755,27 +725,22 @@
         "1.25 #5"
       ],
       "rtg": 0.367,
-      "conf_pct": 13.4,
+      "conf_pct": 12.9,
       "index": 38.4,
-      "alive": true,
-      "next": {
-        "round": "Round One",
-        "opp": "St. Louis CITY SC",
-        "site": "home",
-        "date": "2026-11-29"
-      },
+      "alive": false,
+      "next": null,
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 5.8,
-      "fair_odds": "+1620",
+      "fair_pct": 5.5,
+      "fair_odds": "+1720",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": 22,
+      "ev": 15,
       "verdict": {
         "kind": "trap",
         "label": "fails profile",
-        "ev": 22
+        "ev": 15
       }
     },
     {
@@ -799,27 +764,27 @@
         "0.96 #17"
       ],
       "rtg": 0.113,
-      "conf_pct": 11.7,
+      "conf_pct": 11.2,
       "index": 38.2,
       "alive": true,
       "next": {
-        "round": "Round One",
-        "opp": "Houston Dynamo FC",
+        "round": "Conf. semifinal",
+        "opp": "Vancouver Whitecaps",
         "site": "away",
-        "date": "2026-11-28"
+        "date": "2026-12-06"
       },
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 4.7,
-      "fair_odds": "+2032",
+      "fair_pct": 4.4,
+      "fair_odds": "+2173",
       "read": null,
       "mk": 1800,
       "market": "+1800",
-      "ev": -11,
+      "ev": -16,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -11
+        "ev": -16
       }
     },
     {
@@ -843,22 +808,22 @@
         "0.99 #14"
       ],
       "rtg": -0.05,
-      "conf_pct": 2.1,
+      "conf_pct": 2.2,
       "index": 33.8,
       "alive": false,
       "next": null,
       "champion": false,
       "bet_ok": false,
       "fair_pct": 0.7,
-      "fair_odds": "+14938",
+      "fair_odds": "+14288",
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -33,
+      "ev": -30,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -33
+        "ev": -30
       }
     },
     {
@@ -917,27 +882,22 @@
         "0.93 #21"
       ],
       "rtg": -0.244,
-      "conf_pct": 4.1,
+      "conf_pct": 4.5,
       "index": 29.2,
-      "alive": true,
-      "next": {
-        "round": "Round One",
-        "opp": "San Jose Earthquakes",
-        "site": "home",
-        "date": "2026-11-28"
-      },
+      "alive": false,
+      "next": null,
       "champion": false,
       "bet_ok": false,
-      "fair_pct": 1.4,
-      "fair_odds": "+7120",
+      "fair_pct": 1.5,
+      "fair_odds": "+6773",
       "read": null,
       "mk": 1600,
       "market": "+1600",
-      "ev": -76,
+      "ev": -75,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -76
+        "ev": -75
       }
     },
     {
@@ -1232,7 +1192,7 @@
   "champion": null,
   "prediction": {
     "pick": "Vancouver Whitecaps",
-    "why": "Still alive: Vancouver Whitecaps, Nashville SC, Inter Miami CF, Philadelphia Union, FC Dallas, Chicago Fire FC, LAFC, San Jose Earthquakes, St. Louis CITY SC, New England Revolution, Columbus Crew, Charlotte FC, Houston Dynamo FC, Portland Timbers, FC Cincinnati, Real Salt Lake. Going into the playoffs the model's #1 was <b>Vancouver Whitecaps</b>: 22.7% to win MLS Cup (fair +340). The betting window is closed: these fair odds are frozen at the start of the playoffs (you don't bet within the playoffs); EV is against the prices you saved before them (Nov 16)."
+    "why": "Still alive: Vancouver Whitecaps, FC Dallas, San Jose Earthquakes, St. Louis CITY SC, New England Revolution, Columbus Crew, Charlotte FC, FC Cincinnati. Going into the playoffs the model's #1 was <b>Vancouver Whitecaps</b>: 23.4% to win MLS Cup (fair +328). The betting window is closed: these fair odds are frozen at the start of the playoffs (you don't bet within the playoffs); EV is against the prices you saved before them (Nov 16)."
   },
   "season_pct": 100,
   "gp_min": 34,
@@ -1244,5 +1204,6 @@
     "label": "Window closed",
     "note": "The playoffs are under way \u2014 you never bet within them. The fair odds are frozen at the start of the playoffs; nothing here is a bet now."
   },
-  "value_plays": []
+  "value_plays": [],
+  "alias": {}
 }

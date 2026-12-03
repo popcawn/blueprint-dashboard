@@ -115,7 +115,7 @@
         "2-1"
       ],
       "rtg": 44.7,
-      "mk": 5000,
+      "mk": 6500,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -123,14 +123,14 @@
       "fair_odds": "+3564",
       "read": null,
       "books": {
-        "FanDuel": 5000
+        "FanDuel": 6500
       },
-      "market": "+5000",
-      "ev": 39,
+      "market": "+6500",
+      "ev": 80,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 39
+        "ev": 80
       }
     },
     {
@@ -154,7 +154,7 @@
         "1-1"
       ],
       "rtg": 61.9,
-      "mk": 700,
+      "mk": 600,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -162,14 +162,14 @@
       "fair_odds": "+1497",
       "read": null,
       "books": {
-        "FanDuel": 700
+        "FanDuel": 600
       },
-      "market": "+700",
-      "ev": -50,
+      "market": "+600",
+      "ev": -56,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -50
+        "ev": -56
       }
     },
     {
@@ -193,7 +193,7 @@
         "1-0"
       ],
       "rtg": 43.4,
-      "mk": 6500,
+      "mk": 8000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -201,14 +201,14 @@
       "fair_odds": "+1582",
       "read": null,
       "books": {
-        "FanDuel": 6500
+        "FanDuel": 8000
       },
-      "market": "+6500",
-      "ev": 292,
+      "market": "+8000",
+      "ev": 382,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 292
+        "ev": 382
       }
     },
     {
@@ -271,7 +271,7 @@
         "3-0"
       ],
       "rtg": 42.4,
-      "mk": 2200,
+      "mk": 1600,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -279,14 +279,14 @@
       "fair_odds": "+1202",
       "read": null,
       "books": {
-        "FanDuel": 2200
+        "FanDuel": 1600
       },
-      "market": "+2200",
-      "ev": 77,
+      "market": "+1600",
+      "ev": 31,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 77
+        "ev": 31
       }
     },
     {
@@ -349,7 +349,7 @@
         "2-0"
       ],
       "rtg": 38.6,
-      "mk": 20000,
+      "mk": 15000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -357,14 +357,14 @@
       "fair_odds": "+1611",
       "read": null,
       "books": {
-        "FanDuel": 20000
+        "FanDuel": 15000
       },
-      "market": "+20000",
-      "ev": 1074,
+      "market": "+15000",
+      "ev": 782,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 1074
+        "ev": 782
       }
     },
     {
@@ -427,7 +427,7 @@
         "3-1"
       ],
       "rtg": 42.9,
-      "mk": 1900,
+      "mk": 1500,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -435,14 +435,14 @@
       "fair_odds": "+3128",
       "read": null,
       "books": {
-        "FanDuel": 1900
+        "FanDuel": 1500
       },
-      "market": "+1900",
-      "ev": -38,
+      "market": "+1500",
+      "ev": -50,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -38
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -50
       }
     },
     {
@@ -466,7 +466,7 @@
         "2-1"
       ],
       "rtg": 43.1,
-      "mk": 2700,
+      "mk": 2200,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -474,14 +474,14 @@
       "fair_odds": "+3987",
       "read": null,
       "books": {
-        "FanDuel": 2700
+        "FanDuel": 2200
       },
-      "market": "+2700",
-      "ev": -31,
+      "market": "+2200",
+      "ev": -44,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -31
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -44
       }
     },
     {
@@ -544,7 +544,7 @@
         "1-1"
       ],
       "rtg": 43.8,
-      "mk": 5000,
+      "mk": 6500,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -552,14 +552,14 @@
       "fair_odds": "+5932",
       "read": null,
       "books": {
-        "FanDuel": 5000
+        "FanDuel": 6500
       },
-      "market": "+5000",
-      "ev": -15,
+      "market": "+6500",
+      "ev": 9,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -15
+        "kind": "small",
+        "label": "small value",
+        "ev": 9
       }
     },
     {
@@ -583,7 +583,7 @@
         "4-2"
       ],
       "rtg": 40.6,
-      "mk": 1800,
+      "mk": 2200,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -591,14 +591,14 @@
       "fair_odds": "+6527",
       "read": null,
       "books": {
-        "FanDuel": 1800
+        "FanDuel": 2200
       },
-      "market": "+1800",
-      "ev": -71,
+      "market": "+2200",
+      "ev": -65,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -71
+        "ev": -65
       }
     },
     {
@@ -842,7 +842,7 @@
         "2-1"
       ],
       "rtg": 34.8,
-      "mk": 10000,
+      "mk": 15000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -850,14 +850,14 @@
       "fair_odds": "+7915",
       "read": null,
       "books": {
-        "FanDuel": 10000
+        "FanDuel": 15000
       },
-      "market": "+10000",
-      "ev": 26,
+      "market": "+15000",
+      "ev": 88,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 26
+        "ev": 88
       }
     },
     {
@@ -881,7 +881,7 @@
         "1-1"
       ],
       "rtg": 40.2,
-      "mk": 10000,
+      "mk": 8000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -889,14 +889,14 @@
       "fair_odds": "+8070",
       "read": null,
       "books": {
-        "FanDuel": 10000
+        "FanDuel": 8000
       },
-      "market": "+10000",
-      "ev": 24,
+      "market": "+8000",
+      "ev": -1,
       "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 24
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -1
       }
     },
     {
@@ -959,7 +959,7 @@
         "2-2"
       ],
       "rtg": 40.1,
-      "mk": 800,
+      "mk": 950,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -967,14 +967,14 @@
       "fair_odds": "+11036",
       "read": null,
       "books": {
-        "FanDuel": 800
+        "FanDuel": 950
       },
-      "market": "+800",
-      "ev": -92,
+      "market": "+950",
+      "ev": -91,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -92
+        "ev": -91
       }
     },
     {
@@ -1193,7 +1193,7 @@
         "0-1"
       ],
       "rtg": 32.4,
-      "mk": 6500,
+      "mk": 8000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
@@ -1201,14 +1201,14 @@
       "fair_odds": "+50000+",
       "read": null,
       "books": {
-        "FanDuel": 6500
+        "FanDuel": 8000
       },
-      "market": "+6500",
-      "ev": -92,
+      "market": "+8000",
+      "ev": -90,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -92
+        "ev": -90
       }
     }
   ],
@@ -1590,8 +1590,8 @@
     "Lincoln (CA) Oaklanders": -47.6,
     "College of Biblical Studies Ambassadors": -45.9
   },
-  "generated": "2026-12-02T15:08:30Z",
-  "odds_remaining": "91634",
+  "generated": "2026-12-03T16:12:08Z",
+  "odds_remaining": "90308",
   "market_asof": null,
   "market_name": "FanDuel",
   "alt_name": null,
@@ -1616,16 +1616,16 @@
       "fair_odds": "+627"
     },
     {
-      "name": "Texas Longhorns",
-      "ev": 77,
-      "market": "+2200",
-      "fair_odds": "+1202"
-    },
-    {
       "name": "Houston Cougars",
       "ev": 38,
       "market": "+700",
       "fair_odds": "+480"
+    },
+    {
+      "name": "Texas Longhorns",
+      "ev": 31,
+      "market": "+1600",
+      "fair_odds": "+1202"
     }
   ],
   "alias": {}
