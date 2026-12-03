@@ -1,7 +1,7 @@
 {
   "sport": "NBL",
   "season": "2026-27",
-  "generated": "2026-12-03T16:12:33Z",
+  "generated": "2026-12-03T18:51:58Z",
   "cats": [
     "Win% top-2",
     "Home win% top-2",
@@ -33,16 +33,20 @@
       "rtg": 6.45,
       "reg": null,
       "pos": 2,
-      "minor_pct": 68.9,
+      "minor_pct": 68.7,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 57.3,
-      "fair_odds": "-134",
+      "fair_pct": 58.0,
+      "fair_odds": "-138",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 250,
+      "market": "+250",
+      "ev": 103,
+      "verdict": {
+        "kind": "best",
+        "label": "BEST VALUE",
+        "ev": 103
+      }
     },
     {
       "name": "Melbourne United",
@@ -64,16 +68,20 @@
       "rtg": 3.88,
       "reg": null,
       "pos": 4,
-      "minor_pct": 18.7,
+      "minor_pct": 18.5,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 24.7,
-      "fair_odds": "+305",
+      "fair_pct": 24.1,
+      "fair_odds": "+315",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 300,
+      "market": "+300",
+      "ev": -4,
+      "verdict": {
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -4
+      }
     },
     {
       "name": "Tasmania JackJumpers",
@@ -95,16 +103,20 @@
       "rtg": 1.79,
       "reg": null,
       "pos": 1,
-      "minor_pct": 10.9,
+      "minor_pct": 11.3,
       "premier": false,
       "bet_ok": true,
       "fair_pct": 10.7,
-      "fair_odds": "+835",
+      "fair_odds": "+839",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 350,
+      "market": "+350",
+      "ev": -52,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -52
+      }
     },
     {
       "name": "Adelaide 36ers",
@@ -129,13 +141,17 @@
       "minor_pct": 1.3,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 5.3,
-      "fair_odds": "+1799",
+      "fair_pct": 5.2,
+      "fair_odds": "+1836",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 470,
+      "market": "+470",
+      "ev": -71,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -71
+      }
     },
     {
       "name": "South East Melbourne Phoenix",
@@ -160,13 +176,17 @@
       "minor_pct": 0.0,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 0.9,
-      "fair_odds": "+10482",
+      "fair_pct": 1.1,
+      "fair_odds": "+9202",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 2700,
+      "market": "+2700",
+      "ev": -70,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -70
+      }
     },
     {
       "name": "Perth Wildcats",
@@ -188,16 +208,20 @@
       "rtg": -0.8,
       "reg": null,
       "pos": 6,
-      "minor_pct": 0.0,
+      "minor_pct": 0.1,
       "premier": false,
       "bet_ok": true,
       "fair_pct": 0.7,
-      "fair_odds": "+13599",
+      "fair_odds": "+15167",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1700,
+      "market": "+1700",
+      "ev": -88,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -88
+      }
     },
     {
       "name": "New Zealand Breakers",
@@ -223,12 +247,16 @@
       "premier": false,
       "bet_ok": true,
       "fair_pct": 0.2,
-      "fair_odds": "+42453",
+      "fair_odds": "+43378",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 5000,
+      "market": "+5000",
+      "ev": -88,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -88
+      }
     },
     {
       "name": "Cairns Taipans",
@@ -256,10 +284,14 @@
       "fair_pct": 0.1,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1100,
+      "market": "+1100",
+      "ev": -98,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -98
+      }
     },
     {
       "name": "Illawarra Hawks",
@@ -287,10 +319,14 @@
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 4500,
+      "market": "+4500",
+      "ev": -100,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -100
+      }
     },
     {
       "name": "Brisbane Bullets",
@@ -315,18 +351,18 @@
       "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
+      "fair_pct": null,
+      "fair_odds": null,
       "read": null,
-      "mk": null,
-      "market": null,
+      "mk": 3000,
+      "market": "+3000",
       "ev": null,
       "verdict": null
     }
   ],
   "odds_remaining": null,
-  "market_name": "DraftKings",
-  "market_asof": null,
+  "market_name": "FanDuel",
+  "market_asof": "Dec 3",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -337,7 +373,7 @@
   "sig": 11,
   "prediction": {
     "pick": "Sydney Kings",
-    "why": "<b>Sydney Kings</b> is the model's #1: 57.3% to win the NBL championship (fair -134). 89 regular-season games left are simulated, then the finals (20,000 runs). Bet window open until the first final."
+    "why": "<b>Sydney Kings</b> is the model's #1: 58.0% to win the NBL championship (fair -138). 89 regular-season games left are simulated, then the finals (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 47,
   "gp_min": 14,
@@ -353,7 +389,14 @@
     "label": "Trust the board",
     "note": "17 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
-  "value_plays": [],
+  "value_plays": [
+    {
+      "name": "Sydney Kings",
+      "ev": 103,
+      "market": "+250",
+      "fair_odds": "-138"
+    }
+  ],
   "alias": {
     "sydney": "sydney kings",
     "kings": "sydney kings",
