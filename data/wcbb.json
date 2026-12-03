@@ -37,19 +37,23 @@
         "5-0"
       ],
       "rtg": 76.2,
-      "mk": 155,
+      "mk": 175,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 15.0,
       "fair_odds": "+568",
       "read": null,
-      "market": "+155",
-      "ev": -62,
+      "market": "+175",
+      "ev": -59,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -62
+        "ev": -59
+      },
+      "books": {
+        "FanDuel": 155,
+        "DraftKings": 175
       }
     },
     {
@@ -118,6 +122,10 @@
         "kind": "best",
         "label": "BEST VALUE",
         "ev": 141
+      },
+      "books": {
+        "FanDuel": 2000,
+        "DraftKings": 1500
       }
     },
     {
@@ -154,6 +162,10 @@
         "kind": "value",
         "label": "value",
         "ev": 113
+      },
+      "books": {
+        "FanDuel": 1900,
+        "DraftKings": 1000
       }
     },
     {
@@ -222,6 +234,10 @@
         "kind": "longshot",
         "label": "longshot value",
         "ev": 578
+      },
+      "books": {
+        "FanDuel": 7500,
+        "DraftKings": 6000
       }
     },
     {
@@ -309,19 +325,23 @@
         "1-0"
       ],
       "rtg": 58.0,
-      "mk": 10000,
+      "mk": 11000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 6.5,
       "fair_odds": "+1431",
       "read": null,
-      "market": "+10000",
-      "ev": 560,
+      "market": "+11000",
+      "ev": 625,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 560
+        "ev": 625
+      },
+      "books": {
+        "FanDuel": 10000,
+        "DraftKings": 11000
       }
     },
     {
@@ -358,6 +378,10 @@
         "kind": "longshot",
         "label": "longshot value",
         "ev": 538
+      },
+      "books": {
+        "FanDuel": 10000,
+        "DraftKings": 4000
       }
     },
     {
@@ -381,19 +405,23 @@
         "1-0"
       ],
       "rtg": 57.8,
-      "mk": 10000,
+      "mk": 11000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 6.2,
       "fair_odds": "+1517",
       "read": null,
-      "market": "+10000",
-      "ev": 524,
+      "market": "+11000",
+      "ev": 586,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 524
+        "ev": 586
+      },
+      "books": {
+        "FanDuel": 10000,
+        "DraftKings": 11000
       }
     },
     {
@@ -449,16 +477,20 @@
         "1-0"
       ],
       "rtg": 55.8,
-      "mk": 3000,
+      "mk": 3500,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": "+3000",
+      "market": "+3500",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "FanDuel": 3000,
+        "DraftKings": 3500
+      }
     },
     {
       "name": "Louisville Cardinals",
@@ -481,16 +513,20 @@
         "1-0"
       ],
       "rtg": 53.3,
-      "mk": 2200,
+      "mk": 4000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": "+2200",
+      "market": "+4000",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "FanDuel": 2200,
+        "DraftKings": 4000
+      }
     },
     {
       "name": "Minnesota Golden Gophers",
@@ -513,16 +549,20 @@
         "1-0"
       ],
       "rtg": 49.0,
-      "mk": 10000,
+      "mk": 12000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": "+10000",
+      "market": "+12000",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "FanDuel": 10000,
+        "DraftKings": 12000
+      }
     },
     {
       "name": "Virginia Tech Hokies",
@@ -554,7 +594,11 @@
       "read": null,
       "market": "+15000",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "FanDuel": 15000,
+        "DraftKings": 15000
+      }
     },
     {
       "name": "Maryland Terrapins",
@@ -586,7 +630,11 @@
       "read": null,
       "market": "+10000",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "FanDuel": 10000,
+        "DraftKings": 9000
+      }
     },
     {
       "name": "BYU Cougars",
@@ -682,7 +730,11 @@
       "read": null,
       "market": "+4000",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "FanDuel": 4000,
+        "DraftKings": 3500
+      }
     },
     {
       "name": "Butler Bulldogs",
@@ -705,16 +757,19 @@
         "\u2014"
       ],
       "rtg": 35.9,
-      "mk": null,
+      "mk": 15000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": null,
+      "market": "+15000",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "DraftKings": 15000
+      }
     }
   ],
   "use_pre": false,
@@ -1088,10 +1143,10 @@
     "Long Island University Sharks": -12.6,
     "Carolina University Bruins": -74.3
   },
-  "generated": "2026-12-03T19:41:42Z",
+  "generated": "2026-12-03T19:52:33Z",
   "odds_remaining": null,
   "market_asof": "Dec 3",
-  "market_name": "FanDuel",
+  "market_name": "FanDuel / DraftKings",
   "alt_name": null,
   "prediction": {
     "pick": "South Carolina Gamecocks",
@@ -1105,6 +1160,10 @@
     "emoji": "\ud83d\udfe2",
     "label": "Trust the board",
     "note": "11 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
+  },
+  "book_dates": {
+    "FanDuel": "2026-12-03",
+    "DraftKings": "2026-12-03"
   },
   "value_plays": [
     {
