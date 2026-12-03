@@ -77,16 +77,23 @@
         "1-0"
       ],
       "rtg": 72.0,
-      "mk": null,
+      "mk": 1900,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 12.6,
       "fair_odds": "+694",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+1900",
+      "ev": 152,
+      "verdict": {
+        "kind": "best",
+        "label": "BEST VALUE",
+        "ev": 152
+      },
+      "books": {
+        "DraftKings": 1900
+      }
     },
     {
       "name": "Michigan Wolverines",
@@ -119,13 +126,13 @@
       "market": "+2000",
       "ev": 141,
       "verdict": {
-        "kind": "best",
-        "label": "BEST VALUE",
+        "kind": "value",
+        "label": "value",
         "ev": 141
       },
       "books": {
         "FanDuel": 2000,
-        "DraftKings": 1500
+        "DraftKings": 2000
       }
     },
     {
@@ -165,7 +172,7 @@
       },
       "books": {
         "FanDuel": 1900,
-        "DraftKings": 1000
+        "DraftKings": 1900
       }
     },
     {
@@ -237,7 +244,7 @@
       },
       "books": {
         "FanDuel": 7500,
-        "DraftKings": 6000
+        "DraftKings": 7500
       }
     },
     {
@@ -381,7 +388,7 @@
       },
       "books": {
         "FanDuel": 10000,
-        "DraftKings": 4000
+        "DraftKings": 10000
       }
     },
     {
@@ -633,7 +640,7 @@
       "verdict": null,
       "books": {
         "FanDuel": 10000,
-        "DraftKings": 9000
+        "DraftKings": 10000
       }
     },
     {
@@ -733,7 +740,7 @@
       "verdict": null,
       "books": {
         "FanDuel": 4000,
-        "DraftKings": 3500
+        "DraftKings": 4000
       }
     },
     {
@@ -1143,7 +1150,7 @@
     "Long Island University Sharks": -12.6,
     "Carolina University Bruins": -74.3
   },
-  "generated": "2026-12-03T19:52:33Z",
+  "generated": "2026-12-03T19:57:00Z",
   "odds_remaining": null,
   "market_asof": "Dec 3",
   "market_name": "FanDuel / DraftKings",
@@ -1166,6 +1173,12 @@
     "DraftKings": "2026-12-03"
   },
   "value_plays": [
+    {
+      "name": "LSU Tigers",
+      "ev": 152,
+      "market": "+1900",
+      "fair_odds": "+694"
+    },
     {
       "name": "Michigan Wolverines",
       "ev": 141,
