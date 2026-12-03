@@ -100,6 +100,7 @@
   .pop textarea{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:9px;margin:8px 0;font:12.5px/1.45 var(--mono);resize:vertical}
   .pprow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
   .pprow select{background:var(--panel2);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:7px 9px;font-size:13px}
+  #ppprev[hidden]{display:none} .ppbooks{font-size:12.5px;color:var(--ink2);margin:2px 0 4px} .ppbooks span.on b{color:var(--accent)} .ppbooks i{font-style:normal;color:var(--ink3)} .ppbooks i.g{color:var(--good);font-weight:600}
   .ppstat{font-size:12px;color:var(--ink2);min-height:16px;line-height:1.45}
   .ppcheck{font-size:12px;color:var(--ink2);margin-bottom:10px;line-height:1.5}
   .ppfix{margin-top:6px} .ppfix>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px} .ppfix select{font:inherit;font-size:12px;max-width:100%}
@@ -392,11 +393,12 @@
 </main><aside class="side" aria-label="Blends and season clock"><section class="bl" id="blends"></section><div class="clock" id="clock"></div></aside></div>
 <div class="pop" id="ppop"><div class="box wide">
   <b id="pptitle">Update prices</b>
-  <p>Add a <b>screenshot</b> of the sportsbook's title-odds board — tap Screenshot, <b>paste</b> it (Ctrl+V, or long-press the box → Paste), or drag it in — or paste prices as text, one per line (<code>Nashville SC: +350</code>). Check them before saving. Saving writes them to the site and rebuilds this board (~2–3 min). Prices count as current for 14 days. Each book is kept separately: paste FanDuel and DraftKings one after the other and the board shows both and uses the better price.</p>
-  <div class="pprow"><select id="ppbook" aria-label="Sportsbook"><option>DraftKings</option><option>FanDuel</option></select>
+  <p>Add a <b>screenshot</b> of the sportsbook's title-odds board — tap Screenshot, <b>paste</b> it (Ctrl+V, or long-press the box → Paste), or drag it in — or paste prices as text, one per line (<code>Nashville SC: +350</code>). Check them before saving. Saving writes them to the site and rebuilds this board (~2–3 min). Prices count as current for 14 days. Each book is kept separately: add the FanDuel screenshot, switch the book to DraftKings and add that one too, then <b>one Save</b> keeps both — the board shows both and uses the better price.</p>
+  <div class="pprow"><select id="ppbook" aria-label="Sportsbook" onchange="ppSwitch()"><option>DraftKings</option><option>FanDuel</option></select>
     <label class="btn ghost sm">Screenshot<input id="ppimg" type="file" accept="image/*" hidden onchange="if(this.files[0])ocrPrices(this.files[0])"></label><a class="pplink" href="#" onclick="return chgTok()">Change token</a></div>
+  <div class="ppbooks" id="ppbooks"></div>
   <div class="ppstat" id="ppstat"></div>
-  <div class="ppgrid"><textarea id="pptxt" rows="9" spellcheck="false" placeholder="Paste a screenshot here, or type prices:&#10;Nashville SC: +350&#10;Vancouver Whitecaps: +450" oninput="checkPP()"></textarea><div class="ppimgwrap"><img id="ppprev" alt="your screenshot" hidden></div></div>
+  <div class="ppgrid"><textarea id="pptxt" rows="9" spellcheck="false" placeholder="Paste a screenshot here, or type prices:&#10;Nashville SC: +350&#10;Vancouver Whitecaps: +450" oninput="PPTOUCH.add(PPBK);checkPP()"></textarea><div class="ppimgwrap"><img id="ppprev" alt="your screenshot" hidden></div></div>
   <div class="ppcheck" id="ppcheck"></div>
   <div style="display:flex;gap:8px;justify-content:flex-end">
     <button class="btn ghost" onclick="closePP()">Cancel</button>
@@ -926,21 +928,37 @@ function checkPP(){ const {out,bad,unk}=parsePP(document.getElementById("pptxt")
   document.getElementById("ppcheck").innerHTML=`<b class="g">✓ ${out.length} price${out.length===1?"":"s"} matched to this board</b>`
     +(bad.length?` · <b class="r">✗ ${bad.length} line${bad.length===1?"":"s"} not understood</b> <span class="sub">(${bad.slice(0,4).map(esc).join(" · ")}${bad.length>4?" …":""})</span>`:"")
     +(g.length?`<br><b class="w">⚠ plus/minus sign guessed — check:</b> ${g.map(esc).join(", ")}`:"")+fix+ppDiff(out);
-  document.getElementById("ppsave").disabled=!out.length; return out; }
+  ppSum(); document.getElementById("ppsave").disabled=!out.length&&!PPTOUCH.size; return out; }
 // safety net (added after a misread save dropped Nashville and put its +340 on Vancouver): compare with the prices the board
 // has now -- a team that would LOSE its price, or a price that moved a lot, is listed for a second look before saving
-function ppDiff(out){ const now=new Map(ppTeams().filter(t=>t.market).map(t=>[t.name,_parseOdds(t.market)])); if(!now.size||!out.length) return "";
+function ppDiff(out){ const per=PPMODE!=="dk"&&ppTeams().some(t=>t.books), now=new Map(per?ppTeams().filter(t=>t.books&&t.books[PPBK]!=null).map(t=>[t.name,t.books[PPBK]]):ppTeams().filter(t=>t.market).map(t=>[t.name,_parseOdds(t.market)])); if(!now.size||!out.length) return "";
   const imp=o=>o>0?100/(o+100):-o/(-o+100), f=o=>(o>0?"+":"")+o, have=new Set(out.map(x=>x.name));
   const dk=PPMODE==="dk", gone=dk?[]:[...now.keys()].filter(n=>!have.has(n)).sort((a,b)=>now.get(a)-now.get(b));
   const moved=out.filter(x=>now.has(x.name)&&Math.abs(imp(x.odds)-imp(now.get(x.name)))>(dk?0.4:0.2)*imp(now.get(x.name))).map(x=>`${x.name} ${f(now.get(x.name))} → ${f(x.odds)}`);
   return (gone.length?`<br><b class="w">⚠ missing from your list (they'd lose their price):</b> ${gone.slice(0,6).map(esc).join(", ")}${gone.length>6?` +${gone.length-6} more`:""}`:"")
     +(moved.length?`<br><b class="w">⚠ ${PPMODE==="dk"?"far from the board's current price":"big moves vs the board now"} — double-check:</b> ${moved.slice(0,6).map(esc).join(" · ")}${moved.length>6?" …":""}`:""); }
+// (2026-12-03, user: "yes make it one save") both books in one Save: each book has its own draft list in the box; switching the book
+// keeps the other's list, a screenshot or an edit marks that book as new, and Save writes every new book at once (others keep theirs)
+let PPDRAFT={}, PPTOUCH=new Set(), PPBK="", PPIMG={};
+const PPBOOKS=["FanDuel","DraftKings"];
+function ppBookText(b){ const d=DATA[cur]||{}, T=d.teams||[];
+  const L=T.some(t=>t.books)?T.filter(t=>t.books&&t.books[b]!=null).map(t=>[t.name,t.books[b]]):d.market_name===b?T.filter(t=>t.market).map(t=>[t.name,_parseOdds(t.market)]):[];
+  return L.filter(x=>x[1]!=null).sort((x,y)=>_dec(y[1])<_dec(x[1])?1:-1).map(([n,o])=>`${n}: ${fmtA(o)}`).join("\n"); }
+function ppSwitch(){ const bk=document.getElementById("ppbook"), ta=document.getElementById("pptxt"); if(PPMODE==="dk") return;
+  PPDRAFT[PPBK]=ta.value; PPBK=bk.value; ta.value=PPDRAFT[PPBK]!=null?PPDRAFT[PPBK]:ppBookText(PPBK);
+  const pv=document.getElementById("ppprev"); if(PPIMG[PPBK]){ pv.src=PPIMG[PPBK]; pv.hidden=false; } else pv.hidden=true; document.getElementById("ppstat").textContent=""; checkPP(); }
+function ppSum(){ const el=document.getElementById("ppbooks"); if(!el) return; if(PPMODE==="dk"){ el.innerHTML=""; return; }
+  const ta=document.getElementById("pptxt"); PPDRAFT[PPBK]=ta.value;
+  el.innerHTML=PPBOOKS.map(b=>{ const n=parsePP(PPDRAFT[b]!=null?PPDRAFT[b]:ppBookText(b),ppTeams()).out.length, nw=PPTOUCH.has(b);
+    return `<span class="${b===PPBK?"on":""}">${b}: <b>${n}</b> ${nw?'<i class="g">new</i>':n?'<i>saved</i>':'<i>none</i>'}</span>`; }).join(" · ")
+    +(PPTOUCH.size===1&&![...PPTOUCH].includes(PPBOOKS.find(b=>b!==PPBK))?` <span class="sub">— switch the book above to add ${PPBOOKS.find(b=>b!==PPBK)} too, or Save</span>`:PPTOUCH.size>1?` <span class="sub">— one Save keeps both</span>`:""); }
 function openPP(mode){ const d=DATA[cur]; PPMODE=mode==="dk"?"dk":"main"; if(!d||!ppPath()) return; PPLEARN={};
   const dk=PPMODE==="dk", bk=document.getElementById("ppbook");
   document.getElementById("pptitle").textContent=dk?`Add DraftKings prices — ${d.sport}`:`Update ${d.sport} prices`;
   bk.value=dk?"DraftKings":d.market_name==="FanDuel"?"FanDuel":"DraftKings"; bk.disabled=dk;   // this slot is DraftKings only: FanDuel comes from the odds feed
+  PPDRAFT={}; PPTOUCH=new Set(); PPBK=bk.value; PPIMG={};
   document.getElementById("pptxt").value=dk?(d.teams||[]).filter(t=>t.books&&t.books.DraftKings!=null).sort((a,b)=>a.books.DraftKings-b.books.DraftKings).map(t=>`${t.name}: ${fmtA(t.books.DraftKings)}`).join("\n")
-    :(d.teams||[]).filter(t=>t.market).sort((a,b)=>(a.mk??0)-(b.mk??0)).map(t=>`${t.name}: ${t.market}`).join("\n");
+    :ppBookText(PPBK)||(d.teams||[]).filter(t=>t.market).sort((a,b)=>(a.mk??0)-(b.mk??0)).map(t=>`${t.name}: ${t.market}`).join("\n");
   document.getElementById("ppstat").textContent=""; document.getElementById("ppimg").value=""; document.getElementById("ppprev").hidden=true; checkPP();
   document.getElementById("ppop").classList.add("on"); }
 // ---- simplified board head: one status line + one collapsed "how much to trust this board" line ----
@@ -1126,7 +1144,7 @@ function _unbox(src,h){ const cv=document.createElement("canvas"); cv.width=src.
   cx.putImageData(im,0,0); return cv; }
 async function ocrPrices(file,teamsOverride){ const st=document.getElementById("ppstat"), pv=document.getElementById("ppprev");
   let worker=null;
-  try{ if(pv&&!teamsOverride){ pv.src=URL.createObjectURL(file); pv.hidden=false; }
+  try{ if(pv&&!teamsOverride){ pv.src=URL.createObjectURL(file); pv.hidden=false; PPIMG[PPBK]=pv.src; }
     st.textContent="loading the text reader (first time takes a few seconds)…"; await loadTess();
     const bmp=await createImageBitmap(file), base=_prepCanvas(bmp);
     let pass=1; worker=await Tesseract.createWorker("eng",1,{logger:m=>{ if(m.status==="recognizing text") st.textContent=`reading the screenshot (${pass}/2)… ${Math.round(100*m.progress)}%`; }});
@@ -1164,13 +1182,16 @@ async function ocrPrices(file,teamsOverride){ const st=document.getElementById("
       if(best) pairs.push({n:best,o,d:bd}); }
     const byName=new Map(); for(const pr of pairs.sort((a,b)=>a.d-b.d)) if(!byName.has(pr.n.t.name)) byName.set(pr.n.t.name,pr.o);
     const rows=[...byName].map(([nm,o])=>({nm,v:_parseOdds(o.t),guess:!!o.guess})).filter(x=>x.v!=null&&Math.abs(x.v)>=100).sort((a,b)=>a.v-b.v);
-    document.getElementById("pptxt").value=rows.map(x=>`${x.nm}: ${x.v>0?"+":""}${x.v}${x.guess?"?":""}`).join("\n");
+    document.getElementById("pptxt").value=rows.map(x=>`${x.nm}: ${x.v>0?"+":""}${x.v}${x.guess?"?":""}`).join("\n"); if(!teamsOverride) PPTOUCH.add(PPBK);
     const miss=Math.max(0,odds.length-rows.length);
     st.textContent=`Read ${rows.length} price${rows.length===1?"":"s"}${miss?` · ${miss} other number${miss===1?"":"s"} couldn't be tied to a team`:""}. Check each one against the screenshot before saving — text recognition can misread a digit.`;
     checkPP(); return rows;
   }catch(e){ st.innerHTML=`<span class="r">${esc(e.message||e)}</span> — you can still paste the prices as text.`; return []; }
   finally{ if(worker) worker.terminate(); } }
-async function savePrices(){ const d=DATA[cur], path=ppPath(), st=document.getElementById("ppstat"), out=checkPP(); if(!d||!path||!out.length) return;
+async function savePrices(){ const d=DATA[cur], path=ppPath(), st=document.getElementById("ppstat"), out=checkPP(); if(!d||!path) return;
+  if(PPMODE!=="dk") PPDRAFT[PPBK]=document.getElementById("pptxt").value;
+  const NEW=PPMODE==="dk"?[]:(PPTOUCH.size?[...PPTOUCH]:[PPBK]).map(b=>[b,Object.fromEntries(parsePP(PPDRAFT[b]!=null?PPDRAFT[b]:"",ppTeams()).out.map(x=>[x.name,x.odds]))]).filter(([,o])=>Object.keys(o).length);
+  if(PPMODE==="dk"?!out.length:!NEW.length) return;
   // (2026-11-22) a board frozen for the playoffs prices EV only against its last PRE-playoff screenshot (never bet within the playoffs):
   // saving a new one would replace that file and leave the board with no prices (it happened to MLS on Nov 22)
   if(d.window_closed){ st.innerHTML=`<span class="r">Not saved — the ${esc(d.sport)} playoffs have started.</span> This board stays frozen on its last pre-playoff prices (you never bet within the playoffs), so a new screenshot would only erase them.`; return; }
@@ -1187,8 +1208,8 @@ async function savePrices(){ const d=DATA[cur], path=ppPath(), st=document.getEl
     return o; };
   const learned=Object.keys(PPLEARN).length?{alias:{...PPLEARN}}:{};   // names tied to a team by hand -> build.py adds them to data/aliases.json
   const mkBody0=prev=>{ if(!multi) return {date:today,book,source:`user screenshot, saved from the site (${d.sport} board)`,odds};
-    const books={}; for(const [b,e] of Object.entries(prev||{})) if(b!==book&&e&&e.odds&&okDate(String(e.date).slice(0,10))) books[b]={date:String(e.date).slice(0,10),odds:e.odds};
-    books[book]={date:today,odds};
+    const nb=new Set(NEW.map(x=>x[0])), books={}; for(const [b,e] of Object.entries(prev||{})) if(!nb.has(b)&&e&&e.odds&&okDate(String(e.date).slice(0,10))) books[b]={date:String(e.date).slice(0,10),odds:e.odds};
+    for(const [b,o] of NEW) books[b]={date:today,odds:o};
     const all={}; for(const e of Object.values(books)) for(const [n,p] of Object.entries(e.odds)) if(all[n]==null||_dec(p)>_dec(all[n])) all[n]=p;
     return {books,date:Object.values(books).map(e=>e.date).sort().pop(),book:Object.keys(books).join(" / "),source:`user screenshots, saved from the site (${d.sport} board)`,odds:all}; };
   const mkBody=prev=>({...mkBody0(prev),...learned});
@@ -1204,7 +1225,7 @@ async function savePrices(){ const d=DATA[cur], path=ppPath(), st=document.getEl
       const body=mkBody(prev);
       const content=btoa(unescape(encodeURIComponent(JSON.stringify(body,null,1)+"\n")));
       const r=await fetch(url,{method:"PUT",headers:{...H,"Content-Type":"application/json"},
-        body:JSON.stringify({message:`prices: ${d.sport} ${book} screenshot ${today} (saved from the site${body.books&&Object.keys(body.books).length>1?"; kept "+Object.keys(body.books).filter(b=>b!==book).join(", "):""})`,content,sha,branch:"main"})});
+        body:JSON.stringify({message:`prices: ${d.sport} ${multi?NEW.map(x=>x[0]).join(" + "):book} screenshot${multi&&NEW.length>1?"s":""} ${today} (saved from the site${body.books&&Object.keys(body.books).length>NEW.length&&multi?"; kept "+Object.keys(body.books).filter(b=>!NEW.some(x=>x[0]===b)).join(", "):""})`,content,sha,branch:"main"})});
       if(r.ok){ PPLEARN={}; closePP(); runBlueprint([cur],"rfmsg"); return; }
       if(r.status===409&&attempt===0) continue;   // the bot committed in between -- refetch the file's sha once
       if(r.status===401||r.status===403||r.status===404){ let gm=""; try{ gm=(await r.json()).message||""; }catch(e){}
