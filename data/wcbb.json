@@ -37,16 +37,20 @@
         "5-0"
       ],
       "rtg": 76.2,
-      "mk": null,
+      "mk": 155,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 15.0,
       "fair_odds": "+568",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+155",
+      "ev": -62,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -62
+      }
     },
     {
       "name": "LSU Tigers",
@@ -101,16 +105,20 @@
         "3-0"
       ],
       "rtg": 70.8,
-      "mk": null,
+      "mk": 2000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 11.5,
       "fair_odds": "+771",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+2000",
+      "ev": 141,
+      "verdict": {
+        "kind": "best",
+        "label": "BEST VALUE",
+        "ev": 141
+      }
     },
     {
       "name": "Texas Longhorns",
@@ -133,16 +141,20 @@
         "2-0"
       ],
       "rtg": 68.8,
-      "mk": null,
+      "mk": 1900,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 10.7,
       "fair_odds": "+837",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+1900",
+      "ev": 113,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 113
+      }
     },
     {
       "name": "USC Trojans",
@@ -197,16 +209,20 @@
         "2-0"
       ],
       "rtg": 64.5,
-      "mk": null,
+      "mk": 7500,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 8.9,
       "fair_odds": "+1020",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+7500",
+      "ev": 578,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 578
+      }
     },
     {
       "name": "UCLA Bruins",
@@ -293,16 +309,20 @@
         "1-0"
       ],
       "rtg": 58.0,
-      "mk": null,
+      "mk": 10000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 6.5,
       "fair_odds": "+1431",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+10000",
+      "ev": 560,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 560
+      }
     },
     {
       "name": "Oklahoma Sooners",
@@ -325,16 +345,20 @@
         "3-0"
       ],
       "rtg": 57.6,
-      "mk": null,
+      "mk": 10000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 6.3,
       "fair_odds": "+1482",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+10000",
+      "ev": 538,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 538
+      }
     },
     {
       "name": "Washington Huskies",
@@ -357,16 +381,20 @@
         "1-0"
       ],
       "rtg": 57.8,
-      "mk": null,
+      "mk": 10000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 6.2,
       "fair_odds": "+1517",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+10000",
+      "ev": 524,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 524
+      }
     },
     {
       "name": "Iowa Hawkeyes",
@@ -421,14 +449,14 @@
         "1-0"
       ],
       "rtg": 55.8,
-      "mk": null,
+      "mk": 3000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": null,
+      "market": "+3000",
       "ev": null,
       "verdict": null
     },
@@ -453,14 +481,14 @@
         "1-0"
       ],
       "rtg": 53.3,
-      "mk": null,
+      "mk": 2200,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": null,
+      "market": "+2200",
       "ev": null,
       "verdict": null
     },
@@ -485,14 +513,14 @@
         "1-0"
       ],
       "rtg": 49.0,
-      "mk": null,
+      "mk": 10000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": null,
+      "market": "+10000",
       "ev": null,
       "verdict": null
     },
@@ -517,14 +545,14 @@
         "1-0"
       ],
       "rtg": 40.8,
-      "mk": null,
+      "mk": 15000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": null,
+      "market": "+15000",
       "ev": null,
       "verdict": null
     },
@@ -549,14 +577,14 @@
         "1-1"
       ],
       "rtg": 55.0,
-      "mk": null,
+      "mk": 10000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": null,
+      "market": "+10000",
       "ev": null,
       "verdict": null
     },
@@ -645,14 +673,14 @@
         "0-1"
       ],
       "rtg": 52.3,
-      "mk": null,
+      "mk": 4000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": null,
+      "market": "+4000",
       "ev": null,
       "verdict": null
     },
@@ -1060,9 +1088,9 @@
     "Long Island University Sharks": -12.6,
     "Carolina University Bruins": -74.3
   },
-  "generated": "2026-12-03T19:38:38Z",
+  "generated": "2026-12-03T19:41:42Z",
   "odds_remaining": null,
-  "market_asof": null,
+  "market_asof": "Dec 3",
   "market_name": "FanDuel",
   "alt_name": null,
   "prediction": {
@@ -1078,6 +1106,13 @@
     "label": "Trust the board",
     "note": "11 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
-  "value_plays": [],
+  "value_plays": [
+    {
+      "name": "Michigan Wolverines",
+      "ev": 141,
+      "market": "+2000",
+      "fair_odds": "+771"
+    }
+  ],
   "alias": {}
 }
