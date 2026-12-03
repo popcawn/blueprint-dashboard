@@ -1770,9 +1770,9 @@
    "Lukko": {
     "sc": 5,
     "idx": 100,
-    "fp": 30.7,
-    "mkt": null,
-    "ev": null
+    "fp": 31.1,
+    "mkt": "+600",
+    "ev": 118
    },
    "Ilves": {
     "sc": 5,
@@ -1784,99 +1784,106 @@
    "SaiPa": {
     "sc": 5,
     "idx": 85.4,
-    "fp": 15.0,
-    "mkt": null,
-    "ev": null
+    "fp": 14.4,
+    "mkt": "+1300",
+    "ev": 101
    },
    "JYP": {
     "sc": 5,
     "idx": 79.9,
-    "fp": 14.0,
-    "mkt": null,
-    "ev": null
+    "fp": 13.9,
+    "mkt": "+600",
+    "ev": -3
    },
    "K-Espoo": {
     "sc": 3,
     "idx": 66.3,
-    "fp": 3.8,
-    "mkt": null,
-    "ev": null
+    "fp": 3.7,
+    "mkt": "+2500",
+    "ev": -5
    },
    "Tappara": {
     "sc": 0,
     "idx": 62,
-    "fp": 2.2,
-    "mkt": null,
-    "ev": null
+    "fp": 2.4,
+    "mkt": "+500",
+    "ev": -86
    },
    "HIFK": {
     "sc": 3,
     "idx": 53.6,
     "fp": 2.0,
-    "mkt": null,
-    "ev": null
+    "mkt": "+2000",
+    "ev": -58
    },
    "Jukurit": {
     "sc": 1,
     "idx": 46.7,
-    "fp": 1.3,
-    "mkt": null,
-    "ev": null
+    "fp": 1.4,
+    "mkt": "+2800",
+    "ev": -60
    },
    "TPS": {
     "sc": 3,
     "idx": 45.5,
     "fp": 1.2,
-    "mkt": null,
-    "ev": null
+    "mkt": "+2000",
+    "ev": -74
    },
    "KalPa": {
     "sc": 0,
     "idx": 48.3,
     "fp": 0.9,
-    "mkt": null,
-    "ev": null
+    "mkt": "+3500",
+    "ev": -67
    },
-   "\u00c4ss\u00e4t": {
-    "sc": 2,
-    "idx": 42.3,
-    "fp": 0.8,
-    "mkt": null,
-    "ev": null
+   "KalPa": {
+    "sc": 0,
+    "idx": 48.3,
+    "fp": 0.9,
+    "mkt": "+3500",
+    "ev": -67
    },
    "Pelicans": {
     "sc": 1,
     "idx": 47,
-    "fp": 0.7,
-    "mkt": null,
-    "ev": null
+    "fp": 0.8,
+    "mkt": "+3500",
+    "ev": -70
    },
    "K\u00e4rp\u00e4t": {
     "sc": 1,
     "idx": 32.7,
     "fp": 0.3,
-    "mkt": null,
-    "ev": null
+    "mkt": "+2000",
+    "ev": -94
    },
    "HPK": {
     "sc": 0,
     "idx": 36.4,
     "fp": 0.2,
-    "mkt": null,
-    "ev": null
+    "mkt": "+10000",
+    "ev": -76
    },
    "Jokerit": {
     "sc": 0,
     "idx": 30.2,
-    "fp": 0.1,
-    "mkt": null,
-    "ev": null
+    "fp": 0.0,
+    "mkt": "+3500",
+    "ev": -98
+   },
+   "Sport": {
+    "sc": 0,
+    "idx": 0,
+    "fp": 0.0,
+    "mkt": "+25000",
+    "ev": -97
    },
    "KooKoo": {
     "sc": 0,
     "idx": 19.6,
     "fp": null,
-    "mkt": null,
+    "mkt": "+25000",
     "ev": null
    },
    "Sport": {
