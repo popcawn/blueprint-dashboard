@@ -52,8 +52,8 @@
         "ev": -59
       },
       "books": {
-        "FanDuel": 155,
-        "DraftKings": 175
+        "DraftKings": 175,
+        "FanDuel": 155
       }
     },
     {
@@ -92,7 +92,8 @@
         "ev": 152
       },
       "books": {
-        "DraftKings": 1900
+        "DraftKings": 1900,
+        "FanDuel": 1900
       }
     },
     {
@@ -131,8 +132,8 @@
         "ev": 141
       },
       "books": {
-        "FanDuel": 2000,
-        "DraftKings": 2000
+        "DraftKings": 1500,
+        "FanDuel": 2000
       }
     },
     {
@@ -171,8 +172,8 @@
         "ev": 113
       },
       "books": {
-        "FanDuel": 1900,
-        "DraftKings": 1900
+        "DraftKings": 1000,
+        "FanDuel": 1900
       }
     },
     {
@@ -196,16 +197,24 @@
         "2-1"
       ],
       "rtg": 71.0,
-      "mk": null,
+      "mk": 450,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 5.6,
       "fair_odds": "+1687",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+450",
+      "ev": -69,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -69
+      },
+      "books": {
+        "DraftKings": 450,
+        "FanDuel": 450
+      }
     },
     {
       "name": "Kentucky Wildcats",
@@ -243,8 +252,8 @@
         "ev": 578
       },
       "books": {
-        "FanDuel": 7500,
-        "DraftKings": 7500
+        "DraftKings": 6000,
+        "FanDuel": 7500
       }
     },
     {
@@ -268,16 +277,24 @@
         "2-0"
       ],
       "rtg": 59.6,
-      "mk": null,
+      "mk": 7500,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 7.1,
       "fair_odds": "+1303",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+7500",
+      "ev": 442,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 442
+      },
+      "books": {
+        "DraftKings": 2600,
+        "FanDuel": 7500
+      }
     },
     {
       "name": "TCU Horned Frogs",
@@ -300,16 +317,24 @@
         "1-0"
       ],
       "rtg": 58.9,
-      "mk": null,
+      "mk": 10000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 6.6,
       "fair_odds": "+1414",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+10000",
+      "ev": 567,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 567
+      },
+      "books": {
+        "DraftKings": 9000,
+        "FanDuel": 10000
+      }
     },
     {
       "name": "Nebraska Cornhuskers",
@@ -332,23 +357,23 @@
         "1-0"
       ],
       "rtg": 58.0,
-      "mk": 11000,
+      "mk": 10000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 6.5,
       "fair_odds": "+1431",
       "read": null,
-      "market": "+11000",
-      "ev": 625,
+      "market": "+10000",
+      "ev": 560,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 625
+        "ev": 560
       },
       "books": {
-        "FanDuel": 10000,
-        "DraftKings": 11000
+        "DraftKings": 1000,
+        "FanDuel": 10000
       }
     },
     {
@@ -387,8 +412,8 @@
         "ev": 538
       },
       "books": {
-        "FanDuel": 10000,
-        "DraftKings": 10000
+        "DraftKings": 10000,
+        "FanDuel": 10000
       }
     },
     {
@@ -427,8 +452,8 @@
         "ev": 586
       },
       "books": {
-        "FanDuel": 10000,
-        "DraftKings": 11000
+        "DraftKings": 11000,
+        "FanDuel": 10000
       }
     },
     {
@@ -452,16 +477,24 @@
         "3-1"
       ],
       "rtg": 55.1,
-      "mk": null,
+      "mk": 3500,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": 3.0,
       "fair_odds": "+3217",
       "read": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "market": "+3500",
+      "ev": 9,
+      "verdict": {
+        "kind": "small",
+        "label": "small value",
+        "ev": 9
+      },
+      "books": {
+        "DraftKings": 3500,
+        "FanDuel": 3000
+      }
     },
     {
       "name": "Notre Dame Fighting Irish",
@@ -495,8 +528,8 @@
       "ev": null,
       "verdict": null,
       "books": {
-        "FanDuel": 3000,
-        "DraftKings": 3500
+        "DraftKings": 3500,
+        "FanDuel": 3000
       }
     },
     {
@@ -531,8 +564,8 @@
       "ev": null,
       "verdict": null,
       "books": {
-        "FanDuel": 2200,
-        "DraftKings": 4000
+        "DraftKings": 4000,
+        "FanDuel": 2200
       }
     },
     {
@@ -567,8 +600,8 @@
       "ev": null,
       "verdict": null,
       "books": {
-        "FanDuel": 10000,
-        "DraftKings": 12000
+        "DraftKings": 12000,
+        "FanDuel": 10000
       }
     },
     {
@@ -592,19 +625,19 @@
         "1-0"
       ],
       "rtg": 40.8,
-      "mk": 15000,
+      "mk": 18000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": "+15000",
+      "market": "+18000",
       "ev": null,
       "verdict": null,
       "books": {
-        "FanDuel": 15000,
-        "DraftKings": 15000
+        "DraftKings": 18000,
+        "FanDuel": 15000
       }
     },
     {
@@ -639,8 +672,8 @@
       "ev": null,
       "verdict": null,
       "books": {
-        "FanDuel": 10000,
-        "DraftKings": 10000
+        "DraftKings": 9000,
+        "FanDuel": 10000
       }
     },
     {
@@ -664,16 +697,19 @@
         "1-0"
       ],
       "rtg": 37.0,
-      "mk": null,
+      "mk": 25000,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": null,
+      "market": "+25000",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "FanDuel": 25000
+      }
     },
     {
       "name": "Illinois Fighting Illini",
@@ -739,8 +775,8 @@
       "ev": null,
       "verdict": null,
       "books": {
-        "FanDuel": 4000,
-        "DraftKings": 4000
+        "DraftKings": 3500,
+        "FanDuel": 4000
       }
     },
     {
@@ -764,19 +800,16 @@
         "\u2014"
       ],
       "rtg": 35.9,
-      "mk": 15000,
+      "mk": null,
       "alt": null,
       "confirmed": null,
       "pre_rank": null,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "market": "+15000",
+      "market": null,
       "ev": null,
-      "verdict": null,
-      "books": {
-        "DraftKings": 15000
-      }
+      "verdict": null
     }
   ],
   "use_pre": false,
@@ -1150,7 +1183,7 @@
     "Long Island University Sharks": -12.6,
     "Carolina University Bruins": -74.3
   },
-  "generated": "2026-12-03T19:57:00Z",
+  "generated": "2026-12-03T20:13:47Z",
   "odds_remaining": null,
   "market_asof": "Dec 3",
   "market_name": "FanDuel / DraftKings",
@@ -1169,8 +1202,8 @@
     "note": "11 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
   "book_dates": {
-    "FanDuel": "2026-12-03",
-    "DraftKings": "2026-12-03"
+    "DraftKings": "2026-12-03",
+    "FanDuel": "2026-12-03"
   },
   "value_plays": [
     {
