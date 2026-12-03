@@ -57,6 +57,10 @@ def value_plays(teams, maxcat, sport=None):
        Scripts: baseball-blueprint/nfl-bestvalue-rules.py, strong-swarm/{mlb/value_rules.py, nhl/bestvalue_rules.py, cbb/value_rule_test.py},
        cfb-trust-by-week.mjs --bvrule. Fewer losing bets, not more winners -- still not a proven edge outside CFB."""
     out = _value_plays(teams, maxcat, sport)
+    # (2026-12-03, user: "in the instance of two teams being best value, how to handle") the crown (out[0]) = the highest EV; EV is a
+    # whole percent, so an exact tie goes to the team with the better fair title odds (the likelier champion)
+    fp = {t["name"]: t.get("fair_pct") or 0 for t in teams}
+    out.sort(key=lambda x: (-(x.get("ev") or 0), -fp.get(x["name"], 0)))
     if sport == "cfb": return out
     top = top3_names(teams)
     return [x for x in out if x["name"] in top]

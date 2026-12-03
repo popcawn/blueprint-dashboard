@@ -867,18 +867,31 @@ const _LEARN_KEY="bp_alias";
 function learnedAl(){ try{ return JSON.parse(localStorage.getItem(_LEARN_KEY)||"{}")||{}; }catch(e){ return {}; } }
 function boardAl(sp){ const o={}, put=m=>{ for(const [k,v] of Object.entries(m||{})) if(k&&v) o[_nrm(k)]=v; };
   put(DATA[sp]&&DATA[sp].alias); put(learnedAl()[sp]); return o; }
-function matchTeam(raw,teams,strict,sp){
+const _CITYW=new Set(["new","san","las","los","st","saint","north","south","east","west","fort","el","la","le","port","real","santa","golden","red","blue","white","gold","green","high"]), _DIRW=new Set(["western","eastern","northern","southern","central","north","south","east","west"]), _QUALS=["state","tech","a and m","christian"], _quals=m=>_QUALS.filter(w=>(" "+m+" ").includes(" "+w+" ")).join("|");
+// (2026-12-03) text recognition reads a capital I as a lowercase l ("lowa"): if nothing matches, retry with l -> i on words that then
+// spell a word in some board name
+function matchTeam(raw,teams,strict,sp){ const t=_matchTeam(raw,teams,strict,sp); if(t) return t;
+  const n=_nrm(raw), W=new Set(teams.flatMap(x=>_nrm(x.name).split(" "))), n2=n.split(" ").map(w=>w[0]==="l"&&W.has("i"+w.slice(1))?"i"+w.slice(1):w).join(" ");
+  return n2!==n?_matchTeam(n2,teams,strict,sp):null; }
+function _matchTeam(raw,teams,strict,sp){
   let n=_nrm(raw); if(!n||n.length<3) return null;
   const T=teams.map(t=>({t,m:_nrm(t.name)}));
   let hit=T.filter(x=>x.m===n); if(hit.length===1) return hit[0].t;   // the board's own name wins over any nickname
   const al=sp?boardAl(sp)[n]:null; if(al){ const m=_nrm(al), h=T.filter(x=>x.m===m||x.t.name===al); if(h.length===1) return h[0].t; n=m; }
   else n=_ALIAS[n]||n;
   hit=T.filter(x=>x.m===n); if(hit.length===1) return hit[0].t;
-  if(n.length>=5){ hit=T.filter(x=>x.m.startsWith(n)||(!strict&&x.m.length>=5&&n.startsWith(x.m))); if(hit.length===1) return hit[0].t; }
-  const nick=n.split(" ").pop();   // books often abbreviate the city ("MTL Alouettes", "EDM Elks"): a nickname only one team has is enough
-  if(nick.length>=4){ hit=T.filter(x=>x.m.split(" ").pop()===nick); if(hit.length===1) return hit[0].t; }
+  // (2026-12-03, user: "womens board is not filling in lsu, other schools") fuzzy steps below never cross a "different school" word
+  // (Oklahoma STATE is not Oklahoma, Virginia is not Virginia TECH) or a different first word (Georgia Bulldogs is not Butler Bulldogs)
+  const q=_quals(n), nw=n.split(" "), w0=nw[0], multi=nw.length>1, F=T.filter(x=>_quals(x.m)===q);
+  const F1=F.filter(x=>{ const wa=x.m.split(" "); return !multi||w0.length<4||wa.includes(w0)||x.m.startsWith(w0.slice(0,3)); });
+  hit=_CITYW.has(w0)?[]:F.filter(x=>{ const wa=x.m.split(" "); return wa[0]===w0&&nw.every(w=>wa.includes(w)); });   // "LSU" -> "LSU Tigers" (not "New" -> "New Mexico")
+  if(hit.length===1) return hit[0].t;
+  if(n.length>=5){ hit=F.filter(x=>x.m.startsWith(n)||(!strict&&x.m.length>=5&&n.startsWith(x.m))); if(hit.length===1) return hit[0].t; }
+  const nick=nw[nw.length-1];   // books often abbreviate the city ("MTL Alouettes", "EDM Elks"): a nickname only one team has is enough
+  if(nick.length>=4){ hit=(multi?F1:T).filter(x=>{ const wa=x.m.split(" "); return wa[wa.length-1]===nick; }); if(hit.length===1&&(multi||!T.some(x=>x.m.split(" ")[0]===nick))) return hit[0].t; }   // a lone word that starts another team's name is a school, not a nickname ("Illinois" is not Western Illinois)
+  if(!multi) return null;   // one word: the steps above already tried it
   const wb=new Set(n.split(" ")); let best=null,bs=0,second=0;
-  for(const x of T){ const wa=new Set(x.m.split(" ")); let c=0; for(const w of wb) if(wa.has(w)) c++;
+  for(const x of F1){ const wa=new Set(x.m.split(" ")); let c=0; for(const w of wb) if(wa.has(w)&&!_CITYW.has(w)&&!_DIRW.has(w)) c++;   // "South Carolina" is not "South Dakota"
     const s=2*c/(wa.size+wb.size); if(s>bs){second=bs;bs=s;best=x.t;} else if(s>second) second=s; }
   return bs>=(strict?0.67:0.5)&&bs>second?best:null;
 }
@@ -1127,12 +1140,15 @@ async function ocrPrices(file,teamsOverride){ const st=document.getElementById("
     const teams=teamsOverride||ppTeams(), names=[], odds=[];
     for(const D of [B,A]) for(const L of (D.lines||[])){
       const W=(L.words||[]).map(w=>({t:w.text.trim(),x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1})).filter(w=>w.t); let i=0;
-      while(i<W.length){ if(isOdd(W[i].t)){ i++; continue; }
+      let last=0;   // index after the last matched name / price on this line
+      while(i<W.length){ if(isOdd(W[i].t)){ i++; last=i; continue; }
         let got=null;
         for(let k=Math.min(4,W.length-i);k>=1;k--){ const seg=W.slice(i,i+k); if(seg.some(w=>isOdd(w.t))) continue;
           const t=matchTeam(seg.map(w=>w.t).join(" "),teams,true,teamsOverride?null:cur);
+          const nxw=W[i+k]; if(t&&nxw&&/^(state|st\.?|tech|a&m|christian)$/i.test(nxw.t)) continue;   // "Oklahoma" + "State" = another school
           if(t){ got={t,k,x0:Math.min(...seg.map(w=>w.x0)),x1:Math.max(...seg.map(w=>w.x1)),y0:Math.min(...seg.map(w=>w.y0)),y1:Math.max(...seg.map(w=>w.y1))}; break; } }
-        if(got){ if(!names.some(n=>n.t===got.t||ov(n,got))) names.push(got); i+=got.k; } else i++; }
+        if(got&&_nrm(W.slice(i,i+got.k).map(w=>w.t).join(" "))===_nrm(got.t.name).split(" ").pop()&&_nrm(got.t.name).includes(" ")&&i>last&&/^[A-Za-z][A-Za-z.'&-]{2,}$/.test(W[i-1].t)&&!/^[(\[]?w[)\]]?$/i.test(W[i-1].t)) got=null;   // "Georgia" + "Bulldogs" is not Butler Bulldogs
+        if(got){ if(!names.some(n=>n.t===got.t||ov(n,got))) names.push(got); i+=got.k; last=i; } else i++; }
       for(const w of W) if(isOdd(w.t)&&!odds.some(o=>ov(o,w))) odds.push({...w,t:clean(w.t)}); }
     // a price read without its sign: take it from the nearest signed prices in reading order (futures boards are sorted)
     odds.sort((a,b)=>(a.y0-b.y0)||(a.x0-b.x0));
