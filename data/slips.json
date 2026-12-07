@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T20:16:56.000Z",
+ "updated": "2026-12-07T01:22:57.004Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -648,7 +648,24 @@
      "team": "Carolina Hurricanes"
     }
    ]
+  },
+  {
+   "id": "s30",
+   "book": "FanDuel",
+   "stake": 19,
+   "pays": 937.65,
+   "added": "2026-12-06",
+   "legs": [
+    {
+     "lg": "nfl",
+     "team": "San Francisco 49ers"
+    },
+    {
+     "lg": "nhl",
+     "team": "Colorado Avalanche"
+    }
+   ]
   }
  ],
- "bankroll": 724.84
+ "bankroll": 705.84
 }
