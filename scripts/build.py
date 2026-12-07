@@ -3142,6 +3142,7 @@ def main():
             data = fn()
             if data.get("status") != "preseason" and data.get("gp_max") is not None:
                 data["signal"] = signal_status(name, data["gp_max"])
+                data["sig_th"] = {"firm": SIGNAL_THRESH[name][1], "trust": SIGNAL_THRESH[name][0], "games": SEASON_GAMES[name]}   # (2026-12-07) checkpoints drawn on the season bar
                 if name == "cfb" and data["signal"]["status"] == "trust" and len(data.get("rel_tops") or {}) < 2:   # (2026-11-16) cfb-trust-by-week: the #1 won 3 of 12 at week 6, 8 of 12 from the 2nd committee ranking
                     data["signal"] = {"status": "firming", "emoji": "🟡", "label": "Firming up",
                                       "note": "The stats have stabilized, but the board's #1 has only been reliable from the second committee ranking (it won 8 of 12 from there, 3 of 12 at week 6). A shortlist until then."}

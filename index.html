@@ -137,6 +137,9 @@
   .tl-reg{position:relative;background:var(--goodbg);border-radius:5px 0 0 5px;overflow:hidden} .tl-reg>i{position:absolute;left:0;top:0;bottom:0;background:var(--good)}
   .tl-po{position:relative;background:var(--warnbg);border-left:2px solid var(--panel);border-radius:0 5px 5px 0;overflow:hidden} .tl-po>i{position:absolute;left:0;top:0;bottom:0;background:var(--warn)}
   .tl-bar.nopo .tl-reg{border-radius:5px}
+  .tl-reg>.tz{position:absolute;top:0;bottom:0;left:0} .tz.e{background:color-mix(in srgb,var(--bad) 22%,transparent)} .tz.f{background:color-mix(in srgb,var(--warn) 24%,transparent)} .tz.t{background:color-mix(in srgb,var(--good) 22%,transparent)} .tl-reg>i{z-index:1}
+  .tl-tk{position:absolute;top:-3px;width:2px;height:14px;margin-left:-1px;border-radius:1px;z-index:2} .tl-tk.f{background:var(--warn)} .tl-tk.t{background:var(--good)}
+  .tl-ck{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:11px;color:var(--ink3);margin-top:3px} .tl-ck b{color:var(--ink2);font-weight:600} .tl-ck i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px} .tl-ck i.e{background:var(--bad)} .tl-ck i.f{background:var(--warn)} .tl-ck i.t{background:var(--good)}
   .tl-now{position:absolute;top:-3px;width:2px;height:14px;margin-left:-1px;background:var(--ink);border-radius:1px}
   .tl-lab{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--ink3);margin-top:4px}
   .tl-lab b{color:var(--ink2);font-weight:600}
@@ -1042,6 +1045,14 @@ function renderClock(){
   el.querySelectorAll(".ck.site").forEach(c=>c.onclick=()=>{pick(c.dataset.s);window.scrollTo({top:0,behavior:"smooth"});});
 }
 // the board's own season: regular season (green, filled to games played) → playoffs (amber) → title day
+// (2026-12-07, user: "add checkpoints for when the board is trust, firming up, too early") [firming, trust, regular-season games] per board.
+// The bot writes the same numbers into each board (d.sig_th, from build.py SIGNAL_THRESH / SEASON_GAMES); this copy covers boards built before that.
+const SIG_TH={nfl:[5,8,17],cfb:[4,6,12],nhl:[12,20,82],nba:[15,25,82],wnba:[6,10,44],mlb:[50,81,162],cbb:[8,15,31],wcbb:[5,8,30],mls:[17,30,34],fcs:[4,6,11],chk:[8,12,34],cfl:[5,9,18],nwsl:[9,15,30],afl:[10,16,23],nrl:[3,5,24],superleague:[3,5,27],euroleague:[12,19,38],nbl:[6,10,33],aleague:[7,11,26],liiga:[15,24,60],ligamx:[2,4,17],superrugby:[4,6,14],urc:[5,9,18],ahl:[20,36,72],swissnl:[5,10,52]};
+function sigMarks(d,L,st,regEnd){ const k=cur, t=(d&&d.sig_th)?[d.sig_th.firm,d.sig_th.trust,d.sig_th.games]:SIG_TH[k]; if(!t) return null;
+  const dAt=q=>new Date(st+q*(regEnd-st)), f=Math.min(1,t[0]/t[2]); let tr=Math.min(1,t[1]/t[2]), trLab=`${t[1]} games`;
+  if(k==="cfb"){ const r2=d&&d.rel_tops&&d.rel_tops["2"]; if(r2&&r2.date){ tr=Math.max(tr,Math.min(1,(Date.parse(r2.date+"T12:00:00Z")-st)/Math.max(1,regEnd-st))); } trLab="the 2nd committee ranking"; }
+  return {f,tr,fDate:dAt(f),tDate:dAt(tr),fLab:`${t[0]} games`,trLab}; }
+const fMD=x=>x.toLocaleDateString("en-US",{month:"short",day:"numeric"});
 function timeline(d,pct){
   const L=SEASONS.find(x=>x.key===cur); if(!L) return "";
   const p=phase(L), now=Date.now(), st=D0(L.start).getTime(), po=L.po?D0(L.po).getTime():null, fi=D0(L.final).getTime(), span=Math.max(1,fi-st);
@@ -1052,11 +1063,14 @@ function timeline(d,pct){
     :p.k==="po"?`<span class="dot po"></span><span><b>Playoffs — your window is closed</b> · ${L.title} ${fD(L,"final")}${p.days>0?` (in ${plural(p.days,"day")})`:" (today)"}</span>`
     :p.over?`<span class="dot off"></span><span><b>Season over</b> · next season ${L.next?`starts ${fD(L,"next")} (in ${plural(p.days,"day")})`:"TBA"}</span>`
     :`<span class="dot off"></span><span><b>Offseason</b> · starts ${fD(L,"start")} (in ${plural(p.days,"day")})</span>`;
-  return `<div class="tl"><div class="tl-bar${po?"":" nopo"}"><span class="tl-reg" style="width:${regW}%"><i style="width:${played}%"></i></span>`
+  const sm=sigMarks(d,L,st,po||fi), z=sm?`<b class="tz e" style="width:${100*sm.f}%"></b><b class="tz f" style="left:${100*sm.f}%;width:${100*(sm.tr-sm.f)}%"></b><b class="tz t" style="left:${100*sm.tr}%;width:${100*(1-sm.tr)}%"></b>`:"";
+  const tk=sm?`<span class="tl-tk f" style="left:${regW*sm.f}%" title="Firming up from ${sm.fLab} (~${fMD(sm.fDate)})"></span><span class="tl-tk t" style="left:${regW*sm.tr}%" title="Trust the board from ${sm.trLab} (~${fMD(sm.tDate)})"></span>`:"";
+  const ck=sm?`<div class="tl-ck"><span><i class="e"></i>Too early</span> → <span><i class="f"></i>Firming up at ${sm.fLab} <b>~${fMD(sm.fDate)}</b></span> → <span><i class="t"></i>Trust at ${sm.trLab} <b>~${fMD(sm.tDate)}</b></span></div>`:"";
+  return `<div class="tl"><div class="tl-bar${po?"":" nopo"}"><span class="tl-reg" style="width:${regW}%">${z}<i style="width:${played}%"></i></span>`+tk
     +(po?`<span class="tl-po" style="width:${100-regW}%"><i style="width:${poFill}%"></i></span>`:"")
     +(p.k==="po"?`<span class="tl-now" style="left:${100*(now-st)/span}%" title="today"></span>`:"")
     +`</div><div class="tl-lab"><span>${fD(L,"start")}</span><span>${po?`<i class="sw"></i>playoffs <b>${fD(L,"po")}</b> · `:""}${esc(L.title||"title")} <b>${fD(L,"final")}</b></span></div>`
-    +`<div class="tl-st">${msg}</div></div>`;
+    +ck+`<div class="tl-st">${msg}</div></div>`;
 }
 function statusRow(d,pct){
   const s=d.signal, hasMk=(d.teams||[]).some(t=>t.market);
