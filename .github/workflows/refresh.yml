@@ -92,9 +92,14 @@ jobs:
         if: steps.pick.outputs.leagues != ''
         env:
           LEAGUES: ${{ steps.pick.outputs.leagues }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: |
           python3 - <<'PY'
-          import json, os
+          import datetime, json, os, zoneinfo
+          today = datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York")).date()
+          pre_run = os.environ.get("EVENT_SCHEDULE") == "30 13 * * *"
+          try: seasons = json.load(open("data/seasons.json", encoding="utf-8"))["leagues"]
+          except Exception: seasons = []
           PASTED = {"mls": "mls_dk.json", "fcs": "fcs_book.json", "chk": "chk_book.json", "wcbb": "wcbb_fd.json", "cfl": "cfl_book.json",
                     "nwsl": "nwsl_book.json", "afl": "afl_book.json", "nrl": "nrl_book.json", "superleague": "superleague_book.json", "euroleague": "euroleague_book.json", "nbl": "nbl_book.json", "aleague": "aleague_book.json", "liiga": "liiga_book.json", "ligamx": "ligamx_book.json", "superrugby": "superrugby_book.json", "urc": "urc_book.json", "ahl": "ahl_book.json", "swissnl": "swissnl_book.json",
                     "nhl": "nhl_dk.json", "nba": "nba_dk.json", "cbb": "cbb_dk.json"}
@@ -107,6 +112,12 @@ jobs:
               except Exception: board = {}
               if not (builds.get(lg) or {}).get("ok"): print(f"{lg}: build failed -- keeping {f}"); continue
               if board.get("window_closed"): print(f"{lg}: frozen for the playoffs -- keeping {f}"); continue
+              # (2026-12-07) the last build before the playoffs (the daily pre-playoff run, or any build within a week of the first playoff
+              # game) keeps the prices too: the board freezes on them, and deleting them here left Liga MX / FCS frozen with no EV
+              L = next((x for x in seasons if x.get("key") == lg), {})
+              try: days = (datetime.date.fromisoformat(L.get("po", "")[:10]) - today).days
+              except Exception: days = None
+              if pre_run or (days is not None and 0 <= days <= 7): print(f"{lg}: playoffs start in {days} day(s) -- keeping {f} for the frozen board"); continue
               os.remove(f); print(f"{lg}: used and removed {f}")
           PY
 
