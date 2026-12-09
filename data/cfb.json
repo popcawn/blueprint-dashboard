@@ -1,8 +1,8 @@
 {
   "sport": "CFB",
   "season": "2026",
-  "generated": "2026-12-07T01:14:41Z",
-  "odds_remaining": "83072",
+  "generated": "2026-12-09T15:58:27Z",
+  "odds_remaining": "80395",
   "prediction": {
     "pick": "Georgia Bulldogs",
     "why": "<b>Georgia Bulldogs</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +205), the order that picked 10 of 12 CFP champions. Committee has it <b>#1</b> (99% to make the field). The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
@@ -97,16 +97,16 @@
       "rtg": 35.5,
       "fair_pct": 28.1,
       "fair_odds": "+256",
-      "market": "+360",
+      "market": "+340",
       "books": {
-        "FanDuel": 360,
+        "FanDuel": 340,
         "DraftKings": 335
       },
-      "ev": 29,
+      "ev": 24,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 29
+        "ev": 24
       },
       "read": {
         "v": "trust",
@@ -143,16 +143,16 @@
       "rtg": 33.2,
       "fair_pct": 22.1,
       "fair_odds": "+352",
-      "market": "+1500",
+      "market": "+1400",
       "books": {
-        "FanDuel": 1500,
-        "DraftKings": 1275
+        "FanDuel": 1400,
+        "DraftKings": 1300
       },
-      "ev": 254,
+      "ev": 232,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE \u00b7 price only",
-        "ev": 254,
+        "ev": 232,
         "norule": true
       },
       "read": {
@@ -275,16 +275,16 @@
       "rtg": 29.4,
       "fair_pct": 4.9,
       "fair_odds": "+1936",
-      "market": "+2200",
+      "market": "+1900",
       "books": {
-        "FanDuel": 2200,
+        "FanDuel": 1900,
         "DraftKings": 1800
       },
-      "ev": 13,
+      "ev": -2,
       "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 13
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -2
       },
       "read": {
         "v": "caution",
@@ -321,16 +321,16 @@
       "rtg": 29.7,
       "fair_pct": 3.9,
       "fair_odds": "+2447",
-      "market": "+2050",
+      "market": "+2200",
       "books": {
-        "FanDuel": 1700,
-        "DraftKings": 2050
+        "FanDuel": 2200,
+        "DraftKings": 2100
       },
-      "ev": -16,
+      "ev": -10,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -16
+        "ev": -10
       },
       "read": {
         "v": "caution",
@@ -671,6 +671,11 @@
     "emoji": "\ud83d\udfe2",
     "label": "Trust the board",
     "note": "13 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
+  },
+  "sig_th": {
+    "firm": 4,
+    "trust": 6,
+    "games": 12
   },
   "market_name": "FanDuel / DraftKings",
   "value_plays": [],
