@@ -1,7 +1,7 @@
 {
   "sport": "NBL",
   "season": "2026-27",
-  "generated": "2026-12-07T01:21:17Z",
+  "generated": "2026-12-09T15:53:11Z",
   "cats": [
     "Win% top-2",
     "Home win% top-2",
@@ -30,22 +30,22 @@
         "75.0 #3"
       ],
       "index": 75,
-      "rtg": 5.19,
+      "rtg": 5.18,
       "reg": null,
       "pos": 4,
-      "minor_pct": 24.6,
+      "minor_pct": 24.0,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 40.2,
-      "fair_odds": "+148",
+      "fair_pct": 39.6,
+      "fair_odds": "+153",
       "read": null,
       "mk": 310,
       "market": "+310",
-      "ev": 65,
+      "ev": 62,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 65
+        "ev": 62
       }
     },
     {
@@ -65,22 +65,22 @@
         "83.0 #2"
       ],
       "index": 83,
-      "rtg": 4.42,
+      "rtg": 4.41,
       "reg": null,
       "pos": 2,
-      "minor_pct": 46.9,
+      "minor_pct": 46.8,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 34.8,
-      "fair_odds": "+187",
+      "fair_pct": 35.0,
+      "fair_odds": "+186",
       "read": null,
       "mk": 240,
       "market": "+240",
-      "ev": 18,
+      "ev": 19,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 18
+        "ev": 19
       }
     },
     {
@@ -103,19 +103,19 @@
       "rtg": 2.25,
       "reg": null,
       "pos": 1,
-      "minor_pct": 27.1,
+      "minor_pct": 27.8,
       "premier": false,
       "bet_ok": true,
       "fair_pct": 16.4,
-      "fair_odds": "+510",
+      "fair_odds": "+509",
       "read": null,
-      "mk": 340,
-      "market": "+340",
-      "ev": -28,
+      "mk": 310,
+      "market": "+310",
+      "ev": -33,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -28
+        "ev": -33
       }
     },
     {
@@ -138,19 +138,19 @@
       "rtg": 0.78,
       "reg": null,
       "pos": 6,
-      "minor_pct": 0.7,
+      "minor_pct": 0.6,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 4.0,
-      "fair_odds": "+2409",
+      "fair_pct": 4.2,
+      "fair_odds": "+2264",
       "read": null,
-      "mk": 470,
-      "market": "+470",
-      "ev": -77,
+      "mk": 500,
+      "market": "+500",
+      "ev": -75,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -77
+        "ev": -75
       }
     },
     {
@@ -173,19 +173,19 @@
       "rtg": 0.14,
       "reg": null,
       "pos": 5,
-      "minor_pct": 0.7,
+      "minor_pct": 0.8,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 2.6,
-      "fair_odds": "+3768",
+      "fair_pct": 2.8,
+      "fair_odds": "+3452",
       "read": null,
       "mk": 1600,
       "market": "+1600",
-      "ev": -56,
+      "ev": -52,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -56
+        "ev": -52
       }
     },
     {
@@ -212,7 +212,7 @@
       "premier": false,
       "bet_ok": true,
       "fair_pct": 1.7,
-      "fair_odds": "+5765",
+      "fair_odds": "+5680",
       "read": null,
       "mk": 2700,
       "market": "+2700",
@@ -251,11 +251,11 @@
       "read": null,
       "mk": 5000,
       "market": "+5000",
-      "ev": -95,
+      "ev": -94,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -95
+        "ev": -94
       }
     },
     {
@@ -278,7 +278,7 @@
       "rtg": -3.96,
       "reg": null,
       "pos": 3,
-      "minor_pct": 0.1,
+      "minor_pct": 0.0,
       "premier": false,
       "bet_ok": true,
       "fair_pct": 0.1,
@@ -310,23 +310,19 @@
         "22.3 #9"
       ],
       "index": 22.3,
-      "rtg": -2.83,
+      "rtg": -2.82,
       "reg": null,
       "pos": 8,
       "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 0.1,
+      "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 3000,
-      "market": "+3000",
-      "ev": -98,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -98
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Brisbane Bullets",
@@ -345,7 +341,7 @@
         "25.4 #7"
       ],
       "index": 25.4,
-      "rtg": -6.53,
+      "rtg": -6.52,
       "reg": null,
       "pos": 7,
       "minor_pct": null,
@@ -362,7 +358,7 @@
   ],
   "odds_remaining": null,
   "market_name": "FanDuel",
-  "market_asof": "Dec 6",
+  "market_asof": "Dec 9",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -373,7 +369,7 @@
   "sig": 11,
   "prediction": {
     "pick": "Sydney Kings",
-    "why": "<b>Sydney Kings</b> is the model's #1: 40.2% to win the NBL championship (fair +148). 82 regular-season games left are simulated, then the finals (20,000 runs). Bet window open until the first final."
+    "why": "<b>Sydney Kings</b> is the model's #1: 39.6% to win the NBL championship (fair +153). 82 regular-season games left are simulated, then the finals (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 50,
   "gp_min": 15,
@@ -389,12 +385,17 @@
     "label": "Trust the board",
     "note": "18 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
+  "sig_th": {
+    "firm": 6,
+    "trust": 10,
+    "games": 33
+  },
   "value_plays": [
     {
       "name": "Sydney Kings",
-      "ev": 65,
+      "ev": 62,
       "market": "+310",
-      "fair_odds": "+148"
+      "fair_odds": "+153"
     }
   ],
   "alias": {

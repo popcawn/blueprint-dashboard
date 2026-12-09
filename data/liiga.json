@@ -1,7 +1,7 @@
 {
   "sport": "Liiga",
   "season": "2026-27",
-  "generated": "2026-12-07T16:57:36Z",
+  "generated": "2026-12-09T15:53:16Z",
   "cats": [
     "Goal diff/game top-5",
     "Goals for/game \u2265 2.67",
@@ -34,31 +34,31 @@
         "+1.21 #1",
         "3.24 #2",
         "0.655 #1",
-        "0.644 #4",
+        "0.644 #5",
         "0.833 #1"
       ],
       "index": 100,
       "rtg": 0.73,
       "reg": null,
       "pos": 1,
-      "minor_pct": 62.0,
+      "minor_pct": 63.5,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 32.3,
-      "fair_odds": "+210",
+      "fair_pct": 31.6,
+      "fair_odds": "+217",
       "read": null,
       "mk": 600,
       "market": "+600",
-      "ev": 126,
+      "ev": 121,
       "verdict": {
-        "kind": "best",
-        "label": "BEST VALUE",
-        "ev": 126
+        "kind": "value",
+        "label": "value",
+        "ev": 121
       }
     },
     {
       "name": "Ilves",
-      "conf": "3rd",
+      "conf": "2nd",
       "rec": "21-9 \u00b7 61 pts \u00b7 +30",
       "gp": 30,
       "score": 5,
@@ -76,15 +76,15 @@
         "0.857 #1",
         "0.521 #4"
       ],
-      "index": 94.2,
+      "index": 94.4,
       "rtg": 0.64,
       "reg": null,
-      "pos": 3,
-      "minor_pct": 25.0,
+      "pos": 2,
+      "minor_pct": 25.9,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 24.9,
-      "fair_odds": "+302",
+      "fair_pct": 25.6,
+      "fair_odds": "+291",
       "read": null,
       "mk": null,
       "market": null,
@@ -94,8 +94,8 @@
     {
       "name": "SaiPa",
       "conf": "4th",
-      "rec": "17-10 \u00b7 49 pts \u00b7 +24",
-      "gp": 27,
+      "rec": "18-10 \u00b7 52 pts \u00b7 +26",
+      "gp": 28,
       "score": 5,
       "q": [
         true,
@@ -105,75 +105,75 @@
         true
       ],
       "vals": [
-        "+0.89 #3",
-        "3.19 #3",
-        "0.481 #4",
-        "0.689 #3",
+        "+0.93 #3",
+        "3.21 #3",
+        "0.500 #4",
+        "0.708 #3",
         "0.500 #5"
       ],
-      "index": 84.2,
-      "rtg": 0.49,
+      "index": 86.5,
+      "rtg": 0.52,
       "reg": null,
       "pos": 4,
-      "minor_pct": 3.2,
+      "minor_pct": 5.0,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 14.7,
-      "fair_odds": "+581",
+      "fair_pct": 16.5,
+      "fair_odds": "+506",
       "read": null,
       "mk": 1300,
       "market": "+1300",
-      "ev": 106,
+      "ev": 131,
       "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 106
+        "kind": "best",
+        "label": "BEST VALUE",
+        "ev": 131
       }
     },
     {
       "name": "JYP",
-      "conf": "2nd",
-      "rec": "19-8 \u00b7 55 pts \u00b7 +21",
-      "gp": 27,
-      "score": 5,
+      "conf": "3rd",
+      "rec": "19-9 \u00b7 55 pts \u00b7 +19",
+      "gp": 28,
+      "score": 4,
       "q": [
         true,
         true,
         true,
-        true,
+        false,
         true
       ],
       "vals": [
-        "+0.78 #4",
-        "3.26 #1",
-        "0.556 #3",
-        "0.611 #7",
+        "+0.68 #4",
+        "3.25 #1",
+        "0.536 #3",
+        "0.564 #8",
         "0.733 #2"
       ],
-      "index": 76.5,
-      "rtg": 0.38,
+      "index": 72.9,
+      "rtg": 0.32,
       "reg": null,
-      "pos": 2,
-      "minor_pct": 9.5,
+      "pos": 3,
+      "minor_pct": 5.2,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 13.0,
-      "fair_odds": "+669",
+      "fair_pct": 10.1,
+      "fair_odds": "+894",
       "read": null,
       "mk": 600,
       "market": "+600",
-      "ev": -9,
+      "ev": -30,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -9
+        "kind": "fade",
+        "label": "fade",
+        "ev": -30
       }
     },
     {
       "name": "K-Espoo",
       "conf": "8th",
-      "rec": "14-15 \u00b7 45 pts \u00b7 +15",
-      "gp": 29,
+      "rec": "14-16 \u00b7 45 pts \u00b7 +13",
+      "gp": 30,
       "score": 3,
       "q": [
         true,
@@ -183,36 +183,36 @@
         false
       ],
       "vals": [
-        "+0.52 #5",
-        "3.07 #4",
-        "0.414 #7",
+        "+0.43 #5",
+        "3.03 #4",
+        "0.400 #8",
         "0.619 #6",
-        "0.422 #9"
+        "0.396 #11"
       ],
-      "index": 68.3,
-      "rtg": 0.26,
+      "index": 67.2,
+      "rtg": 0.23,
       "reg": null,
       "pos": 8,
       "minor_pct": 0.1,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 5.0,
-      "fair_odds": "+1914",
+      "fair_pct": 3.9,
+      "fair_odds": "+2474",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": 29,
+      "ev": 1,
       "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 29
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": 1
       }
     },
     {
       "name": "HIFK",
-      "conf": "7th",
-      "rec": "14-13 \u00b7 43 pts \u00b7 +3",
-      "gp": 27,
+      "conf": "6th",
+      "rec": "15-13 \u00b7 46 pts \u00b7 +6",
+      "gp": 28,
       "score": 3,
       "q": [
         false,
@@ -222,36 +222,36 @@
         true
       ],
       "vals": [
-        "+0.11 #9",
-        "2.81 #7",
-        "0.407 #8",
-        "0.639 #5",
+        "+0.21 #8",
+        "2.82 #7",
+        "0.429 #7",
+        "0.667 #4",
         "0.444 #6"
       ],
-      "index": 56.5,
-      "rtg": 0.09,
+      "index": 60.5,
+      "rtg": 0.13,
       "reg": null,
-      "pos": 7,
+      "pos": 6,
       "minor_pct": 0.1,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 2.5,
-      "fair_odds": "+3853",
+      "fair_pct": 3.5,
+      "fair_odds": "+2757",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -47,
+      "ev": -26,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -47
+        "kind": "fade",
+        "label": "fade",
+        "ev": -26
       }
     },
     {
       "name": "Tappara",
-      "conf": "12th",
-      "rec": "11-16 \u00b7 36 pts \u00b7 -5",
-      "gp": 27,
+      "conf": "11th",
+      "rec": "12-16 \u00b7 39 pts \u00b7 -4",
+      "gp": 28,
       "score": 0,
       "q": [
         false,
@@ -261,36 +261,36 @@
         false
       ],
       "vals": [
-        "-0.19 #10",
-        "2.37 #13",
-        "0.333 #13",
-        "0.524 #11",
-        "0.359 #12"
+        "-0.14 #10",
+        "2.39 #13",
+        "0.357 #12",
+        "0.556 #9",
+        "0.359 #13"
       ],
-      "index": 59.5,
-      "rtg": 0.13,
+      "index": 61.1,
+      "rtg": 0.14,
       "reg": null,
-      "pos": 12,
-      "minor_pct": 0.0,
+      "pos": 11,
+      "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 2.1,
-      "fair_odds": "+4584",
+      "fair_pct": 2.6,
+      "fair_odds": "+3799",
       "read": null,
       "mk": 500,
       "market": "+500",
-      "ev": -87,
+      "ev": -85,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -87
+        "ev": -85
       }
     },
     {
       "name": "TPS",
       "conf": "5th",
-      "rec": "17-12 \u00b7 49 pts \u00b7 +5",
-      "gp": 29,
+      "rec": "18-12 \u00b7 52 pts \u00b7 +7",
+      "gp": 30,
       "score": 3,
       "q": [
         false,
@@ -300,34 +300,34 @@
         false
       ],
       "vals": [
-        "+0.17 #8",
-        "2.83 #6",
-        "0.448 #5",
+        "+0.23 #6",
+        "2.90 #6",
+        "0.467 #5",
         "0.756 #2",
-        "0.357 #13"
+        "0.400 #10"
       ],
-      "index": 46.3,
-      "rtg": -0.06,
+      "index": 51.8,
+      "rtg": 0,
       "reg": null,
       "pos": 5,
-      "minor_pct": 0.1,
+      "minor_pct": 0.2,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 1.4,
-      "fair_odds": "+7094",
+      "fair_pct": 2.3,
+      "fair_odds": "+4296",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -71,
+      "ev": -52,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -71
+        "ev": -52
       }
     },
     {
       "name": "Jukurit",
-      "conf": "6th",
+      "conf": "7th",
       "rec": "18-13 \u00b7 50 pts \u00b7 +7",
       "gp": 31,
       "score": 1,
@@ -339,68 +339,68 @@
         true
       ],
       "vals": [
-        "+0.23 #6",
+        "+0.23 #7",
         "2.45 #12",
         "0.387 #11",
-        "0.537 #10",
+        "0.537 #11",
         "0.538 #3"
       ],
-      "index": 43.2,
-      "rtg": -0.11,
+      "index": 44.9,
+      "rtg": -0.1,
       "reg": null,
-      "pos": 6,
+      "pos": 7,
       "minor_pct": 0.0,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 1.1,
-      "fair_odds": "+8991",
+      "fair_pct": 1.3,
+      "fair_odds": "+7622",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": -68,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -68
-      }
-    },
-    {
-      "name": "Pelicans",
-      "conf": "11th",
-      "rec": "12-15 \u00b7 38 pts \u00b7 +6",
-      "gp": 27,
-      "score": 2,
-      "q": [
-        false,
-        true,
-        false,
-        false,
-        true
-      ],
-      "vals": [
-        "+0.22 #7",
-        "2.67 #8",
-        "0.407 #8",
-        "0.489 #13",
-        "0.444 #6"
-      ],
-      "index": 48.3,
-      "rtg": -0.03,
-      "reg": null,
-      "pos": 11,
-      "minor_pct": null,
-      "premier": false,
-      "bet_ok": true,
-      "fair_pct": 1.1,
-      "fair_odds": "+9334",
-      "read": null,
-      "mk": 3500,
-      "market": "+3500",
       "ev": -62,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
         "ev": -62
+      }
+    },
+    {
+      "name": "Pelicans",
+      "conf": "12th",
+      "rec": "12-16 \u00b7 38 pts \u00b7 +5",
+      "gp": 28,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "+0.18 #9",
+        "2.64 #9",
+        "0.393 #9",
+        "0.489 #13",
+        "0.410 #9"
+      ],
+      "index": 48.8,
+      "rtg": -0.04,
+      "reg": null,
+      "pos": 12,
+      "minor_pct": null,
+      "premier": false,
+      "bet_ok": true,
+      "fair_pct": 0.8,
+      "fair_odds": "+11734",
+      "read": null,
+      "mk": 3500,
+      "market": "+3500",
+      "ev": -70,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -70
       }
     },
     {
@@ -419,27 +419,27 @@
       "vals": [
         "-0.25 #11",
         "2.50 #10",
-        "0.393 #10",
+        "0.393 #9",
         "0.489 #13",
-        "0.385 #11"
+        "0.385 #12"
       ],
-      "index": 46.4,
+      "index": 47.7,
       "rtg": -0.06,
       "reg": null,
       "pos": 13,
       "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 0.8,
-      "fair_odds": "+12479",
+      "fair_pct": 0.7,
+      "fair_odds": "+14606",
       "read": null,
       "mk": 3500,
       "market": "+3500",
-      "ev": -71,
+      "ev": -76,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -71
+        "ev": -76
       }
     },
     {
@@ -459,10 +459,10 @@
         "-0.37 #12",
         "2.23 #15",
         "0.433 #6",
-        "0.524 #11",
-        "0.438 #8"
+        "0.524 #12",
+        "0.438 #7"
       ],
-      "index": 36.4,
+      "index": 38.1,
       "rtg": -0.21,
       "reg": null,
       "pos": 9,
@@ -470,7 +470,7 @@
       "premier": false,
       "bet_ok": true,
       "fair_pct": 0.6,
-      "fair_odds": "+17757",
+      "fair_odds": "+17918",
       "read": null,
       "mk": 3500,
       "market": "+3500",
@@ -486,22 +486,22 @@
       "conf": "14th",
       "rec": "13-15 \u00b7 36 pts \u00b7 -11",
       "gp": 28,
-      "score": 0,
+      "score": 1,
       "q": [
         false,
         false,
         false,
-        false,
+        true,
         false
       ],
       "vals": [
         "-0.39 #13",
         "2.32 #14",
         "0.357 #12",
-        "0.595 #8",
+        "0.595 #7",
         "0.262 #16"
       ],
-      "index": 37.2,
+      "index": 38.8,
       "rtg": -0.2,
       "reg": null,
       "pos": 14,
@@ -509,7 +509,7 @@
       "premier": false,
       "bet_ok": true,
       "fair_pct": 0.3,
-      "fair_odds": "+30203",
+      "fair_odds": "+30669",
       "read": null,
       "mk": 10000,
       "market": "+10000",
@@ -536,11 +536,11 @@
       "vals": [
         "-0.43 #14",
         "2.67 #8",
-        "0.333 #13",
-        "0.548 #9",
-        "0.417 #10"
+        "0.333 #14",
+        "0.548 #10",
+        "0.417 #8"
       ],
-      "index": 28.7,
+      "index": 30.5,
       "rtg": -0.32,
       "reg": null,
       "pos": 10,
@@ -548,7 +548,7 @@
       "premier": false,
       "bet_ok": true,
       "fair_pct": 0.3,
-      "fair_odds": "+36937",
+      "fair_odds": "+36264",
       "read": null,
       "mk": 2000,
       "market": "+2000",
@@ -573,13 +573,13 @@
         false
       ],
       "vals": [
-        "-0.79 #16",
+        "-0.79 #15",
         "2.50 #10",
         "0.214 #16",
         "0.367 #16",
         "0.296 #15"
       ],
-      "index": 23.4,
+      "index": 25.6,
       "rtg": -0.4,
       "reg": null,
       "pos": 16,
@@ -591,6 +591,45 @@
       "read": null,
       "mk": 3500,
       "market": "+3500",
+      "ev": -99,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -99
+      }
+    },
+    {
+      "name": "Sport",
+      "conf": "15th",
+      "rec": "12-17 \u00b7 35 pts \u00b7 -23",
+      "gp": 29,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "-0.79 #16",
+        "2.00 #17",
+        "0.241 #15",
+        "0.479 #15",
+        "0.308 #14"
+      ],
+      "index": 0,
+      "rtg": -0.78,
+      "reg": null,
+      "pos": 15,
+      "minor_pct": null,
+      "premier": false,
+      "bet_ok": true,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 25000,
+      "market": "+25000",
       "ev": -99,
       "verdict": {
         "kind": "bigfade",
@@ -618,7 +657,7 @@
         "0.222 #17",
         "0.119 #17"
       ],
-      "index": 9.6,
+      "index": 12,
       "rtg": -0.6,
       "reg": null,
       "pos": 17,
@@ -632,60 +671,25 @@
       "market": "+25000",
       "ev": null,
       "verdict": null
-    },
-    {
-      "name": "Sport",
-      "conf": "15th",
-      "rec": "12-16 \u00b7 35 pts \u00b7 -20",
-      "gp": 28,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "-0.71 #15",
-        "2.07 #17",
-        "0.250 #15",
-        "0.479 #15",
-        "0.333 #14"
-      ],
-      "index": 0,
-      "rtg": -0.74,
-      "reg": null,
-      "pos": 15,
-      "minor_pct": null,
-      "premier": false,
-      "bet_ok": true,
-      "fair_pct": null,
-      "fair_odds": null,
-      "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
     }
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 7",
+  "market_asof": "Dec 9",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
   "premier": null,
-  "games_left": 302,
+  "games_left": 298,
   "sims": 20000,
   "hfa2": null,
   "sig": 2.4,
   "prediction": {
     "pick": "Lukko",
-    "why": "<b>Lukko</b> is the model's #1: 32.3% to win the Liiga championship (fair +210). 302 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>Lukko</b> is the model's #1: 31.6% to win the Liiga championship (fair +217). 298 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
-  "season_pct": 44,
-  "gp_min": 27,
+  "season_pct": 45,
+  "gp_min": 28,
   "gp_max": 31,
   "bet_url": [
     "DraftKings",
@@ -698,18 +702,23 @@
     "label": "Trust the board",
     "note": "31 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
+  "sig_th": {
+    "firm": 15,
+    "trust": 24,
+    "games": 60
+  },
   "value_plays": [
     {
-      "name": "Lukko",
-      "ev": 126,
-      "market": "+600",
-      "fair_odds": "+210"
+      "name": "SaiPa",
+      "ev": 131,
+      "market": "+1300",
+      "fair_odds": "+506"
     },
     {
-      "name": "SaiPa",
-      "ev": 106,
-      "market": "+1300",
-      "fair_odds": "+581"
+      "name": "Lukko",
+      "ev": 121,
+      "market": "+600",
+      "fair_odds": "+217"
     }
   ],
   "alias": {

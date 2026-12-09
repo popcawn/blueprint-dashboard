@@ -1,7 +1,7 @@
 {
   "sport": "Swiss National League",
   "season": "2026-27",
-  "generated": "2026-12-07T16:54:40Z",
+  "generated": "2026-12-09T15:53:23Z",
   "cats": [
     "Standings position \u2264 2",
     "Points % top-2",
@@ -40,7 +40,7 @@
       "minor_pct": 86.5,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 44.4,
+      "fair_pct": 44.5,
       "fair_odds": "+125",
       "read": null,
       "mk": 150,
@@ -74,11 +74,11 @@
       "rtg": 0.36,
       "reg": null,
       "pos": 2,
-      "minor_pct": 12.5,
+      "minor_pct": 12.4,
       "premier": false,
       "bet_ok": true,
       "fair_pct": 14.6,
-      "fair_odds": "+585",
+      "fair_odds": "+583",
       "read": null,
       "mk": 900,
       "market": "+900",
@@ -115,7 +115,7 @@
       "premier": false,
       "bet_ok": true,
       "fair_pct": 10.8,
-      "fair_odds": "+827",
+      "fair_odds": "+825",
       "read": null,
       "mk": 900,
       "market": "+900",
@@ -148,19 +148,19 @@
       "rtg": 0.16,
       "reg": null,
       "pos": 3,
-      "minor_pct": 1.0,
+      "minor_pct": 1.1,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 8.1,
-      "fair_odds": "+1140",
+      "fair_pct": 8.0,
+      "fair_odds": "+1153",
       "read": null,
       "mk": 1100,
       "market": "+1100",
-      "ev": -3,
+      "ev": -4,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": -3
+        "ev": -4
       }
     },
     {
@@ -188,16 +188,16 @@
       "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 6.9,
-      "fair_odds": "+1345",
+      "fair_pct": 7.0,
+      "fair_odds": "+1330",
       "read": null,
       "mk": 900,
       "market": "+900",
-      "ev": -31,
+      "ev": -30,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -31
+        "ev": -30
       }
     },
     {
@@ -226,15 +226,15 @@
       "premier": false,
       "bet_ok": true,
       "fair_pct": 5.7,
-      "fair_odds": "+1653",
+      "fair_odds": "+1667",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": 20,
+      "ev": 19,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 20
+        "ev": 19
       }
     },
     {
@@ -262,16 +262,16 @@
       "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 3.7,
-      "fair_odds": "+2629",
+      "fair_pct": 3.6,
+      "fair_odds": "+2701",
       "read": null,
       "mk": 900,
       "market": "+900",
-      "ev": -63,
+      "ev": -64,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -63
+        "ev": -64
       }
     },
     {
@@ -299,16 +299,16 @@
       "minor_pct": null,
       "premier": false,
       "bet_ok": true,
-      "fair_pct": 3.3,
-      "fair_odds": "+2921",
+      "fair_pct": 3.2,
+      "fair_odds": "+3006",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -30,
+      "ev": -32,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -30
+        "ev": -32
       }
     },
     {
@@ -333,11 +333,11 @@
       "rtg": -0.12,
       "reg": null,
       "pos": 6,
-      "minor_pct": 0.0,
+      "minor_pct": null,
       "premier": false,
       "bet_ok": true,
       "fair_pct": 1.4,
-      "fair_odds": "+6893",
+      "fair_odds": "+6942",
       "read": null,
       "mk": 650,
       "market": "+650",
@@ -374,15 +374,15 @@
       "premier": false,
       "bet_ok": true,
       "fair_pct": 1.1,
-      "fair_odds": "+9246",
+      "fair_odds": "+8672",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -78,
+      "ev": -76,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -78
+        "ev": -76
       }
     },
     {
@@ -423,6 +423,39 @@
       }
     },
     {
+      "name": "EHC Biel-Bienne",
+      "conf": "12th",
+      "rec": "8-18 \u00b7 28 pts \u00b7 -22",
+      "gp": 26,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "12 #12",
+        "0.359 #12",
+        "-0.85 #13",
+        "3.00 #7"
+      ],
+      "index": 10.8,
+      "rtg": -0.46,
+      "reg": null,
+      "pos": 12,
+      "minor_pct": null,
+      "premier": false,
+      "bet_ok": true,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
       "name": "HC Ajoie",
       "conf": "10th",
       "rec": "14-14 \u00b7 37 pts \u00b7 -10",
@@ -452,39 +485,6 @@
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": null,
-      "verdict": null
-    },
-    {
-      "name": "EHC Biel-Bienne",
-      "conf": "12th",
-      "rec": "8-18 \u00b7 28 pts \u00b7 -22",
-      "gp": 26,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "12 #12",
-        "0.359 #12",
-        "-0.85 #13",
-        "3.00 #7"
-      ],
-      "index": 10.8,
-      "rtg": -0.46,
-      "reg": null,
-      "pos": 12,
-      "minor_pct": null,
-      "premier": false,
-      "bet_ok": true,
-      "fair_pct": null,
-      "fair_odds": null,
-      "read": null,
-      "mk": 2800,
-      "market": "+2800",
       "ev": null,
       "verdict": null
     },
@@ -524,7 +524,7 @@
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 7",
+  "market_asof": "Dec 9",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -535,7 +535,7 @@
   "sig": 2.2,
   "prediction": {
     "pick": "ZSC Lions",
-    "why": "<b>ZSC Lions</b> is the model's #1: 44.4% to win the Swiss championship (fair +125). 172 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>ZSC Lions</b> is the model's #1: 44.5% to win the Swiss championship (fair +125). 172 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 53,
   "gp_min": 24,
@@ -551,12 +551,17 @@
     "label": "Trust the board",
     "note": "29 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
+  "sig_th": {
+    "firm": 5,
+    "trust": 10,
+    "games": 52
+  },
   "value_plays": [
     {
       "name": "EV Zug",
       "ev": 46,
       "market": "+900",
-      "fair_odds": "+585"
+      "fair_odds": "+583"
     }
   ],
   "alias": {

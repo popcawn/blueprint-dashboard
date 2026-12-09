@@ -1,7 +1,7 @@
 {
   "sport": "A-League Men",
   "season": "2026-27",
-  "generated": "2026-12-03T16:12:34Z",
+  "generated": "2026-12-09T15:53:13Z",
   "cats": [
     "Attack rating \u2265 0.98",
     "Defence rating \u2264 0.97",
@@ -19,9 +19,9 @@
   "teams": [
     {
       "name": "Wellington Phoenix",
-      "conf": "2nd",
-      "rec": "3-1-1 \u00b7 10 pts \u00b7 +5",
-      "gp": 5,
+      "conf": "1st",
+      "rec": "4-1-1 \u00b7 13 pts \u00b7 +6",
+      "gp": 6,
       "score": 5,
       "q": [
         true,
@@ -32,29 +32,73 @@
       ],
       "vals": [
         "0.99 #7",
-        "0.96 #4",
-        "0.60 #1",
-        "0.60 #1",
-        "0.20 #4"
+        "0.95 #3",
+        "0.67 #1",
+        "0.67 #1",
+        "0.17 #2"
       ],
       "index": 100,
-      "rtg": 1.032,
+      "rtg": 1.044,
       "reg": null,
-      "pos": 2,
-      "minor_pct": 16.5,
+      "pos": 1,
+      "minor_pct": 22.1,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 13.3,
-      "fair_odds": "+654",
+      "fair_pct": 15.5,
+      "fair_odds": "+547",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1000,
+      "market": "+1000",
+      "ev": 70,
+      "verdict": {
+        "kind": "best",
+        "label": "BEST VALUE \u00b7 price only",
+        "ev": 70,
+        "norule": true
+      }
+    },
+    {
+      "name": "Western Sydney Wanderers FC",
+      "conf": "2nd",
+      "rec": "3-1-2 \u00b7 11 pts \u00b7 +5",
+      "gp": 6,
+      "score": 4,
+      "q": [
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "vals": [
+        "1.03 #5",
+        "0.99 #9",
+        "1.00 #4",
+        "0.50 #2",
+        "0.17 #2"
+      ],
+      "index": 83.1,
+      "rtg": 1.045,
+      "reg": null,
+      "pos": 2,
+      "minor_pct": 16.4,
+      "premier": false,
+      "bet_ok": false,
+      "fair_pct": 14.0,
+      "fair_odds": "+617",
+      "read": null,
+      "mk": 500,
+      "market": "+500",
+      "ev": -16,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -16
+      }
     },
     {
       "name": "Auckland FC",
-      "conf": "3rd",
+      "conf": "5th",
       "rec": "2-1-3 \u00b7 9 pts \u00b7 +0",
       "gp": 6,
       "score": 2,
@@ -67,64 +111,33 @@
       ],
       "vals": [
         "1.07 #1",
-        "0.97 #6",
+        "0.97 #5",
         "1.67 #9",
-        "0.33 #8",
+        "0.33 #6",
         "0.17 #2"
       ],
-      "index": 71.4,
-      "rtg": 1.095,
-      "reg": null,
-      "pos": 3,
-      "minor_pct": 12.3,
-      "premier": false,
-      "bet_ok": false,
-      "fair_pct": 12.9,
-      "fair_odds": "+675",
-      "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
-    },
-    {
-      "name": "Sydney FC",
-      "conf": "5th",
-      "rec": "2-1-2 \u00b7 8 pts \u00b7 +3",
-      "gp": 5,
-      "score": 3,
-      "q": [
-        false,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "0.93 #10",
-        "0.85 #1",
-        "0.80 #3",
-        "0.40 #4",
-        "0.20 #4"
-      ],
-      "index": 77.1,
-      "rtg": 1.105,
+      "index": 66.1,
+      "rtg": 1.094,
       "reg": null,
       "pos": 5,
-      "minor_pct": 12.7,
+      "minor_pct": 11.7,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 12.9,
-      "fair_odds": "+678",
+      "fair_pct": 12.8,
+      "fair_odds": "+684",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 600,
+      "market": "+600",
+      "ev": -11,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -11
+      }
     },
     {
       "name": "Macarthur FC",
-      "conf": "1st",
+      "conf": "3rd",
       "rec": "3-1-2 \u00b7 11 pts \u00b7 +3",
       "gp": 6,
       "score": 4,
@@ -136,96 +149,69 @@
         true
       ],
       "vals": [
-        "1.00 #6",
-        "0.97 #7",
-        "0.83 #4",
+        "1.01 #6",
+        "0.98 #6",
+        "0.83 #3",
         "0.50 #2",
         "0.17 #2"
       ],
-      "index": 90.5,
+      "index": 83.1,
       "rtg": 1.032,
       "reg": null,
-      "pos": 1,
-      "minor_pct": 14.2,
+      "pos": 3,
+      "minor_pct": 13.4,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 12.6,
-      "fair_odds": "+694",
+      "fair_pct": 12.2,
+      "fair_odds": "+718",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 600,
+      "market": "+600",
+      "ev": -14,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -14
+      }
     },
     {
-      "name": "Western Sydney Wanderers FC",
+      "name": "Sydney FC",
       "conf": "4th",
-      "rec": "2-1-2 \u00b7 8 pts \u00b7 +4",
-      "gp": 5,
+      "rec": "2-1-3 \u00b7 9 pts \u00b7 +3",
+      "gp": 6,
       "score": 3,
       "q": [
-        true,
         false,
+        true,
         true,
         false,
         true
       ],
       "vals": [
-        "1.05 #4",
-        "1.03 #9",
-        "1.20 #6",
-        "0.40 #4",
-        "0.20 #4"
+        "0.95 #9",
+        "0.88 #1",
+        "1.00 #4",
+        "0.33 #6",
+        "0.17 #2"
       ],
-      "index": 77.1,
-      "rtg": 1.025,
+      "index": 66.1,
+      "rtg": 1.088,
       "reg": null,
       "pos": 4,
-      "minor_pct": 11.4,
+      "minor_pct": 8.9,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 10.8,
-      "fair_odds": "+823",
+      "fair_pct": 11.4,
+      "fair_odds": "+781",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
-    },
-    {
-      "name": "Perth Glory FC",
-      "conf": "7th",
-      "rec": "2-2-1 \u00b7 7 pts \u00b7 +3",
-      "gp": 5,
-      "score": 3,
-      "q": [
-        true,
-        true,
-        true,
-        false,
-        false
-      ],
-      "vals": [
-        "0.99 #8",
-        "0.95 #2",
-        "1.00 #5",
-        "0.40 #4",
-        "0.40 #8"
-      ],
-      "index": 65.7,
-      "rtg": 1.035,
-      "reg": null,
-      "pos": 7,
-      "minor_pct": 9.1,
-      "premier": false,
-      "bet_ok": false,
-      "fair_pct": 9.7,
-      "fair_odds": "+927",
-      "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 500,
+      "market": "+500",
+      "ev": -32,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -32
+      }
     },
     {
       "name": "Brisbane Roar FC",
@@ -242,25 +228,29 @@
       ],
       "vals": [
         "0.93 #12",
-        "0.96 #3",
+        "0.96 #4",
         "0.75 #2",
         "0.50 #2",
         "0.00 #1"
       ],
-      "index": 100,
-      "rtg": 0.967,
+      "index": 91.5,
+      "rtg": 0.966,
       "reg": null,
       "pos": 6,
-      "minor_pct": 9.5,
+      "minor_pct": 9.0,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 8.3,
-      "fair_odds": "+1100",
+      "fair_pct": 8.5,
+      "fair_odds": "+1081",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1600,
+      "market": "+1600",
+      "ev": 44,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 44
+      }
     },
     {
       "name": "Melbourne City FC",
@@ -276,61 +266,108 @@
         false
       ],
       "vals": [
-        "0.97 #9",
+        "0.97 #8",
         "0.98 #8",
         "1.60 #8",
-        "0.40 #4",
+        "0.40 #5",
         "0.40 #8"
       ],
-      "index": 65.7,
-      "rtg": 0.987,
+      "index": 61,
+      "rtg": 0.988,
       "reg": null,
       "pos": 8,
-      "minor_pct": 6.9,
+      "minor_pct": 6.6,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 7.4,
-      "fair_odds": "+1253",
+      "fair_pct": 7.2,
+      "fair_odds": "+1294",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 500,
+      "market": "+500",
+      "ev": -57,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -57
+      }
+    },
+    {
+      "name": "Perth Glory FC",
+      "conf": "7th",
+      "rec": "2-3-1 \u00b7 7 pts \u00b7 +2",
+      "gp": 6,
+      "score": 2,
+      "q": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "vals": [
+        "0.95 #10",
+        "0.94 #2",
+        "1.00 #4",
+        "0.33 #6",
+        "0.50 #9"
+      ],
+      "index": 49.2,
+      "rtg": 1.014,
+      "reg": null,
+      "pos": 7,
+      "minor_pct": 5.1,
+      "premier": false,
+      "bet_ok": false,
+      "fair_pct": 6.9,
+      "fair_odds": "+1347",
+      "read": null,
+      "mk": 6500,
+      "market": "+6500",
+      "ev": 356,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 356
+      }
     },
     {
       "name": "Melbourne Victory",
       "conf": "9th",
-      "rec": "0-1-4 \u00b7 4 pts \u00b7 -1",
-      "gp": 5,
-      "score": 3,
+      "rec": "0-1-5 \u00b7 5 pts \u00b7 -1",
+      "gp": 6,
+      "score": 2,
       "q": [
         true,
-        true,
+        false,
         false,
         false,
         true
       ],
       "vals": [
-        "1.01 #5",
-        "0.96 #5",
-        "1.40 #7",
+        "1.04 #4",
+        "0.98 #7",
+        "1.50 #7",
         "0.00 #9",
-        "0.20 #4"
+        "0.17 #2"
       ],
-      "index": 31.4,
-      "rtg": 1.054,
+      "index": 32.2,
+      "rtg": 1.064,
       "reg": null,
       "pos": 9,
-      "minor_pct": 3.9,
+      "minor_pct": 4.0,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 6.3,
-      "fair_odds": "+1482",
+      "fair_pct": 6.5,
+      "fair_odds": "+1429",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 850,
+      "market": "+850",
+      "ev": -38,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -38
+      }
     },
     {
       "name": "Newcastle Jets",
@@ -350,28 +387,32 @@
         "1.06 #10",
         "2.00 #10",
         "0.00 #9",
-        "0.50 #10"
+        "0.50 #9"
       ],
-      "index": 14.3,
-      "rtg": 0.997,
+      "index": 15.3,
+      "rtg": 0.996,
       "reg": null,
       "pos": 11,
-      "minor_pct": 2.4,
+      "minor_pct": 2.2,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 3.8,
-      "fair_odds": "+2556",
+      "fair_pct": 3.9,
+      "fair_odds": "+2454",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1100,
+      "market": "+1100",
+      "ev": -53,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -53
+      }
     },
     {
       "name": "Adelaide United FC",
       "conf": "12th",
-      "rec": "0-3-1 \u00b7 1 pts \u00b7 -7",
-      "gp": 4,
+      "rec": "0-4-1 \u00b7 1 pts \u00b7 -8",
+      "gp": 5,
       "score": 1,
       "q": [
         true,
@@ -383,24 +424,28 @@
       "vals": [
         "1.05 #3",
         "1.18 #12",
-        "3.00 #12",
+        "2.80 #12",
         "0.00 #9",
-        "0.75 #12"
+        "0.80 #12"
       ],
       "index": 0,
-      "rtg": 0.896,
+      "rtg": 0.888,
       "reg": null,
       "pos": 12,
-      "minor_pct": 0.9,
+      "minor_pct": 0.4,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 1.6,
-      "fair_odds": "+6269",
+      "fair_pct": 0.9,
+      "fair_odds": "+10950",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 3300,
+      "market": "+3300",
+      "ev": -69,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -69
+      }
     },
     {
       "name": "Central Coast Mariners FC",
@@ -420,40 +465,44 @@
         "1.13 #11",
         "2.00 #10",
         "0.00 #9",
-        "0.50 #10"
+        "0.50 #9"
       ],
-      "index": 14.3,
-      "rtg": 0.822,
+      "index": 15.3,
+      "rtg": 0.824,
       "reg": null,
       "pos": 10,
-      "minor_pct": 0.3,
+      "minor_pct": 0.2,
       "premier": false,
       "bet_ok": false,
-      "fair_pct": 0.4,
-      "fair_odds": "+22889",
+      "fair_pct": 0.3,
+      "fair_odds": "+28886",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 6500,
+      "market": "+6500",
+      "ev": -77,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -77
+      }
     }
   ],
   "odds_remaining": null,
-  "market_name": "DraftKings",
-  "market_asof": null,
+  "market_name": "FanDuel",
+  "market_asof": "Dec 9",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
   "premier": null,
-  "games_left": 126,
+  "games_left": 123,
   "sims": 20000,
   "hfa2": null,
   "sig": null,
   "prediction": {
     "pick": "Wellington Phoenix",
-    "why": "<b>Wellington Phoenix</b> is the model's #1: 13.3% to win the A-League Grand Final (fair +654). 126 regular-season games left are simulated, then the finals (20,000 runs). Value plays open at 75% of the regular season (about March) and close at the first final."
+    "why": "<b>Wellington Phoenix</b> is the model's #1: 15.5% to win the A-League Grand Final (fair +547). 123 regular-season games left are simulated, then the finals (20,000 runs). Value plays open at 75% of the regular season (about March) and close at the first final."
   },
-  "season_pct": 19,
+  "season_pct": 21,
   "gp_min": 4,
   "gp_max": 6,
   "bet_url": [
@@ -466,6 +515,11 @@
     "emoji": "\ud83d\udd34",
     "label": "Too early",
     "note": "only 6 games \u2014 records are mostly schedule luck; don't bet the board on stats alone yet."
+  },
+  "sig_th": {
+    "firm": 7,
+    "trust": 11,
+    "games": 26
   },
   "value_plays": [],
   "alias": {
