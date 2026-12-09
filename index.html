@@ -425,7 +425,7 @@
 <div class="pop" id="slpop"><div class="box wide">
   <b>Add a slip</b>
   <p>One team per line, as on the ticket. Short names work (<code>Jaguars</code>, <code>Canes</code>); add the league if a name is in two (<code>cfb: Miami</code>). Mark a leg that already won with <code>won</code>. No bet ID needed — this list is saved in the public repo so your phone and PC share it.</p>
-  <div class="pprow"><select id="slbook" aria-label="Sportsbook"><option>DraftKings</option><option>FanDuel</option></select>
+  <div class="pprow"><select id="slbook" aria-label="Sportsbook"><option>DraftKings</option><option>FanDuel</option><option>BetMGM</option><option>BetRivers</option><option>theScore Bet</option><option>Caesars</option><option>Fanatics</option></select>
     <input id="slstake" inputmode="decimal" placeholder="Stake $" style="width:110px;margin:0" oninput="slStakeIn()"><input id="slpays" inputmode="decimal" placeholder="Pays $" style="width:130px;margin:0" oninput="SL_PAYS_EDIT=true"></div>
   <textarea id="sltxt" rows="6" spellcheck="false" placeholder="Jaguars&#10;Montana State&#10;Canes" oninput="checkSlip()"></textarea>
   <div class="ppcheck" id="slcheck"></div><div class="ppstat" id="slstat"></div>
@@ -1690,7 +1690,7 @@ function blendsHTML(){
     +`<button class="btn ghost sm bladd" onclick="openSlip()">Add a slip</button></details>`;
   return {h,n:R.pick.length,lab:"Nothing to place"};
 }
-const BLAB={DraftKings:"DK",FanDuel:"FD"};
+const BLAB={DraftKings:"DK",FanDuel:"FD",BetMGM:"MGM",BetRivers:"BR","theScore Bet":"SCR",Caesars:"CZR",Fanatics:"FAN"};
 const covP=p=>p==null?"—":p>=0.001?(100*p).toFixed(1)+"%":"<0.1%";
 let BL_MOPEN=false, SL_FILT=null;
 // tap a team in Your slips -> only the slips with that team; tap it again (or Show all) -> every slip
@@ -1859,6 +1859,7 @@ async function addSlip(){ const {legs,bad}=checkSlip(), st=document.getElementBy
     pays=parseFloat(document.getElementById("slpays").value.replace(/[$,]/g,""));
   if(bad.length||legs.length<1){ st.innerHTML='<span class="r">Fix the teams marked ✗ first.</span>'; return; }
   if(!(stake>0)){ st.innerHTML='<span class="r">Enter the stake.</span>'; return; }
+  if(!document.getElementById("slbook").value){ st.innerHTML='<span class="r">Pick the sportsbook.</span>'; return; }   // (2026-12-09) a BetMGM blend opened the form with no book chosen
   const book=document.getElementById("slbook").value, ids=SLIPS.slips.map(x=>+String(x.id).replace(/\D/g,"")||0);
   const slip={id:"s"+String(Math.max(0,...ids)+1).padStart(2,"0"),book,stake,pays:pays>0?pays:null,added:new Date().toLocaleDateString("en-CA"),legs};
   const btn=document.getElementById("slsave"); btn.disabled=true; st.textContent="saving…";
