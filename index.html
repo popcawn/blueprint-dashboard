@@ -670,7 +670,7 @@ function drawParlay(){
   const hdr=s=>`<summary>This week's parlay <span class="musub">· ${s}</span></summary><div class="munote" style="margin:0 0 4px">Automatic: the two moneyline TAKEs with the biggest stakes. <button class="rfb rf" title="Pull fresh FanDuel prices: rebuilds the NFL board (~1–2 min, 3 Odds API credits)" onclick="document.getElementById('rfbtn').click()">↻ FanDuel</button></div>`;
   if(WKP.err){ el.innerHTML=hdr("couldn't load")+`<div class="munote">Couldn't load this week's lines from ESPN (${WKP.err}).</div>`; return; }
   if(WKP.season.type&&WKP.season.type!==2){ el.innerHTML=hdr("regular season only")+`<div class="munote">Regular season only — the rule was never tested on ${WKP.season.type===3?'playoff':'preseason'} games.</div>`; return; }
-  if(!GL||!(GL.games||[]).length){ el.innerHTML=hdr("no game lines yet")+`<div class="munote">No FanDuel game lines yet — they come with the NFL board's next refresh (Wednesdays about 9 AM ET, or press ↻ FanDuel).</div>`; return; }
+  if(!GL||!(GL.games||[]).length){ el.innerHTML=hdr("no game lines yet")+`<div class="munote">No FanDuel game lines yet — they come with the NFL board's next build (press Run, or ↻ FanDuel).</div>`; return; }
   const G=WKP.games=wkpGames(WKP.sb), up=G.filter(g=>g.r), legs=up.filter(g=>g.r.v&&g.r.v.c==='take'&&g.r.v.best.k==='ml').sort((x,y)=>y.r.v.best.kelly-x.r.v.best.kelly), top=legs.slice(0,2);
   const book=GL.book||'FanDuel', at=new Date(GL.at), age=(Date.now()-at)/36e5, t=at.toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'});
   const dd=top.length===2?top[0].r.v.best.dec*top[1].r.v.best.dec:0, am=dd?Math.round(dd>=2?(dd-1)*100:-100/(dd-1)):0;
