@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:07:59.829Z",
+ "updated": "2026-12-09T16:43:32.853Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -682,7 +682,24 @@
      "team": "EV Zug"
     }
    ]
+  },
+  {
+   "id": "s32",
+   "book": "BetMGM",
+   "stake": 58,
+   "pays": 2950.75,
+   "added": "2026-12-09",
+   "legs": [
+    {
+     "lg": "nhl",
+     "team": "Carolina Hurricanes"
+    },
+    {
+     "lg": "nba",
+     "team": "Boston Celtics"
+    }
+   ]
   }
  ],
- "bankroll": 689.84
+ "bankroll": 631.84
 }
