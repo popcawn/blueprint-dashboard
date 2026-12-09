@@ -280,7 +280,7 @@ def american(p):
     if p < 1/501: return "+50000+"   # bottom-of-board teams: books cap around here, a 7-digit price is just noise
     return f"+{round(100*(1-p)/p)}" if p < 0.5 else f"-{round(100*p/(1-p))}"
 
-BOOKS = {"fanduel": "FanDuel", "draftkings": "DraftKings"}   # the books the user bets at
+BOOKS = {"fanduel": "FanDuel", "draftkings": "DraftKings", "betmgm": "BetMGM"}   # the books the user bets at; BetMGM added 2026-12-09 (user: "blend suggest this bet on fanduel but higher odds on betmgm") -- same one credit a pull (up to 10 bookmakers = one region)
 _dec = lambda a: 1 + a / 100 if a > 0 else 1 + 100 / abs(a)
 
 class Prices(dict):
@@ -305,7 +305,7 @@ def fetch_futures(sport_key):
                 if b["key"] not in BOOKS: continue
                 for m in b.get("markets", []):
                     for o in m.get("outcomes", []): per.setdefault(o["name"], {})[BOOKS[b["key"]]] = o["price"]
-        if not per: raise ValueError("no FanDuel or DraftKings prices in the feed")
+        if not per: raise ValueError("no FanDuel / DraftKings / BetMGM prices in the feed")
         out = Prices({n: max(v.values(), key=_dec) for n, v in per.items()}); out.books = per
         return out, remaining
     except Exception as e:

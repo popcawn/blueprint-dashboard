@@ -722,7 +722,7 @@ function verdictPill(v){ if(!v) return "";
 }
 const MK=sp=>(DATA[sp]&&DATA[sp].market_name)||"FanDuel";
 // (2026-11-16) boards priced off FanDuel AND DraftKings: t.books = {book: price}, t.market = the better one (the EV uses it)
-const fmtA=p=>(p>0?"+":"")+p, BKAB={FanDuel:"FD",DraftKings:"DK"};
+const fmtA=p=>(p>0?"+":"")+p, BKAB={FanDuel:"FD",DraftKings:"DK",BetMGM:"MGM"};
 const bestBk=t=>{ const e=t.books&&Object.entries(t.books).find(([b,p])=>fmtA(p)===t.market); return e?e[0]:null; };
 const bkAb=(t,sp)=>{ const b=bestBk(t); return b?(BKAB[b]||b):(MK(sp)==="FanDuel"?"FD":MK(sp)); };   // screenshot-priced boards (MLS/FCS/WCBB) carry the saved book's name
 const shortNm=n=>n? n.split(" ").slice(-1)[0] : "—";
@@ -800,7 +800,7 @@ function row(t,sp,mv){
     <span class="tg">${verdictPill(rowTag(t,n))}</span><span class="tr">${c.spark}</span><span class="ch"></span></summary>
     <div class="tmb">${read}<div class="chips">${pre}${chips}</div>
     <div class="foot">${t.rec?`<div><span class="k">record</span>${t.rec}${t.conf?` · ${t.conf}`:""}</div>`:""}<div${t.vs500?` title="vs .500+ teams: ${t.vs500} (half the NBA index)"`:""}><span class="k">index</span><b>${t.index??"—"}</b></div><div${t.avail!=null?` title="${cur==="nfl"?"Starter availability":"Rotation availability"} ${Math.round(t.avail*100)}% (games its ${cur==="nfl"?"top 22 starters":"top 10 players"} have played) — title odds × availability²"`:""}><span class="k">fair</span><b>${t.fair_odds||"—"}</b>${t.fair_pct?` · ${t.fair_pct}%`:""}</div>
-      ${t.books?Object.entries(t.books).map(([b,p])=>{const top=fmtA(p)===t.market&&new Set(Object.values(t.books)).size>1; return `<div${top?' title="The better of the two prices — the EV on this card uses it"':''}><span class="k">${b}</span><b class="${top?'bestpx':''}">${fmtA(p)}</b></div>`;}).join(""):`<div><span class="k">${MK(sp)}</span><b>${t.market||"—"}</b></div>`}${t.alt&&DATA[sp].alt_name?`<div><span class="k" title="hand-entered sportsbook screenshot — not live">${DATA[sp].alt_name}</span><b>${t.alt}</b></div>`:""}${sp==="nba"&&t.ftt?`<div title="40 wins before 20 losses — 8/10 recent champs cleared it (a positive pedigree signal, not a requirement). Resolves ~game 50+."><span class="k">40-20</span><span class="ftt ${t.ftt}">${{pass:"✓ cleared",fail:"✗ missed",pending:"pending"}[t.ftt]||""}</span></div>`:""}${srs}${cons}</div></div></details>`;
+      ${t.books?Object.entries(t.books).map(([b,p])=>{const top=fmtA(p)===t.market&&new Set(Object.values(t.books)).size>1; return `<div${top?' title="The best price of the books — the EV on this card uses it"':''}><span class="k">${b}</span><b class="${top?'bestpx':''}">${fmtA(p)}</b></div>`;}).join(""):`<div><span class="k">${MK(sp)}</span><b>${t.market||"—"}</b></div>`}${t.alt&&DATA[sp].alt_name?`<div><span class="k" title="hand-entered sportsbook screenshot — not live">${DATA[sp].alt_name}</span><b>${t.alt}</b></div>`:""}${sp==="nba"&&t.ftt?`<div title="40 wins before 20 losses — 8/10 recent champs cleared it (a positive pedigree signal, not a requirement). Resolves ~game 50+."><span class="k">40-20</span><span class="ftt ${t.ftt}">${{pass:"✓ cleared",fail:"✗ missed",pending:"pending"}[t.ftt]||""}</span></div>`:""}${srs}${cons}</div></div></details>`;
 }
 
 function render(){
@@ -1464,7 +1464,8 @@ async function loadData(){ const t=Date.now(), J=async u=>{ try{ const r=await f
    BL_MINSTAKE or more, and only when it adds BL_MINCOV (1 point) or more to "Something cashes" (coverage, not extra payout: user 2026-11-25).
    It changes no board's numbers. */
 let SLIPS={updated:null,slips:[]};
-const BL_BOOKS=["DraftKings","FanDuel"], BL_FROM={chk:"03-01",euroleague:"03-16",aleague:"03-01"};   // A-League: value plays from ~75% of the season (about March)   // college hockey: value plays only from Mar 1 (its rule)
+const BL_BOOKS=["DraftKings","FanDuel","BetMGM"],   // BetMGM since 2026-12-09 (its feed prices; NFL/CFB/NHL/NBA/MLB boards)
+      BL_FROM={chk:"03-01",euroleague:"03-16",aleague:"03-01"};   // A-League: value plays from ~75% of the season (about March)   // college hockey: value plays only from Mar 1 (its rule)
 const money=x=>x==null||x===""?"—":"$"+(+x>=1000?Math.round(+x).toLocaleString("en-US"):(+x).toFixed(+x%1?2:0));
 const blNm=(lg,n)=>FULLNM.includes(lg)?n:shortNm(n);
 function loadSlips(remote){ let local=null; try{ local=JSON.parse(localStorage.getItem("bp_slips")||"null"); }catch(e){}
