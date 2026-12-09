@@ -80,7 +80,7 @@ def match_names(market, F, locs):
 
 def american(p): return None if not p else (f"+{round(100 * (1 - p) / p)}" if p < .5 else f"-{round(100 * p / (1 - p))}")
 
-def build(key, data_dir, fd_raw, year, alt_raw=None):
+def build(key, data_dir, fd_raw, year, alt_raw=None, xb_raw=None):
     season = year + 1                                   # 2026-27 -> sportsdataverse season 2027
     g = "mens" if key == "cbb" else "womens"
     base = {"sport": "CBB" if key == "cbb" else "WCBB", "season": f"{season-1}-{str(season)[2:]}"}
@@ -144,6 +144,7 @@ def build(key, data_dir, fd_raw, year, alt_raw=None):
         F["p"] = p; F["confirmed"] = None; F["pre_rank"] = None
     fd = match_names(fd_raw or {}, F, locs)
     F["mk"] = F.name.map(fd); F["alt"] = F.name.map(match_names(alt_raw or {}, F, locs))   # alt = second price shown beside (women's FanDuel snapshot)
+    XB = {b: match_names(m, F, locs) for b, m in (xb_raw or {}).items()}   # (2026-12-09) other feed books: {book: {board name: price}}
     rows = []
     show = F[(F.p >= .004)].copy() if use_pre else F[(F.score >= 2) | (F.p >= .004)].copy()
     for r in show.sort_values(["score", "p", "index"], ascending=False).itertuples():
@@ -155,7 +156,8 @@ def build(key, data_dir, fd_raw, year, alt_raw=None):
                      "rtg": None if r.adj_net != r.adj_net else round(float(r.adj_net), 1),
                      "p": float(r.p), "mk": None if r.mk != r.mk else int(r.mk),
                      "alt": None if r.alt != r.alt else (f"+{int(r.alt)}" if r.alt > 0 else str(int(r.alt))),
-                     "confirmed": r.confirmed, "pre_rank": r.pre_rank})
+                     "confirmed": r.confirmed, "pre_rank": r.pre_rank,
+                     **({"xb": {b: int(m[r.name]) for b, m in XB.items() if r.name in m}} if XB else {})})
     base.update({"cats": CATS[key], "labels": LABELS, "teams": rows, "use_pre": use_pre, "median_gp": med,
                  "pre_generated": pre.get("generated") if pre else None, "pre_confirmed": pre.get("confirmed_teams") if pre else None,
                  "rtgs": {r.name: round(float(r.adj_net), 1) for r in F.itertuples() if r.adj_net == r.adj_net}})   # every D1 team, for the matchup sim

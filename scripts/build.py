@@ -284,6 +284,16 @@ BOOKS = {"fanduel": "FanDuel", "draftkings": "DraftKings", "betmgm": "BetMGM",  
          "williamhill_us": "Caesars", "fanatics": "Fanatics", "betrivers": "BetRivers", "espnbet": "theScore Bet"}   # + these 4 same day (user picked them)
 # (user: "blend suggest this bet on fanduel but higher odds on betmgm", then "can any other books be added?"). With bookmakers= set the
 # feed ignores regions; every 10 bookmakers cost one credit, so 7 books = still ONE credit a pull. espnbet = theScore Bet (formerly ESPN Bet).
+# PER-BOARD BOOKS (2026-12-09, user: "go through each board and see which books carry their odds then add the books to that board
+# refresh"): checked that day with every US book (regions us,us2). Caesars and Fanatics carried NO title futures on any board; offshore
+# books (Bovada, BetOnline, LowVig) left out. MLB was in its offseason (no market) -> the full list until it can be checked.
+SPORT_BOOKS = {
+    "americanfootball_nfl_super_bowl_winner":     ["fanduel", "draftkings", "betmgm", "betrivers", "espnbet"],
+    "americanfootball_ncaaf_championship_winner": ["fanduel", "draftkings", "betmgm", "betrivers"],
+    "basketball_nba_championship_winner":         ["fanduel", "betmgm", "betrivers", "espnbet"],
+    "basketball_ncaab_championship_winner":       ["fanduel", "betmgm", "betrivers", "espnbet"],
+    "icehockey_nhl_championship_winner":          ["fanduel", "betmgm", "betrivers", "espnbet"],
+}
 _dec = lambda a: 1 + a / 100 if a > 0 else 1 + 100 / abs(a)
 
 class Prices(dict):
@@ -297,7 +307,7 @@ def fetch_futures(sport_key):
     if not ODDS_KEY:
         return {}, None
     url = (f"https://api.the-odds-api.com/v4/sports/{sport_key}/odds/"
-           f"?apiKey={ODDS_KEY}&regions=us&markets=outrights&oddsFormat=american&bookmakers={','.join(BOOKS)}")
+           f"?apiKey={ODDS_KEY}&regions=us&markets=outrights&oddsFormat=american&bookmakers={','.join(SPORT_BOOKS.get(sport_key, BOOKS))}")
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "blueprint-dashboard"})
         resp = urllib.request.urlopen(req, timeout=40)
@@ -2513,10 +2523,13 @@ def build_college_bb(key):
        futures and the user doesn't use Kalshi (2026-11-06), so the women's market is the user's sportsbook screenshot in
        data/wcbb_fd.json (saved from the site's 📷 Update prices box, or by hand), shown while it's <= 14 days old."""
     import cbb as C
-    fd_raw, rem, asof, alt_raw, mname, alt_name = {}, None, None, None, "FanDuel", None
+    fd_raw, rem, asof, alt_raw, mname, alt_name, xb_raw = {}, None, None, None, "FanDuel", None, {}
     if key == "cbb":
         both, rem = fetch_futures("basketball_ncaab_championship_winner"); bk = getattr(both, "books", {})
         fd_raw = {n: v["FanDuel"] for n, v in bk.items() if "FanDuel" in v}; alt_raw = {n: v["DraftKings"] for n, v in bk.items() if "DraftKings" in v}
+        # (2026-12-09) the other feed books (BetMGM, BetRivers, theScore Bet) ride along per book; cbb.py matches each to the board's names
+        xb_raw = {b: {n: v[b] for n, v in bk.items() if b in v} for b in BOOKS.values() if b not in ("FanDuel", "DraftKings")}
+        xb_raw = {b: m for b, m in xb_raw.items() if m}
         if not fd_raw: fd_raw, alt_raw = alt_raw, None   # DraftKings only
     else:
         snap = {}
@@ -2526,17 +2539,19 @@ def build_college_bb(key):
         if snap.get("odds") and d0 and (datetime.date.today() - datetime.date.fromisoformat(d0)).days <= 14:
             dd = datetime.date.fromisoformat(d0)
             fd_raw, asof, mname = snap["odds"], f"{dd:%b} {dd.day}", snap.get("book", "FanDuel")
-    base = C.build(key, DATA, fd_raw, YEAR, alt_raw)
+    base = C.build(key, DATA, fd_raw, YEAR, alt_raw, xb_raw)
     base["generated"] = now_iso(); base["odds_remaining"] = rem; base["market_asof"] = asof
     base["market_name"] = mname; base["alt_name"] = alt_name
     if base.get("status") == "preseason": return base
-    rows = base["teams"]; two = {}
+    rows = base["teams"]; two = {}; bk_has_fd = alt_raw is not None   # fd_raw holds DraftKings when the feed had no FanDuel (alt_raw None then)
     for t in rows:
         t["fair_pct"] = round(t["p"] * 100, 1) if t["p"] else None; t["fair_odds"] = american(t["p"]) if t["p"] else None; t["read"] = None
-        if key == "cbb" and t.get("alt") is not None:   # both books: show both on the card, price the EV off the better one
-            dk = _price_num(t["alt"]); two[t["name"]] = {**({"FanDuel": t["mk"]} if t.get("mk") is not None else {}), "DraftKings": dk}
+        xb = t.pop("xb", None) or {}
+        if key == "cbb" and (t.get("alt") is not None or xb):   # several books: show each on the card, price the EV off the best one
+            fdn = "DraftKings" if not bk_has_fd else "FanDuel"
+            two[t["name"]] = {**({fdn: t["mk"]} if t.get("mk") is not None else {}), **({"DraftKings": _price_num(t["alt"])} if t.get("alt") is not None else {}), **xb}
             t["mk"] = max(two[t["name"]].values(), key=_dec); t["alt"] = None
-        elif key == "cbb" and t.get("mk") is not None and alt_raw is not None: two[t["name"]] = {"FanDuel": t["mk"]}
+        elif key == "cbb" and t.get("mk") is not None and (alt_raw is not None or xb_raw): two[t["name"]] = {"FanDuel" if bk_has_fd else "DraftKings": t["mk"]}
     px = Prices({t["name"]: t["mk"] for t in rows if t.get("mk") is not None}); px.books = two
     if key == "cbb": px = second_book("cbb", px, [t["name"] for t in rows])   # + the user's DraftKings screenshot, if one is fresh
     attach(rows, [t for t in rows if t["p"] > 0], px)
