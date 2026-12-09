@@ -1,8 +1,8 @@
 {
   "sport": "CFB",
   "season": "2026",
-  "generated": "2026-12-09T15:58:27Z",
-  "odds_remaining": "80395",
+  "generated": "2026-12-09T16:34:57Z",
+  "odds_remaining": "80385",
   "prediction": {
     "pick": "Georgia Bulldogs",
     "why": "<b>Georgia Bulldogs</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +205), the order that picked 10 of 12 CFP champions. Committee has it <b>#1</b> (99% to make the field). The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
@@ -51,10 +51,12 @@
       "rtg": 42.4,
       "fair_pct": 32.8,
       "fair_odds": "+205",
-      "market": "+118",
+      "market": "+120",
       "books": {
         "FanDuel": 110,
-        "DraftKings": 118
+        "DraftKings": 118,
+        "BetMGM": 120,
+        "BetRivers": 100
       },
       "ev": -28,
       "verdict": {
@@ -97,16 +99,18 @@
       "rtg": 35.5,
       "fair_pct": 28.1,
       "fair_odds": "+256",
-      "market": "+340",
+      "market": "+350",
       "books": {
         "FanDuel": 340,
-        "DraftKings": 335
+        "DraftKings": 335,
+        "BetMGM": 350,
+        "BetRivers": 335
       },
-      "ev": 24,
+      "ev": 26,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 24
+        "ev": 26
       },
       "read": {
         "v": "trust",
@@ -146,7 +150,9 @@
       "market": "+1400",
       "books": {
         "FanDuel": 1400,
-        "DraftKings": 1300
+        "DraftKings": 1300,
+        "BetMGM": 1400,
+        "BetRivers": 1300
       },
       "ev": 232,
       "verdict": {
@@ -190,16 +196,18 @@
       "rtg": 30.7,
       "fair_pct": 8.0,
       "fair_odds": "+1146",
-      "market": "+1200",
+      "market": "+1300",
       "books": {
         "FanDuel": 1200,
-        "DraftKings": 960
+        "DraftKings": 960,
+        "BetMGM": 1000,
+        "BetRivers": 1300
       },
-      "ev": 4,
+      "ev": 12,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 4
+        "kind": "value",
+        "label": "value",
+        "ev": 12
       },
       "read": {
         "v": "caution",
@@ -278,7 +286,9 @@
       "market": "+1900",
       "books": {
         "FanDuel": 1900,
-        "DraftKings": 1800
+        "DraftKings": 1800,
+        "BetMGM": 1900,
+        "BetRivers": 1700
       },
       "ev": -2,
       "verdict": {
@@ -321,16 +331,18 @@
       "rtg": 29.7,
       "fair_pct": 3.9,
       "fair_odds": "+2447",
-      "market": "+2200",
+      "market": "+2500",
       "books": {
         "FanDuel": 2200,
-        "DraftKings": 2100
+        "DraftKings": 2100,
+        "BetMGM": 2200,
+        "BetRivers": 2500
       },
-      "ev": -10,
+      "ev": 2,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -10
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": 2
       },
       "read": {
         "v": "caution",
@@ -677,7 +689,7 @@
     "trust": 6,
     "games": 12
   },
-  "market_name": "FanDuel / DraftKings",
+  "market_name": "FanDuel / DraftKings / BetMGM / BetRivers",
   "value_plays": [],
   "alias": {}
 }
