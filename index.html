@@ -722,7 +722,7 @@ function verdictPill(v){ if(!v) return "";
 }
 const MK=sp=>(DATA[sp]&&DATA[sp].market_name)||"FanDuel";
 // (2026-11-16) boards priced off FanDuel AND DraftKings: t.books = {book: price}, t.market = the better one (the EV uses it)
-const fmtA=p=>(p>0?"+":"")+p, BKAB={FanDuel:"FD",DraftKings:"DK",BetMGM:"MGM"};
+const fmtA=p=>(p>0?"+":"")+p, BKAB={FanDuel:"FD",DraftKings:"DK",BetMGM:"MGM",Caesars:"CZR",Fanatics:"FAN",BetRivers:"BR","theScore Bet":"SCR"};
 const bestBk=t=>{ const e=t.books&&Object.entries(t.books).find(([b,p])=>fmtA(p)===t.market); return e?e[0]:null; };
 const bkAb=(t,sp)=>{ const b=bestBk(t); return b?(BKAB[b]||b):(MK(sp)==="FanDuel"?"FD":MK(sp)); };   // screenshot-priced boards (MLS/FCS/WCBB) carry the saved book's name
 const shortNm=n=>n? n.split(" ").slice(-1)[0] : "—";
@@ -1167,7 +1167,7 @@ function statusRow(d,pct){
   const proj=d.use_pre?`<span class="sig early" title="Too few games for the blueprint (median ${d.median_gp||0}) — fair odds and tiers come from the preseason roster projection until ~8 games in. ${d.pre_confirmed||0} teams' rotations are confirmed (✓ on the card).">preseason projection</span>`:"";
   const prices=PRICE_FILES[cur]
     ?`<span class="pr ${d.market_asof?"":"stale"}">${d.market_asof?`${esc(d.market_name||"DraftKings")} · ${d.market_asof} screenshot`:"no current prices"}<button class="rfb" onclick="openPP()" title="Screenshot or paste — you check the prices, then they're saved and this board rebuilds">Update prices</button><button class="rfb" onclick="openBulk()" title="Every board at once: pick all your FanDuel and DraftKings screenshots together, check them, one Save">All boards</button></span>`
-    :hasMk?`<span title="${d.odds_remaining?d.odds_remaining+" Odds API credits left":""}">${esc(MK(cur))} ${d.market_asof?`· ${d.market_asof}${d.window_closed?" · last prices before the playoffs":""}`:"odds"}</span>`:"";
+    :hasMk?`<span title="${d.odds_remaining?d.odds_remaining+" Odds API credits left":""}">${MK(cur).split(" / ").length>2?`<span title="${esc(MK(cur))}">${MK(cur).split(" / ").length} books'</span>`:esc(MK(cur))} ${d.market_asof?`· ${d.market_asof}${d.window_closed?" · last prices before the playoffs":""}`:"odds"}</span>`:"";
   // the feed has no DraftKings title odds for these boards -> the user's screenshot adds them (kept 14 days, shown beside FanDuel)
   const dkbtn=DK_FILES[cur]&&!d.window_closed?`<span class="pr ${d.dk_asof?"":"stale"}">${d.dk_asof?`DraftKings · ${d.dk_asof} screenshot`:"no DraftKings prices"}<button class="rfb" onclick="openPP('dk')" title="The odds feed has FanDuel but not DraftKings for this title market. Add a DraftKings screenshot (or paste the prices): each card then shows both books and uses the better price. Kept for 14 days.">Add DraftKings</button><button class="rfb" onclick="openBulk()" title="Every board at once: pick all your FanDuel and DraftKings screenshots together, check them, one Save">All boards</button></span>`:"";
   const warn=s&&s.status!=="trust"?`<div class="signote ${s.status}">${s.note}</div>`:"";
@@ -1464,7 +1464,7 @@ async function loadData(){ const t=Date.now(), J=async u=>{ try{ const r=await f
    BL_MINSTAKE or more, and only when it adds BL_MINCOV (1 point) or more to "Something cashes" (coverage, not extra payout: user 2026-11-25).
    It changes no board's numbers. */
 let SLIPS={updated:null,slips:[]};
-const BL_BOOKS=["DraftKings","FanDuel","BetMGM"],   // BetMGM since 2026-12-09 (its feed prices; NFL/CFB/NHL/NBA/MLB boards)
+const BL_BOOKS=["DraftKings","FanDuel","BetMGM","Caesars","Fanatics","BetRivers","theScore Bet"],   // the 5 after FanDuel/DraftKings since 2026-12-09 (feed prices; NFL/CFB/NHL/NBA/MLB boards)
       BL_FROM={chk:"03-01",euroleague:"03-16",aleague:"03-01"};   // A-League: value plays from ~75% of the season (about March)   // college hockey: value plays only from Mar 1 (its rule)
 const money=x=>x==null||x===""?"—":"$"+(+x>=1000?Math.round(+x).toLocaleString("en-US"):(+x).toFixed(+x%1?2:0));
 const blNm=(lg,n)=>FULLNM.includes(lg)?n:shortNm(n);
