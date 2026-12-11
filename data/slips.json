@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T16:43:32.853Z",
+ "updated": "2026-12-11",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -697,6 +697,31 @@
     {
      "lg": "nba",
      "team": "Boston Celtics"
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "book": "DraftKings",
+   "stake": 5,
+   "pays": 38760,
+   "added": "2026-11-20",
+   "legs": [
+    {
+     "lg": "nfl",
+     "team": "Jacksonville Jaguars"
+    },
+    {
+     "lg": "nhl",
+     "team": "Minnesota Wild"
+    },
+    {
+     "lg": "nba",
+     "team": "Minnesota Timberwolves"
+    },
+    {
+     "lg": "mls",
+     "team": "Vancouver Whitecaps"
     }
    ]
   }
