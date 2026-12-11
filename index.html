@@ -328,7 +328,9 @@
   .slg span.on{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
   .blexp .slk{text-decoration:underline dotted;text-underline-offset:2px}
   .slf{display:flex;align-items:baseline;gap:6px;font-size:11.5px;color:var(--ink2);margin-top:6px}
-  .slf button{margin-left:auto;border:0;background:none;color:var(--accent);cursor:pointer;font-size:11.5px;padding:0}
+  .slf button{margin-left:auto;border:0;background:none;color:var(--accent);cursor:pointer;font-size:11.5px;padding:0;white-space:nowrap}
+  .slf button+button{margin-left:10px}
+  .sladd{margin-top:4px;font-size:11.5px;padding:2px 4px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink2);max-width:100%}
   /* games calendar (2026-12-02) */
   .gcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px}
   .gwd{font-size:10px;color:var(--ink3);text-align:center}
@@ -1670,11 +1672,16 @@ function blendsHTML(){
   // (2026-11-23, user: "click one of the teams and it only shows me every slip they're in. I un click and all slips are back")
   const legKey=L=>L.lg+"|"+blNm(L.lg,L.team), expLg={}; for(const {s} of live) for(const L of s.legs) expLg[blNm(L.lg,L.team)]=L;
   const most=Object.entries(exp).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,v])=>{ const k=expLg[n]?legKey(expLg[n]):""; return `<span class="slk" data-k="${esc(k)}" onclick="slFilt(this)">${esc(n)}</span> ${money(Math.round(v))}`; }).join(" · ");
-  if(SL_FILT&&!S.some(({s})=>s.legs.some(L=>legKey(L)===SL_FILT))) SL_FILT=null;   // that team's last slip was removed
-  const shown=SL_FILT?S.filter(({s})=>s.legs.some(L=>legKey(L)===SL_FILT)):S;
+  // (2026-12-11, user: "update to where i can select mulitple teams to see slips") several teams: slips with ANY of them, or switch to slips with ALL of them
+  SL_FILT=SL_FILT.filter(k=>S.some(({s})=>s.legs.some(L=>legKey(L)===k)));   // a team whose last slip was removed drops out
+  const slHas=s=>{ const ks=new Set(s.legs.map(legKey)); return SL_ALL?SL_FILT.every(k=>ks.has(k)):SL_FILT.some(k=>ks.has(k)); };
+  const shown=SL_FILT.length?S.filter(({s})=>slHas(s)):S;
   // live slips first, likeliest to cash on top (2026-11-24, user: "Rank all")
   const chOf=x=>R.slipCh[x.s.id]||0, order=[...shown].sort((a,b)=>({live:0,won:1,lost:2}[a.st]-{live:0,won:1,lost:2}[b.st])||chOf(b)-chOf(a));
-  const fName=SL_FILT?SL_FILT.slice(SL_FILT.indexOf("|")+1):"", fMoney=SL_FILT?shown.filter(x=>x.st==="live").reduce((m,x)=>m+(+x.s.stake||0),0):0;
+  // every team on a slip that isn't picked yet (live ones first), so a team that never shares a slip with the picked ones can still be added
+  const slOpts=SL_FILT.length?(()=>{ const m=new Map(); for(const {s,st} of S) for(const L of s.legs){ const k=legKey(L); if(SL_FILT.includes(k)) continue; const o=m.get(k)||{n:blNm(L.lg,L.team),lg:L.lg,live:0}; if(st==="live") o.live++; m.set(k,o); }
+      return [...m].sort((p,q)=>(!!q[1].live-!!p[1].live)||p[1].n.localeCompare(q[1].n)).map(([k,o])=>`<option value="${esc(k)}">${esc(o.n)} · ${SPORTS[o.lg]||o.lg}${o.live?"":" (settled)"}</option>`).join(""); })():"";
+  const fNm=k=>k.slice(k.indexOf("|")+1), fName=SL_FILT.map(k=>`<b>${esc(fNm(k))}</b>`).join(SL_ALL?" + ":" or "), fMoney=shown.filter(x=>x.st==="live").reduce((m,x)=>m+(+x.s.stake||0),0);
   h+=calHTML();
   h+=`<details class="blsl"><summary>Your slips · ${live.length} live · ${money(Math.round(live.reduce((m,x)=>m+(+x.s.stake||0),0)))} in</summary>`
     +(live.length&&R.cov?`<div class="blexp">Something cashes <b>${covP(R.cov.any)}</b></div>`:"")
@@ -1684,17 +1691,19 @@ function blendsHTML(){
     +(live.length&&R.cov&&R.cov.net&&R.cov.net.eat>=0.25?(()=>{ const n=R.cov.net, e=n.eat;
       return `<div class="blnet ${e>=0.5?"bad":"warn"}">Your typical ticket pays ${money(Math.round(n.gross))}. If one hits, the ${money(Math.round(R.disc.staked))} you've staked takes <b>${Math.round(100*e)}%</b> of it, so you net <b>${n.net<0?"−"+money(Math.round(-n.net)):money(Math.round(n.net))}</b>${e>=0.5?" — you're staking away your wins.":" — getting heavy."}</div>`; })():"")
     +`<div class="blexp">% = chance the slip cashes on the boards' odds</div>`
-    +(SL_FILT?`<div class="slf"><span>Only <b>${esc(fName)}</b> · ${shown.length} slip${shown.length>1?"s":""}${fMoney?` · ${money(Math.round(fMoney))} live`:""}</span><button onclick="slFilt(null)">Show all</button></div>`:"")
+    +(SL_FILT.length?`<div class="slf"><span>${SL_FILT.length>1&&SL_ALL?"Slips with":"Only"} ${fName} · ${shown.length} slip${shown.length===1?"":"s"}${fMoney?` · ${money(Math.round(fMoney))} live`:""}</span>${SL_FILT.length>1?`<button onclick="SL_ALL=!SL_ALL;renderBlends()" title="Any = slips with at least one of these teams · All = only slips with every one of them">${SL_ALL?"All ⇄ any":"Any ⇄ all"}</button>`:""}<button onclick="slFilt(null)">Show all</button></div>`
+      +(slOpts?`<select class="sladd" aria-label="Add a team" onchange="if(this.value)slFilt({dataset:{k:this.value}})"><option value="">+ add a team</option>${slOpts}</select>`:"")
+      +(!shown.length?`<div class="blexp">No slip has all of these teams.</div>`:""):"")
     +order.map(({s,st})=>`<div class="slp ${st}"><div class="slh"><span>${BLAB[s.book]||esc(s.book)}</span><b>${money(s.stake)} → ${money(s.pays)}</b>${st!=="live"?`<span class="stt">${st}</span>`:`<span class="slch" title="Chance this slip cashes">${covP(R.slipCh[s.id])}</span>`}<button class="x" title="Remove this slip" aria-label="Remove this slip" onclick="removeSlip('${esc(s.id)}')">×</button></div>
-      <div class="slg">${s.legs.map(L=>{ const k=legState(L), lk=legKey(L); return `<span class="${k}${lk===SL_FILT?" on":""}" data-k="${esc(lk)}" role="button" tabindex="0" onclick="slFilt(this)" onkeydown="if(event.key==='Enter')slFilt(this)" title="${esc(L.team)} · ${SPORTS[L.lg]||L.lg}${k!=="open"?" · "+k:""} · tap to show only slips with this team">${k==="won"?"✓ ":""}${esc(blNm(L.lg,L.team))}</span>`; }).join("")}</div></div>`).join("")
+      <div class="slg">${s.legs.map(L=>{ const k=legState(L), lk=legKey(L); return `<span class="${k}${SL_FILT.includes(lk)?" on":""}" data-k="${esc(lk)}" role="button" tabindex="0" onclick="slFilt(this)" onkeydown="if(event.key==='Enter')slFilt(this)" title="${esc(L.team)} · ${SPORTS[L.lg]||L.lg}${k!=="open"?" · "+k:""} · tap to pick this team (pick several to see their slips together)">${k==="won"?"✓ ":""}${esc(blNm(L.lg,L.team))}</span>`; }).join("")}</div></div>`).join("")
     +`<button class="btn ghost sm bladd" onclick="openSlip()">Add a slip</button></details>`;
   return {h,n:R.pick.length,lab:"Nothing to place"};
 }
 const BLAB={DraftKings:"DK",FanDuel:"FD",BetMGM:"MGM",BetRivers:"BR","theScore Bet":"SCR",Caesars:"CZR",Fanatics:"FAN"};
 const covP=p=>p==null?"—":p>=0.001?(100*p).toFixed(1)+"%":"<0.1%";
-let BL_MOPEN=false, SL_FILT=null;
-// tap a team in Your slips -> only the slips with that team; tap it again (or Show all) -> every slip
-function slFilt(el){ const k=el&&el.dataset?el.dataset.k:null; SL_FILT=k&&k!==SL_FILT?k:null; renderBlends(); }
+let BL_MOPEN=false, SL_FILT=[], SL_ALL=false;
+// tap a team in Your slips -> add it to the picked teams (slips with any of them; the switch makes it all of them); tap it again to drop it; Show all clears
+function slFilt(el){ const k=el&&el.dataset?el.dataset.k:null; if(!k) SL_FILT=[]; else SL_FILT=SL_FILT.includes(k)?SL_FILT.filter(x=>x!==k):[...SL_FILT,k]; if(SL_FILT.length<2) SL_ALL=false; renderBlends(); }
 // ---- Games calendar (2026-12-02, user: "for my playoff picks, add a calendar to the screen that shows games" + "i only need playoff games") ----
 // The teams on your live slips: their games from the start of this week through the next two weeks, loaded live in the browser
 // (ESPN team schedules by id, ESPN daily scoreboards for rugby, liiga.fi, nationalleague.ch, and HockeyTech by JSONP for the AHL, which sends no CORS header).
