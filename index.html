@@ -1701,9 +1701,9 @@ function blendsHTML(){
 }
 const BLAB={DraftKings:"DK",FanDuel:"FD",BetMGM:"MGM",BetRivers:"BR","theScore Bet":"SCR",Caesars:"CZR",Fanatics:"FAN"};
 const covP=p=>p==null?"—":p>=0.001?(100*p).toFixed(1)+"%":"<0.1%";
-let BL_MOPEN=false, SL_FILT=[], SL_ALL=false;
-// tap a team in Your slips -> add it to the picked teams (slips with any of them; the switch makes it all of them); tap it again to drop it; Show all clears
-function slFilt(el){ const k=el&&el.dataset?el.dataset.k:null; if(!k) SL_FILT=[]; else SL_FILT=SL_FILT.includes(k)?SL_FILT.filter(x=>x!==k):[...SL_FILT,k]; if(SL_FILT.length<2) SL_ALL=false; renderBlends(); }
+let BL_MOPEN=false, SL_FILT=[], SL_ALL=true;   // (2026-12-11, user: "default to all")
+// tap a team in Your slips -> add it to the picked teams (slips with ALL of them; the switch makes it any of them); tap it again to drop it; Show all clears
+function slFilt(el){ const k=el&&el.dataset?el.dataset.k:null; if(!k) SL_FILT=[]; else SL_FILT=SL_FILT.includes(k)?SL_FILT.filter(x=>x!==k):[...SL_FILT,k]; if(SL_FILT.length<2) SL_ALL=true; renderBlends(); }
 // ---- Games calendar (2026-12-02, user: "for my playoff picks, add a calendar to the screen that shows games" + "i only need playoff games") ----
 // The teams on your live slips: their games from the start of this week through the next two weeks, loaded live in the browser
 // (ESPN team schedules by id, ESPN daily scoreboards for rugby, liiga.fi, nationalleague.ch, and HockeyTech by JSONP for the AHL, which sends no CORS header).
