@@ -7,6 +7,7 @@
 // user's DraftKings/FanDuel screenshot via --book. NO KALSHI / POLYMARKET.
 //   node union.mjs <superrugby|premrugby|urc|top14> check | backtest | dump | [live] [--log] [--book "Leinster:+250,..."] [--export f] [--sims N]
 //   BP_TODAY=YYYY-MM-DD rewinds everything (games on/after the day after BP_TODAY become unplayed fixtures, ladder included).
+//   BP_NOSWITCH=1 keeps a decided season on the board (no switch to next season's preseason board) -- tests the 'done' board under a rewind.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import {TIER_NAME, rankRows, cutoffs as tierCuts, score as tierScore, cutLabel} from './tiers.mjs';
 
@@ -346,6 +347,18 @@ function addIndex(rows) {
 }
 const countLB = (reg, id, lb) => reg.filter(g => g.fin && ((g.h === id && g.as > g.hs && g.as - g.hs <= lb) || (g.a === id && g.hs > g.as && g.hs - g.as <= lb))).length;
 const regDone = G => G.filter(g => !g.final).every(g => g.fin);
+// alive once a play-off game is played (knockout games): a club is out once it loses a play-off game, or missed the field (seeds = the play-off
+// field). Super Rugby 2025+ (sr6ll): a quarter-final loser stays alive while it can still be the best-ranked loser (the lucky loser goes to the
+// semis) -- out once another quarter-final's loser is sure to rank above it. Season over = only the champion. null before the play-offs.
+function aliveOf(G, seeds, fmt) {
+  const ch = premier(G); if (ch) return id => id === ch;
+  const fin = G.filter(g => g.final), rk = id => seeds.indexOf(id), out = new Set(), lose = g => !g.fin || g.hs === g.as ? null : g.hs > g.as ? g.a : g.h;
+  const qf = fmt === 'sr6ll' ? fin.slice(0, 3) : [];   // play-off games in date order: the first 3 = the quarter-finals
+  for (const g of fin) { const x = lose(g); if (!x) continue;
+    if (qf.includes(g)) { if (qf.some(o => o !== g && (lose(o) ? rk(lose(o)) < rk(x) : Math.max(rk(o.h), rk(o.a)) < rk(x)))) out.add(x); }
+    else out.add(x); }
+  return id => seeds.includes(id) && !out.has(id);
+}
 
 if (mode === 'dump') {   // every team's end-of-regular-season profile -> study/data/<lk>.json (input for study/criteria.mjs)
   const S = await all(), O = await offs(S), P = loadP(), K = ['pos', 'ppg', 'wp', 'pct', 'pfpg', 'papg', 'mgn', 'rtg', 'form8', 'form5', 'hwp', 'awp', 'bpg', 'tdpg'];
@@ -469,7 +482,7 @@ if (mode === 'backtest') {
   const S = Object.fromEntries(Object.entries(S0).map(([Y, G]) => [Y, rewind(G)]));
   let Y = CURY; if (!S[Y]?.length) Y--;
   // offseason: once this season is decided, switch to next season's fixture as soon as it is published in full (a preseason board)
-  if (premier(S[Y])) { try { const nx = await season(Y + 1), creg = S[Y].filter(g => !g.final).length;
+  if (premier(S[Y]) && !process.env.BP_NOSWITCH) { try { const nx = await season(Y + 1), creg = S[Y].filter(g => !g.final).length;
     if (nx.filter(g => !g.final).length >= 0.9 * creg * (L.gpt(Y + 1) / L.gpt(Y)) * 0.85) { S[Y + 1] = rewind(nx); S0[Y + 1] = nx; O[Y + 1] = await official(Y + 1); Y++; } } catch {} }
   const G = S[Y], reg = G.filter(g => !g.final), first = firstFinal(G), done = !!premier(G);
   const finalsStarted = G.some(g => g.final && g.fin), started = reg.some(g => g.fin);
@@ -479,6 +492,7 @@ if (mode === 'backtest') {
   // (ratings fit on games before the first play-off game, actual seeds) -- the user never bets within the play-offs
   const seeds = finalsStarted ? seedsOf(fmt, ladder([...table(reg, Y, OFF).values()]), OFF) : null;
   const M = fit(pool(S, Y), finalsStarted ? first : asOf, P), T = simulate(M, P, reg, Y, OFF, fmt, N, seeds);
+  const alive = finalsStarted ? aliveOf(G, seeds, fmt) : null;
   let PG = G, PY = Y, pAsOf = finalsStarted ? first : asOf;
   if (stage === 'preseason' && S[Y - 1]?.length) { PG = S[Y - 1]; PY = Y - 1; pAsOf = firstFinal(PG) || asOf; }
   const {rows} = profile(PG, pool(S, PY), pAsOf, P, PY, O[PY]);
@@ -502,7 +516,7 @@ if (mode === 'backtest') {
   console.log(`index (0-100) = ${Object.entries(IDXW).map(([k, w]) => `${{rtg: 'Rating', wp: 'Win%', awp: 'Away win%', hwp: 'Home win%', mgn: 'Margin/g', pct: 'Pct', ppg: 'Ladder pts/g', bpg: 'Bonus pts/g', tdpg: 'Try diff/g', pos: 'Ladder position'}[k] || k} ${w}`).join(' · ')}\n`);
   for (const t of lad.slice().sort((a, b) => (T.get(b.id) || 0) - (T.get(a.id) || 0) || (prof.get(b.id)?.idx ?? 0) - (prof.get(a.id)?.idx ?? 0))) {
     const p = T.get(t.id) || 0, r = prof.get(t.id), pos = posOf(t) ?? '-';
-    console.log(`  ${TIER_NAME(r ? r.score : 0, FEATS.length || 5).padEnd(18)} ${String(NAMES.get(t.id)).padEnd(26)} #${String(pos).padEnd(2)} ${String(t.pts).padStart(3)} pts (${t.w}-${t.l}${t.d ? '-' + t.d : ''}, diff ${t.pf - t.pa >= 0 ? '+' : ''}${t.pf - t.pa}) | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(1)} | title ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${r && FEATS.length ? ' | ' + FEATS.map((f, i) => `${r.q[i] ? '✓' : '✗'} ${f.label}`).join(' · ') : ''}`); }
+    console.log(`  ${TIER_NAME(r ? r.score : 0, FEATS.length || 5).padEnd(18)} ${String(NAMES.get(t.id)).padEnd(26)} #${String(pos).padEnd(2)} ${String(t.pts).padStart(3)} pts (${t.w}-${t.l}${t.d ? '-' + t.d : ''}, diff ${t.pf - t.pa >= 0 ? '+' : ''}${t.pf - t.pa}) | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(1)} | title ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${alive ? (alive(t.id) ? ' ◀ alive' : ' (out)') : ''}${r && FEATS.length ? ' | ' + FEATS.map((f, i) => `${r.q[i] ? '✓' : '✗'} ${f.label}`).join(' · ') : ''}`); }
   if (arg('--export')) {
     const gpNow = [...table(reg, Y, null).values()].map(t => t.gp);
     const out = {league: lk, label: L.label, season: Y, season_label: lab(Y), profile_season: PY, gp_now: [Math.min(...gpNow), Math.max(...gpNow)], generated: new Date().toISOString(), today, stage, first_final: first || null, games_left: left, sims: N,
@@ -510,7 +524,7 @@ if (mode === 'backtest') {
       cats: FEATS.map((f, i) => cutLabel(f, cuts[i], v => fv(f.k, +v))), labels: FEATS.map(f => f.label),
       teams: lad.map(t => { const r = prof.get(t.id);
         return {id: t.id, name: NAMES.get(t.id) || t.id, reg: REG(t.id), pos: posOf(t), gp: t.gp, w: t.w, l: t.l, d: t.d, pts: t.pts, pf: t.pf, pa: t.pa,
-          p: T.get(t.id) || 0, minor: T.minor.get(t.id) || 0, score: r ? r.score : 0, q: r ? r.q : FEATS.map(() => false),
+          p: T.get(t.id) || 0, minor: T.minor.get(t.id) || 0, alive: alive ? alive(t.id) : null, score: r ? r.score : 0, q: r ? r.q : FEATS.map(() => false),
           vals: FEATS.map(f => !r ? '—' : f.k === 'pos' ? fv('pos', r.pos) : `${fv(f.k, r[f.k])} #${r['r_' + f.k]}`), idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(t.id) ?? 0).toFixed(2)}; })};
     fs.writeFileSync(arg('--export'), JSON.stringify(out)); console.log('\nexported -> ' + arg('--export'));
   }

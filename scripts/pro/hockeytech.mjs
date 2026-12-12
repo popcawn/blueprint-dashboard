@@ -391,6 +391,13 @@ if (mode === 'backtest' || mode === 'index') {
   // title odds: before the playoffs = rest of the regular season + playoffs; once the playoffs start = FROZEN at the start of the playoffs
   // (ratings fit on games before the first playoff game, field from the final standings) -- the user never bets within the playoffs
   const fixed = poStarted ? endField(Sy).groups : null, band = otBand(S0, P);
+  // alive (once a playoff game is played): replay the real bracket (the field + the era's format, as in `check`) with the real series results;
+  // a club is out once it loses a finished series (best-of-N reached) or missed the field; season over = only the champion. null before the playoffs.
+  let alive = null;
+  if (poStarted) { const {lad: lad0, groups: g0} = endField(Sy), RS = realSeries(Sy.po), rk0 = new Map(lad0.map((t, i) => [t.id, i])), out = new Set(), F = new Set(g0.flatMap(g => g.seeds));
+    playAll(g0, Y, rk0, (hi, lo, len) => { const s = RS.get([hi, lo].sort().join('-')); if (s && s.wins >= (len + 1) / 2) { out.add(s.win === hi ? lo : hi); return s.win; } return hi; });   // unfinished series: placeholder winner (each pair meets once, so it can't knock anyone out)
+    for (const s of RS.values()) if (s.wins >= 4) out.add(Object.keys(s.w).find(k => k !== s.win));   // a 4th win always ends a series (safety net if the bracket rebuild ever misses one)
+    alive = new Map([...Sy.teams.keys()].concat(lad0.map(t => t.id)).map(id => [id, ch ? id === ch : F.has(id) && !out.has(id)])); }
   const M = fit(pool(S, Y), poStarted ? first : asOf, P), T = simulate(M, P, Sy, N, fixed, band);
   let PSy = Sy, PY = Y, pAsOf = poStarted ? first : asOf;
   if (stage === 'preseason') { let q = Y - 1; while (L.skip.includes(q)) q--; if (S[q]?.reg.length) { PSy = S[q]; PY = q; pAsOf = firstPO(PSy) || asOf; } }
@@ -413,13 +420,13 @@ if (mode === 'backtest' || mode === 'index') {
   const divPos = new Map(); for (const d of new Set(lad.map(t => t.div))) ladder(lad.filter(t => t.div === d), Y, reg).forEach((t, i) => divPos.set(t.id, i + 1));
   for (const t of lad.slice().sort((a, b) => (T.get(b.id) || 0) - (T.get(a.id) || 0) || (prof.get(b.id)?.idx ?? 0) - (prof.get(a.id)?.idx ?? 0))) {
     const p = T.get(t.id) || 0, r = prof.get(t.id), rec = `${t.w}-${t.l}-${t.otl}, ${(ptp(t)).toFixed(3)}, diff ${t.gf - t.ga >= 0 ? '+' : ''}${t.gf - t.ga}`;
-    console.log(`  ${(FEATS.length ? tierOf(r) : '').padEnd(18)} ${String(nameOf(t.id, Y)).padEnd(30)} ${t.div.slice(0, 4)} #${String(divPos.get(t.id)).padEnd(2)} (${rec}) | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(2)} | playoffs ${(100 * (T.field.get(t.id) || 0)).toFixed(0).padStart(3)}% | Cup ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${r && FEATS.length ? ' | ' + FEATS.map((f, i) => `${r.q[i] ? '✓' : '✗'} ${f.label}`).join(' · ') : ''}`); }
+    console.log(`  ${(FEATS.length ? tierOf(r) : '').padEnd(18)} ${String(nameOf(t.id, Y)).padEnd(30)} ${t.div.slice(0, 4)} #${String(divPos.get(t.id)).padEnd(2)} (${rec}) | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(2)} | playoffs ${(100 * (T.field.get(t.id) || 0)).toFixed(0).padStart(3)}% | Cup ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${alive ? (alive.get(t.id) ? ' ◀ alive' : ' (out)') : ''}${r && FEATS.length ? ' | ' + FEATS.map((f, i) => `${r.q[i] ? '✓' : '✗'} ${f.label}`).join(' · ') : ''}`); }
   if (arg('--export')) {
     const out = {league: lk, label: L.label, cup: L.cup, season: Y, profile_season: PY, generated: new Date().toISOString(), today, stage, first_playoff: first || null, games_left: reg.length - played, sims: N,
       champion: ch ? nameOf(ch, Y) : null, champions: TS.length, sig: P.sig, hfa: +M.H.toFixed(2), format: fmt.txt,
       cats: FEATS.map((f, i) => cutLabel(f, cuts[i], v => fv(f.k, +v))), labels: FEATS.map(f => f.label),
       teams: lad.map(t => { const r = prof.get(t.id);
-        return {id: t.id, name: nameOf(t.id, Y), div: t.div, conf: t.conf, gp: t.gp, w: t.w, l: t.l, otl: t.otl, pts: t.pts, ptp: +ptp(t).toFixed(3), gf: t.gf, ga: t.ga, p: T.get(t.id) || 0, playoffs: T.field.get(t.id) || 0,
+        return {id: t.id, name: nameOf(t.id, Y), div: t.div, conf: t.conf, gp: t.gp, w: t.w, l: t.l, otl: t.otl, pts: t.pts, ptp: +ptp(t).toFixed(3), gf: t.gf, ga: t.ga, p: T.get(t.id) || 0, playoffs: T.field.get(t.id) || 0, alive: alive ? !!alive.get(t.id) : null,
           score: r ? r.score : 0, q: r ? r.q : FEATS.map(() => false), vals: FEATS.map(f => !r ? '—' : f.k === 'pos' ? fv('pos', r.pos) : `${fv(f.k, r[f.k])} #${r['r_' + f.k]}`),
           idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(t.id) ?? 0).toFixed(2)}; })};
     fs.writeFileSync(arg('--export'), JSON.stringify(out)); console.log('\nexported -> ' + arg('--export'));

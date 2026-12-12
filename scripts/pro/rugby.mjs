@@ -13,6 +13,7 @@ import {TIER_NAME, rankRows, cutoffs as tierCuts, score as tierScore, cutLabel} 
 // P: settings tuned by `backtest` on the first half of the seasons (also written to the cache's params.json).
 const LG = {
   nrl: {slug: 'nrl', label: 'NRL', first: 2005, fmtOf: Y => Y >= 2012 ? 'eight' : null, P: {half: 120, lam: 3, sig: 24}, byePts: 2,
+    koOf: Y => Y >= 2012 ? {n: 8, rule: 'eight'} : {n: 8, rule: 'mcintyre'},   // real finals format, for `alive` only (see aliveSet)
     region: s => /brisbane|north-queensland|gold-coast|dolphins|redcliffe/.test(s) ? 'QLD' : /melbourne/.test(s) ? 'VIC' : /warriors|auckland/.test(s) ? 'NZ' : /canberra/.test(s) ? 'ACT' : /perth/.test(s) ? 'WA' : 'NSW',
     alias: {bulldogs: 'canterbury-bankstown-bulldogs'},
     full: {'brisbane-broncos': 'Brisbane Broncos', 'canberra-raiders': 'Canberra Raiders', 'canterbury-bankstown-bulldogs': 'Canterbury-Bankstown Bulldogs', cronulla: 'Cronulla-Sutherland Sharks',
@@ -28,6 +29,9 @@ const LG = {
     // index: premier's rank in the finals field avg #2.00, #1 in 8/22, top-3 in 21/22 (rating alone #2.18); matched or beat the rating in both halves
     IDXW: {rtg: 60, wp: 20, awp: 20}},
   superleague: {slug: 'super-league', label: 'Super League', first: 2005, fmtOf: Y => Y >= 2021 ? 'six' : Y >= 2015 && Y <= 2018 ? 'four' : null, P: {half: 240, lam: 1, sig: 22},
+    // real play-off formats (for `alive` only): 2005-08 top 6 (1v2 qualifying semi loser gets a 2nd chance), 2009-14 top 8 (qualifying play-off
+    // losers 1-4 get a 2nd chance), 2015-18 top 4, 2019 top 5 (seeds 1-3: first loss isn't fatal), 2020+ top 6 straight knockout
+    koOf: Y => Y >= 2020 ? {n: 6, rule: 'ko'} : Y === 2019 ? {n: 5, rule: 'page', k: 3} : Y >= 2015 ? {n: 4, rule: 'ko'} : Y >= 2009 ? {n: 8, rule: 'eight'} : {n: 6, rule: 'page', k: 2},
     region: s => /catalan|toulouse|paris/.test(s) ? 'FRA' : /toronto/.test(s) ? 'CAN' : 'ENG',
     alias: {'salford-city-reds': 'salford', 'salford-red-devils': 'salford', 'salford-rlfc': 'salford', 'wakefield-trinity-wildcats': 'wakefield-trinity', 'leigh-centurions': 'leigh',
       'leigh-leopards': 'leigh', 'york-city-knights': 'york', 'york-knights': 'york', harlequins: 'london-broncos', 'celtic-2000': 'celtic-crusaders', 'halifax-rlfc': 'halifax',
@@ -191,6 +195,33 @@ function addIndex(rows) {
   for (const r of rows) r.idx = Object.entries(IDXW).reduce((a, [k, w]) => a + w * N[k](r), 0) / tw;
 }
 const firstFinal = G => G.filter(g => g.final).map(g => g.d).sort()[0];
+// who can still win the title once the finals have begun (exported as `alive`; null before the first final is played), in the season's REAL
+// format (L.koOf): 'eight' = NRL 2012+ / SL 2009-14 final eight, the top 4 who lose their first final (qualifying) get a second chance;
+// 'page' = the top k's first loss isn't fatal; 'mcintyre' = NRL 2005-11, of the 4 week-1 losers the 2 lowest seeds go out (the others stay
+// in -- undecided until all 4 week-1 games are played); 'ko' = every loser is out. Premier decided = only them. The field = the teams listed in
+// this season's finals (the ladder's top n if not all are listed yet), seeded in ladder order (so a points-stripped club drops out: NRL 2010).
+function aliveSet(G, Y, champ) {
+  const fin = G.filter(g => g.final), played = fin.filter(g => g.fin);
+  if (!played.length) return null;
+  const F = L.koOf(Y), order = ladder([...table(G.filter(g => !g.final)).values()]).map(t => t.id), listed = new Set(fin.flatMap(g => [g.h, g.a]));
+  const rk = id => { const i = order.indexOf(id); return i < 0 ? 1e9 : i; };
+  const field = (listed.size >= F.n ? [...listed] : [...new Set([...order.slice(0, F.n), ...played.flatMap(g => [g.h, g.a])])]).sort((a, b) => rk(a) - rk(b));
+  const seed = id => { const i = field.indexOf(id); return i < 0 ? 1e9 : i; };
+  const alive = new Set(field), nG = new Map(), nL = new Map(), wk1 = [];
+  for (const g of played) {
+    const w = g.hs > g.as ? g.h : g.as > g.hs ? g.a : null, lo = w ? (w === g.h ? g.a : g.h) : null, first = lo && !nG.get(lo), lost = lo && nL.get(lo);
+    for (const t of [g.h, g.a]) nG.set(t, (nG.get(t) || 0) + 1);
+    if (!lo) continue;
+    nL.set(lo, (nL.get(lo) || 0) + 1);
+    if (F.rule === 'eight' && first && seed(lo) < 4) continue;
+    if (F.rule === 'page' && !lost && seed(lo) < F.k) continue;
+    if (F.rule === 'mcintyre' && first) { wk1.push(lo); continue; }
+    alive.delete(lo);
+  }
+  if (F.rule === 'mcintyre' && wk1.length >= 4) wk1.sort((a, b) => seed(b) - seed(a)).slice(0, 2).forEach(t => alive.delete(t));
+  if (champ) { alive.clear(); alive.add(champ); }
+  return alive;
+}
 const finalsField = G => [...new Set(G.filter(g => g.final).flatMap(g => [g.h, g.a]))];
 
 if (mode === 'dump') {   // every team's end-of-regular-season profile -> study/data/<lk>.json (input for study/criteria.mjs)
@@ -286,6 +317,7 @@ if (mode === 'backtest') {
   let lad = ladderNow([...table(reg).values()]);
   if (PY !== Y) { const prev = ladderNow([...table(PG.filter(g => !g.final)).values()]).filter(t => curT.has(t.id)), have = new Set(prev.map(t => t.id)); lad = prev.concat(lad.filter(t => !have.has(t.id))); }
   const posOf = t => PY !== Y ? (prof.get(t.id)?.pos ?? null) : lad.indexOf(t) + 1;
+  const A = aliveSet(G, Y, done ? premier(G) : null);   // null until a final is played
   const fair = p => p < 0.001 ? '—' : p >= 0.5 ? '-' + Math.round(100 * p / (1 - p)) : '+' + Math.round(100 * (1 - p) / p);
   const fv = (k, v) => v == null || !isFinite(v) ? '—' : k === 'pos' ? String(v) : k === 'rtg' || k === 'mgn' ? (v >= 0 ? '+' : '') + v.toFixed(1) : k === 'pct' ? v.toFixed(1) : /wp|form/.test(k) ? v.toFixed(3) : v.toFixed(1);
   console.log(`${L.label} premiership odds -- ${Y} season, games through ${today} · ${reg.filter(g => g.fin).length}/${reg.length} regular-season games played · stage: ${stage}${done ? ` · PREMIER: ${names.get(premier(G))} (odds = frozen at the start of the finals)` : finalsStarted ? ' (odds frozen at the start of the finals)' : ''}`);
@@ -295,7 +327,7 @@ if (mode === 'backtest') {
   console.log(`index (0-100) = ${Object.entries(IDXW).map(([k, w]) => `${{rtg: 'Rating', wp: 'Win%', awp: 'Away win%'}[k] || k} ${w}`).join(' · ')}\n`);
   for (const t of lad.slice().sort((a, b) => (T.get(b.id) || 0) - (T.get(a.id) || 0) || (prof.get(b.id)?.idx ?? 0) - (prof.get(a.id)?.idx ?? 0))) {
     const p = T.get(t.id) || 0, r = prof.get(t.id), pos = posOf(t) ?? '-';
-    console.log(`  ${TIER_NAME(r ? r.score : 0).padEnd(18)} ${String(names.get(t.id)).padEnd(28)} #${String(pos).padEnd(2)} ${String(t.pts + (L.byePts || 0) * (t.bye || 0)).padStart(3)} pts (${t.w}-${t.l}, diff ${t.pf - t.pa >= 0 ? '+' : ''}${t.pf - t.pa}) | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(1)} | premiership ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${r ? ' | ' + FEATS.map((f, i) => `${r.q[i] ? '✓' : '✗'} ${f.label}`).join(' · ') : ''}`); }
+    console.log(`  ${TIER_NAME(r ? r.score : 0).padEnd(18)} ${String(names.get(t.id)).padEnd(28)} #${String(pos).padEnd(2)} ${String(t.pts + (L.byePts || 0) * (t.bye || 0)).padStart(3)} pts (${t.w}-${t.l}, diff ${t.pf - t.pa >= 0 ? '+' : ''}${t.pf - t.pa})${A ? (A.has(t.id) ? ' ◀ alive' : ' (out)  ') : ''} | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(1)} | premiership ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${r ? ' | ' + FEATS.map((f, i) => `${r.q[i] ? '✓' : '✗'} ${f.label}`).join(' · ') : ''}`); }
   if (arg('--export')) {   // board JSON for the blueprint dashboard (blueprint-dashboard/scripts/build.py build_footy)
     const SHORT = {pos: 'Ladder', mgn: 'Margin/g', rtg: 'Rating', hwp: 'Home W%', awp: 'Away W%', pct: 'Pct', pfpg: 'PF/g', wp: 'Win%', form8: 'Form 8'};
     const gpNow = [...table(reg).values()].map(t => t.gp);
@@ -306,7 +338,7 @@ if (mode === 'backtest') {
         return {id: t.id, name: names.get(t.id) || t.id, reg: L.region(t.id), pos: posOf(t), gp: t.gp, w: t.w, l: t.l, d: t.gp - t.w - t.l, pts: t.pts + (L.byePts || 0) * (t.bye || 0), pf: t.pf, pa: t.pa,
           p: T.get(t.id) || 0, minor: T.minor.get(t.id) || 0, score: r ? r.score : 0, q: r ? r.q : FEATS.map(() => false),
           vals: FEATS.map(f => !r ? '—' : f.k === 'pos' ? fv('pos', r.pos) : `${fv(f.k, r[f.k])} #${r['r_' + f.k]}`),
-          idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(t.id) ?? 0).toFixed(2)}; })};
+          idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(t.id) ?? 0).toFixed(2), alive: A ? A.has(t.id) : null}; })};
     fs.writeFileSync(arg('--export'), JSON.stringify(out));
     console.log('\nexported -> ' + arg('--export'));
   }

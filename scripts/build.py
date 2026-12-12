@@ -1972,6 +1972,84 @@ def crown_best_value(teams, vp):
             t["verdict"] = {"kind": "best", "label": "BEST VALUE", "ev": top["ev"]}
             break
 
+# ----------------------------------------------------------------------------- who is still alive in the playoffs (ESPN)
+# (2026-12-12, user: "why not do all") the US boards keep their fair odds frozen at the start of the playoffs, but never said who was
+# knocked out, so a slip on a beaten team stayed "live" on the site and the survivors were never scaled up in "Something cashes".
+# From ESPN's postseason games (one scoreboard call per day of the playoff window, up to today): single elimination (NFL, College Football
+# Playoff, NCAA tournaments) = the loser of any finished game is out; series (NHL, NBA, MLB, WNBA) = the side that lost a finished series is
+# out; a board team that never shows up in the playoffs is out once every playoff team has (all play round 1 in a series league; byes have
+# played by the time anyone has played twice). One team left after the last game = champion. Odds are not touched.
+ESPN_PO = {   # board -> (ESPN path, extra query, window(start year) -> (first day, last day), series?, note filter)
+    "nfl":  ("football/nfl", "", lambda y: (datetime.date(y + 1, 1, 1), datetime.date(y + 1, 2, 28)), False, None),
+    "cfb":  ("football/college-football", "&groups=80", lambda y: (datetime.date(y, 12, 1), datetime.date(y + 1, 1, 31)), False, "College Football Playoff"),
+    "nhl":  ("hockey/nhl", "", lambda y: (datetime.date(y + 1, 4, 1), datetime.date(y + 1, 6, 30)), True, None),
+    "nba":  ("basketball/nba", "", lambda y: (datetime.date(y + 1, 4, 1), datetime.date(y + 1, 6, 30)), True, None),
+    "cbb":  ("basketball/mens-college-basketball", "&groups=50", lambda y: (datetime.date(y + 1, 3, 1), datetime.date(y + 1, 4, 15)), False, "Basketball Championship"),
+    "wcbb": ("basketball/womens-college-basketball", "&groups=50", lambda y: (datetime.date(y + 1, 3, 1), datetime.date(y + 1, 4, 15)), False, "Basketball Championship"),
+    "mlb":  ("baseball/mlb", "", lambda y: (datetime.date(y, 9, 15), datetime.date(y, 11, 15)), True, None),
+    "wnba": ("basketball/wnba", "", lambda y: (datetime.date(y, 9, 1), datetime.date(y, 10, 31)), True, None)}
+
+def _nkey(x): return re.sub(r"[^a-z0-9]", "", (x or "").lower())
+
+def playoff_alive(name, data, today=None):
+    """Sets row['alive'] (True/False) on every board team once this season's playoffs have a finished game, plus data['first_playoff']
+    and, when one team is left, data['champion'] (kept if the board already named one). Returns a short note for the log."""
+    if name not in ESPN_PO or not data.get("teams"): return None
+    path, extra, win, series, note_need = ESPN_PO[name]
+    y = int(str(data.get("season", YEAR))[:4]); d0, d1 = win(y); today = today or datetime.date.today()
+    if today < d0: return None
+    if today > d1 + datetime.timedelta(days=7) and data.get("champion"): return None   # a finished season that already names its champion: the site settles every leg from that
+    rows = data["teams"]; names = {_nkey(t["name"]): t["name"] for t in rows}
+    def board_name(team):
+        for v in (team.get("displayName"), team.get("shortDisplayName"), team.get("name"), f"{team.get('location', '')} {team.get('name', '')}", team.get("location")):
+            k = _nkey(v)
+            if k in names: return names[k]
+        return None
+    games, played = [], {}
+    day = d0
+    while day <= min(d1, today + datetime.timedelta(days=2)):
+        try: j = get(f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard?dates={day:%Y%m%d}&limit=300{extra}")
+        except Exception as e: print(f"  {name}: playoff scoreboard {day} failed: {e}", file=sys.stderr); j = {}
+        for e in (j or {}).get("events", []):
+            if (e.get("season") or {}).get("type") != 3: continue
+            c = (e.get("competitions") or [{}])[0]
+            if note_need and note_need not in " ".join(n.get("headline", "") for n in (c.get("notes") or [])): continue
+            if name in ("cbb", "wcbb") and "NCAA" not in " ".join(n.get("headline", "") for n in (c.get("notes") or [])): continue
+            side = [(x.get("id"), x.get("team") or {}, bool(x.get("winner"))) for x in c.get("competitors", [])]
+            games.append({"date": e.get("date", "")[:10], "done": day <= today and bool(((c.get("status") or {}).get("type") or {}).get("completed")),
+                          "side": side, "series": c.get("series") or {}})
+        day += datetime.timedelta(days=1)
+    done = [g for g in games if g["done"]]
+    if not done: return None
+    part, out = set(), set()
+    for g in games:
+        for _, tm, _w in g["side"]:
+            n = board_name(tm)
+            if n: part.add(n)
+    for g in done:
+        for _, tm, _w in g["side"]:
+            n = board_name(tm)
+            if n: played[n] = played.get(n, 0) + 1
+        if not series:
+            for _, tm, w in g["side"]:
+                n = board_name(tm)
+                if n and not w: out.add(n)
+        elif g["series"].get("completed"):
+            wins = {str(x.get("id")): x.get("wins", 0) for x in g["series"].get("competitors", [])}
+            if len(wins) == 2:
+                lo = min(wins, key=wins.get)
+                for cid, tm, _w in g["side"]:
+                    n = board_name(tm)
+                    if n and str(cid) == lo and wins[lo] < max(wins.values()): out.add(n)
+    if series or (played and max(played.values()) >= 2):
+        out |= {t["name"] for t in rows if t["name"] not in part}
+    left = part - out
+    last = max(g["date"] for g in done)   # an unplayed "if necessary" game sits before the last result; a scheduled one after it means more to play
+    if len(left) == 1 and not any(not g["done"] and g["date"] >= last for g in games) and not data.get("champion"): data["champion"] = next(iter(left))
+    for t in rows: t["alive"] = t["name"] not in out
+    data.setdefault("first_playoff", min(g["date"] for g in games))
+    return f"{len(left)} alive of {len(part)} playoff teams" + (f", champion {data['champion']}" if data.get("champion") else "")
+
 def now_iso():
     return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -3057,6 +3135,9 @@ def build_footy(key):
                      "rtg": t["rtg"], "reg": t["reg"], "p": t["p"], "pos": t.get("pos"),
                      "minor_pct": round(100 * t["minor"], 1) if not closed and t.get("minor") else None,
                      "premier": bool(E.get("premier")) and t["name"] == E["premier"],
+                     # (2026-12-12, user: "why not do all") knocked out in the finals -> false; the site marks those legs lost and leaves them out of
+                     # "Something cashes". The engines export it once a finals game is played (null before); the odds stay frozen either way.
+                     "alive": (False if E.get("premier") and t["name"] != E["premier"] else t.get("alive")) if closed else None,
                      "bet_ok": stage == "regular" and (key not in ("euroleague", "aleague") or E.get("frac", 0) >= 0.75)})   # EuroLeague: value window opens at 75% of the season
     for t in rows:
         t["fair_pct"] = round(t["p"] * 100, 1) if t["p"] else None
@@ -3189,6 +3270,15 @@ def main():
                 data["value_plays"] = value_plays(data.get("teams", []), len(data.get("cats", [])) or 4, name)
                 crown_best_value(data.get("teams", []), data["value_plays"])
                 if name not in ("cbb", "wcbb", "mls", "fcs", "chk", "cfl", "nwsl", "afl", "nrl", "superleague", "euroleague", "nbl", "aleague", "liiga", "ligamx", "superrugby", "urc", "ahl", "swissnl") and not data.get("window_closed"): attach_beat_reads(name, data)   # (2026-11-08) never on a frozen board (WNBA/MLB after their playoffs start, now built daily): the reads would cost LLM calls all offseason and overwrite the result banner   # LLM beat-reporter reads (no-op without ANTHROPIC_API_KEY); CBB has no reads
+            try:
+                note = playoff_alive(name, data)
+                if note: print(f"  {name}: playoffs: {note}")
+            except Exception as e: print(f"  {name}: playoff alive check skipped: {e}", file=sys.stderr)
+            # (2026-12-12) the site leaves a slip placed after this date open (it's for next season) while a finished board still shows last
+            # season's results. Boards whose engine gives no date keep the first build that saw the playoffs (carried from the last data file).
+            if data.get("window_closed") and not data.get("first_playoff"):
+                try: data["first_playoff"] = json.load(open(os.path.join(DATA, f"{name}.json"), encoding="utf-8")).get("first_playoff") or datetime.date.today().isoformat()
+                except Exception: data["first_playoff"] = datetime.date.today().isoformat()
             try: data["alias"] = board_aliases(name)
             except Exception as e: print(f"  {name}: aliases skipped: {e}", file=sys.stderr)
             with open(os.path.join(DATA, f"{name}.json"), "w", encoding="utf-8") as f:

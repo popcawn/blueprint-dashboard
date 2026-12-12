@@ -116,6 +116,25 @@ function finalLadder(G) {
     if (pf > pa) { t.pts += 4; t.w++; } else if (pf < pa) t.l++; else { t.pts += 2; t.d++; } T.set(me, t); }
   return ladder([...T.values()]);
 }
+// who can still win the premiership once the finals have begun (exported as `alive`; null before the first final is played). Real format:
+// the final eight (2000-25; 2026+ ten with the wildcard round in front) -- the top 4 who lose their first final (a qualifying final) get a
+// second chance (semi-final); every other finals loss is the end. A drawn final (2010 GF, replayed) knocks nobody out. Premier decided = only them.
+// The field = the teams listed in this season's finals (the ladder's top 8/10 if not all are listed yet), seeded in ladder order.
+function aliveSet(G, Y, champ) {
+  const fin = G.filter(g => g.final), played = fin.filter(g => g.fin);
+  if (!played.length) return null;
+  const n = Y >= 2026 ? 10 : 8, order = finalLadder(G).map(t => t.id), listed = new Set(fin.flatMap(g => [g.h, g.a]));
+  const rk = id => { const i = order.indexOf(id); return i < 0 ? 1e9 : i; };
+  const field = (listed.size >= n ? [...listed] : [...new Set([...order.slice(0, n), ...played.flatMap(g => [g.h, g.a])])]).sort((a, b) => rk(a) - rk(b));
+  const alive = new Set(field), nG = new Map();
+  for (const g of played) {
+    const w = g.hs > g.as ? g.h : g.as > g.hs ? g.a : null, lo = w ? (w === g.h ? g.a : g.h) : null, first = lo && !nG.get(lo);
+    for (const t of [g.h, g.a]) nG.set(t, (nG.get(t) || 0) + 1);
+    if (lo && !(first && field.indexOf(lo) >= 0 && field.indexOf(lo) < 4)) alive.delete(lo);
+  }
+  if (champ) { alive.clear(); alive.add(champ); }
+  return alive;
+}
 
 // ---------- champion profile (end of the home-and-away season) ----------
 // every-champion rule (2026-11-07, study/criteria.mjs on `afl.mjs dump`): all 27 premiers 2000-26 cleared all 5 at the end of the
@@ -270,6 +289,7 @@ if (mode === 'tiers') {
   const curT = new Set(reg.flatMap(g => [g.h, g.a])), lad = finalLadder(PY !== Y ? PG : G).filter(t => curT.has(t.id)), seen = new Set(lad.map(t => t.id));
   for (const t of curT) if (!seen.has(t)) { seen.add(t); lad.push({id: t, pts: 0, pf: 0, pa: 0, w: 0, l: 0, d: 0, gp: 0}); }
   const posOf = t => PY !== Y ? (prof.get(t.id)?.pos ?? null) : lad.indexOf(t) + 1;
+  const A = aliveSet(G, Y, done ? premier(G) : null);   // null until a final is played
   const fv = (k, v) => v == null || !isFinite(v) ? '—' : k === 'rtg' || k === 'mgn' ? (v >= 0 ? '+' : '') + v.toFixed(1) : k === 'pct' ? v.toFixed(1) : /wp|form/.test(k) ? v.toFixed(3) : v.toFixed(1);
   console.log(`AFL premiership odds -- ${Y} season, games through ${today} · ${reg.filter(g => g.fin).length}/${reg.length} home-and-away games played · stage: ${stage}${done ? ` · PREMIER: ${names.get(premier(G))} (odds = frozen at the start of the finals)` : finalsStarted ? ' (odds frozen at the start of the finals)' : ''}`);
   if (PY !== Y) console.log(`tiers/index = ${PY} end of home-and-away (${Y} hasn't started) -- premiership odds are preseason, from ratings that fade toward average (untested stage)`);
@@ -279,7 +299,7 @@ if (mode === 'tiers') {
   const fair = p => p < 0.001 ? '—' : p >= 0.5 ? '-' + Math.round(100 * p / (1 - p)) : '+' + Math.round(100 * (1 - p) / p);
   for (const t of lad.slice().sort((a, b) => (T.cup.get(b.id) || 0) - (T.cup.get(a.id) || 0) || (prof.get(b.id)?.idx ?? 0) - (prof.get(a.id)?.idx ?? 0))) {
     const p = T.cup.get(t.id) || 0, r = prof.get(t.id);
-    console.log(`  ${TIER_NAME(r ? r.score : 0).padEnd(18)} ${String(names.get(t.id)).padEnd(24)} #${String(posOf(t) ?? '-').padEnd(2)} ${String(t.pts).padStart(3)} pts ${(100 * t.pf / Math.max(1, t.pa)).toFixed(1).padStart(6)}% | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(1)} | premiership ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${r ? ' | ' + FEATS.map((f, i) => `${r.q[i] ? '✓' : '✗'} ${f.label}`).join(' · ') : ''}`);
+    console.log(`  ${TIER_NAME(r ? r.score : 0).padEnd(18)} ${String(names.get(t.id)).padEnd(24)} #${String(posOf(t) ?? '-').padEnd(2)} ${String(t.pts).padStart(3)} pts ${(100 * t.pf / Math.max(1, t.pa)).toFixed(1).padStart(6)}%${A ? (A.has(t.id) ? ' ◀ alive' : ' (out)  ') : ''} | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(1)} | premiership ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${r ? ' | ' + FEATS.map((f, i) => `${r.q[i] ? '✓' : '✗'} ${f.label}`).join(' · ') : ''}`);
   }
   if (arg('--export')) {   // board JSON for the blueprint dashboard (blueprint-dashboard/scripts/build.py build_footy)
     const SHORT = {pct: 'Pct', rtg: 'Rating', form8: 'Form 8', hwp: 'Home W%', awp: 'Away W%'};
@@ -290,7 +310,7 @@ if (mode === 'tiers') {
       teams: lad.map((t, i) => { const r = prof.get(t.id), nm = names.get(t.id) || String(t.id);
         return {id: t.id, name: nm, reg: stateOf(nm), pos: posOf(t), gp: t.gp, w: t.w, l: t.l, d: t.d, pts: t.pts, pf: t.pf, pa: t.pa, pct: t.pa ? +(100 * t.pf / t.pa).toFixed(1) : null,
           p: T.cup.get(t.id) || 0, minor: T.minor.get(t.id) || 0, score: r ? r.score : 0, q: r ? r.q : FEATS.map(() => false),
-          vals: FEATS.map(f => !r ? '—' : `${fv(f.k, r[f.k])} #${r['r_' + f.k]}`), idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(t.id) ?? 0).toFixed(2)}; })};
+          vals: FEATS.map(f => !r ? '—' : `${fv(f.k, r[f.k])} #${r['r_' + f.k]}`), idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(t.id) ?? 0).toFixed(2), alive: A ? A.has(t.id) : null}; })};
     fs.writeFileSync(arg('--export'), JSON.stringify(out));
     console.log('\nexported -> ' + arg('--export'));
   }

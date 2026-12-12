@@ -175,9 +175,11 @@ async function nlSeason(Y) {
     out.push({d: g.date.slice(0, 10), h, a, hn: g.homeTeamName, an: g.awayTeamName, hs: fin ? +g.homeTeamResult : null, as: fin ? +g.awayTeamResult : null, fin, final: post, ot: fin && !!(g.isOvertime || g.isShootout), post});
   }
   // postseason games = playoffs (both teams in the playoff tree from /api/games/playoffs) or play-outs (bottom teams; left out)
+  // (2026-12-12) the tree can come back with only some rounds filled (Dec 2026: 2025 + 2026 trees hold only the play-in, the quarter-finals on are
+  // empty) -> field = the tree's teams PLUS the top of the final standings, so the later rounds' games are not dropped
   let field = poTeams;
-  if (!field.size) { const reg = out.filter(g => !g.post), T = {}; for (const g of reg.filter(g => g.fin)) for (const [me, gf, ga] of [[g.h, g.hs, g.as], [g.a, g.as, g.hs]]) { const t = T[me] ||= {id: me, p: 0, gd: 0}; t.p += pts(gf, ga, g.ot); t.gd += gf - ga; }
-    field = new Set(Object.values(T).sort((x, y) => y.p - x.p || y.gd - x.gd).slice(0, LG.fmt(Y).top + (LG.fmt(Y).pre ? 4 : LG.fmt(Y).playin ? 4 : 0) || 8).map(t => t.id)); }
+  { const reg = out.filter(g => !g.post), T = {}; for (const g of reg.filter(g => g.fin)) for (const [me, gf, ga] of [[g.h, g.hs, g.as], [g.a, g.as, g.hs]]) { const t = T[me] ||= {id: me, p: 0, gd: 0}; t.p += pts(gf, ga, g.ot); t.gd += gf - ga; }
+    field = new Set([...poTeams, ...Object.values(T).sort((x, y) => y.p - x.p || y.gd - x.gd).slice(0, LG.fmt(Y).top + (LG.fmt(Y).pre ? 4 : LG.fmt(Y).playin ? 4 : 0) || 8).map(t => t.id)]); }
   const keep = out.filter(g => !g.post || (field.has(g.h) && field.has(g.a))).map(({post, ...g}) => g);
   fs.writeFileSync(f, JSON.stringify(keep)); return keep;
 }
@@ -274,6 +276,34 @@ function realSeries(G) {
   for (const g of G.filter(g => g.final && g.fin)) { const k = [g.h, g.a].sort().join('|'), s = S.get(k) || {k, w: {}, gd: {}, d0: g.d, n: 0}; s.n++;
     const x = g.hs > g.as ? g.h : g.a; if (g.hs !== g.as) s.w[x] = (s.w[x] || 0) + 1; s.gd[g.h] = (s.gd[g.h] || 0) + g.hs - g.as; s.gd[g.a] = (s.gd[g.a] || 0) + g.as - g.hs; S.set(k, s); }
   return S;
+}
+// teams knocked out by the playoff games played so far (2026-12-12, the board's `alive`): seeds = final standings ids, G = the season's games.
+// Pairings are read from the games, NOT from the modelled bracket (Swiss top seeds pick their quarter-final opponents; old SHL top seeds chose too).
+// Games in date order, one open series per pair. Pre-playoff / play-in series = both teams seeded below the top f.top and neither has won a main-round
+// series yet (series type f.pre.k / f.playin; the Swiss play-in 7v8 loser gets a second chance v the 9v10 winner); main-round series use
+// f.r[series the team has already won]. A series is decided at the wins it needs (agg2: after both games, total goals). Losers are out; teams
+// outside the playoff field are out; a game between two teams already out (Liiga's bronze game) changes nothing. A team that starts a new series
+// while its last one is still open won that one (series a format note gets wrong, e.g. 2022 Liiga pre-playoffs with tied games, SHL 2021 best-of-5 semis).
+function playoffOut(seeds, G, f) {
+  const nF = fieldSize(f), rk = new Map(seeds.map((id, i) => [id, i + 1])), out = new Set(seeds.slice(nF)), won = new Map(), open = new Map(), cur = new Map();
+  const close = (key, s, W) => { open.delete(key); const L = key.split('|').find(t => t !== W); if (!s.second) out.add(L); if (!s.pre) won.set(W, (won.get(W) || 0) + 1); };
+  for (const g of G.filter(g => g.final && g.fin).sort((x, y) => x.d.localeCompare(y.d))) {
+    const key = [g.h, g.a].sort().join('|');
+    for (const t of [g.h, g.a]) { const k0 = cur.get(t); if (k0 && k0 !== key && open.has(k0)) close(k0, open.get(k0), t); }
+    let s = open.get(key);
+    if (!s) {
+      if (out.has(g.h) || out.has(g.a) || !(rk.get(g.h) <= nF) || !(rk.get(g.a) <= nF)) continue;
+      const lo = Math.min(rk.get(g.h), rk.get(g.a)), hi = Math.max(rk.get(g.h), rk.get(g.a)), pre = !!(f.pre || f.playin) && lo > f.top && !won.get(g.h) && !won.get(g.a);
+      const rd = Math.max(won.get(g.h) || 0, won.get(g.a) || 0), k = pre ? (f.pre ? f.pre.k : f.playin) : f.r[rd]; if (!k) continue;
+      s = {pre, second: pre && !!f.playin && lo === f.top + 1 && hi === f.top + 2, k, need: {bo7: 4, bo5: 3, bo3: 2, agg2: 2}[k] || 1, n: 0, w: new Map(), gd: new Map()}; open.set(key, s);
+      cur.set(g.h, key); cur.set(g.a, key);
+    }
+    s.n++; const w = g.hs > g.as ? g.h : g.a; if (g.hs !== g.as) s.w.set(w, (s.w.get(w) || 0) + 1);
+    s.gd.set(g.h, (s.gd.get(g.h) || 0) + g.hs - g.as); s.gd.set(g.a, (s.gd.get(g.a) || 0) + g.as - g.hs);
+    const W = s.k === 'agg2' ? (s.n < 2 ? null : s.gd.get(g.h) > 0 ? g.h : s.gd.get(g.h) < 0 ? g.a : w) : s.w.get(w) >= s.need ? w : null;
+    if (W) close(key, s, W);
+  }
+  return out;
 }
 const seriesWinner = (s, k) => { if (k === 'agg2') { const [p, q] = s.k.split('|'), d = (s.gd[p] || 0) - (s.gd[q] || 0); if (d) return d > 0 ? p : q; } return Object.entries(s.w).sort((a, b) => b[1] - a[1])[0]?.[0]; };
 // champion = the one team that won every series it played (everyone else lost one, incl. the bronze-game teams), once its last series reached the wins a final needs
@@ -455,6 +485,10 @@ if (mode === 'backtest' || mode === 'index') {
   // (ratings fit on games before the first playoff game, seeds from the final standings) -- the user never bets within the playoffs
   const pAt = finalsStarted ? first : asOf, otr = otShare(pool(S, Y).filter(g => g.d < pAt));
   const M = fit(pool(S, Y), pAt, P), T = simulate(M, P, reg, Y, N, finalsStarted ? endSeeds(G) : null, otr);
+  // alive (2026-12-12): null before the first playoff game; then false for teams outside the playoff field or knocked out (playoffOut); season over =
+  // the champion only
+  const outP = finalsStarted ? playoffOut(endSeeds(G), G, f) : null, champ = done ? premier(G) : null;
+  const alive = id => !finalsStarted ? null : done ? id === champ : !outP.has(id) && endSeeds(G).slice(0, fieldSize(f)).includes(id);
   // champion profile: this season as of today (start of the playoffs once they begin). Preseason: last season's end of the regular season
   let PG = G, PY = Y, pAsOf = pAt;
   if (stage === 'preseason') { let q = Y - 1; while (LG.nodata.includes(q)) q--; if (S[q]?.length) { PG = S[q]; PY = q; pAsOf = firstFinal(PG) || asOf; } }
@@ -478,14 +512,14 @@ if (mode === 'backtest' || mode === 'index') {
   const order = lad.slice().sort((a, b) => (T.get(b.id) || 0) - (T.get(a.id) || 0) || (prof.get(b.id)?.idx ?? 0) - (prof.get(a.id)?.idx ?? 0));
   for (const t of order) {
     const p = T.get(t.id) || 0, r = prof.get(t.id), pos = PY !== Y ? (r ? r.pos + ' last season' : '-') : lad.indexOf(t) + 1;
-    console.log(`  ${(FEATS.length ? tierOf(r) : '').padEnd(18)} ${String(nameOf(t.id)).padEnd(20)} #${String(pos).padEnd(2)} (${rec(t)}, diff ${t.gf - t.ga >= 0 ? '+' : ''}${t.gf - t.ga}) | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(2)} | playoffs ${(100 * (T.field.get(t.id) || 0)).toFixed(0).padStart(3)}% | title ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${r && FEATS.length ? ' | ' + FEATS.map((ft, i) => `${r.q[i] ? '✓' : '✗'} ${ft.label}`).join(' · ') : ''}`); }
+    console.log(`  ${(FEATS.length ? tierOf(r) : '').padEnd(18)} ${String(nameOf(t.id)).padEnd(20)} #${String(pos).padEnd(2)} (${rec(t)}, diff ${t.gf - t.ga >= 0 ? '+' : ''}${t.gf - t.ga}) | idx ${r ? r.idx.toFixed(1).padStart(5) : '    —'} | rating ${(M.r.get(t.id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(t.id) ?? 0).toFixed(2)} | playoffs ${(100 * (T.field.get(t.id) || 0)).toFixed(0).padStart(3)}% | title ${(100 * p).toFixed(1).padStart(5)}% (fair ${fair(p)})${finalsStarted ? (alive(t.id) ? ' ◀ alive' : ' (out)') : ''}${r && FEATS.length ? ' | ' + FEATS.map((ft, i) => `${r.q[i] ? '✓' : '✗'} ${ft.label}`).join(' · ') : ''}`); }
   if (arg('--export')) {
     const out = {league: lg, label: LG.label, season: Y, profile_season: PY, generated: new Date().toISOString(), today, stage, first_final: first || null, games_left: left, sims: N, pct_played: pctPlayed,
       premier: done ? nameOf(premier(G)) : null, champions: TS.length, sig: P.sig, hfa: +M.H.toFixed(2), format: f.txt,
       cats: FEATS.map((ft, i) => cutLabel(ft, cuts[i], v => fv(ft.k, +v))), labels: FEATS.map(ft => ft.label),
       teams: lad.map((t, i) => { const r = prof.get(t.id);
         return {id: t.id, name: nameOf(t.id), pos: PY !== Y ? (r?.pos ?? null) : i + 1, gp: t.gp, w: t.w + t.otw, l: t.l + t.otl, pts: t.p, gf: t.gf, ga: t.ga, p: T.get(t.id) || 0, playoffs: T.field.get(t.id) || 0, minor: T.minor.get(t.id) || 0,
-          score: r?.score ?? 0, q: r?.q ?? FEATS.map(() => false), vals: FEATS.map(ft => !r ? '—' : `${fv(ft.k, r[ft.k])} #${r['r_' + ft.k]}`), idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(t.id) ?? 0).toFixed(2)}; })};
+          score: r?.score ?? 0, q: r?.q ?? FEATS.map(() => false), vals: FEATS.map(ft => !r ? '—' : `${fv(ft.k, r[ft.k])} #${r['r_' + ft.k]}`), idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(t.id) ?? 0).toFixed(2), alive: alive(t.id)}; })};
     fs.writeFileSync(arg('--export'), JSON.stringify(out)); console.log('\nexported -> ' + arg('--export'));
   }
   const bk = arg('--book'), evs = new Map();

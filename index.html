@@ -1473,10 +1473,18 @@ const blNm=(lg,n)=>FULLNM.includes(lg)?n:shortNm(n);
 function loadSlips(remote){ let local=null; try{ local=JSON.parse(localStorage.getItem("bp_slips")||"null"); }catch(e){}
   // right after a save GitHub Pages can serve the old file for a minute -- keep whichever copy is newer
   SLIPS=local&&local.updated&&(!remote||Date.parse(local.updated)>Date.parse(remote.updated||0))?local:(remote||SLIPS); if(!SLIPS.slips) SLIPS.slips=[]; }
-function legState(L){ if(L.res) return L.res; const d=DATA[L.lg], t=d&&(d.teams||[]).find(x=>x.name===L.team);
-  if(!t) return "open"; if(t.champion||t.premier) return "won"; if(t.alive===false) return "lost"; return "open"; }
-function slipState(s){ const st=s.legs.map(legState); return st.includes("lost")?"lost":st.every(x=>x==="won")?"won":"live"; }
-function heldSet(){ const h=new Set(); for(const s of SLIPS.slips) if(slipState(s)==="live") for(const L of s.legs) if(legState(L)==="open") h.add(L.lg+"|"+L.team); return h; }
+// (2026-12-12, user: "why not do all") a board that names its champion settles every leg in that league: the champion won, everyone else
+// lost. Boards name it either per team (champion / premier) or as one name (d.champion: NFL, CFB, NHL, MLB, WNBA, MLS, college boards).
+// added = the slip's date. A board that has finished keeps last season's champion and knockouts all offseason, so a slip placed after that
+// season's playoffs began (d.first_playoff) is for the NEXT season and stays open. (A pre-playoff bet logged late would need L.res set by hand.)
+function legState(L,added){ if(L.res) return L.res; const d=DATA[L.lg]; if(!d) return "open"; const ts=d.teams||[], t=ts.find(x=>x.name===L.team);
+  if(added&&d.first_playoff&&d.stage==="done"&&String(added).slice(0,10)>String(d.first_playoff).slice(0,10)) return "open";
+  const al=d.stage==="done"?ts.filter(x=>x.alive===true):[];   // a finished board with one team left alive (the CFL names no champion)
+  const champ=typeof d.champion==="string"&&d.champion?d.champion:((ts.find(x=>x.champion===true||x.premier===true)||(al.length===1?al[0]:{})).name||null);
+  if(champ) return champ===L.team?"won":"lost";
+  if(!t) return "open"; if(t.alive===false) return "lost"; return "open"; }
+function slipState(s){ const st=s.legs.map(L=>legState(L,s.added)); return st.includes("lost")?"lost":st.every(x=>x==="won")?"won":"live"; }
+function heldSet(){ const h=new Set(); for(const s of SLIPS.slips) if(slipState(s)==="live") for(const L of s.legs) if(legState(L,s.added)==="open") h.add(L.lg+"|"+L.team); return h; }
 // open = regular season with a trusted-enough board; early = too few games; wait = before the board's own bet date; closed = playoffs / over
 function boardOpen(sp){ const d=DATA[sp]; if(!d||!d.teams||d.status==="preseason"||d.stage==="preseason"||d.stage==="done"||d.window_closed) return "closed";
   const g=d.signal&&d.signal.status; if(g==="closed") return "closed"; if(g==="early") return "early";
@@ -1512,8 +1520,8 @@ function covSim(lgs){ const rnd=_rng(20261123), out={};
     for(let i=0;i<COV_N;i++){ const r=rnd(); let k=0; while(k<cum.length&&r>=cum[k]) k++; a[i]=k<cum.length?k:-1; }   // -1 = a team nobody holds
     out[sp]={names:ts.map(t=>t.name),draw:a,pr}; }
   return out; }
-function cashArr(legs,S){ const a=new Uint8Array(COV_N), need=[];
-  for(const L of legs){ const st=legState(L); if(st==="lost") return a; if(st==="won") continue;
+function cashArr(legs,S,added){ const a=new Uint8Array(COV_N), need=[];
+  for(const L of legs){ const st=legState(L,added); if(st==="lost") return a; if(st==="won") continue;
     const s=S[L.lg], k=s?s.names.indexOf(L.team):-1; if(k<0) return a; need.push([s.draw,k]); }
   for(let i=0;i<COV_N;i++){ let ok=1; for(const [d,k] of need) if(d[i]!==k){ ok=0; break; } a[i]=ok; }
   return a; }
@@ -1584,7 +1592,7 @@ function blendScan(){
   // a positive edge on the haircut odds. Left out: a blend that is the same ticket as a live slip (same open teams). Until 2026-11-25
   // any live slip holding the teams together blocked it, so one 7-leg lottery ticket hid every 2-leg made of its teams -- the Kelly
   // test already prices that overlap (the short blend pays in far more seasons than the long ticket).
-  const own=live.map(s=>new Set(s.legs.filter(L=>legState(L)==="open").map(L=>L.lg+"|"+L.team)));
+  const own=live.map(s=>new Set(s.legs.filter(L=>legState(L,s.added)==="open").map(L=>L.lg+"|"+L.team)));
   const all=[], thin=[];
   for(const B of BL_BOOKS){ const L=[];
     for(const c of legs){ if(c.bk[B]==null) continue; const dec=_dec(c.bk[B]), q=S[c.sp]&&S[c.sp].pr[c.t.name]; if(c.p*dec-1<0.10) continue;
@@ -1599,7 +1607,7 @@ function blendScan(){
         for(let j=i;j<G.length&&G.length-j>=n-g.length;j++) for(const x of G[j]) if(pr*x.q>=BL_MINCOV) rec(j+1,[...g,x],pr*x.q); }; rec(0,[],1); } }
   const usable=new Set(all.flatMap(c=>c.legs.map(x=>x.sp+"|"+x.t.name)));
   const cur=new Uint8Array(COV_N), P=new Float64Array(COV_N), slipCh={};   // P = what your live slips pay in each simulated season
-  for(const s of live){ const a=cashArr(s.legs,S); let n=0; for(let i=0;i<COV_N;i++) if(a[i]){ n++; cur[i]=1; P[i]+=+s.pays||0; } slipCh[s.id]=n/COV_N; }
+  for(const s of live){ const a=cashArr(s.legs,S,s.added); let n=0; for(let i=0;i<COV_N;i++) if(a[i]){ n++; cur[i]=1; P[i]+=+s.pays||0; } slipCh[s.id]=n/COV_N; }
   const pct=()=>{ let n=0; for(let i=0;i<COV_N;i++) n+=cur[i]; return n/COV_N; };
   const cov={any:pct()};
   for(const c of all){ c.cash=cashArr(c.legs.map(x=>({lg:x.sp,team:x.t.name})),S); let n=0; for(let i=0;i<COV_N;i++) n+=c.cash[i]; c.ch=n/COV_N; c.ev=c.ch*c.dec-1;
@@ -1668,7 +1676,7 @@ function blendsHTML(){
     SV.sort((p,q)=>(q.r.best-p.r.best)||(q.r.pct-p.r.pct));
     if(SV.length) h+=`<details class="blwf"${BL_SOPEN?" open":""} ontoggle="BL_SOPEN=this.open"><summary class="blk" title="Share of this season's days (since prices were first saved) each team was the board's best value, and a value play at all: top 3 on the board and priced 10%+ too long that day. A blend leg needs half the season as best value, or half as a value play plus the best-value tag today.">Season value · ${SV.length}<i class="ck-car">▾</i></summary>`
       +SV.map(({sp,r,days,est})=>`<div class="blw">${esc(blNm(sp,r.name))} (${SPORTS[sp]}) · best value <b>${Math.round(100*r.best)}%</b> · value ${Math.round(100*r.pct)}% of ${days} days${est?" at today's price":""}${r.since?` · best since ${fmtD(r.since.slice(0,10))}`:""}</div>`).join("")+`</details>`; }
-  const exp={}; for(const {s} of live) for(const L of s.legs) if(legState(L)==="open"){ const k=blNm(L.lg,L.team); exp[k]=(exp[k]||0)+(+s.stake||0); }   // whole dollars below
+  const exp={}; for(const {s} of live) for(const L of s.legs) if(legState(L,s.added)==="open"){ const k=blNm(L.lg,L.team); exp[k]=(exp[k]||0)+(+s.stake||0); }   // whole dollars below
   // (2026-11-23, user: "click one of the teams and it only shows me every slip they're in. I un click and all slips are back")
   const legKey=L=>L.lg+"|"+blNm(L.lg,L.team), expLg={}; for(const {s} of live) for(const L of s.legs) expLg[blNm(L.lg,L.team)]=L;
   const most=Object.entries(exp).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([n,v])=>{ const k=expLg[n]?legKey(expLg[n]):""; return `<span class="slk" data-k="${esc(k)}" onclick="slFilt(this)">${esc(n)}</span> ${money(Math.round(v))}`; }).join(" · ");
@@ -1695,7 +1703,7 @@ function blendsHTML(){
       +(slOpts?`<select class="sladd" aria-label="Add a team" onchange="if(this.value)slFilt({dataset:{k:this.value}})"><option value="">+ add a team</option>${slOpts}</select>`:"")
       +(!shown.length?`<div class="blexp">No slip has all of these teams.</div>`:""):"")
     +order.map(({s,st})=>`<div class="slp ${st}"><div class="slh"><span>${BLAB[s.book]||esc(s.book)}</span><b>${money(s.stake)} → ${money(s.pays)}</b>${st!=="live"?`<span class="stt">${st}</span>`:`<span class="slch" title="Chance this slip cashes">${covP(R.slipCh[s.id])}</span>`}<button class="x" title="Remove this slip" aria-label="Remove this slip" onclick="removeSlip('${esc(s.id)}')">×</button></div>
-      <div class="slg">${s.legs.map(L=>{ const k=legState(L), lk=legKey(L); return `<span class="${k}${SL_FILT.includes(lk)?" on":""}" data-k="${esc(lk)}" role="button" tabindex="0" onclick="slFilt(this)" onkeydown="if(event.key==='Enter')slFilt(this)" title="${esc(L.team)} · ${SPORTS[L.lg]||L.lg}${k!=="open"?" · "+k:""} · tap to pick this team (pick several to see their slips together)">${k==="won"?"✓ ":""}${esc(blNm(L.lg,L.team))}</span>`; }).join("")}</div></div>`).join("")
+      <div class="slg">${s.legs.map(L=>{ const k=legState(L,s.added), lk=legKey(L); return `<span class="${k}${SL_FILT.includes(lk)?" on":""}" data-k="${esc(lk)}" role="button" tabindex="0" onclick="slFilt(this)" onkeydown="if(event.key==='Enter')slFilt(this)" title="${esc(L.team)} · ${SPORTS[L.lg]||L.lg}${k!=="open"?" · "+k:""} · tap to pick this team (pick several to see their slips together)">${k==="won"?"✓ ":""}${esc(blNm(L.lg,L.team))}</span>`; }).join("")}</div></div>`).join("")
     +`<button class="btn ghost sm bladd" onclick="openSlip()">Add a slip</button></details>`;
   return {h,n:R.pick.length,lab:"Nothing to place"};
 }

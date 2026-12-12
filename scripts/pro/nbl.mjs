@@ -183,7 +183,7 @@ async function season(Y) {
 // champion = the Grand Final series winner (most GF wins; 2019-20: Perth led 2-1 when Sydney withdrew)
 const premier = G => { const gf = G.filter(g => g.gf && g.fin); if (!gf.length) return null; const w = new Map();
   for (const g of gf) { const x = g.hs > g.as ? g.h : g.a; w.set(x, (w.get(x) || 0) + 1); }
-  const need = gf.length >= 4 || [...w.values()].some(v => v >= 3) ? 3 : 2, best = [...w].sort((a, b) => b[1] - a[1])[0];
+  const need = L.fmtOf(G[0]?.Y) === 'four3' ? 2 : 3, best = [...w].sort((a, b) => b[1] - a[1])[0];
   const Y = G[0]?.Y; if (Y === 2019) return best[0];   // GF abandoned at 2-1 (COVID) -> Perth awarded the title
   return best[1] >= need || G[0]?.Y < CURY ? best[0] : null; };
 
@@ -257,6 +257,25 @@ function finals(seeds, game, series, fmt) {   // seeds = ids best first; game(ho
   else [s1, s2, s3, s4] = seeds;
   const f1 = series(s1, s4, 3), f2 = series(s2, s3, 3);
   return series(...hiLo(f1, f2), fmt === 'four3' ? 3 : 5);
+}
+// clubs knocked out by the finals games played so far (2026-12-12, the board's `alive`): seeds = final ladder ids, FG = this season's finals games.
+// Games in date order, one open series per pair of clubs. Play-in (2022-23 on) = single games between seeds 3-6 before either club has played a
+// semi (3v4 loser gets a second chance v the 5v6 winner; 5v6 loser + the last play-in game's loser are out); then best-of-3 semis and the Grand
+// Final (best of 3 to 2015-16, best of 5 after) by how many series the club has won. Clubs outside the finals field are out.
+function finalsOut(seeds, FG, fmt) {
+  const nF = nFin(fmt), rk = new Map(seeds.map((id, i) => [id, i + 1])), out = new Set(seeds.slice(nF)), won = new Map(), open = new Map();
+  for (const g of FG.filter(g => g.fin).sort((x, y) => x.d.localeCompare(y.d))) {
+    const k = [g.h, g.a].sort().join('|'); let s = open.get(k);
+    if (!s) {
+      if (out.has(g.h) || out.has(g.a) || !(rk.get(g.h) <= nF) || !(rk.get(g.a) <= nF)) continue;
+      const [x, y] = [rk.get(g.h), rk.get(g.a)].sort((a, b) => a - b), pi = fmt === 'playin' && x >= 3 && !won.get(g.h) && !won.get(g.a);
+      const rd = Math.max(won.get(g.h) || 0, won.get(g.a) || 0); if (!pi && rd > 1) continue;
+      s = {pi, second: pi && x === 3 && y === 4, need: pi ? 1 : rd === 0 || fmt === 'four3' ? 2 : 3, w: new Map()}; open.set(k, s);
+    }
+    const w = g.hs > g.as ? g.h : g.a; s.w.set(w, (s.w.get(w) || 0) + 1);
+    if (s.w.get(w) >= s.need) { open.delete(k); const l = w === g.h ? g.a : g.h; if (!s.second) out.add(l); if (!s.pi) won.set(w, (won.get(w) || 0) + 1); }
+  }
+  return out;
 }
 function simulate(M, P, reg, fmt, N = 20000, fixedSeeds = null) {
   const ids = [...new Set(reg.flatMap(g => [g.h, g.a]))], n = ids.length, base = makeTab(ids, reg, reg[0]?.Y ?? CURY), left = reg.filter(g => !g.fin);
@@ -427,6 +446,10 @@ if (mode === 'xcheck') {   // cross-check Wikipedia results against BetExplorer'
   // (ratings fit on games before the first final, actual seeds) -- the user never bets within the playoffs
   const seeds = finalsStarted ? ladderIds(reg.filter(g => g.fin)).slice(0, nFin(fmt)) : null;
   const M = fit(pool(S, Y), finalsStarted ? first : asOf, P), T = simulate(M, P, reg, fmt, N, seeds);
+  // alive (2026-12-12): null before the first final; then false for clubs outside the finals field or knocked out (finalsOut); the 2019-20 Grand
+  // Final was abandoned at 2-1 (Perth crowned) -> once a season is done, every club but the champion is out
+  const outF = finalsStarted ? finalsOut(seeds, G.filter(g => g.final), fmt) : null;
+  const alive = id => !finalsStarted ? null : done && Y === 2019 ? id === champ : seeds.includes(id) && !outF.has(id);
   // champion profile: this season's numbers as of today (start of the finals once they begin); preseason = last season's end of the regular season
   let PG = G, PY = Y, pAsOf = finalsStarted ? first : asOf;
   if (stage === 'preseason' && S[Y - 1]?.length) { PG = S[Y - 1]; PY = Y - 1; pAsOf = firstFinal(PG) || asOf; }
@@ -462,7 +485,7 @@ if (mode === 'xcheck') {   // cross-check Wikipedia results against BetExplorer'
   for (const id of order2) {
     const r = prof.get(id), p = T.get(id) || 0, tn = TIER_NAME(r ? r.score : 0, FEATS.length || 5), am = book.get(id);
     if (tn !== lastTier) { console.log(`${tn}`); lastTier = tn; }
-    console.log(`  ${(nameOf(id) + ' ' + rec(id)).padEnd(36)} #${String(board.indexOf(id) + 1).padEnd(2)} ${r ? r.q.map(x => x ? '✓' : '✗').join('') : '?'.repeat(FEATS.length)} | idx ${r ? r.idx.toFixed(0).padStart(3) : '  —'} | rating ${(M.r.get(id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(id) ?? 0).toFixed(1).padStart(4)} | title ${(100 * p).toFixed(1).padStart(4)}% fair ${fair(p).padStart(6)} | finals ${(100 * (T.field.get(id) || 0)).toFixed(0).padStart(3)}%${am != null ? ` | book ${am > 0 ? '+' : ''}${am} -> EV ${pctS(ev(p, am))}` : ''}`);
+    console.log(`  ${(nameOf(id) + ' ' + rec(id)).padEnd(36)} #${String(board.indexOf(id) + 1).padEnd(2)} ${r ? r.q.map(x => x ? '✓' : '✗').join('') : '?'.repeat(FEATS.length)} | idx ${r ? r.idx.toFixed(0).padStart(3) : '  —'} | rating ${(M.r.get(id) ?? 0) >= 0 ? '+' : ''}${(M.r.get(id) ?? 0).toFixed(1).padStart(4)} | title ${(100 * p).toFixed(1).padStart(4)}% fair ${fair(p).padStart(6)} | finals ${(100 * (T.field.get(id) || 0)).toFixed(0).padStart(3)}%${finalsStarted ? (alive(id) ? ' ◀ alive' : ' (out)') : ''}${am != null ? ` | book ${am > 0 ? '+' : ''}${am} -> EV ${pctS(ev(p, am))}` : ''}`);
   }
   console.log(`checks (in order): ${FEATS.map(f => f.label).join(' · ')}`);
   if (unknown.length) console.log(`(--book names not matched: ${unknown.join(', ')})`);
@@ -474,7 +497,7 @@ if (mode === 'xcheck') {   // cross-check Wikipedia results against BetExplorer'
       teams: board.map(id => { const r = prof.get(id), i = tab.ix.get(id);
         return {id, name: nameOf(id), pos: board.indexOf(id) + 1, gp: tab.GP[i], w: tab.W[i], l: tab.GP[i] - tab.W[i], pf: tab.PF[i], pa: tab.PA[i], p: T.get(id) || 0, minor: T.minor.get(id) || 0,
           finals: T.field.get(id) || 0, score: r ? r.score : 0, q: r ? r.q : FEATS.map(() => false), vals: FEATS.map(f => !r ? '—' : f.k === 'pos' ? fv('pos', r.pos) : `${fv(f.k, r[f.k])} #${r['r_' + f.k]}`),
-          idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(id) ?? 0).toFixed(2), book: book.get(id) ?? null}; })};
+          idx: r ? +r.idx.toFixed(1) : null, rtg: +(M.r.get(id) ?? 0).toFixed(2), book: book.get(id) ?? null, alive: alive(id)}; })};
     fs.writeFileSync(arg('--export'), JSON.stringify(out)); console.log('\nexported -> ' + arg('--export'));
   }
   if (rest.includes('--log')) {
