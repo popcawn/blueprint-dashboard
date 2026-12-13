@@ -1,13 +1,13 @@
 {
   "sport": "CFB",
   "season": "2026",
-  "generated": "2026-12-09T16:34:57Z",
-  "odds_remaining": "80385",
+  "generated": "2026-12-13T18:38:50Z",
+  "odds_remaining": "71699",
   "prediction": {
     "pick": "Georgia Bulldogs",
-    "why": "<b>Georgia Bulldogs</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +205), the order that picked 10 of 12 CFP champions. Committee has it <b>#1</b> (99% to make the field). The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
+    "why": "<b>Georgia Bulldogs</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +203), the order that picked 10 of 12 CFP champions. Committee has it <b>#1</b> (99% to make the field). The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
   },
-  "gp_min": 11,
+  "gp_min": 12,
   "gp_max": 13,
   "season_pct": 100,
   "cats": [
@@ -49,8 +49,8 @@
         "+29.2 #1"
       ],
       "rtg": 42.4,
-      "fair_pct": 32.8,
-      "fair_odds": "+205",
+      "fair_pct": 33.0,
+      "fair_odds": "+203",
       "market": "+120",
       "books": {
         "FanDuel": 110,
@@ -58,17 +58,17 @@
         "BetMGM": 120,
         "BetRivers": 100
       },
-      "ev": -28,
+      "ev": -27,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -28
+        "ev": -27
       },
       "read": {
         "v": "trust",
         "why": "The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
       },
-      "mw": 39.53,
+      "mw": 39.78,
       "held": 1,
       "cfp": 1,
       "infield": 99
@@ -97,26 +97,26 @@
         "+26.1 #2"
       ],
       "rtg": 35.5,
-      "fair_pct": 28.1,
-      "fair_odds": "+256",
+      "fair_pct": 27.7,
+      "fair_odds": "+261",
       "market": "+350",
       "books": {
-        "FanDuel": 340,
+        "FanDuel": 320,
         "DraftKings": 335,
         "BetMGM": 350,
         "BetRivers": 335
       },
-      "ev": 26,
+      "ev": 25,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 26
+        "ev": 25
       },
       "read": {
         "v": "trust",
         "why": "The genuine article \u2014 complete (worst spot: offense #6) and SRS #4 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
       },
-      "mw": 33.84,
+      "mw": 33.42,
       "held": 0,
       "cfp": 3,
       "infield": 99
@@ -145,27 +145,27 @@
         "+25.9 #3"
       ],
       "rtg": 33.2,
-      "fair_pct": 22.1,
-      "fair_odds": "+352",
-      "market": "+1400",
+      "fair_pct": 22.2,
+      "fair_odds": "+350",
+      "market": "+1900",
       "books": {
-        "FanDuel": 1400,
-        "DraftKings": 1300,
+        "FanDuel": 1900,
+        "DraftKings": 1600,
         "BetMGM": 1400,
-        "BetRivers": 1300
+        "BetRivers": 1700
       },
-      "ev": 232,
+      "ev": 345,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE \u00b7 price only",
-        "ev": 232,
+        "ev": 345,
         "norule": true
       },
       "read": {
         "v": "caution",
         "why": "Leads with its #1 offense; the #24 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #8 says the schedule hasn't fully tested it yet."
       },
-      "mw": 26.63,
+      "mw": 26.8,
       "held": 0,
       "cfp": 4,
       "infield": 99
@@ -194,20 +194,20 @@
         "+21.7 #4"
       ],
       "rtg": 30.7,
-      "fair_pct": 8.0,
-      "fair_odds": "+1146",
-      "market": "+1300",
+      "fair_pct": 8.1,
+      "fair_odds": "+1140",
+      "market": "+1200",
       "books": {
         "FanDuel": 1200,
         "DraftKings": 960,
         "BetMGM": 1000,
-        "BetRivers": 1300
+        "BetRivers": 1200
       },
-      "ev": 12,
+      "ev": 5,
       "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 12
+        "kind": "small",
+        "label": "small value",
+        "ev": 5
       },
       "read": {
         "v": "caution",
@@ -282,19 +282,19 @@
       ],
       "rtg": 29.4,
       "fair_pct": 4.9,
-      "fair_odds": "+1936",
-      "market": "+1900",
+      "fair_odds": "+1925",
+      "market": "+2000",
       "books": {
         "FanDuel": 1900,
         "DraftKings": 1800,
-        "BetMGM": 1900,
-        "BetRivers": 1700
+        "BetMGM": 2000,
+        "BetRivers": 2000
       },
-      "ev": -2,
+      "ev": 4,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -2
+        "kind": "small",
+        "label": "small value",
+        "ev": 4
       },
       "read": {
         "v": "caution",
@@ -330,19 +330,19 @@
       ],
       "rtg": 29.7,
       "fair_pct": 3.9,
-      "fair_odds": "+2447",
-      "market": "+2500",
+      "fair_odds": "+2434",
+      "market": "+2700",
       "books": {
-        "FanDuel": 2200,
+        "FanDuel": 2700,
         "DraftKings": 2100,
         "BetMGM": 2200,
-        "BetRivers": 2500
+        "BetRivers": 2600
       },
-      "ev": 2,
+      "ev": 10,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": 2
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 10
       },
       "read": {
         "v": "caution",
@@ -366,7 +366,7 @@
         false,
         true
       ],
-      "sosrank": 111,
+      "sosrank": 112,
       "srsrank": 49,
       "srs_flag": "mirage",
       "vals": [
@@ -405,7 +405,7 @@
         true,
         false
       ],
-      "sosrank": 107,
+      "sosrank": 106,
       "srsrank": 74,
       "srs_flag": "mirage",
       "vals": [
@@ -444,7 +444,7 @@
         true,
         false
       ],
-      "sosrank": 66,
+      "sosrank": 65,
       "srsrank": 26,
       "srs_flag": "mirage",
       "vals": [
@@ -557,7 +557,7 @@
     "UCLA Bruins": 20.7,
     "Boise State Broncos": 18.4,
     "Texas Tech Red Raiders": 24.5,
-    "Louisville Cardinals": 23.0,
+    "Louisville Cardinals": 22.9,
     "Nebraska Cornhuskers": 21.4,
     "Oklahoma State Cowboys": 20.5,
     "Memphis Tigers": 12.9,
@@ -574,7 +574,7 @@
     "Arizona Wildcats": 22.8,
     "Air Force Falcons": 10.9,
     "Duke Blue Devils": 19.1,
-    "Jacksonville State Gamecocks": 7.9,
+    "Jacksonville State Gamecocks": 8.0,
     "Louisiana Tech Bulldogs": 12.8,
     "USC Trojans": 20.9,
     "Penn State Nittany Lions": 18.2,
@@ -594,9 +594,9 @@
     "South Florida Bulls": 6.7,
     "Baylor Bears": 19.5,
     "Missouri Tigers": 20.4,
+    "Army Black Knights": 8.7,
     "Auburn Tigers": 19.8,
     "Miami (OH) RedHawks": 3.3,
-    "Army Black Knights": 8.7,
     "SMU Mustangs": 12.5,
     "Clemson Tigers": 11.2,
     "Buffalo Bulls": 2.0,
@@ -628,10 +628,10 @@
     "Nevada Wolf Pack": 2.0,
     "Delaware Blue Hens": 2.5,
     "Minnesota Golden Gophers": 8.1,
-    "Navy Midshipmen": 5.1,
     "NC State Wolfpack": 6.4,
+    "Navy Midshipmen": 4.9,
     "Middle Tennessee Blue Raiders": -1.3,
-    "Syracuse Orange": 6.3,
+    "Syracuse Orange": 6.2,
     "Kansas State Wildcats": 7.6,
     "Florida State Seminoles": 9.3,
     "Arkansas State Red Wolves": -1.4,
@@ -652,7 +652,7 @@
     "West Virginia Mountaineers": 8.8,
     "Troy Trojans": -4.9,
     "Vanderbilt Commodores": 6.8,
-    "Boston College Eagles": 0.1,
+    "Boston College Eagles": 0.0,
     "New Mexico State Aggies": -6.2,
     "Stanford Cardinal": -0.5,
     "Arkansas Razorbacks": 8.9,
