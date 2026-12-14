@@ -1,15 +1,15 @@
 {
   "sport": "NBA",
   "season": "2026-27",
-  "generated": "2026-12-09T16:35:09Z",
-  "odds_remaining": "80383",
+  "generated": "2026-12-14T16:28:00Z",
+  "odds_remaining": "56290",
   "prediction": {
     "pick": "Boston Celtics",
     "why": "<b>Boston Celtics</b> is the pick \u2014 the best title odds on the board (fair +317). The Read: Elite defense (#1) \u2014 the one trait that shows up every single playoff night. Offense slumps in a series; defense doesn't. The playoff-proof profile."
   },
-  "season_pct": 28,
-  "gp_min": 21,
-  "gp_max": 25,
+  "season_pct": 30,
+  "gp_min": 23,
+  "gp_max": 26,
   "has_depth": true,
   "vs500_on": false,
   "avail_on": true,
@@ -29,9 +29,9 @@
     {
       "name": "San Antonio Spurs",
       "conf": "W",
-      "rec": "20-5",
+      "rec": "21-5",
       "score": 4,
-      "index": 94.8,
+      "index": 94.5,
       "q": [
         true,
         true,
@@ -39,14 +39,14 @@
         true
       ],
       "vals": [
-        "0.800",
-        "+10.7 #1",
-        "117.4 #3",
-        "106.8 #5"
+        "0.808",
+        "+10.5 #1",
+        "117.2 #4",
+        "106.7 #4"
       ],
-      "rtg": 10.7,
+      "rtg": 10.5,
       "fair_pct": 16.3,
-      "fair_odds": "+512",
+      "fair_odds": "+513",
       "market": "+270",
       "books": {
         "FanDuel": 260,
@@ -62,18 +62,18 @@
       },
       "read": {
         "v": "trust",
-        "why": "Defense wins in May \u2014 a #5 unit that travels, forces the half-court, and keeps every game winnable when shots stop falling. Trust it."
+        "why": "Defense wins in May \u2014 a #4 unit that travels, forces the half-court, and keeps every game winnable when shots stop falling. Trust it."
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.928
+      "avail": 0.91
     },
     {
-      "name": "Houston Rockets",
+      "name": "Minnesota Timberwolves",
       "conf": "W",
-      "rec": "18-5",
+      "rec": "19-7",
       "score": 4,
-      "index": 89.7,
+      "index": 87.6,
       "q": [
         true,
         true,
@@ -81,26 +81,68 @@
         true
       ],
       "vals": [
-        "0.783",
-        "+9.3 #3",
-        "118.4 #2",
-        "109.1 #7"
+        "0.731",
+        "+8.9 #2",
+        "115.8 #5",
+        "106.9 #5"
       ],
-      "rtg": 9.3,
-      "fair_pct": 11.2,
-      "fair_odds": "+790",
-      "market": "+1100",
+      "rtg": 8.9,
+      "fair_pct": 10.3,
+      "fair_odds": "+867",
+      "market": "+1200",
       "books": {
-        "FanDuel": 1100,
+        "FanDuel": 1200,
         "theScore Bet": 1100,
         "BetRivers": 1100,
         "BetMGM": 1000
       },
-      "ev": 35,
+      "ev": 34,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 35
+        "ev": 34
+      },
+      "read": {
+        "v": "trust",
+        "why": "Defense wins in May \u2014 a #5 unit that travels, forces the half-court, and keeps every game winnable when shots stop falling. Trust it."
+      },
+      "ftt": "pending",
+      "vs500": null,
+      "avail": 0.812
+    },
+    {
+      "name": "Houston Rockets",
+      "conf": "W",
+      "rec": "19-6",
+      "score": 4,
+      "index": 87.2,
+      "q": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "vals": [
+        "0.760",
+        "+8.8 #3",
+        "118.3 #2",
+        "109.5 #8"
+      ],
+      "rtg": 8.8,
+      "fair_pct": 10.8,
+      "fair_odds": "+823",
+      "market": "+1100",
+      "books": {
+        "FanDuel": 1000,
+        "theScore Bet": 1100,
+        "BetRivers": 1100,
+        "BetMGM": 1000
+      },
+      "ev": 30,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 30
       },
       "read": {
         "v": "trust",
@@ -108,56 +150,14 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.836
-    },
-    {
-      "name": "Minnesota Timberwolves",
-      "conf": "W",
-      "rec": "18-6",
-      "score": 4,
-      "index": 89.6,
-      "q": [
-        true,
-        true,
-        true,
-        true
-      ],
-      "vals": [
-        "0.750",
-        "+9.3 #2",
-        "115.6 #6",
-        "106.3 #3"
-      ],
-      "rtg": 9.3,
-      "fair_pct": 10.8,
-      "fair_odds": "+826",
-      "market": "+1200",
-      "books": {
-        "FanDuel": 1200,
-        "theScore Bet": 1100,
-        "BetRivers": 1100,
-        "BetMGM": 1100
-      },
-      "ev": 40,
-      "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 40
-      },
-      "read": {
-        "v": "trust",
-        "why": "Defense wins in May \u2014 a #3 unit that travels, forces the half-court, and keeps every game winnable when shots stop falling. Trust it."
-      },
-      "ftt": "pending",
-      "vs500": null,
-      "avail": 0.821
+      "avail": 0.837
     },
     {
       "name": "Memphis Grizzlies",
       "conf": "W",
-      "rec": "16-9",
+      "rec": "17-9",
       "score": 4,
-      "index": 77.3,
+      "index": 80.1,
       "q": [
         true,
         true,
@@ -165,26 +165,26 @@
         true
       ],
       "vals": [
-        "0.640",
-        "+6.3 #5",
-        "114.8 #8",
-        "108.5 #6"
+        "0.654",
+        "+7.3 #5",
+        "115.6 #6",
+        "108.3 #6"
       ],
-      "rtg": 6.3,
-      "fair_pct": 6.3,
-      "fair_odds": "+1486",
-      "market": "+15000",
+      "rtg": 7.3,
+      "fair_pct": 7.3,
+      "fair_odds": "+1271",
+      "market": "+17500",
       "books": {
-        "FanDuel": 15000,
+        "FanDuel": 17500,
         "theScore Bet": 12500,
         "BetRivers": 15000,
         "BetMGM": 15000
       },
-      "ev": 852,
+      "ev": 1184,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 852
+        "ev": 1184
       },
       "read": {
         "v": "trust",
@@ -192,14 +192,14 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.783
+      "avail": 0.78
     },
     {
       "name": "Boston Celtics",
       "conf": "E",
-      "rec": "16-8",
+      "rec": "17-8",
       "score": 3,
-      "index": 86.2,
+      "index": 86.7,
       "q": [
         true,
         true,
@@ -207,26 +207,26 @@
         true
       ],
       "vals": [
-        "0.667",
+        "0.680",
         "+8.6 #4",
-        "111.3 #20",
-        "102.7 #1"
+        "111.4 #20",
+        "102.8 #1"
       ],
       "rtg": 8.6,
       "fair_pct": 24.0,
       "fair_odds": "+317",
-      "market": "+900",
+      "market": "+850",
       "books": {
         "FanDuel": 850,
         "theScore Bet": 825,
-        "BetRivers": 900,
-        "BetMGM": 825
+        "BetRivers": 750,
+        "BetMGM": 800
       },
-      "ev": 140,
+      "ev": 128,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 140
+        "ev": 128
       },
       "read": {
         "v": "trust",
@@ -234,56 +234,14 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.89
-    },
-    {
-      "name": "Portland Trail Blazers",
-      "conf": "W",
-      "rec": "15-8",
-      "score": 3,
-      "index": 75.3,
-      "q": [
-        true,
-        false,
-        true,
-        true
-      ],
-      "vals": [
-        "0.652",
-        "+5.5 #7",
-        "114.8 #7",
-        "109.3 #8"
-      ],
-      "rtg": 5.5,
-      "fair_pct": 3.9,
-      "fair_odds": "+2447",
-      "market": "+3000",
-      "books": {
-        "FanDuel": 3000,
-        "theScore Bet": 3000,
-        "BetRivers": 3000,
-        "BetMGM": 3000
-      },
-      "ev": 22,
-      "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 22
-      },
-      "read": {
-        "v": "caution",
-        "why": "Net-rating-driven (#7) but leans one way; the #8 end is where a playoff defense makes it uncomfortable."
-      },
-      "ftt": "pending",
-      "vs500": null,
-      "avail": 0.765
+      "avail": 0.875
     },
     {
       "name": "Los Angeles Lakers",
       "conf": "W",
-      "rec": "18-5",
+      "rec": "18-6",
       "score": 2,
-      "index": 79.2,
+      "index": 76.7,
       "q": [
         true,
         false,
@@ -291,41 +249,41 @@
         false
       ],
       "vals": [
-        "0.783",
-        "+5.7 #6",
-        "117.3 #4",
-        "111.7 #15"
+        "0.750",
+        "+5.4 #6",
+        "117.4 #3",
+        "112.0 #16"
       ],
-      "rtg": 5.7,
-      "fair_pct": 3.9,
-      "fair_odds": "+2444",
-      "market": "+2200",
+      "rtg": 5.4,
+      "fair_pct": 3.7,
+      "fair_odds": "+2591",
+      "market": "+2000",
       "books": {
-        "FanDuel": 2200,
+        "FanDuel": 2000,
         "theScore Bet": 2000,
         "BetRivers": 2000,
         "BetMGM": 2000
       },
-      "ev": -10,
+      "ev": -22,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -10
+        "ev": -22
       },
       "read": {
-        "v": "caution",
-        "why": "Net-rating-driven (#6) but leans one way; the #15 end is where a playoff defense makes it uncomfortable."
+        "v": "fools_gold",
+        "why": "All offense (#3), no stops (#16 defense). In a half-court playoff series the easy buckets vanish and this profile can't grind one out. Fade."
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.869
+      "avail": 0.866
     },
     {
       "name": "Detroit Pistons",
       "conf": "E",
-      "rec": "14-8",
+      "rec": "15-9",
       "score": 2,
-      "index": 74.6,
+      "index": 72.9,
       "q": [
         true,
         false,
@@ -333,26 +291,26 @@
         true
       ],
       "vals": [
-        "0.636",
-        "+5.0 #8",
-        "111.1 #21",
-        "106.1 #2"
+        "0.625",
+        "+4.7 #7",
+        "110.9 #22",
+        "106.2 #2"
       ],
-      "rtg": 5.0,
-      "fair_pct": 8.4,
-      "fair_odds": "+1094",
+      "rtg": 4.7,
+      "fair_pct": 6.5,
+      "fair_odds": "+1444",
       "market": "+2200",
       "books": {
-        "FanDuel": 2000,
+        "FanDuel": 1900,
         "theScore Bet": 2000,
         "BetRivers": 2000,
         "BetMGM": 2200
       },
-      "ev": 93,
+      "ev": 49,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 93
+        "ev": 49
       },
       "read": {
         "v": "trust",
@@ -360,14 +318,98 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.71
+      "avail": 0.7
+    },
+    {
+      "name": "Portland Trail Blazers",
+      "conf": "W",
+      "rec": "15-10",
+      "score": 2,
+      "index": 66.8,
+      "q": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "0.600",
+        "+3.4 #8",
+        "114.0 #12",
+        "110.6 #10"
+      ],
+      "rtg": 3.4,
+      "fair_pct": 1.9,
+      "fair_odds": "+5189",
+      "market": "+3300",
+      "books": {
+        "FanDuel": 3300,
+        "theScore Bet": 3000,
+        "BetRivers": 3000,
+        "BetMGM": 3000
+      },
+      "ev": -36,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -36
+      },
+      "read": {
+        "v": "caution",
+        "why": "Net-rating-driven (#8) but leans one way; the #12 end is where a playoff defense makes it uncomfortable."
+      },
+      "ftt": "pending",
+      "vs500": null,
+      "avail": 0.76
+    },
+    {
+      "name": "Atlanta Hawks",
+      "conf": "E",
+      "rec": "15-9",
+      "score": 2,
+      "index": 65.6,
+      "q": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "vals": [
+        "0.625",
+        "+2.8 #10",
+        "114.5 #10",
+        "111.7 #13"
+      ],
+      "rtg": 2.8,
+      "fair_pct": 6.8,
+      "fair_odds": "+1368",
+      "market": "+8000",
+      "books": {
+        "FanDuel": 8000,
+        "theScore Bet": 5000,
+        "BetRivers": 8000,
+        "BetMGM": 8000
+      },
+      "ev": 452,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 452
+      },
+      "read": {
+        "v": "caution",
+        "why": "Net-rating-driven (#10) but leans one way; the #13 end is where a playoff defense makes it uncomfortable."
+      },
+      "ftt": "pending",
+      "vs500": null,
+      "avail": 0.841
     },
     {
       "name": "Miami Heat",
       "conf": "E",
-      "rec": "14-8",
+      "rec": "16-8",
       "score": 2,
-      "index": 57.5,
+      "index": 64.2,
       "q": [
         true,
         false,
@@ -375,41 +417,83 @@
         false
       ],
       "vals": [
-        "0.636",
-        "+0.1 #14",
-        "118.5 #1",
-        "118.4 #26"
+        "0.667",
+        "+2.4 #12",
+        "118.8 #1",
+        "116.3 #24"
       ],
-      "rtg": 0.1,
-      "fair_pct": 5.2,
-      "fair_odds": "+1826",
-      "market": "+3300",
+      "rtg": 2.4,
+      "fair_pct": 6.8,
+      "fair_odds": "+1360",
+      "market": "+3000",
       "books": {
-        "FanDuel": 3300,
+        "FanDuel": 2700,
         "theScore Bet": 2500,
         "BetRivers": 3000,
         "BetMGM": 3000
       },
-      "ev": 77,
+      "ev": 112,
       "verdict": {
         "kind": "trap",
         "label": "trap",
-        "ev": 77
+        "ev": 112
       },
       "read": {
         "v": "fools_gold",
-        "why": "All offense (#1), no stops (#26 defense). In a half-court playoff series the easy buckets vanish and this profile can't grind one out. Fade."
+        "why": "All offense (#1), no stops (#24 defense). In a half-court playoff series the easy buckets vanish and this profile can't grind one out. Fade."
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.826
+      "avail": 0.871
+    },
+    {
+      "name": "New York Knicks",
+      "conf": "E",
+      "rec": "13-12",
+      "score": 1,
+      "index": 64.6,
+      "q": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "0.520",
+        "+3.0 #9",
+        "109.2 #26",
+        "106.2 #3"
+      ],
+      "rtg": 3.0,
+      "fair_pct": 2.0,
+      "fair_odds": "+4830",
+      "market": "+950",
+      "books": {
+        "FanDuel": 950,
+        "theScore Bet": 900,
+        "BetRivers": 900,
+        "BetMGM": 900
+      },
+      "ev": -79,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -79
+      },
+      "read": {
+        "v": "trust",
+        "why": "Elite defense (#3) \u2014 the one trait that shows up every single playoff night. Offense slumps in a series; defense doesn't. The playoff-proof profile."
+      },
+      "ftt": "pending",
+      "vs500": null,
+      "avail": 0.84
     },
     {
       "name": "Philadelphia 76ers",
       "conf": "E",
-      "rec": "18-6",
+      "rec": "18-8",
       "score": 1,
-      "index": 67.6,
+      "index": 60.8,
       "q": [
         true,
         false,
@@ -417,20 +501,146 @@
         false
       ],
       "vals": [
-        "0.750",
-        "+1.6 #12",
-        "112.9 #14",
-        "111.3 #12"
+        "0.692",
+        "+0.2 #16",
+        "111.7 #19",
+        "111.5 #12"
       ],
-      "rtg": 1.6,
-      "fair_pct": 2.3,
-      "fair_odds": "+4186",
-      "market": "+900",
+      "rtg": 0.2,
+      "fair_pct": 1.4,
+      "fair_odds": "+6920",
+      "market": "+1000",
       "books": {
-        "FanDuel": 850,
+        "FanDuel": 1000,
         "theScore Bet": 650,
         "BetRivers": 900,
         "BetMGM": 850
+      },
+      "ev": -84,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -84
+      },
+      "read": {
+        "v": "caution",
+        "why": "Net-rating-driven (#16) but leans one way; the #19 end is where a playoff defense makes it uncomfortable."
+      },
+      "ftt": "pending",
+      "vs500": null,
+      "avail": 0.771
+    },
+    {
+      "name": "Orlando Magic",
+      "conf": "E",
+      "rec": "12-11",
+      "score": 1,
+      "index": 53.4,
+      "q": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "0.522",
+        "-0.8 #18",
+        "108.3 #28",
+        "109.1 #7"
+      ],
+      "rtg": -0.8,
+      "fair_pct": 1.1,
+      "fair_odds": "+9218",
+      "market": "+8000",
+      "books": {
+        "FanDuel": 7000,
+        "theScore Bet": 8000,
+        "BetRivers": 8000,
+        "BetMGM": 8000
+      },
+      "ev": -13,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -13
+      },
+      "read": {
+        "v": "caution",
+        "why": "Net-rating-driven (#18) but leans one way; the #28 end is where a playoff defense makes it uncomfortable."
+      },
+      "ftt": "pending",
+      "vs500": null,
+      "avail": 0.813
+    },
+    {
+      "name": "Denver Nuggets",
+      "conf": "W",
+      "rec": "13-10",
+      "score": 1,
+      "index": 52.1,
+      "q": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "vals": [
+        "0.565",
+        "-0.8 #19",
+        "115.3 #7",
+        "116.1 #23"
+      ],
+      "rtg": -0.8,
+      "fair_pct": 0.3,
+      "fair_odds": "+30174",
+      "market": "+3000",
+      "books": {
+        "FanDuel": 3000,
+        "theScore Bet": 3000,
+        "BetRivers": 3000,
+        "BetMGM": 3000
+      },
+      "ev": -90,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -90
+      },
+      "read": {
+        "v": "caution",
+        "why": "Net-rating-driven (#19) but leans one way; the #23 end is where a playoff defense makes it uncomfortable."
+      },
+      "ftt": "pending",
+      "vs500": null,
+      "avail": 0.825
+    },
+    {
+      "name": "Cleveland Cavaliers",
+      "conf": "E",
+      "rec": "10-15",
+      "score": 1,
+      "index": 39.8,
+      "q": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "vals": [
+        "0.400",
+        "-3.0 #21",
+        "114.9 #8",
+        "117.9 #26"
+      ],
+      "rtg": -3.0,
+      "fair_pct": 0.4,
+      "fair_odds": "+22296",
+      "market": "+5000",
+      "books": {
+        "FanDuel": 5000,
+        "theScore Bet": 3300,
+        "BetRivers": 3500,
+        "BetMGM": 4000
       },
       "ev": -77,
       "verdict": {
@@ -440,228 +650,18 @@
       },
       "read": {
         "v": "caution",
-        "why": "Net-rating-driven (#12) but leans one way; the #14 end is where a playoff defense makes it uncomfortable."
+        "why": "Net-rating-driven (#21) but leans one way; the #26 end is where a playoff defense makes it uncomfortable."
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.777
-    },
-    {
-      "name": "Atlanta Hawks",
-      "conf": "E",
-      "rec": "14-9",
-      "score": 1,
-      "index": 65.5,
-      "q": [
-        true,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.609",
-        "+2.6 #10",
-        "114.2 #12",
-        "111.6 #14"
-      ],
-      "rtg": 2.6,
-      "fair_pct": 2.5,
-      "fair_odds": "+3903",
-      "market": "+8000",
-      "books": {
-        "FanDuel": 8000,
-        "theScore Bet": 5000,
-        "BetRivers": 8000,
-        "BetMGM": 8000
-      },
-      "ev": 102,
-      "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 102
-      },
-      "read": {
-        "v": "caution",
-        "why": "Net-rating-driven (#10) but leans one way; the #14 end is where a playoff defense makes it uncomfortable."
-      },
-      "ftt": "pending",
-      "vs500": null,
-      "avail": 0.843
-    },
-    {
-      "name": "New York Knicks",
-      "conf": "E",
-      "rec": "12-11",
-      "score": 1,
-      "index": 65.4,
-      "q": [
-        false,
-        false,
-        false,
-        true
-      ],
-      "vals": [
-        "0.522",
-        "+3.0 #9",
-        "109.5 #25",
-        "106.5 #4"
-      ],
-      "rtg": 3.0,
-      "fair_pct": 2.5,
-      "fair_odds": "+3921",
-      "market": "+900",
-      "books": {
-        "FanDuel": 900,
-        "theScore Bet": 900,
-        "BetRivers": 900,
-        "BetMGM": 900
-      },
-      "ev": -75,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -75
-      },
-      "read": {
-        "v": "trust",
-        "why": "Elite defense (#4) \u2014 the one trait that shows up every single playoff night. Offense slumps in a series; defense doesn't. The playoff-proof profile."
-      },
-      "ftt": "pending",
-      "vs500": null,
-      "avail": 0.843
-    },
-    {
-      "name": "Orlando Magic",
-      "conf": "E",
-      "rec": "11-10",
-      "score": 1,
-      "index": 52.6,
-      "q": [
-        false,
-        false,
-        false,
-        true
-      ],
-      "vals": [
-        "0.524",
-        "-1.5 #20",
-        "108.2 #28",
-        "109.7 #9"
-      ],
-      "rtg": -1.5,
-      "fair_pct": 1.2,
-      "fair_odds": "+8398",
-      "market": "+8000",
-      "books": {
-        "FanDuel": 7500,
-        "theScore Bet": 8000,
-        "BetRivers": 8000,
-        "BetMGM": 8000
-      },
-      "ev": -5,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -5
-      },
-      "read": {
-        "v": "caution",
-        "why": "Net-rating-driven (#20) but leans one way; the #28 end is where a playoff defense makes it uncomfortable."
-      },
-      "ftt": "pending",
-      "vs500": null,
-      "avail": 0.804
-    },
-    {
-      "name": "Cleveland Cavaliers",
-      "conf": "E",
-      "rec": "10-13",
-      "score": 1,
-      "index": 49.3,
-      "q": [
-        false,
-        false,
-        true,
-        false
-      ],
-      "vals": [
-        "0.435",
-        "-0.7 #16",
-        "116.4 #5",
-        "117.1 #25"
-      ],
-      "rtg": -0.7,
-      "fair_pct": 1.0,
-      "fair_odds": "+9798",
-      "market": "+4000",
-      "books": {
-        "FanDuel": 4000,
-        "theScore Bet": 3300,
-        "BetRivers": 3500,
-        "BetMGM": 4000
-      },
-      "ev": -59,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -59
-      },
-      "read": {
-        "v": "fools_gold",
-        "why": "Scoreboard-stuffing against regular-season pace \u2014 but playoff games crawl into the half-court, and a #25 defense can't get the stop when it matters. Points don't travel; defense does."
-      },
-      "ftt": "pending",
-      "vs500": null,
-      "avail": 0.821
-    },
-    {
-      "name": "Chicago Bulls",
-      "conf": "E",
-      "rec": "8-14",
-      "score": 1,
-      "index": 30.2,
-      "q": [
-        false,
-        false,
-        true,
-        false
-      ],
-      "vals": [
-        "0.364",
-        "-6.5 #27",
-        "114.6 #9",
-        "121.1 #30"
-      ],
-      "rtg": -6.5,
-      "fair_pct": 0.2,
-      "fair_odds": "+42958",
-      "market": "+200000",
-      "books": {
-        "FanDuel": 200000,
-        "theScore Bet": 50000,
-        "BetRivers": 200000,
-        "BetMGM": 200000
-      },
-      "ev": 365,
-      "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 365
-      },
-      "read": {
-        "v": "caution",
-        "why": "Net-rating-driven (#27) but leans one way; the #30 end is where a playoff defense makes it uncomfortable."
-      },
-      "ftt": "pending",
-      "vs500": null,
-      "avail": 0.821
+      "avail": 0.815
     },
     {
       "name": "New Orleans Pelicans",
       "conf": "W",
-      "rec": "7-17",
+      "rec": "8-18",
       "score": 1,
-      "index": 28.3,
+      "index": 28.8,
       "q": [
         false,
         false,
@@ -669,12 +669,12 @@
         false
       ],
       "vals": [
-        "0.292",
-        "-6.4 #26",
-        "114.4 #10",
-        "120.8 #29"
+        "0.308",
+        "-5.6 #24",
+        "114.7 #9",
+        "120.3 #29"
       ],
-      "rtg": -6.4,
+      "rtg": -5.6,
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "market": "+200000",
@@ -684,26 +684,26 @@
         "BetRivers": 200000,
         "BetMGM": 200000
       },
-      "ev": -21,
+      "ev": -10,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -21
+        "ev": -10
       },
       "read": {
         "v": "caution",
-        "why": "Net-rating-driven (#26) but leans one way; the #29 end is where a playoff defense makes it uncomfortable."
+        "why": "Net-rating-driven (#24) but leans one way; the #29 end is where a playoff defense makes it uncomfortable."
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.731
+      "avail": 0.74
     },
     {
       "name": "Charlotte Hornets",
       "conf": "E",
-      "rec": "5-16",
+      "rec": "6-17",
       "score": 1,
-      "index": 25.6,
+      "index": 26.1,
       "q": [
         false,
         false,
@@ -711,26 +711,26 @@
         true
       ],
       "vals": [
-        "0.238",
-        "-8.0 #28",
-        "102.7 #30",
-        "110.7 #10"
+        "0.261",
+        "-7.5 #28",
+        "102.4 #30",
+        "109.9 #9"
       ],
-      "rtg": -8.0,
+      "rtg": -7.5,
       "fair_pct": 0.1,
       "fair_odds": "+50000+",
       "market": "+100000",
       "books": {
-        "FanDuel": 70000,
+        "FanDuel": 100000,
         "theScore Bet": 50000,
         "BetRivers": 50000,
         "BetMGM": 100000
       },
-      "ev": 32,
+      "ev": 20,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 32
+        "ev": 20
       },
       "read": {
         "v": "caution",
@@ -738,46 +738,46 @@
       },
       "ftt": "pending",
       "vs500": null,
-      "avail": 0.793
+      "avail": 0.794
     }
   ],
   "rtgs": {
-    "San Antonio Spurs": 10.7,
-    "Houston Rockets": 9.3,
-    "Minnesota Timberwolves": 9.3,
-    "Memphis Grizzlies": 6.3,
+    "San Antonio Spurs": 10.5,
+    "Minnesota Timberwolves": 8.9,
+    "Houston Rockets": 8.8,
+    "Memphis Grizzlies": 7.3,
     "Boston Celtics": 8.6,
-    "Portland Trail Blazers": 5.5,
-    "Los Angeles Lakers": 5.7,
-    "Detroit Pistons": 5.0,
-    "Miami Heat": 0.1,
-    "Philadelphia 76ers": 1.6,
-    "Atlanta Hawks": 2.6,
+    "Los Angeles Lakers": 5.4,
+    "Detroit Pistons": 4.7,
+    "Portland Trail Blazers": 3.4,
+    "Atlanta Hawks": 2.8,
+    "Miami Heat": 2.4,
     "New York Knicks": 3.0,
-    "Orlando Magic": -1.5,
-    "Cleveland Cavaliers": -0.7,
-    "Chicago Bulls": -6.5,
-    "New Orleans Pelicans": -6.4,
-    "Charlotte Hornets": -8.0,
-    "Oklahoma City Thunder": 1.7,
-    "Denver Nuggets": -0.4,
-    "Toronto Raptors": 1.1,
-    "Golden State Warriors": -0.8,
-    "Dallas Mavericks": -0.8,
-    "Phoenix Suns": -1.7,
-    "Indiana Pacers": -1.4,
-    "Washington Wizards": -6.3,
-    "Utah Jazz": -5.3,
-    "Brooklyn Nets": -6.0,
-    "LA Clippers": -5.6,
-    "Milwaukee Bucks": -9.5,
-    "Sacramento Kings": -13.0
+    "Philadelphia 76ers": 0.2,
+    "Orlando Magic": -0.8,
+    "Denver Nuggets": -0.8,
+    "Cleveland Cavaliers": -3.0,
+    "New Orleans Pelicans": -5.6,
+    "Charlotte Hornets": -7.5,
+    "Oklahoma City Thunder": 2.5,
+    "Golden State Warriors": 0.7,
+    "Dallas Mavericks": 0.7,
+    "Toronto Raptors": 1.2,
+    "Indiana Pacers": -0.8,
+    "Phoenix Suns": -2.9,
+    "Chicago Bulls": -5.4,
+    "Washington Wizards": -6.0,
+    "Brooklyn Nets": -5.8,
+    "Utah Jazz": -5.4,
+    "LA Clippers": -5.9,
+    "Milwaukee Bucks": -10.5,
+    "Sacramento Kings": -12.3
   },
   "signal": {
     "status": "trust",
     "emoji": "\ud83d\udfe2",
     "label": "Trust the board",
-    "note": "25 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
+    "note": "26 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
   "sig_th": {
     "firm": 15,
@@ -788,8 +788,8 @@
   "value_plays": [
     {
       "name": "Boston Celtics",
-      "ev": 140,
-      "market": "+900",
+      "ev": 128,
+      "market": "+850",
       "fair_odds": "+317"
     }
   ],
