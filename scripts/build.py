@@ -18,7 +18,7 @@ ODDS_KEY = os.environ.get("ODDS_API_KEY", "").strip()
 LEAGUES = [x.strip() for x in os.environ.get("LEAGUES", "nfl,cfb,nhl,nba,wnba,mlb,cbb,wcbb,mls,fcs,cfl,nwsl,afl,nrl,superleague,euroleague,nbl,aleague,liiga,ligamx,superrugby,urc,ahl,swissnl,wjc").split(",") if x.strip()]  # which to build (run-button inputs)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(HERE, "data")
-SEASON_GAMES = {"nfl": 17, "cfb": 12, "nhl": 82, "nba": 82, "wnba": 44, "mlb": 162, "cbb": 31, "wcbb": 30, "mls": 34, "fcs": 11, "chk": 34, "cfl": 18, "nwsl": 30, "afl": 23, "nrl": 24, "superleague": 27, "euroleague": 38, "nbl": 33, "aleague": 26, "liiga": 60, "ligamx": 17, "superrugby": 14, "urc": 18, "ahl": 72, "swissnl": 52, "wjc": 4}   # regular-season games per team (for season %)
+SEASON_GAMES = {"nfl": 17, "cfb": 12, "nhl": 84, "nba": 82, "wnba": 44, "mlb": 162, "cbb": 31, "wcbb": 30, "mls": 34, "fcs": 11, "chk": 34, "cfl": 18, "nwsl": 30, "afl": 23, "nrl": 24, "superleague": 27, "euroleague": 38, "nbl": 33, "aleague": 26, "liiga": 64, "ligamx": 17, "superrugby": 14, "urc": 18, "ahl": 72, "swissnl": 52, "wjc": 4}   # regular-season games per team (for season %)
 
 def season_pct(rows, sport):
     if not rows: return 0
