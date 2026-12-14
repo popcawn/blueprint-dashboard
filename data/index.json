@@ -15,6 +15,7 @@
     "afl",
     "nrl",
     "superleague",
+    "euroleague",
     "nbl",
     "aleague",
     "liiga",
@@ -24,7 +25,7 @@
     "ahl",
     "swissnl"
   ],
-  "generated": "2026-12-14T16:41:47Z",
+  "generated": "2026-12-14T17:23:11Z",
   "builds": {
     "nfl": {
       "ok": true,
@@ -117,6 +118,10 @@
     "swissnl": {
       "ok": true,
       "at": "2026-12-09T15:53:23Z"
+    },
+    "euroleague": {
+      "ok": true,
+      "at": "2026-12-14T17:23:11Z"
     }
   }
 }
