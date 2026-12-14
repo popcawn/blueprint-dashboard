@@ -1708,7 +1708,7 @@ function blendsHTML(){
       return [...m].sort((p,q)=>(!!q[1].live-!!p[1].live)||p[1].n.localeCompare(q[1].n)).map(([k,o])=>`<option value="${esc(k)}">${esc(o.n)} · ${SPORTS[o.lg]||o.lg}${o.live?"":" (settled)"}</option>`).join(""); })():"";
   const fNm=k=>k.slice(k.indexOf("|")+1), fName=SL_FILT.map(k=>`<b>${esc(fNm(k))}</b>`).join(SL_ALL?" + ":" or "), fMoney=shown.filter(x=>x.st==="live").reduce((m,x)=>m+(+x.s.stake||0),0);
   h+=calHTML();
-  h+=projHTML(R.proj);
+  h+=projHTML(R.proj,R.slipCh);
   h+=`<details class="blsl"><summary>Your slips · ${live.length} live · ${money(Math.round(live.reduce((m,x)=>m+(+x.s.stake||0),0)))} in</summary>`
     +(live.length&&R.cov?`<div class="blexp">Something cashes <b>${covP(R.cov.any)}</b></div>`:"")
     +(R.disc.bankSet?`<div class="blexp">Futures bankroll <b>${money(R.disc.bank)}</b> left to stake · <button class="lnk" onclick="setBank()">change</button></div>`:"")
@@ -1730,7 +1730,7 @@ const covP=p=>p==null?"—":p>=0.001?(100*p).toFixed(1)+"%":"<0.1%";
 let BL_POPEN=true;
 // the projection card. The change line compares with the last different projection this device saw (boards rebuilt, a leg settled, a slip
 // added or removed), and names the teams that won or went out since then.
-function projHTML(p){ if(!p) return "";
+function projHTML(p,ch){ if(!p) return "";
   const nm=k=>{ const i=k.indexOf("|"); return blNm(k.slice(0,i),k.slice(i+1)); };
   const out=SLIPS.slips.flatMap(s=>s.legs.filter(L=>legState(L,s.added)==="lost").map(L=>L.lg+"|"+L.team));
   const key=Object.keys(DATA).map(k=>k+(DATA[k]&&DATA[k].generated)).join()+"|"+SLIPS.slips.map(s=>s.id+s.pays).join();
@@ -1741,14 +1741,17 @@ function projHTML(p){ if(!p) return "";
   const dv=pj.prev!=null?Math.round(p.mean)-pj.prev:0, why=[...pj.nwon.map(k=>nm(k)+" won"),...pj.nout.map(k=>nm(k)+" out")];
   const row=o=>`<div class="blw"><div class="blw1"><b title="${esc(o.name)}">${esc(blNm(o.lg,o.name))}</b><i>${SPORTS[o.lg]||o.lg}</i><span>${money(Math.round(o.ride))}</span></div>`
     +`<div class="blw2">${o.rank?`#${o.rank} on its board · `:""}${o.p>0?`${o.p>=0.995?">99":o.p<0.005?"<1":Math.round(100*o.p)}% to win${o.p<0.995?` · fair ${fmtA(toAm(1/o.p))}`:""}`:"no chance on the board"} · ${o.n} slip${o.n===1?"":"s"}</div></div>`;
-  const top=p.teams.slice(0,7), more=p.teams.slice(7);
+  // (2026-12-14, user: "too long, i would like to see slips closest to cashing") the 4 likeliest live slips; the by-team list is folded
+  const near=SLIPS.slips.filter(s=>slipState(s)==="live").map(s=>({s,c:(ch&&ch[s.id])||0,open:s.legs.filter(L=>legState(L,s.added)==="open"),won:s.legs.filter(L=>legState(L,s.added)==="won")}))
+    .sort((x,y)=>y.c-x.c).slice(0,4);
+  const srow=x=>`<div class="blw"><div class="blw1"><b title="${esc(x.open.map(L=>L.team).join(", "))}">${esc(x.open.map(L=>blNm(L.lg,L.team)).join(" + "))}</b><span>${covP(x.c)}</span></div>`
+    +`<div class="blw2">${money(x.s.stake)} → ${money(x.s.pays)}${x.won.length?` · ✓ ${esc(x.won.map(L=>blNm(L.lg,L.team)).join(", "))}`:""}</div></div>`;
   return `<details class="blwf"${BL_POPEN?" open":""} ontoggle="BL_POPEN=this.open"><summary class="blk" title="What your live slips pay on average across 40,000 simulated seasons, on each board's current odds. Moves when a board is rebuilt (a team climbs or slides, a leg is won or lost) or a slip is added or removed.">Projected winnings · ${money(Math.round(p.mean))}<i class="ck-car">▾</i></summary>`
     +(dv?`<div class="blpd ${dv>0?"up":"dn"}">${dv>0?"▲ +":"▼ −"}${money(Math.abs(dv))} since last change${why.length?` · ${esc(why.join(", "))}`:""}</div>`:"")
-    +(p.won.length?`<div class="blwg">Champions won</div><div class="blpw">${p.won.map(k=>`<span>✓ ${esc(nm(k))}</span>`).join("")}</div>`:"")
-    +`<div class="blwg">Still alive · riding on each</div>`+top.map(row).join("")
-    +(more.length?`<details class="blpm"><summary>+ ${more.length} more team${more.length===1?"":"s"}</summary>${more.map(row).join("")}</details>`:"")
     +`<div class="blpj"><div><b>${money(Math.round(p.mean))}</b><span>average</span></div><div><b>${money(Math.round(p.med))}</b><span>typical result</span></div><div><b>${money(Math.round(p.p90))}+</b><span>1 in 10</span></div></div>`
-    +`<div class="blw2" style="margin-top:4px">On the boards' own odds. Riding = the part of the projection that needs that team.</div></details>`; }
+    +(p.won.length?`<div class="blpw">${p.won.map(k=>`<span>✓ ${esc(nm(k))}</span>`).join("")}</div>`:"")
+    +(near.length?`<div class="blwg">Closest to cashing</div>`+near.map(srow).join(""):"")
+    +`<details class="blpm"><summary>By team · what rides on each</summary>${p.teams.filter(o=>o.ride>=1).map(row).join("")}</details></details>`; }
 let BL_MOPEN=false, SL_FILT=[], SL_ALL=true;   // (2026-12-11, user: "default to all")
 // tap a team in Your slips -> add it to the picked teams (slips with ALL of them; the switch makes it any of them); tap it again to drop it; Show all clears
 function slFilt(el){ const k=el&&el.dataset?el.dataset.k:null; if(!k) SL_FILT=[]; else SL_FILT=SL_FILT.includes(k)?SL_FILT.filter(x=>x!==k):[...SL_FILT,k]; if(SL_FILT.length<2) SL_ALL=true; renderBlends(); }
