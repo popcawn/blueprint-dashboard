@@ -385,8 +385,14 @@
   "gp_min": 0,
   "gp_max": 0,
   "bet_url": [
-    "DraftKings",
-    "https://sportsbook.draftkings.com/leagues/hockey/world-junior-championship"
+    [
+      "DraftKings",
+      "https://sportsbook.draftkings.com/leagues/hockey/world-junior-championship"
+    ],
+    [
+      "FanDuel",
+      "https://sportsbook.fanduel.com/hockey/u20-world-championship"
+    ]
   ],
   "hist_off": false,
   "signal": {

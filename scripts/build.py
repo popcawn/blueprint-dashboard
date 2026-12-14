@@ -3064,7 +3064,8 @@ FOOTY["swissnl"] = {"sport": "Swiss National League", "eng": ["euhockey.mjs", "s
 FOOTY["euroleague"]["bet_url"] = ["FanDuel", "https://sportsbook.fanduel.com/basketball/euroleague-men's?tab=futures"]   # link from the user, 2026-12-14 (back on the site)
 FOOTY["nbl"]["bet_url"] = ["FanDuel", "https://sportsbook.fanduel.com/basketball/australian-nbl"]   # link from the user, 2026-11-24
 FOOTY["wjc"] = {"sport": "World Juniors", "eng": ["wjc.mjs", "live"], "title": "World Junior title", "finals": "knockout round", "book": "wjc_book.json",
-               "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/hockey/world-junior-championship"],   # link from the user, 2026-12-14
+               "bet_url": [["DraftKings", "https://sportsbook.draftkings.com/leagues/hockey/world-junior-championship"],
+                           ["FanDuel", "https://sportsbook.fanduel.com/hockey/u20-world-championship"]],   # links from the user, 2026-12-14 (a list of [book, url] pairs = one link each)
                "alias": {"czech republic": "czechia", "czech": "czechia", "united states": "usa", "us": "usa", "canada u": "canada", "usa u": "usa",
                          "sweden u": "sweden", "czech republic u": "czechia", "czechia u": "czechia", "finland u": "finland", "slovakia u": "slovakia",
                          "switzerland u": "switzerland", "germany u": "germany", "norway u": "norway", "latvia u": "latvia"}}

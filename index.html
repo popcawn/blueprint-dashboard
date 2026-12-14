@@ -1185,7 +1185,7 @@ function statusRow(d,pct){
   const b=BUILDS[cur], failed=b&&b.ok===false?`<span class="pr stale" title="${esc(b.error||"")}">⚠ last refresh failed ${ago(b.at)} — this is the ${ago(d.generated)} build</span>`:"";
   const tl=timeline(d,pct);   // the season timeline replaces the small bar when the board has dates in data/seasons.json
   return `<div class="status">${sig}${proj}${tl?"":`<span class="bar" title="${pct}% of the regular season played (games played ${d.gp_min}–${d.gp_max})"><i style="width:${pct}%"></i></span>`}`
-    +`<span>${tl?"":pct+"% of season · "}updated <b title="${new Date(d.generated).toLocaleString()}">${ago(d.generated)}</b></span>${prices}${dkbtn}${d.bet_url?`<a class="pr betlnk" href="${d.bet_url[1]}" target="_blank" rel="noopener" title="Where a US book sells this league's title futures">Bet at ${d.bet_url[0]} ↗</a>`:""}${failed}</div>${tl}${warn}`;
+    +`<span>${tl?"":pct+"% of season · "}updated <b title="${new Date(d.generated).toLocaleString()}">${ago(d.generated)}</b></span>${prices}${dkbtn}${(d.bet_url?(Array.isArray(d.bet_url[0])?d.bet_url:[d.bet_url]):[]).map(b=>`<a class="pr betlnk" href="${b[1]}" target="_blank" rel="noopener" title="Where a US book sells this league's title futures">Bet at ${b[0]} ↗</a>`).join("")}${failed}</div>${tl}${warn}`;
 }
 function trustDetails(d){
   const c=CAL[cur], lvl=!c?null:c.c==="low"?"weak":c.c==="ok"?"fair":"strong";
