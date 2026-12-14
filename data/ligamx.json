@@ -1,7 +1,7 @@
 {
   "sport": "Liga MX",
   "season": "Apertura 2026",
-  "generated": "2026-12-03T16:12:39Z",
+  "generated": "2026-12-14T15:13:19Z",
   "cats": [
     "Overall rating (att/def) \u2265 1.02",
     "Form (last 5) top-16",
@@ -42,15 +42,21 @@
       "reg": null,
       "pos": 2,
       "minor_pct": null,
-      "premier": false,
+      "premier": true,
+      "alive": true,
       "bet_ok": false,
       "fair_pct": 25.8,
       "fair_odds": "+288",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 350,
+      "market": "+350",
+      "ev": 16,
+      "verdict": {
+        "kind": "best",
+        "label": "BEST VALUE \u00b7 price only",
+        "ev": 16,
+        "norule": true
+      }
     },
     {
       "name": "Am\u00e9rica",
@@ -78,14 +84,19 @@
       "pos": 3,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": 20.0,
       "fair_odds": "+400",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 350,
+      "market": "+350",
+      "ev": -10,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -10
+      }
     },
     {
       "name": "Guadalajara",
@@ -113,14 +124,19 @@
       "pos": 1,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": 19.7,
       "fair_odds": "+408",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 330,
+      "market": "+330",
+      "ev": -15,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -15
+      }
     },
     {
       "name": "Toluca",
@@ -148,14 +164,19 @@
       "pos": 5,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": 19.0,
       "fair_odds": "+428",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 450,
+      "market": "+450",
+      "ev": 4,
+      "verdict": {
+        "kind": "small",
+        "label": "small value",
+        "ev": 4
+      }
     },
     {
       "name": "Pachuca",
@@ -183,14 +204,19 @@
       "pos": 8,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": 5.9,
       "fair_odds": "+1582",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1200,
+      "market": "+1200",
+      "ev": -23,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -23
+      }
     },
     {
       "name": "Monterrey",
@@ -218,14 +244,19 @@
       "pos": 6,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": 5.2,
       "fair_odds": "+1831",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 800,
+      "market": "+800",
+      "ev": -53,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -53
+      }
     },
     {
       "name": "Atlas",
@@ -253,14 +284,19 @@
       "pos": 4,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": 2.6,
       "fair_odds": "+3681",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1200,
+      "market": "+1200",
+      "ev": -66,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -66
+      }
     },
     {
       "name": "Le\u00f3n",
@@ -288,14 +324,19 @@
       "pos": 7,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": 1.8,
       "fair_odds": "+5440",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1400,
+      "market": "+1400",
+      "ev": -73,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -73
+      }
     },
     {
       "name": "Santos",
@@ -323,6 +364,7 @@
       "pos": 10,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -358,6 +400,7 @@
       "pos": 9,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -393,6 +436,7 @@
       "pos": 15,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -428,6 +472,7 @@
       "pos": 11,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -463,6 +508,7 @@
       "pos": 14,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -498,6 +544,7 @@
       "pos": 13,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -533,6 +580,7 @@
       "pos": 12,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -568,6 +616,7 @@
       "pos": 17,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -603,6 +652,7 @@
       "pos": 16,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -638,6 +688,7 @@
       "pos": 18,
       "minor_pct": null,
       "premier": false,
+      "alive": false,
       "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
@@ -650,18 +701,18 @@
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": null,
-  "stage": "finals",
+  "market_asof": "Nov 25",
+  "stage": "done",
   "window_closed": true,
   "profile_season": 2026,
-  "premier": null,
+  "premier": "Cruz Azul",
   "games_left": 0,
   "sims": 20000,
   "hfa2": null,
   "sig": null,
   "prediction": {
     "pick": "Cruz Azul",
-    "why": "The liguilla are underway. Going into the liguilla the model's #1 was <b>Cruz Azul</b>: 25.8% (fair +288). The betting window is closed: these fair odds are frozen at the start of the liguilla (you don't bet within the liguilla)."
+    "why": "<b>Cruz Azul</b> won the Apertura 2026 Grand Final \u2014 25.8% (#1) on the model going into the liguilla. Going into the liguilla the model's #1 was <b>Cruz Azul</b>: 25.8% (fair +288). The betting window is closed: these fair odds are frozen at the start of the liguilla (you don't bet within the liguilla); EV is against the prices you saved before them (Nov 25)."
   },
   "season_pct": 100,
   "gp_min": 17,
@@ -670,14 +721,20 @@
     "DraftKings",
     "https://sportsbook.draftkings.com/leagues/soccer/mexico---liga-mx?category=futures&subcategory=team-futures&nav_1=winner"
   ],
-  "hist_off": false,
+  "hist_off": true,
   "signal": {
     "status": "closed",
     "emoji": "\ud83d\udd12",
-    "label": "Window closed",
-    "note": "The playoffs are under way \u2014 you never bet within them. The fair odds are frozen at the start of the playoffs; nothing here is a bet now."
+    "label": "Season over",
+    "note": "The season is decided \u2014 the board shows the fair odds frozen at the start of the playoffs, for the record."
+  },
+  "sig_th": {
+    "firm": 2,
+    "trust": 4,
+    "games": 17
   },
   "value_plays": [],
+  "first_playoff": "2026-12-14",
   "alias": {
     "chivas": "guadalajara",
     "club america": "america",
