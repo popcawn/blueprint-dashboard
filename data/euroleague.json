@@ -819,14 +819,14 @@
   ],
   "hist_off": false,
   "signal": {
-    "status": "firming",
-    "emoji": "\ud83d\udfe1",
-    "label": "Firming up",
-    "note": "16 games in \u2014 directional, but records still carry schedule noise. Lean on point differential."
+    "status": "early",
+    "emoji": "\ud83d\udd34",
+    "label": "Too early",
+    "note": "only 16 games \u2014 records are mostly schedule luck; don't bet the board on stats alone yet."
   },
   "sig_th": {
-    "firm": 12,
-    "trust": 19,
+    "firm": 19,
+    "trust": 27,
     "games": 38
   },
   "value_plays": [],

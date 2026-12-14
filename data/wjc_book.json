@@ -1,0 +1,49 @@
+{
+ "books": {
+  "FanDuel": {
+   "date": "2026-12-14",
+   "odds": {
+    "Canada": 105,
+    "USA": 300,
+    "Sweden": 500,
+    "Czechia": 500,
+    "Finland": 900,
+    "Slovakia": 3500,
+    "Switzerland": 6500,
+    "Germany": 10000,
+    "Norway": 50000,
+    "Latvia": 50000
+   }
+  },
+  "DraftKings": {
+   "date": "2026-12-14",
+   "odds": {
+    "Canada": -110,
+    "USA": 300,
+    "Sweden": 450,
+    "Czechia": 950,
+    "Finland": 1200,
+    "Slovakia": 4500,
+    "Switzerland": 12500,
+    "Germany": 35000,
+    "Latvia": 50000,
+    "Norway": 50000
+   }
+  }
+ },
+ "date": "2026-12-14",
+ "book": "FanDuel / DraftKings",
+ "source": "user screenshots 2026-12-14 (chat)",
+ "odds": {
+  "Canada": 105,
+  "USA": 300,
+  "Sweden": 500,
+  "Czechia": 950,
+  "Finland": 1200,
+  "Slovakia": 4500,
+  "Switzerland": 12500,
+  "Germany": 35000,
+  "Norway": 50000,
+  "Latvia": 50000
+ }
+}
