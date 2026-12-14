@@ -1,7 +1,7 @@
 {
   "sport": "EuroLeague",
   "season": "2026-27",
-  "generated": "2026-12-14T17:23:11Z",
+  "generated": "2026-12-14T17:26:44Z",
   "cats": [
     "Win% top-8",
     "Defense (pts allowed vs avg) top-15",
@@ -46,12 +46,16 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 37.4,
-      "fair_odds": "+167",
+      "fair_odds": "+168",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 250,
+      "market": "+250",
+      "ev": 31,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 31
+      }
     },
     {
       "name": "Real Madrid",
@@ -81,13 +85,18 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 17.4,
-      "fair_odds": "+473",
+      "fair_pct": 17.7,
+      "fair_odds": "+464",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1100,
+      "market": "+1100",
+      "ev": 113,
+      "verdict": {
+        "kind": "best",
+        "label": "BEST VALUE \u00b7 price only",
+        "ev": 113,
+        "norule": true
+      }
     },
     {
       "name": "Panathinaikos",
@@ -117,13 +126,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 13.4,
-      "fair_odds": "+645",
+      "fair_pct": 13.2,
+      "fair_odds": "+657",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 250,
+      "market": "+250",
+      "ev": -54,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -54
+      }
     },
     {
       "name": "Valencia",
@@ -153,13 +166,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 12.3,
-      "fair_odds": "+713",
+      "fair_pct": 12.0,
+      "fair_odds": "+730",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1800,
+      "market": "+1800",
+      "ev": 129,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 129
+      }
     },
     {
       "name": "Fenerbahce",
@@ -189,13 +206,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 9.0,
-      "fair_odds": "+1009",
+      "fair_pct": 9.3,
+      "fair_odds": "+972",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 850,
+      "market": "+850",
+      "ev": -11,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -11
+      }
     },
     {
       "name": "Dubai",
@@ -225,13 +246,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 3.6,
-      "fair_odds": "+2640",
+      "fair_pct": 3.7,
+      "fair_odds": "+2577",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1000,
+      "market": "+1000",
+      "ev": -59,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -59
+      }
     },
     {
       "name": "Crvena Zvezda",
@@ -261,13 +286,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 2.1,
-      "fair_odds": "+4617",
+      "fair_pct": 2.2,
+      "fair_odds": "+4530",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 3000,
+      "market": "+3000",
+      "ev": -33,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -33
+      }
     },
     {
       "name": "Hapoel Tel Aviv",
@@ -297,49 +326,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 1.5,
-      "fair_odds": "+6657",
+      "fair_pct": 1.7,
+      "fair_odds": "+5942",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
-    },
-    {
-      "name": "Paris",
-      "conf": "7th",
-      "rec": "10-6 \u00b7 -3",
-      "gp": 16,
-      "score": 2,
-      "q": [
-        true,
-        false,
-        false,
-        true,
-        false
-      ],
-      "vals": [
-        "0.625",
-        "-3.3",
-        "+0.3",
-        "1.000",
-        "0.500"
-      ],
-      "index": 59.4,
-      "rtg": 0.33,
-      "reg": null,
-      "pos": 7,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 1.0,
-      "fair_odds": "+9515",
-      "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1900,
+      "market": "+1900",
+      "ev": -67,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -67
+      }
     },
     {
       "name": "Barcelona",
@@ -369,13 +366,57 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 1.0,
-      "fair_odds": "+10317",
+      "fair_pct": 0.9,
+      "fair_odds": "+10829",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 3300,
+      "market": "+3300",
+      "ev": -69,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -69
+      }
+    },
+    {
+      "name": "Paris",
+      "conf": "7th",
+      "rec": "10-6 \u00b7 -3",
+      "gp": 16,
+      "score": 2,
+      "q": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "vals": [
+        "0.625",
+        "-3.3",
+        "+0.3",
+        "1.000",
+        "0.500"
+      ],
+      "index": 59.4,
+      "rtg": 0.33,
+      "reg": null,
+      "pos": 7,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.8,
+      "fair_odds": "+11876",
+      "read": null,
+      "mk": 3000,
+      "market": "+3000",
+      "ev": -74,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -74
+      }
     },
     {
       "name": "Zalgiris",
@@ -405,13 +446,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 0.7,
-      "fair_odds": "+15285",
+      "fair_pct": 0.6,
+      "fair_odds": "+15525",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 3300,
+      "market": "+3300",
+      "ev": -78,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -78
+      }
     },
     {
       "name": "Partizan",
@@ -441,49 +486,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 0.4,
-      "fair_odds": "+22889",
+      "fair_pct": 0.3,
+      "fair_odds": "+28886",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
-    },
-    {
-      "name": "Anadolu Efes",
-      "conf": "14th",
-      "rec": "6-10 \u00b7 -9",
-      "gp": 16,
-      "score": 2,
-      "q": [
-        false,
-        true,
-        false,
-        false,
-        true
-      ],
-      "vals": [
-        "0.375",
-        "+1.1",
-        "-0.5",
-        "0.200",
-        "0.625"
-      ],
-      "index": 29.8,
-      "rtg": -0.52,
-      "reg": null,
-      "pos": 14,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 3000,
+      "market": "+3000",
+      "ev": -89,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -89
+      }
     },
     {
       "name": "Olimpia Milano",
@@ -516,10 +529,54 @@
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 7000,
+      "market": "+7000",
+      "ev": -99,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -99
+      }
+    },
+    {
+      "name": "Anadolu Efes",
+      "conf": "14th",
+      "rec": "6-10 \u00b7 -9",
+      "gp": 16,
+      "score": 2,
+      "q": [
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "0.375",
+        "+1.1",
+        "-0.5",
+        "0.200",
+        "0.625"
+      ],
+      "index": 29.8,
+      "rtg": -0.52,
+      "reg": null,
+      "pos": 14,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 7000,
+      "market": "+7000",
+      "ev": -99,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -99
+      }
     },
     {
       "name": "Virtus Bologna",
@@ -549,11 +606,11 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
+      "fair_pct": null,
+      "fair_odds": null,
       "read": null,
-      "mk": null,
-      "market": null,
+      "mk": 7500,
+      "market": "+7500",
       "ev": null,
       "verdict": null
     },
@@ -588,8 +645,8 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": null,
-      "market": null,
+      "mk": 12500,
+      "market": "+12500",
       "ev": null,
       "verdict": null
     },
@@ -624,8 +681,8 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": null,
-      "market": null,
+      "mk": 7500,
+      "market": "+7500",
       "ev": null,
       "verdict": null
     },
@@ -660,8 +717,8 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": null,
-      "market": null,
+      "mk": 17500,
+      "market": "+17500",
       "ev": null,
       "verdict": null
     },
@@ -696,8 +753,8 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": null,
-      "market": null,
+      "mk": 12500,
+      "market": "+12500",
       "ev": null,
       "verdict": null
     },
@@ -732,15 +789,15 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": null,
-      "market": null,
+      "mk": 20000,
+      "market": "+20000",
       "ev": null,
       "verdict": null
     }
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": null,
+  "market_asof": "Dec 14",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -751,7 +808,7 @@
   "sig": 10,
   "prediction": {
     "pick": "Olympiacos",
-    "why": "<b>Olympiacos</b> is the model's #1: 37.4% to win the EuroLeague title (fair +167). 220 regular-season games left are simulated, then the post-season (20,000 runs). Value plays open at 75% of the regular season (about mid-March) and close at the play-in."
+    "why": "<b>Olympiacos</b> is the model's #1: 37.4% to win the EuroLeague title (fair +168). 220 regular-season games left are simulated, then the post-season (20,000 runs). Value plays open at 75% of the regular season (about mid-March) and close at the play-in."
   },
   "season_pct": 42,
   "gp_min": 16,
