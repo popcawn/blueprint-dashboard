@@ -15,10 +15,10 @@ import json, math, os, re, sys, time, datetime, urllib.request
 
 YEAR = int(os.environ.get("SEASON_YEAR", datetime.datetime.now().year if datetime.datetime.now().month >= 7 else datetime.datetime.now().year - 1))
 ODDS_KEY = os.environ.get("ODDS_API_KEY", "").strip()
-LEAGUES = [x.strip() for x in os.environ.get("LEAGUES", "nfl,cfb,nhl,nba,wnba,mlb,cbb,wcbb,mls,fcs,cfl,nwsl,afl,nrl,superleague,euroleague,nbl,aleague,liiga,ligamx,superrugby,urc,ahl,swissnl,wjc").split(",") if x.strip()]  # which to build (run-button inputs)
+LEAGUES = [x.strip() for x in os.environ.get("LEAGUES", "nfl,cfb,nhl,nba,wnba,mlb,cbb,wcbb,mls,fcs,cfl,nwsl,afl,nrl,superleague,euroleague,nbl,aleague,liiga,ligamx,superrugby,urc,ahl,swissnl,wjc,ecc").split(",") if x.strip()]  # which to build (run-button inputs)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(HERE, "data")
-SEASON_GAMES = {"nfl": 17, "cfb": 12, "nhl": 84, "nba": 82, "wnba": 44, "mlb": 162, "cbb": 31, "wcbb": 30, "mls": 34, "fcs": 11, "chk": 34, "cfl": 18, "nwsl": 30, "afl": 23, "nrl": 24, "superleague": 27, "euroleague": 38, "nbl": 33, "aleague": 26, "liiga": 64, "ligamx": 17, "superrugby": 14, "urc": 18, "ahl": 72, "swissnl": 52, "wjc": 4}   # regular-season games per team (for season %)
+SEASON_GAMES = {"nfl": 17, "cfb": 12, "nhl": 84, "nba": 82, "wnba": 44, "mlb": 162, "cbb": 31, "wcbb": 30, "mls": 34, "fcs": 11, "chk": 34, "cfl": 18, "nwsl": 30, "afl": 23, "nrl": 24, "superleague": 27, "euroleague": 38, "nbl": 33, "aleague": 26, "liiga": 64, "ligamx": 17, "superrugby": 14, "urc": 18, "ahl": 72, "swissnl": 52, "wjc": 4, "ecc": 4}   # regular-season games per team (for season %)
 
 def season_pct(rows, sport):
     if not rows: return 0
@@ -35,7 +35,7 @@ def season_pct(rows, sport):
 #  WCBB 15->8, NRL 10->5, Super League 10->5, NBL 16->10, WNBA 14->10. Firming moved with each.
 #  Same day, the 7 later boards (weekly5-new7.py rewinds): A-League 13->11 (champ top 3 from ~40%), Liiga 30->24 (~40%), Liga MX 9->4
 #  (steady from ~20%), Super Rugby 7->6, Swiss NL 26->10 (steady from ~10%); URC and AHL kept (URC firms ~50-80%; AHL never sharp).
-SIGNAL_THRESH = {"nfl": (8, 5), "cfb": (6, 4), "nhl": (20, 12), "nba": (25, 15), "wnba": (10, 6), "mlb": (81, 50), "cbb": (15, 8), "wcbb": (8, 5), "mls": (30, 17), "fcs": (6, 4), "chk": (12, 8), "cfl": (9, 5), "nwsl": (15, 9), "afl": (16, 10), "nrl": (5, 3), "superleague": (5, 3), "euroleague": (27, 19), "nbl": (10, 6), "aleague": (11, 7), "liiga": (24, 15), "ligamx": (4, 2), "superrugby": (6, 4), "urc": (9, 5), "ahl": (36, 20), "swissnl": (10, 5), "wjc": (4, 0)}
+SIGNAL_THRESH = {"nfl": (8, 5), "cfb": (6, 4), "nhl": (20, 12), "nba": (25, 15), "wnba": (10, 6), "mlb": (81, 50), "cbb": (15, 8), "wcbb": (8, 5), "mls": (30, 17), "fcs": (6, 4), "chk": (12, 8), "cfl": (9, 5), "nwsl": (15, 9), "afl": (16, 10), "nrl": (5, 3), "superleague": (5, 3), "euroleague": (27, 19), "nbl": (10, 6), "aleague": (11, 7), "liiga": (24, 15), "ligamx": (4, 2), "superrugby": (6, 4), "urc": (9, 5), "ahl": (36, 20), "swissnl": (10, 5), "wjc": (4, 0), "ecc": (4, 4)}
 
 def _price_num(mk):
     """Parse a stored American-odds string like '+1500' / '-120' to int, or None."""
@@ -115,7 +115,10 @@ def _value_plays(teams, maxcat, sport=None):
                 out.append({"name": t["name"], "ev": t["ev"], "market": t.get("market"), "fair_odds": t.get("fair_odds")})
         out.sort(key=lambda x: -x["ev"])
         return out
-    if sport == "wjc":
+    if sport in ("wjc", "ecc"):
+        # Champions Cup (rugby, 2026-12-14, user: "yes add champions cup to site"): fair only AFTER the pools (18 editions 2009-26: beat equal
+        # odds + knock-out seed in both halves; before the pools it lost the 2nd half to last season's finish) -> same rule, bet_ok only once
+        # every pool game is played (build_footy), until the round of 16.
         # World Juniors (2026-12-14, user: "push to site"): fair on title odds (31 editions 1996-2026: beat equal odds AND previous-WJC finish /
         # group finish in both halves, pre-tournament and after the group stage; never tested vs prices). Rule: a top-3 team by fair odds,
         # EV >= +20%, <= +2500, only before the first quarterfinal (bet_ok). Ratings see results only, not rosters -> small stakes.
@@ -250,6 +253,12 @@ def _value_plays(teams, maxcat, sport=None):
 
 def signal_status(sport, gp):
     trust, firm = SIGNAL_THRESH[sport]
+    if sport == "ecc":   # (2026-12-14) tested only after the pools (beat both baselines both halves); before them it lost the 2nd half
+        if gp >= trust:
+            return {"status": "trust", "emoji": "🟢", "label": "Trust the board",
+                    "note": "Pools done — the tested checkpoint (the model's #1 won 7 of 18 from here, the champion averaged #2.5). Value plays until the round of 16."}
+        return {"status": "early", "emoji": "🔴", "label": "Too early",
+                "note": f"{gp} of 4 pool games in. Before the pools finish the model lost to last season's finish in recent years (Leinster, the favourite 2021-24, lost all four) — shortlist only."}
     if sport == "wjc":   # (2026-12-14) a tournament: the pre-tournament board is a tested checkpoint (fair), the after-groups board the sharper one
         if gp >= trust:
             return {"status": "trust", "emoji": "🟢", "label": "Trust the board",
@@ -359,7 +368,7 @@ DK_ASOF = {}   # board -> "Nov 16": the date of the DraftKings screenshot it use
 # newest date) so older readers (the chat engines) keep working; old one-book files {date, book, odds} still load.
 PASTED_FILE = {"wcbb": "wcbb_fd.json", "mls": "mls_dk.json", "fcs": "fcs_book.json", "chk": "chk_book.json", "cfl": "cfl_book.json",
                "nwsl": "nwsl_book.json", "afl": "afl_book.json", "nrl": "nrl_book.json", "superleague": "superleague_book.json",
-               "euroleague": "euroleague_book.json", "nbl": "nbl_book.json", "aleague": "aleague_book.json", "liiga": "liiga_book.json", "ligamx": "ligamx_book.json", "superrugby": "superrugby_book.json", "urc": "urc_book.json", "ahl": "ahl_book.json", "swissnl": "swissnl_book.json", "wjc": "wjc_book.json"}
+               "euroleague": "euroleague_book.json", "nbl": "nbl_book.json", "aleague": "aleague_book.json", "liiga": "liiga_book.json", "ligamx": "ligamx_book.json", "superrugby": "superrugby_book.json", "urc": "urc_book.json", "ahl": "ahl_book.json", "swissnl": "swissnl_book.json", "wjc": "wjc_book.json", "ecc": "ecc_book.json"}
 PASTED_BOOKS = {}   # file -> {"per": {team: {book: price}}, "dates": {book: "YYYY-MM-DD"}} for main() to put on the cards
 def load_pasted(fname):
     """The builders' snapshot shape {date, book, odds}: odds = each team's best price over the books used, date = the newest of them.
@@ -3059,6 +3068,13 @@ FOOTY["wjc"] = {"sport": "World Juniors", "eng": ["wjc.mjs", "live"], "title": "
                "alias": {"czech republic": "czechia", "czech": "czechia", "united states": "usa", "us": "usa", "canada u": "canada", "usa u": "usa",
                          "sweden u": "sweden", "czech republic u": "czechia", "czechia u": "czechia", "finland u": "finland", "slovakia u": "slovakia",
                          "switzerland u": "switzerland", "germany u": "germany", "norway u": "norway", "latvia u": "latvia"}}
+FOOTY["ecc"] = {"sport": "Champions Cup", "eng": ["rugbycups.mjs", "ecc", "live"], "title": "Champions Cup", "finals": "knockouts", "book": "ecc_book.json",
+               "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/rugbyunion/european-champions-cup"],   # link from the user, 2026-12-14
+               "alias": {"toulouse": "stade toulousain", "bordeaux": "bordeaux begles", "bordeaux begles": "bordeaux begles", "northampton": "northampton saints",
+                         "montpellier": "montpellier herault", "leicester": "leicester tigers", "gloucester": "gloucester rugby", "bristol": "bristol rugby",
+                         "bristol bears": "bristol rugby", "stade francais": "stade francais paris", "clermont": "clermont auvergne", "cardiff": "cardiff blues",
+                         "cardiff rugby": "cardiff blues", "bath": "bath rugby", "sale": "sale sharks", "glasgow": "glasgow warriors", "exeter": "exeter chiefs",
+                         "racing": "racing 92", "la rochelle": "la rochelle", "pau": "pau", "lions": "lions", "bulls": "bulls", "stormers": "stormers"}}
 BB_FOOTY = ("euroleague", "nbl", "aleague", "liiga", "ligamx", "ahl", "swissnl")
 
 def _norm_bb(key, E):
@@ -3154,6 +3170,7 @@ def build_footy(key):
         elif t.get("gp"): rec += f" · {t['pf'] - t['pa']:+d}"
         if pre: rec = (rec + f" ({PY})") if t.get("gp") else f"new in {Y}"
         if key == "wjc" and not t.get("gp"): rec = f"Group {t['grp']}"
+        if key == "ecc" and t.get("pool"): rec = f"Pool {t['pool']} · " + rec
         rows.append({"name": t["name"], "conf": (f"{PY}: " if pre else "") + _ordinal(t["pos"]) if t.get("pos") else None, "rec": rec,
                      "gp": t["gp"], "score": t["score"], "q": t["q"], "vals": t["vals"], "index": t["idx"] if t["idx"] is not None else 0,
                      "rtg": t["rtg"], "reg": t["reg"], "p": t["p"], "pos": t.get("pos"),
@@ -3162,7 +3179,7 @@ def build_footy(key):
                      # (2026-12-12, user: "why not do all") knocked out in the finals -> false; the site marks those legs lost and leaves them out of
                      # "Something cashes". The engines export it once a finals game is played (null before); the odds stay frozen either way.
                      "alive": (False if E.get("premier") and t["name"] != E["premier"] else t.get("alive")) if closed else None,
-                     "bet_ok": stage == "regular" and (key not in ("euroleague", "aleague") or E.get("frac", 0) >= 0.75)})   # EuroLeague: value window opens at 75% of the season
+                     "bet_ok": stage == "regular" and (key not in ("euroleague", "aleague") or E.get("frac", 0) >= 0.75) and (key != "ecc" or bool(E.get("pools_done")))})   # EuroLeague: value window opens at 75% of the season
     for t in rows:
         t["fair_pct"] = round(t["p"] * 100, 1) if t["p"] else None
         t["fair_odds"] = american(t["p"]) if t["p"] else None
@@ -3189,11 +3206,12 @@ def build_footy(key):
                f"Tiers and index are {PY}'s end-of-season profile.")
     elif stage == "regular":
         why = (f"<b>{top['name']}</b> is the model's #1: {top['fair_pct']}% to win the {title} (fair {top['fair_odds']}). "
-               f"{E['games_left']} {'group' if key == 'wjc' else 'regular-season'} games left are simulated, then the {fin} ({E['sims']:,} runs). "
+               f"{E['games_left']} {'group' if key == 'wjc' else 'pool' if key == 'ecc' else 'regular-season'} games left are simulated, then the {fin} ({E['sims']:,} runs). "
                + ("Value plays open at 75% of the regular season (about mid-March) and close at the play-in." if key == "euroleague" and E.get("frac", 0) < 0.75
                   else "Value plays open at 75% of the regular season (about March) and close at the first final." if key == "aleague" and E.get("frac", 0) < 0.75
                   else "Regular phase done; bet window open until the first liguilla match." if key == "ligamx"
                   else "Bet window open until the first quarterfinal (Jan 2). Ratings see game results only, not rosters." if key == "wjc"
+                  else ("Pools done: bet window open until the round of 16." if E.get("pools_done") else "Shortlist only until the pools finish (Jan 17): before then the model lost to last season's finish in recent years. Value plays from then until the round of 16.") if key == "ecc"
                   else "Bet window open until the first final."))
     else:
         pm = next((t for t in rows if t.get("premier")), None)
@@ -3210,6 +3228,7 @@ def build_footy(key):
             "season_pct": 100 if closed else round(E["pct"]) if E.get("pct") is not None else round(100 * (gmin + gmax) / 2 / SEASON_GAMES[key]) if gmax else 0,
             "gp_min": gmin, "gp_max": gmax,
             "bet_url": C.get("bet_url"),   # (2026-11-24) where a US book sells this league's futures
+            "pools_end": E.get("pools_end"),   # (2026-12-14) Champions Cup: the trust checkpoint = the last pool game
             "hist_off": pre or stage == "done"}   # a preseason / finished board doesn't change -> no daily history (streaks would grow in the offseason)
     for t in rows: t.pop("p", None)
     return base
@@ -3227,6 +3246,7 @@ def build_urc(): return build_footy("urc")
 def build_ahl(): return build_footy("ahl")
 def build_swissnl(): return build_footy("swissnl")
 def build_wjc(): return build_footy("wjc")
+def build_ecc(): return build_footy("ecc")
 
 def build_cbb(): return build_college_bb("cbb")
 def build_wcbb(): return build_college_bb("wcbb")
@@ -3259,7 +3279,7 @@ def main():
     # just kept its old file). The site flags a board whose last refresh failed; the Action log gets a ::warning:: annotation.
     try: builds = json.load(open(os.path.join(DATA, "index.json"), encoding="utf-8")).get("builds") or {}
     except Exception: builds = {}
-    for name, fn in [("nfl", build_nfl), ("cfb", build_cfb), ("nhl", build_nhl), ("nba", build_nba), ("wnba", build_wnba), ("mlb", build_mlb), ("cbb", build_cbb), ("wcbb", build_wcbb), ("mls", build_mls), ("fcs", build_fcs), ("cfl", build_cfl), ("nwsl", build_nwsl), ("afl", build_afl), ("nrl", build_nrl), ("superleague", build_superleague), ("euroleague", build_euroleague), ("nbl", build_nbl), ("aleague", build_aleague), ("liiga", build_liiga), ("ligamx", build_ligamx), ("superrugby", build_superrugby), ("urc", build_urc), ("ahl", build_ahl), ("swissnl", build_swissnl), ("wjc", build_wjc)]:
+    for name, fn in [("nfl", build_nfl), ("cfb", build_cfb), ("nhl", build_nhl), ("nba", build_nba), ("wnba", build_wnba), ("mlb", build_mlb), ("cbb", build_cbb), ("wcbb", build_wcbb), ("mls", build_mls), ("fcs", build_fcs), ("cfl", build_cfl), ("nwsl", build_nwsl), ("afl", build_afl), ("nrl", build_nrl), ("superleague", build_superleague), ("euroleague", build_euroleague), ("nbl", build_nbl), ("aleague", build_aleague), ("liiga", build_liiga), ("ligamx", build_ligamx), ("superrugby", build_superrugby), ("urc", build_urc), ("ahl", build_ahl), ("swissnl", build_swissnl), ("wjc", build_wjc), ("ecc", build_ecc)]:
         if name not in LEAGUES:
             continue
         try:
@@ -3295,7 +3315,7 @@ def main():
                 if seen: data["market_name"] = " / ".join(b for b in BOOKS.values() if b in seen)   # (2026-11-16) the books this board's prices came from (the feed has no DraftKings for NHL / NBA / college hoops titles); with two, each card shows both and the EV uses the better price
                 data["value_plays"] = value_plays(data.get("teams", []), len(data.get("cats", [])) or 4, name)
                 crown_best_value(data.get("teams", []), data["value_plays"])
-                if name not in ("cbb", "wcbb", "mls", "fcs", "chk", "cfl", "nwsl", "afl", "nrl", "superleague", "euroleague", "nbl", "aleague", "liiga", "ligamx", "superrugby", "urc", "ahl", "swissnl", "wjc") and not data.get("window_closed"): attach_beat_reads(name, data)   # (2026-11-08) never on a frozen board (WNBA/MLB after their playoffs start, now built daily): the reads would cost LLM calls all offseason and overwrite the result banner   # LLM beat-reporter reads (no-op without ANTHROPIC_API_KEY); CBB has no reads
+                if name not in ("cbb", "wcbb", "mls", "fcs", "chk", "cfl", "nwsl", "afl", "nrl", "superleague", "euroleague", "nbl", "aleague", "liiga", "ligamx", "superrugby", "urc", "ahl", "swissnl", "wjc", "ecc") and not data.get("window_closed"): attach_beat_reads(name, data)   # (2026-11-08) never on a frozen board (WNBA/MLB after their playoffs start, now built daily): the reads would cost LLM calls all offseason and overwrite the result banner   # LLM beat-reporter reads (no-op without ANTHROPIC_API_KEY); CBB has no reads
             try:
                 note = playoff_alive(name, data)
                 if note: print(f"  {name}: playoffs: {note}")
@@ -3323,7 +3343,7 @@ def main():
             built[name] = f"FAILED: {msg}"
             builds[name] = {"ok": False, "at": now_iso(), "error": msg[:300]}
     with open(os.path.join(DATA, "index.json"), "w", encoding="utf-8") as f:
-        json.dump({"sports": ["nfl", "cfb", "nhl", "nba", "wnba", "mlb", "cbb", "wcbb", "mls", "fcs", "cfl", "nwsl", "afl", "nrl", "superleague", "euroleague", "nbl", "aleague", "liiga", "ligamx", "superrugby", "urc", "ahl", "swissnl", "wjc"], "generated": now_iso(),
+        json.dump({"sports": ["nfl", "cfb", "nhl", "nba", "wnba", "mlb", "cbb", "wcbb", "mls", "fcs", "cfl", "nwsl", "afl", "nrl", "superleague", "euroleague", "nbl", "aleague", "liiga", "ligamx", "superrugby", "urc", "ahl", "swissnl", "wjc", "ecc"], "generated": now_iso(),
                    "builds": builds}, f, indent=2)
     print("done:", json.dumps(built, indent=2))
 

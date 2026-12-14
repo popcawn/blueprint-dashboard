@@ -24,9 +24,10 @@
     "urc",
     "ahl",
     "swissnl",
-    "wjc"
+    "wjc",
+    "ecc"
   ],
-  "generated": "2026-12-14T17:26:44Z",
+  "generated": "2026-12-14T17:59:49Z",
   "builds": {
     "nfl": {
       "ok": true,
@@ -127,6 +128,10 @@
     "wjc": {
       "ok": true,
       "at": "2026-12-14T17:34:52Z"
+    },
+    "ecc": {
+      "ok": true,
+      "at": "2026-12-14T17:59:49Z"
     }
   }
 }
