@@ -2623,6 +2623,8 @@ def build_mlb():
     return base
 
 # ----------------------------------------------------------------------------- College basketball (men + women)
+CBB_BET_URL = {"wcbb": [["DraftKings", "https://sportsbook.draftkings.com/leagues/basketball/wncaab?category=futures&subcategory=champion"],
+                         ["FanDuel", "https://sportsbook.fanduel.com/navigation/ncaaw?tab=national-champion"]]}   # links from the user, 2026-12-15
 def build_college_bb(key):
     """Scoring lives in scripts/cbb.py (pandas). Men's market = FanDuel via the Odds API. The Odds API has no women's
        futures and the user doesn't use Kalshi (2026-11-06), so the women's market is the user's sportsbook screenshot in
@@ -2647,6 +2649,7 @@ def build_college_bb(key):
     base = C.build(key, DATA, fd_raw, YEAR, alt_raw, xb_raw)
     base["generated"] = now_iso(); base["odds_remaining"] = rem; base["market_asof"] = asof
     base["market_name"] = mname; base["alt_name"] = alt_name
+    if key in CBB_BET_URL: base["bet_url"] = CBB_BET_URL[key]   # (2026-12-15) "Bet at" links on the board header
     if base.get("status") == "preseason": return base
     rows = base["teams"]; two = {}; bk_has_fd = alt_raw is not None   # fd_raw holds DraftKings when the feed had no FanDuel (alt_raw None then)
     for t in rows:

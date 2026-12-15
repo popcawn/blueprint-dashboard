@@ -1,5 +1,15 @@
 {
   "sport": "WCBB",
+  "bet_url": [
+    [
+      "DraftKings",
+      "https://sportsbook.draftkings.com/leagues/basketball/wncaab?category=futures&subcategory=champion"
+    ],
+    [
+      "FanDuel",
+      "https://sportsbook.fanduel.com/navigation/ncaaw?tab=national-champion"
+    ]
+  ],
   "season": "2026-27",
   "cats": [
     "Adj net top-5",
