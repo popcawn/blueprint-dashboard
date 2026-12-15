@@ -308,18 +308,18 @@ def american(p):
     return f"+{round(100*(1-p)/p)}" if p < 0.5 else f"-{round(100*p/(1-p))}"
 
 BOOKS = {"fanduel": "FanDuel", "draftkings": "DraftKings", "betmgm": "BetMGM",   # the books the user bets at; BetMGM added 2026-12-09
-         "williamhill_us": "Caesars", "fanatics": "Fanatics", "betrivers": "BetRivers", "espnbet": "theScore Bet"}   # + these 4 same day (user picked them)
+         "williamhill_us": "Caesars", "fanatics": "Fanatics", "espnbet": "theScore Bet"}   # + these same day (user picked them); BetRivers REMOVED 2026-12-15 (user: "remove betrivers as a book")
 # (user: "blend suggest this bet on fanduel but higher odds on betmgm", then "can any other books be added?"). With bookmakers= set the
 # feed ignores regions; every 10 bookmakers cost one credit, so 7 books = still ONE credit a pull. espnbet = theScore Bet (formerly ESPN Bet).
 # PER-BOARD BOOKS (2026-12-09, user: "go through each board and see which books carry their odds then add the books to that board
 # refresh"): checked that day with every US book (regions us,us2). Caesars and Fanatics carried NO title futures on any board; offshore
 # books (Bovada, BetOnline, LowVig) left out. MLB was in its offseason (no market) -> the full list until it can be checked.
 SPORT_BOOKS = {
-    "americanfootball_nfl_super_bowl_winner":     ["fanduel", "draftkings", "betmgm", "betrivers", "espnbet"],
-    "americanfootball_ncaaf_championship_winner": ["fanduel", "draftkings", "betmgm", "betrivers"],
-    "basketball_nba_championship_winner":         ["fanduel", "betmgm", "betrivers", "espnbet"],
-    "basketball_ncaab_championship_winner":       ["fanduel", "betmgm", "betrivers", "espnbet"],
-    "icehockey_nhl_championship_winner":          ["fanduel", "betmgm", "betrivers", "espnbet"],
+    "americanfootball_nfl_super_bowl_winner":     ["fanduel", "draftkings", "betmgm", "espnbet"],
+    "americanfootball_ncaaf_championship_winner": ["fanduel", "draftkings", "betmgm"],
+    "basketball_nba_championship_winner":         ["fanduel", "betmgm", "espnbet"],
+    "basketball_ncaab_championship_winner":       ["fanduel", "betmgm", "espnbet"],
+    "icehockey_nhl_championship_winner":          ["fanduel", "betmgm", "espnbet"],
 }
 _dec = lambda a: 1 + a / 100 if a > 0 else 1 + 100 / abs(a)
 
@@ -2634,7 +2634,7 @@ def build_college_bb(key):
     if key == "cbb":
         both, rem = fetch_futures("basketball_ncaab_championship_winner"); bk = getattr(both, "books", {})
         fd_raw = {n: v["FanDuel"] for n, v in bk.items() if "FanDuel" in v}; alt_raw = {n: v["DraftKings"] for n, v in bk.items() if "DraftKings" in v}
-        # (2026-12-09) the other feed books (BetMGM, BetRivers, theScore Bet) ride along per book; cbb.py matches each to the board's names
+        # (2026-12-09) the other feed books (BetMGM, theScore Bet) ride along per book; cbb.py matches each to the board's names
         xb_raw = {b: {n: v[b] for n, v in bk.items() if b in v} for b in BOOKS.values() if b not in ("FanDuel", "DraftKings")}
         xb_raw = {b: m for b, m in xb_raw.items() if m}
         if not fd_raw: fd_raw, alt_raw = alt_raw, None   # DraftKings only

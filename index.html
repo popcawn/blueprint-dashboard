@@ -433,7 +433,7 @@
 <div class="pop" id="slpop"><div class="box wide">
   <b>Add a slip</b>
   <p>One team per line, as on the ticket. Short names work (<code>Jaguars</code>, <code>Canes</code>); add the league if a name is in two (<code>cfb: Miami</code>). Mark a leg that already won with <code>won</code>. No bet ID needed — this list is saved in the public repo so your phone and PC share it.</p>
-  <div class="pprow"><select id="slbook" aria-label="Sportsbook"><option>DraftKings</option><option>FanDuel</option><option>BetMGM</option><option>BetRivers</option><option>theScore Bet</option><option>Caesars</option><option>Fanatics</option></select>
+  <div class="pprow"><select id="slbook" aria-label="Sportsbook"><option>DraftKings</option><option>FanDuel</option><option>BetMGM</option><option>theScore Bet</option><option>Caesars</option><option>Fanatics</option></select>
     <input id="slstake" inputmode="decimal" placeholder="Stake $" style="width:110px;margin:0" oninput="slStakeIn()"><input id="slpays" inputmode="decimal" placeholder="Pays $" style="width:130px;margin:0" oninput="SL_PAYS_EDIT=true"></div>
   <textarea id="sltxt" rows="6" spellcheck="false" placeholder="Jaguars&#10;Montana State&#10;Canes" oninput="checkSlip()"></textarea>
   <div class="ppcheck" id="slcheck"></div><div class="ppstat" id="slstat"></div>
@@ -1477,7 +1477,7 @@ async function loadData(){ const t=Date.now(), J=async u=>{ try{ const r=await f
    BL_MINSTAKE or more, and only when it adds BL_MINCOV (1 point) or more to "Something cashes" (coverage, not extra payout: user 2026-11-25).
    It changes no board's numbers. */
 let SLIPS={updated:null,slips:[]};
-const BL_BOOKS=["DraftKings","FanDuel","BetMGM","Caesars","Fanatics","BetRivers","theScore Bet"],   // the 5 after FanDuel/DraftKings since 2026-12-09 (feed prices; NFL/CFB/NHL/NBA/MLB boards)
+const BL_BOOKS=["DraftKings","FanDuel","BetMGM","Caesars","Fanatics","theScore Bet"],   // the books after FanDuel/DraftKings since 2026-12-09 (BetRivers removed 2026-12-15) (feed prices; NFL/CFB/NHL/NBA/MLB boards)
       BL_FROM={chk:"03-01",euroleague:"03-16",aleague:"03-01",ecc:"01-18"};   // A-League: value plays from ~75% of the season (about March)   // college hockey: value plays only from Mar 1 (its rule)
 const money=x=>x==null||x===""?"—":"$"+(+x>=1000?Math.round(+x).toLocaleString("en-US"):(+x).toFixed(+x%1?2:0));
 const blNm=(lg,n)=>FULLNM.includes(lg)?n:shortNm(n);
