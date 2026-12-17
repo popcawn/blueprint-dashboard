@@ -1,14 +1,14 @@
 {
   "sport": "CFB",
   "season": "2026",
-  "generated": "2026-12-13T18:38:50Z",
-  "odds_remaining": "71699",
+  "generated": "2026-12-17T18:34:16Z",
+  "odds_remaining": "19119",
   "prediction": {
     "pick": "Georgia Bulldogs",
     "why": "<b>Georgia Bulldogs</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +203), the order that picked 10 of 12 CFP champions. Committee has it <b>#1</b> (99% to make the field). The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
   },
   "gp_min": 12,
-  "gp_max": 13,
+  "gp_max": 14,
   "season_pct": 100,
   "cats": [
     "Win% \u2265.900",
@@ -38,7 +38,7 @@
         true,
         true
       ],
-      "sosrank": 58,
+      "sosrank": 59,
       "srsrank": 1,
       "srs_flag": "elite",
       "vals": [
@@ -51,18 +51,17 @@
       "rtg": 42.4,
       "fair_pct": 33.0,
       "fair_odds": "+203",
-      "market": "+120",
+      "market": "+116",
       "books": {
-        "FanDuel": 110,
-        "DraftKings": 118,
-        "BetMGM": 120,
-        "BetRivers": 100
+        "FanDuel": 115,
+        "DraftKings": 116,
+        "BetMGM": 110
       },
-      "ev": -27,
+      "ev": -29,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -27
+        "ev": -29
       },
       "read": {
         "v": "trust",
@@ -86,7 +85,7 @@
         true,
         true
       ],
-      "sosrank": 71,
+      "sosrank": 73,
       "srsrank": 4,
       "srs_flag": "elite",
       "vals": [
@@ -101,10 +100,9 @@
       "fair_odds": "+261",
       "market": "+350",
       "books": {
-        "FanDuel": 320,
+        "FanDuel": 350,
         "DraftKings": 335,
-        "BetMGM": 350,
-        "BetRivers": 335
+        "BetMGM": 333
       },
       "ev": 25,
       "verdict": {
@@ -147,18 +145,17 @@
       "rtg": 33.2,
       "fair_pct": 22.2,
       "fair_odds": "+350",
-      "market": "+1900",
+      "market": "+2000",
       "books": {
-        "FanDuel": 1900,
-        "DraftKings": 1600,
-        "BetMGM": 1400,
-        "BetRivers": 1700
+        "FanDuel": 2000,
+        "DraftKings": 1800,
+        "BetMGM": 1600
       },
-      "ev": 345,
+      "ev": 367,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE \u00b7 price only",
-        "ev": 345,
+        "ev": 367,
         "norule": true
       },
       "read": {
@@ -195,19 +192,18 @@
       ],
       "rtg": 30.7,
       "fair_pct": 8.1,
-      "fair_odds": "+1140",
-      "market": "+1200",
+      "fair_odds": "+1139",
+      "market": "+1000",
       "books": {
-        "FanDuel": 1200,
-        "DraftKings": 960,
-        "BetMGM": 1000,
-        "BetRivers": 1200
+        "FanDuel": 1000,
+        "DraftKings": 950,
+        "BetMGM": 1000
       },
-      "ev": 5,
+      "ev": -11,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 5
+        "kind": "fade",
+        "label": "fade",
+        "ev": -11
       },
       "read": {
         "v": "caution",
@@ -231,7 +227,7 @@
         true,
         false
       ],
-      "sosrank": 89,
+      "sosrank": 88,
       "srsrank": 51,
       "srs_flag": "mirage",
       "vals": [
@@ -270,25 +266,24 @@
         false,
         false
       ],
-      "sosrank": 59,
+      "sosrank": 60,
       "srsrank": 9,
       "srs_flag": "ok",
       "vals": [
         "1.000",
-        "38.7 #7",
+        "38.7 #8",
         "20.3 #32",
         "346 #42",
         "+18.4 #7"
       ],
       "rtg": 29.4,
       "fair_pct": 4.9,
-      "fair_odds": "+1925",
+      "fair_odds": "+1924",
       "market": "+2000",
       "books": {
         "FanDuel": 1900,
         "DraftKings": 1800,
-        "BetMGM": 2000,
-        "BetRivers": 2000
+        "BetMGM": 2000
       },
       "ev": 4,
       "verdict": {
@@ -298,7 +293,7 @@
       },
       "read": {
         "v": "caution",
-        "why": "Leads with its #7 offense; the #42 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #9 says the schedule hasn't fully tested it yet."
+        "why": "Leads with its #7 margin; the #42 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #9 says the schedule hasn't fully tested it yet."
       },
       "mw": null,
       "held": 0,
@@ -318,35 +313,34 @@
         true,
         false
       ],
-      "sosrank": 90,
+      "sosrank": 92,
       "srsrank": 6,
       "srs_flag": "elite",
       "vals": [
         "0.833",
-        "30.6 #42",
+        "30.6 #41",
         "14.0 #4",
         "276 #7",
         "+16.6 #13"
       ],
       "rtg": 29.7,
       "fair_pct": 3.9,
-      "fair_odds": "+2434",
-      "market": "+2700",
+      "fair_odds": "+2483",
+      "market": "+2500",
       "books": {
-        "FanDuel": 2700,
-        "DraftKings": 2100,
-        "BetMGM": 2200,
-        "BetRivers": 2600
+        "FanDuel": 2500,
+        "DraftKings": 2300,
+        "BetMGM": 2200
       },
-      "ev": 10,
+      "ev": 1,
       "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 10
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": 1
       },
       "read": {
         "v": "caution",
-        "why": "Leads with its #4 scoring defense; the #42 offense is the one soft spot \u2014 but SRS #6 says it's done this against a real schedule, not cupcakes."
+        "why": "Leads with its #4 scoring defense; the #41 offense is the one soft spot \u2014 but SRS #6 says it's done this against a real schedule, not cupcakes."
       },
       "mw": null,
       "held": 0,
@@ -366,7 +360,7 @@
         false,
         true
       ],
-      "sosrank": 112,
+      "sosrank": 110,
       "srsrank": 49,
       "srs_flag": "mirage",
       "vals": [
@@ -410,7 +404,7 @@
       "srs_flag": "mirage",
       "vals": [
         "0.769",
-        "28.5 #61",
+        "28.5 #62",
         "15.8 #8",
         "278 #8",
         "+12.6 #21"
@@ -424,7 +418,7 @@
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "Leads with its #8 scoring defense; the #61 offense is the crack a playoff-caliber opponent widens \u2014 and SRS #74 says the schedule hasn't fully tested it yet."
+        "why": "Leads with its #8 scoring defense; the #62 offense is the crack a playoff-caliber opponent widens \u2014 and SRS #74 says the schedule hasn't fully tested it yet."
       },
       "mw": null,
       "held": 0,
@@ -444,7 +438,7 @@
         true,
         false
       ],
-      "sosrank": 65,
+      "sosrank": 63,
       "srsrank": 26,
       "srs_flag": "mirage",
       "vals": [
@@ -583,7 +577,7 @@
     "Ole Miss Rebels": 24.7,
     "Western Michigan Broncos": 7.5,
     "Oklahoma Sooners": 19.4,
-    "Tulsa Golden Hurricane": 14.4,
+    "Tulsa Golden Hurricane": 14.2,
     "UTSA Roadrunners": 9.7,
     "Northwestern Wildcats": 20.3,
     "Florida Gators": 20.4,
@@ -599,14 +593,15 @@
     "Miami (OH) RedHawks": 3.3,
     "SMU Mustangs": 12.5,
     "Clemson Tigers": 11.2,
-    "Buffalo Bulls": 2.0,
     "Pittsburgh Panthers": 9.9,
     "UNLV Rebels": 5.7,
     "Kentucky Wildcats": 16.3,
     "Virginia Tech Hokies": 7.8,
     "North Carolina Tar Heels": 14.8,
+    "Buffalo Bulls": 1.6,
     "South Carolina Gamecocks": 16.8,
     "Massachusetts Minutemen": -1.2,
+    "Fresno State Bulldogs": 9.4,
     "TCU Horned Frogs": 13.6,
     "Georgia State Panthers": 5.6,
     "App State Mountaineers": 2.5,
@@ -614,20 +609,19 @@
     "UCF Knights": 11.7,
     "Kansas Jayhawks": 15.4,
     "East Carolina Pirates": 0.8,
-    "South Alabama Jaguars": 3.9,
     "Wyoming Cowboys": 1.7,
     "Arizona State Sun Devils": 9.4,
-    "Kennesaw State Owls": 2.1,
     "Texas A&M Aggies": 15.9,
     "Michigan Wolverines": 8.7,
-    "Fresno State Bulldogs": 8.3,
     "Illinois Fighting Illini": 12.5,
     "Iowa State Cyclones": 12.6,
     "Central Michigan Chippewas": -0.9,
     "Florida International Panthers": -0.7,
     "Nevada Wolf Pack": 2.0,
     "Delaware Blue Hens": 2.5,
+    "Kennesaw State Owls": 1.8,
     "Minnesota Golden Gophers": 8.1,
+    "South Alabama Jaguars": 2.6,
     "NC State Wolfpack": 6.4,
     "Navy Midshipmen": 4.9,
     "Middle Tennessee Blue Raiders": -1.3,
@@ -682,14 +676,14 @@
     "status": "trust",
     "emoji": "\ud83d\udfe2",
     "label": "Trust the board",
-    "note": "13 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
+    "note": "14 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
   "sig_th": {
     "firm": 4,
     "trust": 6,
     "games": 12
   },
-  "market_name": "FanDuel / DraftKings / BetMGM / BetRivers",
+  "market_name": "FanDuel / DraftKings / BetMGM",
   "value_plays": [],
   "alias": {}
 }
