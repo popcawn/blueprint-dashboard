@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-18T19:08:56.000Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -724,7 +724,61 @@
      "team": "Vancouver Whitecaps"
     }
    ]
+  },
+  {
+   "id": "s34",
+   "book": "DraftKings",
+   "stake": 5,
+   "pays": 8085,
+   "added": "2026-12-18",
+   "legs": [
+    {
+     "lg": "swissnl",
+     "team": "Fribourg-Gottéron"
+    },
+    {
+     "lg": "liiga",
+     "team": "SaiPa"
+    },
+    {
+     "lg": "nhl",
+     "team": "Carolina Hurricanes"
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "book": "DraftKings",
+   "stake": 5,
+   "pays": 396805.5,
+   "added": "2026-12-18",
+   "legs": [
+    {
+     "lg": "nhl",
+     "team": "Colorado Avalanche"
+    },
+    {
+     "lg": "nba",
+     "team": "Boston Celtics"
+    },
+    {
+     "lg": "liiga",
+     "team": "SaiPa"
+    },
+    {
+     "lg": "swissnl",
+     "team": "ZSC Lions"
+    },
+    {
+     "lg": "wcbb",
+     "team": "LSU Tigers"
+    },
+    {
+     "lg": "cfb",
+     "team": "Georgia Bulldogs"
+    }
+   ]
   }
  ],
- "bankroll": 631.84
+ "bankroll": 621.84
 }
