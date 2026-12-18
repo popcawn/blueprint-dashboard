@@ -1141,6 +1141,7 @@ def build_nhl():
                     if ab2: field.add({"PHX": "ARI"}.get(ab2, ab2))
     except Exception:
         field = set()
+    if not nhl_bracket_real(rows, br_series): field, br_series = set(), []
     if len(field) < 16: field = set()
     pool = [t for t in rows if not field or t["ab"] in field]   # every team in-season (0/4 at the bottom of the ladder); the 16 playoff teams once the bracket is set
     tm = {4:1.6,3:1.15,2:0.8,1:0.5,0:0.3}
@@ -1240,6 +1241,12 @@ def nhl_rating(by_cur, year):
         print(f"  nhl prior season unavailable: {e}", file=sys.stderr)
     moved = {"UTA": "ARI"}
     return {ab: (n[ab] * z[ab] + NHL_PRIOR_GAMES * NHL_PRIOR_KEEP * prev.get(ab, prev.get(moved.get(ab, ""), 0.0))) / (n[ab] + NHL_PRIOR_GAMES) for ab in z}
+def nhl_bracket_real(rows, series):
+    """(2026-12-18 fix) Since about Dec 3 the NHL's playoff-bracket feed carries a PROJECTED bracket ("if the playoffs started today", 16 teams, 0-0)
+    in mid-season. The board took it for the real one: Carolina went 27% -> 57% overnight and half the league to 0%. The bracket counts only once every team
+    has played its full schedule, or a playoff game has been won (covers a regular-season game that is never made up)."""
+    if any((sr.get("topSeedWins") or 0) + (sr.get("bottomSeedWins") or 0) > 0 for sr in series): return True
+    return bool(rows) and min(t["gp"] for t in rows) >= SEASON_GAMES["nhl"]
 def nhl_bracket(series, field):
     """Round-1 pairs by bracket letter (A-H) + points % for home ice, or None until the 16-team bracket is complete."""
     if len(field) < 16: return None

@@ -5,11 +5,11 @@
   "odds_remaining": "19112",
   "prediction": {
     "pick": "Carolina Hurricanes",
-    "why": "<b>Carolina Hurricanes</b> is the pick \u2014 the best title odds on the board (fair -119). The Read: No goaltending asterisk, no possession hole \u2014 #1 driving play and #3 in net. The team you want when the games get low-scoring and tight. Trust it."
+    "why": "<b>Carolina Hurricanes</b> is the pick \u2014 the best title odds on the board (fair +255). The Read: No goaltending asterisk, no possession hole \u2014 #1 driving play and #3 in net. The team you want when the games get low-scoring and tight. Trust it."
   },
   "gp_min": 32,
   "gp_max": 38,
-  "season_pct": 41,
+  "season_pct": 42,
   "cats": [
     "Goal diff/game top-10",
     "Corsi top-14",
@@ -36,26 +36,26 @@
         true
       ],
       "vals": [
-        "+2.12 #1",
+        "+2.03 #1",
         "59.0 #1",
-        "61.8 #1",
-        "68 #1"
+        "61.5 #1",
+        "69 #1"
       ],
-      "rtg": 1.2,
-      "sv5": "92.1% #3",
-      "fair_pct": 54.2,
-      "fair_odds": "-119",
+      "rtg": 1.18,
+      "sv5": "92.3% #2",
+      "fair_pct": 28.2,
+      "fair_odds": "+255",
       "market": "+450",
       "books": {
         "FanDuel": 360,
         "BetMGM": 450,
         "theScore Bet": 450
       },
-      "ev": 198,
+      "ev": 55,
       "verdict": {
-        "kind": "best",
-        "label": "BEST VALUE",
-        "ev": 198
+        "kind": "value",
+        "label": "value",
+        "ev": 55
       },
       "read": {
         "v": "trust",
@@ -63,50 +63,11 @@
       }
     },
     {
-      "name": "Colorado Avalanche",
-      "conf": "W",
-      "rec": "21-9-4",
-      "score": 4,
-      "index": 73.1,
-      "q": [
-        true,
-        true,
-        true,
-        true
-      ],
-      "vals": [
-        "+1.06 #3",
-        "54.0 #3",
-        "56.6 #3",
-        "93 #4"
-      ],
-      "rtg": 0.53,
-      "sv5": "90.9% #8",
-      "fair_pct": 18.6,
-      "fair_odds": "+438",
-      "market": "+900",
-      "books": {
-        "FanDuel": 900,
-        "BetMGM": 900,
-        "theScore Bet": 900
-      },
-      "ev": 86,
-      "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 86
-      },
-      "read": {
-        "v": "trust",
-        "why": "Drives play AND gets saves \u2014 underlying numbers (#3 Corsi) and goaltending (#8) both hold up, which is the rare combination that survives four rounds. The genuine Cup shape."
-      }
-    },
-    {
       "name": "New Jersey Devils",
       "conf": "E",
       "rec": "26-9-0",
       "score": 4,
-      "index": 73.1,
+      "index": 74.1,
       "q": [
         true,
         true,
@@ -121,8 +82,8 @@
       ],
       "rtg": 0.6,
       "sv5": "90.7% #10",
-      "fair_pct": 6.3,
-      "fair_odds": "+1491",
+      "fair_pct": 6.2,
+      "fair_odds": "+1502",
       "market": "+950",
       "books": {
         "FanDuel": 950,
@@ -141,11 +102,50 @@
       }
     },
     {
+      "name": "Colorado Avalanche",
+      "conf": "W",
+      "rec": "21-9-4",
+      "score": 4,
+      "index": 74.1,
+      "q": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "vals": [
+        "+1.06 #3",
+        "54.0 #3",
+        "56.6 #3",
+        "93 #4"
+      ],
+      "rtg": 0.53,
+      "sv5": "90.9% #8",
+      "fair_pct": 19.4,
+      "fair_odds": "+415",
+      "market": "+900",
+      "books": {
+        "FanDuel": 900,
+        "BetMGM": 900,
+        "theScore Bet": 900
+      },
+      "ev": 94,
+      "verdict": {
+        "kind": "best",
+        "label": "BEST VALUE",
+        "ev": 94
+      },
+      "read": {
+        "v": "trust",
+        "why": "Drives play AND gets saves \u2014 underlying numbers (#3 Corsi) and goaltending (#8) both hold up, which is the rare combination that survives four rounds. The genuine Cup shape."
+      }
+    },
+    {
       "name": "Minnesota Wild",
       "conf": "W",
       "rec": "23-7-6",
       "score": 4,
-      "index": 68.9,
+      "index": 69.9,
       "q": [
         true,
         true,
@@ -160,19 +160,19 @@
       ],
       "rtg": 0.42,
       "sv5": "92.4% #1",
-      "fair_pct": 11.3,
-      "fair_odds": "+786",
+      "fair_pct": 11.9,
+      "fair_odds": "+740",
       "market": "+1000",
       "books": {
         "FanDuel": 1000,
         "BetMGM": 950,
         "theScore Bet": 900
       },
-      "ev": 24,
+      "ev": 31,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 24
+        "ev": 31
       },
       "read": {
         "v": "trust",
@@ -184,7 +184,7 @@
       "conf": "W",
       "rec": "19-8-8",
       "score": 4,
-      "index": 59.3,
+      "index": 60.1,
       "q": [
         true,
         true,
@@ -199,19 +199,19 @@
       ],
       "rtg": 0.03,
       "sv5": "89.1% #27",
-      "fair_pct": 1.4,
-      "fair_odds": "+6919",
+      "fair_pct": 5.7,
+      "fair_odds": "+1646",
       "market": "+1000",
       "books": {
         "FanDuel": 1000,
         "BetMGM": 1000,
         "theScore Bet": 1000
       },
-      "ev": -84,
+      "ev": -37,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -84
+        "kind": "fade",
+        "label": "fade",
+        "ev": -37
       },
       "read": {
         "v": "caution",
@@ -223,7 +223,7 @@
       "conf": "W",
       "rec": "20-11-2",
       "score": 4,
-      "index": 59.2,
+      "index": 60.0,
       "q": [
         true,
         true,
@@ -238,19 +238,19 @@
       ],
       "rtg": 0.1,
       "sv5": "89.6% #24",
-      "fair_pct": 0.3,
-      "fair_odds": "+39608",
+      "fair_pct": 5.1,
+      "fair_odds": "+1876",
       "market": "+1600",
       "books": {
         "FanDuel": 1600,
         "BetMGM": 1600,
         "theScore Bet": 1600
       },
-      "ev": -96,
+      "ev": -14,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -96
+        "kind": "fade",
+        "label": "fade",
+        "ev": -14
       },
       "read": {
         "v": "caution",
@@ -262,7 +262,7 @@
       "conf": "E",
       "rec": "22-9-5",
       "score": 4,
-      "index": 58.9,
+      "index": 59.7,
       "q": [
         true,
         true,
@@ -276,20 +276,20 @@
         "97 #6"
       ],
       "rtg": 0.38,
-      "sv5": "92.1% #2",
-      "fair_pct": 4.9,
-      "fair_odds": "+1951",
+      "sv5": "92.1% #3",
+      "fair_pct": 3.3,
+      "fair_odds": "+2972",
       "market": "+2000",
       "books": {
         "FanDuel": 1700,
         "BetMGM": 1500,
         "theScore Bet": 2000
       },
-      "ev": 2,
+      "ev": -32,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": 2
+        "kind": "fade",
+        "label": "fade",
+        "ev": -32
       },
       "read": {
         "v": "trust",
@@ -301,7 +301,7 @@
       "conf": "E",
       "rec": "19-11-4",
       "score": 3,
-      "index": 64.4,
+      "index": 65.2,
       "q": [
         false,
         true,
@@ -316,19 +316,19 @@
       ],
       "rtg": 0.51,
       "sv5": "89.5% #25",
-      "fair_pct": 0.9,
-      "fair_odds": "+11632",
+      "fair_pct": 3.0,
+      "fair_odds": "+3200",
       "market": "+1200",
       "books": {
         "FanDuel": 1200,
         "BetMGM": 1200,
         "theScore Bet": 1000
       },
-      "ev": -89,
+      "ev": -61,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -89
+        "ev": -61
       },
       "read": {
         "v": "caution",
@@ -340,7 +340,7 @@
       "conf": "W",
       "rec": "25-8-4",
       "score": 3,
-      "index": 57.7,
+      "index": 58.6,
       "q": [
         true,
         false,
@@ -355,19 +355,19 @@
       ],
       "rtg": 0.04,
       "sv5": "91.7% #5",
-      "fair_pct": 1.4,
-      "fair_odds": "+7045",
+      "fair_pct": 4.4,
+      "fair_odds": "+2177",
       "market": "+1000",
       "books": {
         "FanDuel": 1000,
         "BetMGM": 750,
         "theScore Bet": 800
       },
-      "ev": -85,
+      "ev": -52,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -85
+        "ev": -52
       },
       "read": {
         "v": "caution",
@@ -379,7 +379,7 @@
       "conf": "E",
       "rec": "20-10-5",
       "score": 3,
-      "index": 56.5,
+      "index": 57.3,
       "q": [
         true,
         true,
@@ -388,25 +388,25 @@
       ],
       "vals": [
         "+0.40 #8",
-        "52.0 #6",
+        "52.0 #5",
         "50.6 #14",
         "100 #9"
       ],
       "rtg": 0.18,
       "sv5": "90.3% #16",
-      "fair_pct": 0.2,
-      "fair_odds": "+50000+",
+      "fair_pct": 1.9,
+      "fair_odds": "+5283",
       "market": "+1000",
       "books": {
         "FanDuel": 1000,
         "BetMGM": 1000,
         "theScore Bet": 900
       },
-      "ev": -98,
+      "ev": -80,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -98
+        "ev": -80
       },
       "read": {
         "v": "caution",
@@ -418,7 +418,7 @@
       "conf": "E",
       "rec": "18-14-0",
       "score": 2,
-      "index": 55.3,
+      "index": 56.1,
       "q": [
         false,
         true,
@@ -427,22 +427,26 @@
       ],
       "vals": [
         "+0.28 #11",
-        "52.0 #6",
+        "52.0 #5",
         "51.6 #9",
         "107 #18"
       ],
       "rtg": 0.26,
       "sv5": "88.4% #31",
-      "fair_pct": null,
-      "fair_odds": null,
+      "fair_pct": 1.3,
+      "fair_odds": "+7348",
       "market": "+3000",
       "books": {
         "FanDuel": 3000,
         "BetMGM": 2800,
         "theScore Bet": 2500
       },
-      "ev": null,
-      "verdict": null,
+      "ev": -58,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -58
+      },
       "read": {
         "v": "caution",
         "why": "Carried by its #6 even-strength goal differential, but its weakest link \u2014 #31 in 5v5 save % (goaltending, not shown on the card) \u2014 is the one a seven-game series finds."
@@ -453,7 +457,7 @@
       "conf": "W",
       "rec": "20-13-4",
       "score": 2,
-      "index": 54.0,
+      "index": 53.4,
       "q": [
         false,
         true,
@@ -461,26 +465,26 @@
         false
       ],
       "vals": [
-        "-0.06 #17",
-        "53.0 #5",
+        "-0.03 #15",
+        "52.0 #5",
         "53.7 #7",
         "120 #27"
       ],
-      "rtg": 0.12,
-      "sv5": "89.1% #26",
-      "fair_pct": 0.4,
-      "fair_odds": "+26039",
+      "rtg": 0.06,
+      "sv5": "89.5% #26",
+      "fair_pct": 2.2,
+      "fair_odds": "+4492",
       "market": "+2500",
       "books": {
         "FanDuel": 1900,
         "BetMGM": 2500,
         "theScore Bet": 1800
       },
-      "ev": -90,
+      "ev": -43,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -90
+        "ev": -43
       },
       "read": {
         "v": "caution",
@@ -492,7 +496,7 @@
       "conf": "W",
       "rec": "17-10-7",
       "score": 2,
-      "index": 48.0,
+      "index": 48.7,
       "q": [
         false,
         false,
@@ -507,19 +511,19 @@
       ],
       "rtg": -0.3,
       "sv5": "90.3% #17",
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
+      "fair_pct": 1.4,
+      "fair_odds": "+7091",
       "market": "+12500",
       "books": {
         "FanDuel": 10000,
         "BetMGM": 12500,
         "theScore Bet": 7500
       },
-      "ev": -93,
+      "ev": 75,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -93
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 75
       },
       "read": {
         "v": "caution",
@@ -531,7 +535,7 @@
       "conf": "E",
       "rec": "17-12-6",
       "score": 1,
-      "index": 51.2,
+      "index": 51.8,
       "q": [
         false,
         true,
@@ -540,14 +544,14 @@
       ],
       "vals": [
         "-0.14 #20",
-        "52.0 #6",
+        "52.0 #5",
         "50.2 #15",
         "104 #15"
       ],
       "rtg": 0.2,
       "sv5": "91.0% #7",
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
+      "fair_pct": 0.7,
+      "fair_odds": "+15196",
       "market": null,
       "books": null,
       "ev": null,
@@ -562,7 +566,7 @@
       "conf": "E",
       "rec": "19-14-1",
       "score": 1,
-      "index": 48.0,
+      "index": 48.7,
       "q": [
         true,
         false,
@@ -577,19 +581,19 @@
       ],
       "rtg": 0.05,
       "sv5": "90.6% #12",
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
+      "fair_pct": 0.6,
+      "fair_odds": "+17965",
       "market": "+4500",
       "books": {
         "FanDuel": 4500,
         "BetMGM": 4500,
         "theScore Bet": 4000
       },
-      "ev": -98,
+      "ev": -75,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -98
+        "ev": -75
       },
       "read": {
         "v": "caution",
@@ -601,7 +605,7 @@
       "conf": "E",
       "rec": "12-17-5",
       "score": 1,
-      "index": 46.5,
+      "index": 47.1,
       "q": [
         false,
         true,
@@ -616,16 +620,20 @@
       ],
       "rtg": -0.05,
       "sv5": "89.7% #22",
-      "fair_pct": null,
-      "fair_odds": null,
+      "fair_pct": 0.5,
+      "fair_odds": "+21967",
       "market": "+100000",
       "books": {
         "FanDuel": 50000,
         "BetMGM": 100000,
         "theScore Bet": 100000
       },
-      "ev": null,
-      "verdict": null,
+      "ev": 354,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 354
+      },
       "read": {
         "v": "caution",
         "why": "No standout strength (#22 even-strength goal differential), and its weakest link \u2014 #22 in 5v5 save % (goaltending, not shown on the card) \u2014 is what a seven-game series exposes."
@@ -636,7 +644,7 @@
       "conf": "E",
       "rec": "15-12-7",
       "score": 1,
-      "index": 45.4,
+      "index": 45.9,
       "q": [
         false,
         false,
@@ -651,16 +659,20 @@
       ],
       "rtg": 0.05,
       "sv5": "92.1% #4",
-      "fair_pct": null,
-      "fair_odds": null,
+      "fair_pct": 0.4,
+      "fair_odds": "+23707",
       "market": "+15000",
       "books": {
         "FanDuel": 12500,
         "BetMGM": 15000,
         "theScore Bet": 10000
       },
-      "ev": null,
-      "verdict": null,
+      "ev": -37,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -37
+      },
       "read": {
         "v": "caution",
         "why": "No standout strength (#13 even-strength goal differential), and its weakest link \u2014 #16 in Corsi \u2014 is what a seven-game series exposes."
@@ -671,7 +683,7 @@
       "conf": "W",
       "rec": "17-16-3",
       "score": 1,
-      "index": 43.8,
+      "index": 44.4,
       "q": [
         false,
         true,
@@ -679,26 +691,26 @@
         false
       ],
       "vals": [
-        "-0.03 #15",
-        "52.0 #6",
+        "-0.03 #16",
+        "52.0 #5",
         "48.7 #21",
         "134 #30"
       ],
       "rtg": 0.02,
       "sv5": "87.2% #32",
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
+      "fair_pct": 0.7,
+      "fair_odds": "+13724",
       "market": "+20000",
       "books": {
         "FanDuel": 12500,
         "BetMGM": 20000,
         "theScore Bet": 10000
       },
-      "ev": -87,
+      "ev": 45,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -87
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 45
       },
       "read": {
         "v": "caution",
@@ -710,7 +722,7 @@
       "conf": "E",
       "rec": "14-18-3",
       "score": 1,
-      "index": 43.6,
+      "index": 44.1,
       "q": [
         false,
         true,
@@ -725,27 +737,31 @@
       ],
       "rtg": -0.08,
       "sv5": "89.0% #29",
-      "fair_pct": null,
-      "fair_odds": null,
+      "fair_pct": 0.4,
+      "fair_odds": "+23711",
       "market": "+40000",
       "books": {
         "FanDuel": 30000,
         "BetMGM": 40000,
         "theScore Bet": 20000
       },
-      "ev": null,
-      "verdict": null,
+      "ev": 68,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 68
+      },
       "read": {
         "v": "caution",
         "why": "No standout strength (#25 even-strength goal differential), and its weakest link \u2014 #29 in 5v5 save % (goaltending, not shown on the card) \u2014 is what a seven-game series exposes."
       }
     }
   ],
-  "odds_model": "bracket",
+  "odds_model": "mix",
   "rtgs": {
-    "Carolina Hurricanes": 1.2,
-    "Colorado Avalanche": 0.53,
+    "Carolina Hurricanes": 1.18,
     "New Jersey Devils": 0.6,
+    "Colorado Avalanche": 0.53,
     "Minnesota Wild": 0.42,
     "Vegas Golden Knights": 0.03,
     "Dallas Stars": 0.1,
@@ -754,7 +770,7 @@
     "Edmonton Oilers": 0.04,
     "Florida Panthers": 0.18,
     "Washington Capitals": 0.26,
-    "Utah Mammoth": 0.12,
+    "Utah Mammoth": 0.06,
     "Nashville Predators": -0.3,
     "Montreal Canadiens": 0.2,
     "Boston Bruins": 0.05,
@@ -790,22 +806,22 @@
   "market_name": "FanDuel / BetMGM / theScore Bet",
   "value_plays": [
     {
-      "name": "Carolina Hurricanes",
-      "ev": 198,
-      "market": "+450",
-      "fair_odds": "-119"
+      "name": "Colorado Avalanche",
+      "ev": 94,
+      "market": "+900",
+      "fair_odds": "+415"
     },
     {
-      "name": "Colorado Avalanche",
-      "ev": 86,
-      "market": "+900",
-      "fair_odds": "+438"
+      "name": "Carolina Hurricanes",
+      "ev": 55,
+      "market": "+450",
+      "fair_odds": "+255"
     },
     {
       "name": "Minnesota Wild",
-      "ev": 24,
+      "ev": 31,
       "market": "+1000",
-      "fair_odds": "+786"
+      "fair_odds": "+740"
     }
   ],
   "alias": {}
