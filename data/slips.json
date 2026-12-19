@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T04:09:33.106Z",
+ "updated": "2026-12-19T04:11:18.352Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -778,28 +778,7 @@
      "team": "Georgia Bulldogs"
     }
    ]
-  },
-  {
-   "id": "s36",
-   "book": "DraftKings",
-   "stake": 5,
-   "pays": 19110,
-   "added": "2026-12-18",
-   "legs": [
-    {
-     "lg": "liiga",
-     "team": "SaiPa"
-    },
-    {
-     "lg": "swissnl",
-     "team": "Fribourg-Gottéron"
-    },
-    {
-     "lg": "wcbb",
-     "team": "LSU Tigers"
-    }
-   ]
   }
  ],
- "bankroll": 616.84
+ "bankroll": 621.84
 }
