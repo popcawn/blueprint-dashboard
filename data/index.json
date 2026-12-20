@@ -24,10 +24,12 @@
     "urc",
     "ahl",
     "swissnl",
+    "czech",
+    "del",
     "wjc",
     "ecc"
   ],
-  "generated": "2026-12-20T05:24:35Z",
+  "generated": "2026-12-20T13:04:35Z",
   "builds": {
     "nfl": {
       "ok": true,
@@ -132,6 +134,14 @@
     "ecc": {
       "ok": true,
       "at": "2026-12-14T17:59:49Z"
+    },
+    "czech": {
+      "ok": true,
+      "at": "2026-12-20T13:04:35Z"
+    },
+    "del": {
+      "ok": true,
+      "at": "2026-12-20T13:04:35Z"
     }
   }
 }

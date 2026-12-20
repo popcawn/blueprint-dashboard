@@ -14,8 +14,12 @@
 // VERDICTS (backtest 2026-11-24, title log-loss at the playoff start vs equal odds AND seed history, both halves):
 //   liiga 🟡 fair (22 seasons 2004-26) · swissnl 🟡 fair on a thin sample (8 seasons) · shl ❌ (24 seasons 2000-26: beat both in the 2nd half, but in
 //   2000-13 the top seed won 10/12 and seed history (0.947) beat the model (1.240); at 75% of the season it beat both baselines in both halves)
+//   (2026-12-20) czech 🟡 fair (LL 1.771 vs equal 2.293, seed history 2.356) · slovak 🟡 fair, the best of the three (1.277 vs 2.142, 1.553; #1 won 16/25) ·
+//   del 🟡 fair (1.655 vs 2.240, 1.929) -- 25 title seasons each, both halves better at the playoff start AND at 75%. Data: hockeyarchives.info (harch.mjs) +
+//   this season from hokej.cz / penny-del.org. Slovak: NO live source yet (hockeyslovakia.sk, hokejportal.net and hcslovan.sk shut Claude's bots out in robots.txt -> left alone).
 // NO KALSHI / Polymarket. No odds feed carries these titles (no Odds API credits used) -> prices only from the user's DraftKings/FanDuel screenshot (--book).
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import {harch, liveCzech, liveDel} from './harch.mjs';
 import {rankRows, cutoffs as tierCuts, score as tierScore, cutLabel} from './tiers.mjs';
 
 const [lg, mode0 = 'live', ...rest] = process.argv.slice(2);
@@ -73,8 +77,48 @@ const LG = {
       : {top: 8, r: B7, reseed: true, txt: 'top 8 · best-of-7 rounds'},
     tiebreak: () => ['gd', 'gf'],
   },
+  // ---- 2026-12-20: Czech, Slovak + German leagues, game lists from hockeyarchives.info (harch.mjs). Playoff seeds of finished seasons = the published
+  // final table (`order`), so old points systems / head-to-head tiebreaks don't matter. 2020 was cancelled (COVID) in all three.
+  czech: {
+    label: 'Czech Extraliga', title: 'Czech Extraliga title', first: 2001, from: 2000, nodata: [], harch: 'Tcheque', live: liveCzech, badTitle: [2020],
+    alias: {'kometa brno': 'brno', sparta: 'sparta prague', 'hc vitkovice': 'vitkovice', 'zl&iac ute;n': 'zlin'},
+    names: {'sparta prague': 'Sparta Praha', 'slavia prague': 'Slavia Praha', trinec: 'Třinec', pardubice: 'Pardubice', brno: 'Kometa Brno', plzen: 'Plzeň', kladno: 'Kladno', 'karlovy vary': 'Karlovy Vary', liberec: 'Liberec',
+      'hradec kralove': 'Hradec Králové', 'ceske budejovice': 'České Budějovice', olomouc: 'Olomouc', litvinov: 'Litvínov', vitkovice: 'Vítkovice', 'mlada boleslav': 'Mladá Boleslav', zlin: 'Zlín', chomutov: 'Chomutov', jihlava: 'Jihlava', vsetin: 'Vsetín',
+      znojmo: 'Znojmo', havirov: 'Havířov', 'usti nad labem': 'Ústí nad Labem'},
+    fmt: Y => Y >= 2021 ? {pre: {pairs: [[5, 12], [6, 11], [7, 10], [8, 9]], k: 'bo5'}, top: 4, r: B7, reseed: true, txt: 'top 4 + pre-playoffs 5v12 6v11 7v10 8v9 (best of 5) · re-seeded best-of-7 rounds'}
+      : Y >= 2007 ? {pre: {pairs: [[7, 10], [8, 9]], k: 'bo5'}, top: 6, r: B7, reseed: true, txt: 'top 6 + pre-playoffs 7v10 8v9 (best of 5) · re-seeded best-of-7 rounds'}
+      : Y >= 2003 ? {top: 8, r: B7, reseed: true, txt: 'top 8 · best-of-7 rounds'} : {top: 8, r: ['bo7', 'bo5', 'bo5'], reseed: true, txt: 'top 8 · QF best of 7, semis + final best of 5'},
+    tiebreak: () => ['h2h', 'gd', 'gf'],
+  },
+  slovak: {
+    label: 'Slovak Extraliga', title: 'Slovak Extraliga title', first: 2001, from: 2000, nodata: [], harch: 'Slovaquie', badTitle: [2020], order: {2009: ['kosice', 'slovan bratislava', 'skalica', 'zvolen', 'liptovsky mikulas', 'trencin', 'martin', 'banska bystrica', 'zilina', 'nitra', 'poprad', 'kezmarok'],   // 2nd phase: groups 1-6 / 7-12
+      2017: ['banska bystrica', 'nitra', 'kosice', 'zilina', 'zvolen', 'martin', 'poprad', 'nove zamky', 'trencin', 'liptovsky mikulas']}, guest: ['slovaquie 20 ans'],
+    alias: {bratislava: 'slovan bratislava', 'liptosvky mikulas': 'liptovsky mikulas', 'liptovsy mikulas': 'liptovsky mikulas', trensin: 'trencin', 'dukla trencin': 'trencin', michloavce: 'michalovce', 'banska bystica': 'banska bystrica', budapest: 'mac budapest'},
+    names: {'slovan bratislava': 'Slovan Bratislava', zilina: 'Žilina', poprad: 'Poprad', nitra: 'Nitra', kosice: 'Košice', 'liptovsky mikulas': 'Liptovský Mikuláš', 'spisska nova ves': 'Spišská Nová Ves', trencin: 'Dukla Trenčín', 'banska bystrica': 'Banská Bystrica',
+      zvolen: 'Zvolen', michalovce: 'Dukla Michalovce', presov: 'Prešov', humenne: 'Humenné', 'nove zamky': 'Nové Zámky', martin: 'Martin', skalica: 'Skalica', piestany: 'Piešťany', detva: 'Detva', miskolc: 'Miskolc', 'mac budapest': 'MAC Budapest',
+      dubnica: 'Dubnica', kezmarok: 'Kežmarok', 'slovaquie 20 ans': 'Slovakia U20'},
+    fmt: Y => Y >= 2019 ? {pre: {pairs: [[7, 10], [8, 9]], k: 'bo5'}, top: 6, r: B7, reseed: true, txt: 'top 6 + pre-playoffs 7v10 8v9 (best of 5) · re-seeded best-of-7 rounds'}
+      : Y >= 2002 ? {top: 8, r: B7, reseed: true, txt: 'top 8 · best-of-7 rounds'} : {top: 8, r: ['bo5', 'bo5', 'bo5'], reseed: true, txt: 'top 8 · best-of-5 rounds'},
+    tiebreak: () => ['h2h', 'gd', 'gf'],
+  },
+  del: {
+    label: 'German DEL', title: 'DEL title', first: 2001, from: 2000, nodata: [], harch: 'Allemagne', live: liveDel, badTitle: [2020],
+    // 2021 = two groups; this order replays the real quarter-finals (inside the groups)
+    order: {2021: ['mannheim', 'munich', 'eisbaren berlin', 'bremerhaven', 'wolfsburg', 'iserlohn', 'ingolstadt', 'straubing', 'schwenningen', 'dusseldorf', 'augsbourg', 'cologne', 'nuremberg', 'krefeld']},
+    alias: {berlin: 'eisbaren berlin', hanovre: 'hanovre scorpions', augbourg: 'augsbourg'},
+    names: {'eisbaren berlin': 'Eisbären Berlin', munich: 'EHC Munich', mannheim: 'Adler Mannheim', cologne: 'Kölner Haie', straubing: 'Straubing Tigers', bremerhaven: 'Pinguins Bremerhaven', ingolstadt: 'ERC Ingolstadt', nuremberg: 'Nürnberg Ice Tigers',
+      augsbourg: 'Augsburger Panther', schwenningen: 'Schwenninger Wild Wings', wolfsburg: 'Grizzlys Wolfsburg', krefeld: 'Krefeld Pinguine', iserlohn: 'Iserlohn Roosters', francfort: 'Löwen Frankfurt', dusseldorf: 'Düsseldorfer EG', dresde: 'Dresdner Eislöwen',
+      bietigheim: 'Bietigheim Steelers', hambourg: 'Hamburg Freezers', 'hanovre scorpions': 'Hannover Scorpions', kassel: 'Kassel Huskies', duisburg: 'Füchse Duisburg', 'berlin capitals': 'Berlin Capitals', essen: 'Moskitos Essen', oberhausen: 'Revierlöwen Oberhausen',
+      rosenheim: 'Star Bulls Rosenheim', 'fribourg-en-brisgau': 'Wölfe Freiburg'},
+    fmt: Y => Y >= 2023 || (Y >= 2014 && Y <= 2020) ? {pre: {pairs: [[7, 10], [8, 9]], k: 'bo3'}, top: 6, r: B7, reseed: true, txt: 'top 6 + pre-playoffs 7v10 8v9 (best of 3) · re-seeded best-of-7 rounds'}
+      : Y === 2022 || Y === 2010 || Y === 2011 ? {pre: {pairs: [[7, 10], [8, 9]], k: 'bo3'}, top: 6, r: ['bo5', 'bo5', 'bo5'], reseed: true, txt: 'top 6 + pre-playoffs (best of 3) · best-of-5 rounds'}
+      : Y === 2021 ? {top: 8, r: ['bo3', 'bo3', 'bo3'], reseed: true, txt: 'top 4 of two groups · best-of-3 rounds (COVID; quarter-finals inside the groups, modelled as re-seeding)'}
+      : Y >= 2007 ? {pre: {pairs: [[7, 10], [8, 9]], k: Y === 2009 ? 'bo5' : 'bo3'}, top: 6, r: ['bo7', 'bo5', 'bo5'], reseed: true, txt: 'top 6 + pre-playoffs 7v10 8v9 · QF best of 7, semis + final best of 5'}
+      : {top: 8, r: [Y >= 2003 ? 'bo7' : 'bo5', 'bo5', 'bo5'], reseed: true, txt: 'top 8 · semis + final best of 5'},
+    tiebreak: () => ['gd', 'gf'],
+  },
 }[lg];
-if (!LG) { console.error('usage: node euhockey.mjs <liiga|shl|swissnl> [check|backtest|dump|index|live] [--log] [--book "Team:+300,..."] [--export file]'); process.exit(1); }
+if (!LG) { console.error('usage: node euhockey.mjs <liiga|shl|swissnl|czech|slovak|del> [check|backtest|dump|index|live] [--log] [--book "Team:+300,..."] [--export file]'); process.exit(1); }
 const CACHE = path.join(os.tmpdir(), 'pro_bp_cache', lg); fs.mkdirSync(CACHE, {recursive: true});
 
 // ---------- tuned values + every-champion profiles + index (see the notes per league) ----------
@@ -102,6 +146,17 @@ const TUNE = {
     FEATS: [{k: 'pos', dir: -1, kind: 'value', label: 'Standings position'}, {k: 'ppg', dir: 1, kind: 'rank', label: 'Points %'}, {k: 'mgn', dir: 1, kind: 'rank', label: 'Goal diff/game'},
       {k: 'gfpg', dir: 1, kind: 'rank', label: 'Goals for/game'}],
     IDXW: {mgn: 60, ppg: 40}},
+  // 2026-12-20 (DraftKings title futures confirmed by the user). 25 title seasons each, 2001-26 without 2020. P0 = tuned on 2001-13.
+  // Czech: checklist failed the hidden-season test (18/25, log-loss worse than a coin flip overall) -> none. Index: rating 50 + goal diff/g 50 (champ avg
+  // rank #2.36, 1.92 | 2.83; top-3 23/25) beat the rating alone (#2.52, 2.15 | 2.92) in both halves.
+  czech: {P0: {half: 180, lam: 10, sig: 2.4}, FEATS: [], IDXW: {rtg: 50, mgn: 50}},
+  // Slovak: checklist passed (hidden champion cleared all 4 in 21/25, 11/13 | 10/12; log-loss 1.796 vs 2.142, better in both halves; ~3.4 of ~8.6 playoff
+  // teams clear it). Index: goal diff/g 60 + points % 40 (champ avg rank #1.84, 2.00 | 1.67) beat the rating alone (#2.04, 2.31 | 1.75) in both halves.
+  slovak: {P0: {half: 120, lam: 1, sig: 2.4}, FEATS: [{k: 'mgn', dir: 1, kind: 'value', label: 'Goal diff/game'}, {k: 'gfpg', dir: 1, kind: 'rank', label: 'Goals for/game'},
+      {k: 'gapg', dir: -1, kind: 'rank', label: 'Goals against/game'}, {k: 'appg', dir: 1, kind: 'rank', label: 'Away pts%'}], IDXW: {mgn: 60, ppg: 40}},
+  // DEL: checklist failed in the 1st half (2.374 vs 2.200) -> none. Index: rating 70 + away points % 30 (champ avg rank #2.56, 2.92 | 2.17; #1 in 13/25) beat the
+  // rating alone (#2.84, 3.31 | 2.33; 9/25) in both halves.
+  del: {P0: {half: 240, lam: 10, sig: 2.6}, FEATS: [], IDXW: {rtg: 70, appg: 30}},
 }[lg];
 const FEATS = TUNE.FEATS, IDXW = TUNE.IDXW;
 
@@ -183,7 +238,15 @@ async function nlSeason(Y) {
   const keep = out.filter(g => !g.post || (field.has(g.h) && field.has(g.a))).map(({post, ...g}) => g);
   fs.writeFileSync(f, JSON.stringify(keep)); return keep;
 }
-const loader = {liiga: liigaSeason, shl: shlSeason, swissnl: nlSeason}[lg];
+const ORDER = {};   // season -> ids in the published final table (hockeyarchives leagues)
+async function harchSeason(Y) {
+  if (Y === seasonOf(new Date().toLocaleDateString('en-CA')) && LG.live) { const g = await LG.live(Y, LG.names); if (g.length) return g; }   // this season: the league's own schedule page (has the games left)
+  const {games, order} = await harch(LG.harch, Y, {alias: LG.alias, names: LG.names, live: Y === seasonOf(new Date().toLocaleDateString('en-CA'))});
+  const o = LG.order?.[Y] || (order.length === 1 ? order[0] : null); if (o) ORDER[Y] = o.filter(t => !(LG.guest || []).includes(t));
+  if (!games.length && lg === 'czech' && Y > 2026) return LG.live(Y, LG.names);   // last season's archive page not up yet
+  return games;
+}
+const loader = {liiga: liigaSeason, shl: shlSeason, swissnl: nlSeason, czech: harchSeason, slovak: harchSeason, del: harchSeason}[lg];
 const SEAS = {};
 async function season(Y) {
   if (SEAS[Y]) return SEAS[Y];
@@ -213,7 +276,7 @@ const TB = {rw: t => t.w, w: t => t.w + t.otw, gd: t => t.gf - t.ga, gf: t => t.
 function ladder(rows, Y) {
   const tb = LG.tiebreak(Y);
   const pg = t => t.p / Math.max(1, t.gp);
-  const out = rows.slice().sort((x, y) => { const d = pg(y) - pg(x); if (Math.abs(d) > 1e-9) return d; for (const k of tb) { const e = k === 'h2h' ? (y.vs?.[x.id] || 0) - (x.vs?.[y.id] || 0) : TB[k](y) - TB[k](x); if (e) return e; } return 0; });
+  const out = rows.filter(t => !(LG.guest || []).includes(t.id)).sort((x, y) => { const d = pg(y) - pg(x); if (Math.abs(d) > 1e-9) return d; for (const k of tb) { const e = k === 'h2h' ? (y.vs?.[x.id] || 0) - (x.vs?.[y.id] || 0) : TB[k](y) - TB[k](x); if (e) return e; } return 0; });
   const fix = LG.tiefix?.[Y];   // pinned real-world ties the tiebreak list can't reproduce
   if (fix) { const i = out.findIndex(t => t.id === fix[0]), j = out.findIndex(t => t.id === fix[1]); if (i > j && j >= 0 && out[i].p === out[j].p && out[i].gp === out[j].gp) [out[i], out[j]] = [out[j], out[i]]; }
   return out;
@@ -344,7 +407,8 @@ const pool = (S, Y) => [...(S[Y - 2] || []), ...(S[Y - 1] || []), ...(S[Y] || []
 const firstFinal = G => G.filter(g => g.final).map(g => g.d).sort()[0];
 const regOf = G => G.filter(g => !g.final);
 const finalsField = G => [...new Set(G.filter(g => g.final).flatMap(g => [g.h, g.a]))];
-const endSeeds = G => ladder([...table(regOf(G)).values()], G[0].Y).map(t => t.id);
+const endSeeds = G => { const L = ladder([...table(regOf(G)).values()], G[0].Y).map(t => t.id), o = ORDER[G[0].Y];   // the published table where there is one
+  return o && o.length === L.length && L.every(t => o.includes(t)) ? o : L; };
 // BP_TODAY rewind: every game on/after asOf becomes unplayed (scores wiped), so standings, ratings and the board are as of that date
 const rewind = (G, asOf) => G.map(g => g.d < asOf ? g : {...g, fin: false, hs: null, as: null, ot: false});
 

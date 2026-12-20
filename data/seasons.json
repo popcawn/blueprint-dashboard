@@ -27,6 +27,8 @@
   {"key": "ahl", "name": "AHL (hockey)", "title": "Calder Cup Final", "site": true, "start": "2026-10-02", "po": "2027-04-13", "final": "2027-06-03", "approx": ["po", "final"], "short": "AHL"},
   {"key": "ecc", "name": "European Rugby Champions Cup", "title": "Champions Cup final", "site": true, "start": "2026-10-16", "po": "2027-04-02", "final": "2027-05-22", "approx": ["po", "final"], "short": "Champions Cup"},
   {"key": "wjc", "name": "World Juniors (IIHF U20 hockey)", "title": "Gold medal game", "site": true, "start": "2026-12-01", "po": "2027-01-02", "final": "2027-01-05", "approx": [], "short": "World Juniors"},
-  {"key": "swissnl", "name": "Swiss National League (hockey)", "title": "Swiss final", "site": true, "start": "2026-09-15", "po": "2027-03-04", "final": "2027-04-25", "approx": ["final"], "short": "Swiss NL"}
+  {"key": "swissnl", "name": "Swiss National League (hockey)", "title": "Swiss final", "site": true, "start": "2026-09-15", "po": "2027-03-04", "final": "2027-04-25", "approx": ["final"], "short": "Swiss NL"},
+  {"key": "czech", "name": "Czech Extraliga (hockey)", "title": "Czech final", "site": true, "start": "2026-09-15", "po": "2027-03-08", "final": "2027-04-30", "approx": [], "short": "Czech Extraliga"},
+  {"key": "del", "name": "German DEL (hockey)", "title": "DEL final", "site": true, "start": "2026-09-17", "po": "2027-03-10", "final": "2027-04-30", "approx": ["po", "final"], "short": "DEL"}
  ]
 }
