@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T04:22:05.000Z",
+ "updated": "2026-12-20T16:10:34.000Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -807,7 +807,40 @@
      "team": "LSU Tigers"
     }
    ]
+  },
+  {
+   "id": "s37",
+   "book": "DraftKings",
+   "stake": 11,
+   "pays": 10005.18,
+   "added": "2026-12-20",
+   "legs": [
+    {
+     "lg": "liiga",
+     "team": "Lukko"
+    },
+    {
+     "lg": "czech",
+     "team": "Pardubice"
+    },
+    {
+     "lg": "del",
+     "team": "Eisbären Berlin"
+    },
+    {
+     "lg": "swissnl",
+     "team": "ZSC Lions"
+    },
+    {
+     "lg": "wcbb",
+     "team": "Michigan Wolverines"
+    },
+    {
+     "lg": "wcvb",
+     "team": "Pittsburgh"
+    }
+   ]
   }
  ],
- "bankroll": 610.84
+ "bankroll": 599.84
 }
