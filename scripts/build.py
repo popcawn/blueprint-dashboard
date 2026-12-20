@@ -3133,7 +3133,7 @@ def _norm_bb(key, E):
         rk = sorted(E["teams"], key=lambda t: (-(t.get("ptp") or 0), -(t.get("pts") or 0)))
         for i, t in enumerate(rk): t["pos"] = i + 1
         for t in E["teams"]: t["pf"], t["pa"], t["d"] = t["gf"], t["ga"], t.get("otl", 0)
-    if key in ("czech", "del"):   # no checklist (failed the hidden-season test): one context line, the rating rank, like the World Juniors board
+    if key == "del":   # no checklist (failed the hidden-season test): one context line, the rating rank, like the World Juniors board
         rk = sorted(E["teams"], key=lambda t: -(t.get("rtg") or 0))
         for i, t in enumerate(rk): t["q"] = [i < 4]; t["score"] = int(i < 4); t["vals"] = [f"{t['rtg']:+.2f} #{i + 1}"]
         E["cats"], E["labels"] = ["Rating"], ["Rating top 4"]

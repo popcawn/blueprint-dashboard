@@ -28,7 +28,7 @@ def run(key, write):
         try: data = B.build_footy(key)
         except Exception as e: print(f"  {key} {d}: FAILED {e}"); continue
         if data.get("stage") in ("preseason",) or not data.get("teams"): print(f"  {key} {d}: {data.get('stage')} -- skipped"); continue
-        s = {"date": d.isoformat(), "gp": data.get("gp_max"), "backfill": True,
+        s = {"date": d.isoformat(), "gp": data.get("gp_max"), "mx": len(data.get("cats") or []) or 5, "backfill": True,
              "teams": {t["name"]: {"sc": t["score"], "idx": t["index"], "fp": t.get("fair_pct"), "mkt": None, "ev": None} for t in data["teams"]}}
         top = max(data["teams"], key=lambda t: t.get("fair_pct") or 0)
         print(f"  {key} {d}: gp {s['gp']} · #1 {top['name']} {top.get('fair_pct')}% · idx#1 {max(data['teams'], key=lambda t: t['index'])['name']}")

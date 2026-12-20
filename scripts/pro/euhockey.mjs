@@ -147,14 +147,16 @@ const TUNE = {
       {k: 'gfpg', dir: 1, kind: 'rank', label: 'Goals for/game'}],
     IDXW: {mgn: 60, ppg: 40}},
   // 2026-12-20 (DraftKings title futures confirmed by the user). 25 title seasons each, 2001-26 without 2020. P0 = tuned on 2001-13.
-  // Czech: checklist failed the hidden-season test (18/25, log-loss worse than a coin flip overall) -> none. Index: rating 50 + goal diff/g 50 (champ avg
+  // Czech: the 5-check every-champion list failed the hidden-season test (18/25, worse than a coin flip). Rework the same day (user: "Extra liga has no tiers";
+  // study/improve-criteria-test.mjs czech del): 3 FIXED checks, top 4 in goal diff/g + rating, top 3 in the index -> hidden champion passed all 3 in 21/25
+  // (12/13 | 9/12; ~2.8 of 10 playoff teams), at least 2 in 24/25; log-loss 1.333 vs 2.200 | 1.995 vs 2.394; the doubly nested recipe pick passes too. Index: rating 50 + goal diff/g 50 (champ avg
   // rank #2.36, 1.92 | 2.83; top-3 23/25) beat the rating alone (#2.52, 2.15 | 2.92) in both halves.
-  czech: {P0: {half: 180, lam: 10, sig: 2.4}, FEATS: [], IDXW: {rtg: 50, mgn: 50}},
+  czech: {P0: {half: 180, lam: 10, sig: 2.4}, FEATS: [{k: 'mgn', dir: 1, kind: 'rank', label: 'Goal diff/game', cut: 4}, {k: 'rtg', dir: 1, kind: 'rank', label: 'Rating', cut: 4}, {k: 'idx', dir: 1, kind: 'rank', label: 'Index', cut: 3}], IDXW: {rtg: 50, mgn: 50}},
   // Slovak: checklist passed (hidden champion cleared all 4 in 21/25, 11/13 | 10/12; log-loss 1.796 vs 2.142, better in both halves; ~3.4 of ~8.6 playoff
   // teams clear it). Index: goal diff/g 60 + points % 40 (champ avg rank #1.84, 2.00 | 1.67) beat the rating alone (#2.04, 2.31 | 1.75) in both halves.
   slovak: {P0: {half: 120, lam: 1, sig: 2.4}, FEATS: [{k: 'mgn', dir: 1, kind: 'value', label: 'Goal diff/game'}, {k: 'gfpg', dir: 1, kind: 'rank', label: 'Goals for/game'},
       {k: 'gapg', dir: -1, kind: 'rank', label: 'Goals against/game'}, {k: 'appg', dir: 1, kind: 'rank', label: 'Away pts%'}], IDXW: {mgn: 60, ppg: 40}},
-  // DEL: checklist failed in the 1st half (2.374 vs 2.200) -> none. Index: rating 70 + away points % 30 (champ avg rank #2.56, 2.92 | 2.17; #1 in 13/25) beat the
+  // DEL: checklist failed in the 1st half (2.374 vs 2.200) -> none; the rework's honest recipe pick failed there too (2.260 vs 2.200). Index: rating 70 + away points % 30 (champ avg rank #2.56, 2.92 | 2.17; #1 in 13/25) beat the
   // rating alone (#2.84, 3.31 | 2.33; 9/25) in both halves.
   del: {P0: {half: 240, lam: 10, sig: 2.6}, FEATS: [], IDXW: {rtg: 70, appg: 30}},
 }[lg];
@@ -423,6 +425,7 @@ function profile(G, pl, asOf, P) {
   const rows = ladder([...T.values()], G[0].Y).map((t, i) => { const s = t.res.sort((a, b) => a[0].localeCompare(b[0])), f = n => mean(s.slice(-n).map(x => x[1])) / 3;
     return {...t, res: undefined, pos: i + 1, ppg: t.p / t.gp / 3, gfpg: t.gf / t.gp, gapg: t.ga / t.gp, mgn: (t.gf - t.ga) / t.gp, rtg: M.r.get(t.id) ?? 0, rwp: t.rw / t.gp,
       form10: f(10), form20: f(20), hppg: t.hn ? t.hp / t.hn / 3 : 0, appg: t.an ? t.ap / t.an / 3 : 0}; });
+  if (FEATS.some(f => f.k === 'idx')) addIndex(rows);   // a check on the index itself
   return {rows: rankRows(rows, FEATS), M};
 }
 function addIndex(rows, W = IDXW) {
@@ -435,7 +438,7 @@ const CANDS = [{k: 'pos', dir: -1, label: 'Standings position', value: true, ran
   {k: 'mgn', dir: 1, label: 'Goal diff/game', value: true}, {k: 'gfpg', dir: 1, label: 'Goals for/game', value: true}, {k: 'gapg', dir: -1, label: 'Goals against/game', value: true},
   {k: 'rtg', dir: 1, label: 'Rating', value: true}, {k: 'rwp', dir: 1, label: 'Regulation wins/game', value: true}, {k: 'form10', dir: 1, label: 'Form (pts%, last 10)', value: true},
   {k: 'form20', dir: 1, label: 'Form (pts%, last 20)', value: true}, {k: 'hppg', dir: 1, label: 'Home pts%', value: true}, {k: 'appg', dir: 1, label: 'Away pts%', value: true}];
-const LBL = Object.fromEntries(CANDS.map(c => [c.k, c.label]));
+const LBL = {...Object.fromEntries(CANDS.map(c => [c.k, c.label])), idx: 'Index'};
 
 if (mode === 'dump') {   // every team's end-of-regular-season profile -> study/data/<lg>.json (input for study/criteria.mjs)
   const S = await all(), P = loadP(), K = CANDS.map(c => c.k);
@@ -564,7 +567,7 @@ if (mode === 'backtest' || mode === 'index') {
   const prof = new Map(rows.map(r => [r.id, r])), left = reg.filter(g => !g.fin).length, curT = new Set(reg.flatMap(g => [g.h, g.a]));
   const lad = ladder([...table(reg).values()], Y);
   const fair = p => p < 0.001 ? '—' : p >= 0.5 ? '-' + Math.round(100 * p / (1 - p)) : '+' + Math.round(100 * (1 - p) / p);
-  const fv = (k, v) => v == null || !isFinite(v) ? '—' : k === 'pos' ? String(v) : k === 'rtg' || k === 'mgn' ? (v >= 0 ? '+' : '') + v.toFixed(2) : /ppg|rwp|form/.test(k) ? v.toFixed(3) : v.toFixed(2);
+  const fv = (k, v) => v == null || !isFinite(v) ? '—' : k === 'pos' ? String(v) : k === 'rtg' || k === 'mgn' ? (v >= 0 ? '+' : '') + v.toFixed(2) : /ppg|rwp|form/.test(k) ? v.toFixed(3) : k === 'idx' ? v.toFixed(0) : v.toFixed(2);
   const played = reg.filter(g => g.fin).length, pctPlayed = Math.round(100 * played / Math.max(1, reg.length));
   console.log(`${LG.title} odds -- ${Y - 1}-${String(Y).slice(2)} season, games through ${today} · ${played}/${reg.length} regular-season games played (${pctPlayed}%) · stage: ${stage}${done ? ` · CHAMPION: ${nameOf(premier(G))} (odds = frozen at the start of the playoffs)` : finalsStarted ? ' (odds frozen at the start of the playoffs)' : ''}`);
   if (PY === Y && !finalsStarted && new Set(lad.map(t => t.gp)).size > 1) console.log(`positions = points per game (teams have played ${Math.min(...lad.map(t => t.gp))}-${Math.max(...lad.map(t => t.gp))} games; the official table sorts by points)`);
