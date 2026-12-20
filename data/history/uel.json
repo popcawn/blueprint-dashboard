@@ -1,0 +1,3641 @@
+[
+ {
+  "date": "2026-09-21",
+  "gp": 1,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 18.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 99.3,
+    "fp": 17.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 95.5,
+    "fp": 13.7,
+    "mkt": null,
+    "ev": null
+   },
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 92.5,
+    "fp": 12.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 86.3,
+    "fp": 7.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 83.6,
+    "fp": 6.6,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 83.5,
+    "fp": 5.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 73.5,
+    "fp": 3.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 77.7,
+    "fp": 3.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 68.9,
+    "fp": 2.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 66.8,
+    "fp": 1.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 71.2,
+    "fp": 1.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 66.4,
+    "fp": 1.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 49.7,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 58.7,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 50.2,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 52.4,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 46.4,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 47.1,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 48.8,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 55.6,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 50.7,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 51.4,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 41.4,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 40,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 42.7,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 40.3,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 39.3,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 35.1,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 34.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 21,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 20.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 22.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 19.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 5.3,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-09-28",
+  "gp": 1,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "Benfica": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 18.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 98.8,
+    "fp": 17.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 95.7,
+    "fp": 13.8,
+    "mkt": null,
+    "ev": null
+   },
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 92.6,
+    "fp": 13.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 86.1,
+    "fp": 8.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 83.1,
+    "fp": 6.4,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 82.8,
+    "fp": 5.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 73.6,
+    "fp": 3.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 77.7,
+    "fp": 3.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 69,
+    "fp": 2.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 70.7,
+    "fp": 1.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 65.2,
+    "fp": 1.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 65.9,
+    "fp": 1.0,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 59.6,
+    "fp": 0.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 49.9,
+    "fp": 0.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 50.1,
+    "fp": 0.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 52.4,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 46.9,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 55.7,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 51.2,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 44.9,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 48,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 50.7,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 39.7,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 41,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 40.5,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 34.5,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 42.5,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 37.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 34.9,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 22,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 20.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 20.6,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 18.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 4.4,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-10-05",
+  "gp": 1,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "Benfica": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 18.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 98.6,
+    "fp": 17.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 95.8,
+    "fp": 13.8,
+    "mkt": null,
+    "ev": null
+   },
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 93.3,
+    "fp": 13.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 86.3,
+    "fp": 7.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 83.4,
+    "fp": 6.8,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 82.5,
+    "fp": 4.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 73.7,
+    "fp": 3.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 77.9,
+    "fp": 3.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 68.8,
+    "fp": 2.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 70.3,
+    "fp": 1.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 65.1,
+    "fp": 1.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 66,
+    "fp": 1.0,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 59.7,
+    "fp": 0.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 49.5,
+    "fp": 0.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 50.2,
+    "fp": 0.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 52.4,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 47.1,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 55.8,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 48.5,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 51.3,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 44.8,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 51,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 41.1,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 39.9,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 41.2,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 34.2,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 42.7,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 35,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 37.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 20.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 20.5,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 22.3,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 18.9,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 5.2,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-10-12",
+  "gp": 1,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "Benfica": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 19.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 98.5,
+    "fp": 17.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 95.3,
+    "fp": 13.5,
+    "mkt": null,
+    "ev": null
+   },
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 91.4,
+    "fp": 12.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 86.3,
+    "fp": 8.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 83.3,
+    "fp": 6.8,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 81.3,
+    "fp": 4.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 72.9,
+    "fp": 3.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 78,
+    "fp": 3.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 70,
+    "fp": 2.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 66.4,
+    "fp": 1.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 68.9,
+    "fp": 1.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 66,
+    "fp": 0.9,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 59.1,
+    "fp": 0.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 49.7,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 50.4,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 52.6,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 56.7,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 47.1,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 49.5,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 45.7,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 51.4,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 50.7,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 41,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 40.3,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 41.8,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 42.6,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 40.1,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 34.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 34.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 21,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 21.2,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 20.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 18.9,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 6.5,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-10-19",
+  "gp": 2,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 19.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 99.1,
+    "fp": 18.8,
+    "mkt": null,
+    "ev": null
+   },
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 94.2,
+    "fp": 14.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 93.4,
+    "fp": 13.2,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 85.5,
+    "fp": 6.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 81.6,
+    "fp": 6.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 82.5,
+    "fp": 5.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 72.5,
+    "fp": 3.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 72,
+    "fp": 2.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 76.3,
+    "fp": 1.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 70.7,
+    "fp": 1.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 64.7,
+    "fp": 1.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 52.2,
+    "fp": 0.7,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 59.4,
+    "fp": 0.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 53.3,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 65.7,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 51.5,
+    "fp": 0.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 51.2,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 52.6,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 56.3,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 50.3,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 43,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 42.9,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 50,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 39.3,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 40.5,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 41.9,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 37.9,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 36,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 38.9,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 25.2,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 15.6,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 23.8,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 18.3,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 17.7,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-10-26",
+  "gp": 3,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 20.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 99.8,
+    "fp": 19.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 99.6,
+    "fp": 19.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 92.5,
+    "fp": 11.3,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 83.9,
+    "fp": 4.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 82.2,
+    "fp": 4.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 75.9,
+    "fp": 4.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 79.4,
+    "fp": 3.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 77.9,
+    "fp": 3.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 78.1,
+    "fp": 2.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 69,
+    "fp": 1.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 68.8,
+    "fp": 1.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 75.9,
+    "fp": 0.9,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 64.3,
+    "fp": 0.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 56.5,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 55.3,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 58.6,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 55.3,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 59.4,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 50.8,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 50.1,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 45.2,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 47.7,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 57.8,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 35.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 51.3,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 42.5,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 43.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 41.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 37,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 33.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 23.6,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 29.8,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 11.3,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 8.5,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-11-02",
+  "gp": 3,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 22.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 98.4,
+    "fp": 19.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 96.4,
+    "fp": 17.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 90.6,
+    "fp": 10.6,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 82.6,
+    "fp": 4.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 80.9,
+    "fp": 4.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 74.2,
+    "fp": 4.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 76.7,
+    "fp": 3.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 77.9,
+    "fp": 3.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 76,
+    "fp": 2.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 65.7,
+    "fp": 1.1,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 64.1,
+    "fp": 1.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 74.2,
+    "fp": 0.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 67.1,
+    "fp": 0.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 55.6,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 54.4,
+    "fp": 0.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 54.5,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 58,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 49.9,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 57.2,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 49,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 43.9,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 56,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 46.7,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 42.4,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 50,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 35.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 42.3,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 36.4,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 29.5,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 41,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 33.2,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 23.2,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 11.1,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 8.7,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-11-09",
+  "gp": 4,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 23.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 97,
+    "fp": 19.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 94,
+    "fp": 15.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 90.3,
+    "fp": 12.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 77.5,
+    "fp": 5.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 74.8,
+    "fp": 4.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 76.9,
+    "fp": 3.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 77.9,
+    "fp": 3.4,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 79.1,
+    "fp": 2.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 74.4,
+    "fp": 2.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 75.4,
+    "fp": 1.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 58.8,
+    "fp": 1.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 64.6,
+    "fp": 1.1,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 62.8,
+    "fp": 0.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 59.9,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 64,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 49.4,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 53.2,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 51.5,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 57.4,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 46.4,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 55.2,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 45.2,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 37,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 40.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 45.3,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 50.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 40.5,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 33.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 41,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 35,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 27.8,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 23.8,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 12.5,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 6.6,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-11-16",
+  "gp": 4,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 23.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 98.1,
+    "fp": 20.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 94,
+    "fp": 14.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 90.7,
+    "fp": 12.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 79.2,
+    "fp": 5.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 75.5,
+    "fp": 4.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 77.3,
+    "fp": 3.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 78.3,
+    "fp": 3.4,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 78.6,
+    "fp": 2.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 73.7,
+    "fp": 2.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 75.2,
+    "fp": 1.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 58.9,
+    "fp": 1.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 64.5,
+    "fp": 1.0,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 62.9,
+    "fp": 0.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 60.3,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 64.9,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 49.2,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 53.6,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 51.7,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 57.5,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 56.8,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 46.7,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 45.6,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 45.2,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 50.5,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 37.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 34.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 40.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 40.4,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 41.2,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 35.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 28.1,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 23.9,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 12.5,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 6.9,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-11-23",
+  "gp": 4,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 23.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 97.3,
+    "fp": 20.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 94,
+    "fp": 14.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 90.8,
+    "fp": 12.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 78.7,
+    "fp": 5.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 75.4,
+    "fp": 4.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 77.2,
+    "fp": 3.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 77.4,
+    "fp": 3.1,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 78.9,
+    "fp": 2.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 73,
+    "fp": 2.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 74.2,
+    "fp": 1.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 58.7,
+    "fp": 1.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 64.2,
+    "fp": 1.1,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 63.2,
+    "fp": 0.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 60,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 65,
+    "fp": 0.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 53.5,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 49.8,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 50.8,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 57,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 56.4,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 46.4,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 45.3,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 50.3,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 44.6,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 39.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 36.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 40.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 33.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 41,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 34.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 13.2,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 27.9,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 23.6,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 8.3,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-11-30",
+  "gp": 5,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 25.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 94.5,
+    "fp": 17.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 93.3,
+    "fp": 16.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 90.9,
+    "fp": 14.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 77.4,
+    "fp": 4.7,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 81,
+    "fp": 4.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 77.4,
+    "fp": 3.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 71.6,
+    "fp": 3.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 75,
+    "fp": 2.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 74.1,
+    "fp": 1.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 71.9,
+    "fp": 1.4,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 64.2,
+    "fp": 1.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 59.2,
+    "fp": 1.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 62.3,
+    "fp": 0.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 60.5,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 54.6,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 53.3,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 58,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 64.2,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 59.2,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 49.8,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 57.2,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 38.3,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 45,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 44.1,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 45.2,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 39.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 31,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 43.9,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 39.4,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 37.1,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 29.2,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 26.3,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 14.7,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 14.2,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "gp": 5,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 23.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Benfica": {
+    "sc": 1,
+    "idx": 95.4,
+    "fp": 16.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 94.7,
+    "fp": 16.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 92.6,
+    "fp": 15.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 78.3,
+    "fp": 4.7,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 82.9,
+    "fp": 4.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 74.9,
+    "fp": 3.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 78.4,
+    "fp": 3.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 76.3,
+    "fp": 2.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 75.1,
+    "fp": 1.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 71.6,
+    "fp": 1.2,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 65.3,
+    "fp": 1.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 60.5,
+    "fp": 1.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 62.9,
+    "fp": 0.9,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 58,
+    "fp": 0.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 60.5,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 55.2,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 60.3,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 59.1,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 52.4,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 63.9,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 58.8,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 39,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 45.3,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 46.3,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 44.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 44.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 40.2,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 39,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 37.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 32.6,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 30.2,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 26.7,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 15.1,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 12.3,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-12-14",
+  "gp": 6,
+  "mx": 1,
+  "backfill": true,
+  "teams": {
+   "Benfica": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 19.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 99.7,
+    "fp": 19.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 97,
+    "fp": 17.0,
+    "mkt": null,
+    "ev": null
+   },
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 96.1,
+    "fp": 16.3,
+    "mkt": null,
+    "ev": null
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 88.1,
+    "fp": 6.5,
+    "mkt": null,
+    "ev": null
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 80.6,
+    "fp": 4.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 79.1,
+    "fp": 3.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 75.3,
+    "fp": 2.7,
+    "mkt": null,
+    "ev": null
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 77.7,
+    "fp": 2.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 77,
+    "fp": 1.4,
+    "mkt": null,
+    "ev": null
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 66.3,
+    "fp": 1.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 72,
+    "fp": 1.0,
+    "mkt": null,
+    "ev": null
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 65.3,
+    "fp": 0.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 61,
+    "fp": 0.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 64.8,
+    "fp": 0.8,
+    "mkt": null,
+    "ev": null
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 63.5,
+    "fp": 0.6,
+    "mkt": null,
+    "ev": null
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 60.8,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 55.4,
+    "fp": 0.4,
+    "mkt": null,
+    "ev": null
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 60.6,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 66.4,
+    "fp": 0.3,
+    "mkt": null,
+    "ev": null
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 56.9,
+    "fp": 0.2,
+    "mkt": null,
+    "ev": null
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 48.9,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 47,
+    "fp": 0.1,
+    "mkt": null,
+    "ev": null
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 45.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 46.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 37.4,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 43.5,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 41.1,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 38.4,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 27.4,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 37.8,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 27.9,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 24.8,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 20.4,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 14.4,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ },
+ {
+  "date": "2026-12-20",
+  "gp": 6,
+  "mx": 1,
+  "teams": {
+   "Benfica": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 19.9,
+    "mkt": "+600",
+    "ev": 39
+   },
+   "Bayer Leverkusen": {
+    "sc": 1,
+    "idx": 99.8,
+    "fp": 19.5,
+    "mkt": "+550",
+    "ev": 27
+   },
+   "Juventus": {
+    "sc": 1,
+    "idx": 98,
+    "fp": 18.2,
+    "mkt": "+600",
+    "ev": 27
+   },
+   "AFC Bournemouth": {
+    "sc": 1,
+    "idx": 95.1,
+    "fp": 15.6,
+    "mkt": "+450",
+    "ev": -14
+   },
+   "AC Milan": {
+    "sc": 0,
+    "idx": 87.3,
+    "fp": 6.2,
+    "mkt": "+1400",
+    "ev": -7
+   },
+   "Union St.-Gilloise": {
+    "sc": 0,
+    "idx": 79.5,
+    "fp": 4.3,
+    "mkt": "+1600",
+    "ev": -26
+   },
+   "Olympiacos": {
+    "sc": 0,
+    "idx": 75.4,
+    "fp": 3.0,
+    "mkt": "+3300",
+    "ev": 2
+   },
+   "Crystal Palace": {
+    "sc": 0,
+    "idx": 78.9,
+    "fp": 2.9,
+    "mkt": "+1600",
+    "ev": -50
+   },
+   "Lyon": {
+    "sc": 0,
+    "idx": 77.4,
+    "fp": 2.1,
+    "mkt": "+2500",
+    "ev": -45
+   },
+   "Marseille": {
+    "sc": 0,
+    "idx": 77,
+    "fp": 1.5,
+    "mkt": "+6600",
+    "ev": -2
+   },
+   "AZ Alkmaar": {
+    "sc": 0,
+    "idx": 66.8,
+    "fp": 1.3,
+    "mkt": "+3300",
+    "ev": -57
+   },
+   "Real Sociedad": {
+    "sc": 0,
+    "idx": 70.9,
+    "fp": 0.9,
+    "mkt": "+2500",
+    "ev": -76
+   },
+   "TSG Hoffenheim": {
+    "sc": 0,
+    "idx": 65.2,
+    "fp": 0.8,
+    "mkt": "+3300",
+    "ev": -73
+   },
+   "Ferencvaros": {
+    "sc": 0,
+    "idx": 60,
+    "fp": 0.8,
+    "mkt": "+3300",
+    "ev": -74
+   },
+   "Viktoria Plzen": {
+    "sc": 0,
+    "idx": 64.3,
+    "fp": 0.7,
+    "mkt": "+20000",
+    "ev": 35
+   },
+   "Stade Rennais": {
+    "sc": 0,
+    "idx": 64.1,
+    "fp": 0.6,
+    "mkt": "+4000",
+    "ev": -77
+   },
+   "Anderlecht": {
+    "sc": 0,
+    "idx": 60.1,
+    "fp": 0.4,
+    "mkt": "+5000",
+    "ev": -80
+   },
+   "NEC Nijmegen": {
+    "sc": 0,
+    "idx": 55,
+    "fp": 0.4,
+    "mkt": "+8000",
+    "ev": -69
+   },
+   "Celta Vigo": {
+    "sc": 0,
+    "idx": 66.2,
+    "fp": 0.3,
+    "mkt": "+10000",
+    "ev": -67
+   },
+   "Besiktas": {
+    "sc": 0,
+    "idx": 56,
+    "fp": 0.3,
+    "mkt": "+2000",
+    "ev": -94
+   },
+   "Celtic": {
+    "sc": 0,
+    "idx": 60.4,
+    "fp": 0.3,
+    "mkt": "+8000",
+    "ev": -79
+   },
+   "Sunderland": {
+    "sc": 0,
+    "idx": 48.6,
+    "fp": 0.1,
+    "mkt": "+3300",
+    "ev": -97
+   },
+   "RB Salzburg": {
+    "sc": 0,
+    "idx": 46.7,
+    "fp": 0.1,
+    "mkt": "+20000",
+    "ev": -86
+   },
+   "Levski Sofia": {
+    "sc": 0,
+    "idx": 35.6,
+    "fp": 0.0,
+    "mkt": "+20000",
+    "ev": -94
+   },
+   "Dinamo Zagreb": {
+    "sc": 0,
+    "idx": 44,
+    "fp": 0.0,
+    "mkt": "+6600",
+    "ev": -99
+   },
+   "Omonia Nicosia": {
+    "sc": 0,
+    "idx": 42.7,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Lech Poznan": {
+    "sc": 0,
+    "idx": 45.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Jagiellonia Bialystok": {
+    "sc": 0,
+    "idx": 37.8,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "SK Sturm Graz": {
+    "sc": 0,
+    "idx": 41.4,
+    "fp": 0.0,
+    "mkt": null,
+    "ev": null
+   },
+   "Sparta Prague": {
+    "sc": 0,
+    "idx": 36.8,
+    "fp": 0.0,
+    "mkt": "+40000",
+    "ev": -99
+   },
+   "OFI Crete": {
+    "sc": 0,
+    "idx": 27.9,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "NK Celje": {
+    "sc": 0,
+    "idx": 26.9,
+    "fp": null,
+    "mkt": "+40000",
+    "ev": null
+   },
+   "Hapoel Be'er": {
+    "sc": 0,
+    "idx": 24,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Torreense": {
+    "sc": 0,
+    "idx": 19.5,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Lillestrom": {
+    "sc": 0,
+    "idx": 13.1,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   },
+   "Ararat-Armenia": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  }
+ }
+]

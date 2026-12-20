@@ -1,0 +1,6 @@
+{
+ "about": "Every title price the uel board has seen, per book. One entry per change: from/to = the first and last build that showed these prices (UTC); asof = the date on a pasted screenshot; odds = American. Entries with src 'history' were rebuilt from the board's saved snapshots (best price only). Written by scripts/build.py log_prices; never trimmed.",
+ "log": [
+  {"book":"FanDuel","from":"2026-12-20T14:11:32Z","to":"2026-12-20T14:11:32Z","asof":"Dec 14","odds":{"Benfica":600,"Bayer Leverkusen":550,"Juventus":600,"AFC Bournemouth":450,"AC Milan":1400,"Union St.-Gilloise":1600,"Olympiacos":3300,"Crystal Palace":1600,"Lyon":2500,"Marseille":6600,"AZ Alkmaar":3300,"Real Sociedad":2500,"TSG Hoffenheim":3300,"Ferencvaros":3300,"Viktoria Plzen":20000,"Stade Rennais":4000,"Anderlecht":5000,"NEC Nijmegen":8000,"Celta Vigo":10000,"Besiktas":2000,"Celtic":8000,"Sunderland":3300,"RB Salzburg":20000,"Levski Sofia":20000,"Dinamo Zagreb":6600,"Sparta Prague":40000,"NK Celje":40000}}
+ ]
+}
