@@ -27,9 +27,10 @@
     "czech",
     "del",
     "wjc",
-    "ecc"
+    "ecc",
+    "ehfcl"
   ],
-  "generated": "2026-12-20T13:25:50Z",
+  "generated": "2026-12-20T13:51:12Z",
   "builds": {
     "nfl": {
       "ok": true,
@@ -142,6 +143,10 @@
     "del": {
       "ok": true,
       "at": "2026-12-20T13:25:50Z"
+    },
+    "ehfcl": {
+      "ok": true,
+      "at": "2026-12-20T13:51:12Z"
     }
   }
 }

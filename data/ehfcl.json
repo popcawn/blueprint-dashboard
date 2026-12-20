@@ -1,0 +1,459 @@
+{
+  "sport": "Handball Champions League",
+  "season": "2026-27",
+  "generated": "2026-12-20T13:51:12Z",
+  "cats": [
+    "Rating"
+  ],
+  "labels": [
+    "Rating top 4"
+  ],
+  "teams": [
+    {
+      "name": "Barcelona",
+      "conf": "2nd",
+      "rec": "Gr II \u00b7 9-1 \u00b7 10 pts \u00b7 +56",
+      "gp": 10,
+      "score": 1,
+      "q": [
+        true
+      ],
+      "vals": [
+        "+5.4 #1"
+      ],
+      "index": 100,
+      "rtg": 5.45,
+      "reg": null,
+      "pos": 2,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 44.8,
+      "fair_odds": "+123",
+      "read": null,
+      "mk": 350,
+      "market": "+350",
+      "ev": 101,
+      "verdict": {
+        "kind": "best",
+        "label": "BEST VALUE \u00b7 price only",
+        "ev": 101,
+        "norule": true
+      }
+    },
+    {
+      "name": "Magdeburg",
+      "conf": "1st",
+      "rec": "Gr II \u00b7 10-0 \u00b7 12 pts \u00b7 +59",
+      "gp": 10,
+      "score": 1,
+      "q": [
+        true
+      ],
+      "vals": [
+        "+4.2 #2"
+      ],
+      "index": 79.3,
+      "rtg": 4.16,
+      "reg": null,
+      "pos": 1,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 21.2,
+      "fair_odds": "+371",
+      "read": null,
+      "mk": 250,
+      "market": "+250",
+      "ev": -26,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -26
+      }
+    },
+    {
+      "name": "Veszpr\u00e9m",
+      "conf": "1st",
+      "rec": "Gr I \u00b7 9-0-1 \u00b7 11 pts \u00b7 +58",
+      "gp": 10,
+      "score": 1,
+      "q": [
+        true
+      ],
+      "vals": [
+        "+3.9 #3"
+      ],
+      "index": 75.4,
+      "rtg": 3.92,
+      "reg": null,
+      "pos": 1,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 20.3,
+      "fair_odds": "+392",
+      "read": null,
+      "mk": 175,
+      "market": "+175",
+      "ev": -44,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -44
+      }
+    },
+    {
+      "name": "Sporting CP",
+      "conf": "3rd",
+      "rec": "Gr II \u00b7 6-3-1 \u00b7 6 pts \u00b7 +29",
+      "gp": 10,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+2.0 #6"
+      ],
+      "index": 44.9,
+      "rtg": 2.02,
+      "reg": null,
+      "pos": 3,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 3.5,
+      "fair_odds": "+2761",
+      "read": null,
+      "mk": 2500,
+      "market": "+2500",
+      "ev": -9,
+      "verdict": {
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -9
+      }
+    },
+    {
+      "name": "Aalborg",
+      "conf": "3rd",
+      "rec": "Gr I \u00b7 6-2-2 \u00b7 6 pts \u00b7 +19",
+      "gp": 10,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+2.3 #5"
+      ],
+      "index": 49.7,
+      "rtg": 2.31,
+      "reg": null,
+      "pos": 3,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 2.8,
+      "fair_odds": "+3415",
+      "read": null,
+      "mk": 2000,
+      "market": "+2000",
+      "ev": -40,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -40
+      }
+    },
+    {
+      "name": "F\u00fcchse Berlin",
+      "conf": "6th",
+      "rec": "Gr I \u00b7 5-4-1 \u00b7 3 pts \u00b7 +16",
+      "gp": 10,
+      "score": 1,
+      "q": [
+        true
+      ],
+      "vals": [
+        "+2.8 #4"
+      ],
+      "index": 58,
+      "rtg": 2.83,
+      "reg": null,
+      "pos": 6,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 2.8,
+      "fair_odds": "+3510",
+      "read": null,
+      "mk": 1500,
+      "market": "+1500",
+      "ev": -56,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -56
+      }
+    },
+    {
+      "name": "Paris Saint-Germain",
+      "conf": "2nd",
+      "rec": "Gr I \u00b7 6-2-2 \u00b7 8 pts \u00b7 +29",
+      "gp": 10,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+1.8 #7"
+      ],
+      "index": 40.9,
+      "rtg": 1.77,
+      "reg": null,
+      "pos": 2,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 2.7,
+      "fair_odds": "+3576",
+      "read": null,
+      "mk": 1500,
+      "market": "+1500",
+      "ev": -56,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -56
+      }
+    },
+    {
+      "name": "Kielce",
+      "conf": "4th",
+      "rec": "Gr II \u00b7 6-4 \u00b7 4 pts \u00b7 +5",
+      "gp": 10,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+1.0 #10"
+      ],
+      "index": 29.3,
+      "rtg": 1.04,
+      "reg": null,
+      "pos": 4,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.9,
+      "fair_odds": "+11596",
+      "read": null,
+      "mk": 10000,
+      "market": "+10000",
+      "ev": -14,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -14
+      }
+    },
+    {
+      "name": "Wisla Plock",
+      "conf": "5th",
+      "rec": "Gr I \u00b7 4-4-2 \u00b7 4 pts \u00b7 +6",
+      "gp": 10,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+1.5 #8"
+      ],
+      "index": 37.4,
+      "rtg": 1.55,
+      "reg": null,
+      "pos": 5,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.5,
+      "fair_odds": "+18082",
+      "read": null,
+      "mk": 10000,
+      "market": "+10000",
+      "ev": -44,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -44
+      }
+    },
+    {
+      "name": "MT Melsungen",
+      "conf": "4th",
+      "rec": "Gr I \u00b7 4-5-1 \u00b7 4 pts \u00b7 -4",
+      "gp": 10,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+1.3 #9"
+      ],
+      "index": 33.4,
+      "rtg": 1.3,
+      "reg": null,
+      "pos": 4,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.4,
+      "fair_odds": "+24290",
+      "read": null,
+      "mk": 10000,
+      "market": "+10000",
+      "ev": -59,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -59
+      }
+    },
+    {
+      "name": "GOG",
+      "conf": "5th",
+      "rec": "Gr II \u00b7 4-4-2 \u00b7 3 pts \u00b7 -2",
+      "gp": 10,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "-0.2 #11"
+      ],
+      "index": 9,
+      "rtg": -0.22,
+      "reg": null,
+      "pos": 5,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.1,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 50000,
+      "market": "+50000",
+      "ev": -72,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -72
+      }
+    },
+    {
+      "name": "Dinamo Bucure\u0219ti",
+      "conf": "6th",
+      "rec": "Gr II \u00b7 2-6-2 \u00b7 1 pts \u00b7 -24",
+      "gp": 10,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "-0.8 #12"
+      ],
+      "index": 0,
+      "rtg": -0.78,
+      "reg": null,
+      "pos": 6,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 100000,
+      "market": "+100000",
+      "ev": -95,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -95
+      }
+    }
+  ],
+  "odds_remaining": null,
+  "market_name": "DraftKings",
+  "market_asof": "Dec 20",
+  "stage": "regular",
+  "window_closed": false,
+  "profile_season": 2026,
+  "premier": null,
+  "games_left": 24,
+  "sims": 20000,
+  "hfa2": null,
+  "sig": 3.5,
+  "prediction": {
+    "pick": "Barcelona",
+    "why": "<b>Barcelona</b> is the model's #1: 44.8% to win the Champions League (fair +123). 24 group games left are simulated, then the quarter-finals (20,000 runs). Shortlist only until the main round ends (Mar 4): the format is new this season, and the ratings see only Champions League results \u2014 not transfers, injuries or league form. Value plays from then until the first quarter-final (Mar 24)."
+  },
+  "season_pct": 80,
+  "gp_min": 10,
+  "gp_max": 10,
+  "bet_url": null,
+  "pools_end": "2027-03-04",
+  "hist_off": false,
+  "signal": {
+    "status": "firming",
+    "emoji": "\ud83d\udfe1",
+    "label": "Firming up",
+    "note": "10 of 14 games in. Shortlist only until the main round ends (Mar 4): the format is new this season and the ratings see only Champions League results, not transfers or injuries."
+  },
+  "sig_th": {
+    "firm": 6,
+    "trust": 14,
+    "games": 14
+  },
+  "value_plays": [],
+  "alias": {
+    "fc barcelona": "barcelona",
+    "barca": "barcelona",
+    "veszprem hc": "veszprem",
+    "one veszprem": "veszprem",
+    "one veszprem hc": "veszprem",
+    "telekom veszprem": "veszprem",
+    "sc magdeburg": "magdeburg",
+    "psg handball": "paris saint germain",
+    "psg": "paris saint germain",
+    "paris": "paris saint germain",
+    "aalborg handbold": "aalborg",
+    "sporting portugal": "sporting cp",
+    "sporting": "sporting cp",
+    "sporting lisbon": "sporting cp",
+    "wisla plock": "wisla plock",
+    "orlen wisla plock": "wisla plock",
+    "plock": "wisla plock",
+    "melsungen": "mt melsungen",
+    "melsungen boddiger": "mt melsungen",
+    "ks kielce": "kielce",
+    "industria kielce": "kielce",
+    "vive kielce": "kielce",
+    "gog handbold": "gog",
+    "dinamo": "dinamo bucuresti",
+    "dinamo bucharest": "dinamo bucuresti",
+    "berlin": "fuchse berlin"
+  }
+}
