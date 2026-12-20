@@ -3090,12 +3090,12 @@ FOOTY["swissnl"] = {"sport": "Swiss National League", "eng": ["euhockey.mjs", "s
               "lugano": "HC Lugano", "ambri": "HC Ambri-Piotta", "ambri piotta": "HC Ambri-Piotta", "biel": "EHC Biel-Bienne", "biel bienne": "EHC Biel-Bienne",
               "rapperswil": "SC Rapperswil-Jona Lakers", "rapperswil jona": "SC Rapperswil-Jona Lakers", "lakers": "SC Rapperswil-Jona Lakers",
               "kloten": "EHC Kloten", "ajoie": "HC Ajoie"}}
-FOOTY["czech"] = {"sport": "Czech Extraliga", "eng": ["euhockey.mjs", "czech", "live"], "title": "Czech title", "finals": "playoffs", "book": "czech_book.json",
+FOOTY["czech"] = {"sport": "Czech Extraliga", "eng": ["euhockey.mjs", "czech", "live"], "title": "Czech title", "finals": "playoffs", "book": "czech_book.json", "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/hockey/czech-extraliga?category=team-futures&subcategory=champion"],   # link from the user, 2026-12-20
     "alias": {"sparta prague": "sparta praha", "sparta": "sparta praha", "mountfield": "hradec kralove", "mountfield hk": "hradec kralove", "hradec": "hradec kralove",
               "hc vitkovice ridera": "vitkovice", "vitkovice ridera": "vitkovice", "brno": "kometa brno", "kometa": "kometa brno", "budejovice": "ceske budejovice",
               "motor ceske budejovice": "ceske budejovice", "boleslav": "mlada boleslav", "dynamo pardubice": "pardubice", "ocelari trinec": "trinec",
               "rytiri kladno": "kladno", "bili tygri liberec": "liberec", "energie karlovy vary": "karlovy vary", "skoda plzen": "plzen", "verva litvinov": "litvinov"}}
-FOOTY["del"] = {"sport": "German DEL", "eng": ["euhockey.mjs", "del", "live"], "title": "DEL title", "finals": "playoffs", "book": "del_book.json",
+FOOTY["del"] = {"sport": "German DEL", "eng": ["euhockey.mjs", "del", "live"], "title": "DEL title", "finals": "playoffs", "book": "del_book.json", "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/hockey/german-del?category=team-futures&subcategory=champion"],   # link from the user, 2026-12-20
     "alias": {"berlin": "eisbaren berlin", "eisbaren": "eisbaren berlin", "munich": "ehc munich", "red bull munich": "ehc munich", "ehc red bull munchen": "ehc munich", "ehc munchen": "ehc munich",
               "mannheim": "adler mannheim", "cologne": "kolner haie", "koln": "kolner haie", "cologne sharks": "kolner haie", "straubing": "straubing tigers", "bremerhaven": "pinguins bremerhaven",
               "fischtown pinguins": "pinguins bremerhaven", "ingolstadt": "erc ingolstadt", "nuremberg ice tigers": "nurnberg ice tigers", "nuremberg": "nurnberg ice tigers", "nurnberg": "nurnberg ice tigers",
@@ -3117,7 +3117,7 @@ FOOTY["ecc"] = {"sport": "Champions Cup", "eng": ["rugbycups.mjs", "ecc", "live"
                          "bristol bears": "bristol rugby", "stade francais": "stade francais paris", "clermont": "clermont auvergne", "cardiff": "cardiff blues",
                          "cardiff rugby": "cardiff blues", "bath": "bath rugby", "sale": "sale sharks", "glasgow": "glasgow warriors", "exeter": "exeter chiefs",
                          "racing": "racing 92", "la rochelle": "la rochelle", "pau": "pau", "lions": "lions", "bulls": "bulls", "stormers": "stormers"}}
-FOOTY["ehfcl"] = {"sport": "Handball Champions League", "eng": ["ehfcl.mjs", "live"], "title": "Champions League", "finals": "quarter-finals", "book": "ehfcl_book.json",
+FOOTY["ehfcl"] = {"sport": "Handball Champions League", "eng": ["ehfcl.mjs", "live"], "title": "Champions League", "finals": "quarter-finals", "book": "ehfcl_book.json", "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/handball/champions-league"],   # link from the user, 2026-12-20
                "alias": {"fc barcelona": "barcelona", "barca": "barcelona", "veszprem hc": "veszprem", "one veszprem": "veszprem", "one veszprem hc": "veszprem", "telekom veszprem": "veszprem", "sc magdeburg": "magdeburg", "psg handball": "paris saint germain", "psg": "paris saint germain",
                          "paris": "paris saint germain", "aalborg handbold": "aalborg", "sporting portugal": "sporting cp", "sporting": "sporting cp", "sporting lisbon": "sporting cp", "wisla plock": "wisla plock", "orlen wisla plock": "wisla plock", "plock": "wisla plock", "melsungen": "mt melsungen",
                          "melsungen boddiger": "mt melsungen", "ks kielce": "kielce", "industria kielce": "kielce", "vive kielce": "kielce", "gog handbold": "gog", "dinamo": "dinamo bucuresti", "dinamo bucharest": "dinamo bucuresti", "berlin": "fuchse berlin"}}
