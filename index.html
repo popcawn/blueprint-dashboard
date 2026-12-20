@@ -236,6 +236,7 @@
   .tm .tr{text-align:right;color:var(--ink3);line-height:0}
   .tm[open] .ch::after{transform:rotate(-135deg)}
   .vd{display:inline-block;font:700 11px var(--mono);padding:3px 8px;border-radius:6px;white-space:nowrap}
+  .lrec{display:block;margin-top:3px;font:600 10.5px var(--mono);color:var(--warn)}
   .vd.best{background:var(--good);color:var(--panel)}
   .vd.best.norule{background:none;color:var(--good);box-shadow:inset 0 0 0 1.5px var(--good)}
   .vd.value,.vd.small{background:var(--goodbg);color:var(--good)} .vd.small{font-weight:500}
@@ -728,6 +729,11 @@ function rowTag(t,n){ if(t.verdict) return t.verdict;
   if(t.market) return {kind:"bigfade",label:"big fade",noev:true,tip:"Priced by the book, but the board gives this team almost no chance — fade."};
   const f=t.fair_pct||0, lab=n===1?"top pick":n&&n<=3?"contender":f>=5?"in the mix":f>0?"long shot":"no chance";
   return {kind:"np",label:lab,noev:true,tip:"No book price yet — this tag is the board's strength call only (by fair title odds). Save a DraftKings/FanDuel screenshot to get a value / fair / fade tag."}; }
+// (2026-12-20, user: "should teams with losing records be best value?") a warning under a value tag, display only: in 105 past hockey seasons rewound to Dec 19 teams
+// with losing records won 4 titles against 5.5 expected by the odds, so they are rare champions but not mispriced -> no ban. (An "index top 2 only" rule was tested and rejected.)
+function losingTag(t,sp){ const v=t.verdict, d=DATA[sp]||{}; if(!v||!["value","best","longshot","small"].includes(v.kind)||d.window_closed||d.stage==="preseason") return "";
+  const m=/(?:^|· )(\d+)-(\d+)/.exec(String(t.rec||"")); return m&&+m[1]<+m[2]?`<small class="lrec" title="More losses than wins. Champions rarely look like this at mid-season${HOCKEYS.has(sp)?": 4 of 105 in the hockey seasons tested":""}. The odds already count it, so it's a caution, not a ban.">⚠ losing record</small>`:""; }
+const HOCKEYS=new Set(["liiga","swissnl","czech","del"]);
 function verdictPill(v){ if(!v) return "";
   const ev=v.ev>0?`+${v.ev}%`:`${v.ev}%`, showEv=v.kind!=="fair"&&!v.noev;
   const ic=VICON[v.kind]?VICON[v.kind]+" ":"";
@@ -811,7 +817,7 @@ function row(t,sp,mv){
     ${dots}<span class="c idx">${t.index??"—"}</span>
     <span class="c fair"><span class="lb">fair </span>${t.fair_odds||"—"}${t.fair_pct?`<small>${t.fair_pct}%</small>`:""}</span>
     <span class="c px">${t.market?`${t.market}<small>${BKAB[bk]||bk}</small>`:"—"}</span>
-    <span class="tg">${verdictPill(rowTag(t,n))}</span><span class="tr">${c.spark}</span><span class="ch"></span></summary>
+    <span class="tg">${verdictPill(rowTag(t,n))}${losingTag(t,sp)}</span><span class="tr">${c.spark}</span><span class="ch"></span></summary>
     <div class="tmb">${read}<div class="chips">${pre}${chips}</div>
     <div class="foot">${t.rec?`<div><span class="k">record</span>${t.rec}${t.conf?` · ${t.conf}`:""}</div>`:""}<div${t.vs500?` title="vs .500+ teams: ${t.vs500} (half the NBA index)"`:""}><span class="k">index</span><b>${t.index??"—"}</b></div><div${t.avail!=null?` title="${cur==="nfl"?"Starter availability":"Rotation availability"} ${Math.round(t.avail*100)}% (games its ${cur==="nfl"?"top 22 starters":"top 10 players"} have played) — title odds × availability²"`:""}><span class="k">fair</span><b>${t.fair_odds||"—"}</b>${t.fair_pct?` · ${t.fair_pct}%`:""}</div>
       ${t.books?Object.entries(t.books).map(([b,p])=>{const top=fmtA(p)===t.market&&new Set(Object.values(t.books)).size>1; return `<div${top?' title="The best price of the books — the EV on this card uses it"':''}><span class="k">${b}</span><b class="${top?'bestpx':''}">${fmtA(p)}</b></div>`;}).join(""):`<div><span class="k">${MK(sp)}</span><b>${t.market||"—"}</b></div>`}${t.alt&&DATA[sp].alt_name?`<div><span class="k" title="hand-entered sportsbook screenshot — not live">${DATA[sp].alt_name}</span><b>${t.alt}</b></div>`:""}${sp==="nba"&&t.ftt?`<div title="40 wins before 20 losses — 8/10 recent champs cleared it (a positive pedigree signal, not a requirement). Resolves ~game 50+."><span class="k">40-20</span><span class="ftt ${t.ftt}">${{pass:"✓ cleared",fail:"✗ missed",pending:"pending"}[t.ftt]||""}</span></div>`:""}${srs}${cons}</div></div></details>`;
