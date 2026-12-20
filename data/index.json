@@ -10,6 +10,7 @@
     "wcbb",
     "mls",
     "fcs",
+    "wcvb",
     "cfl",
     "nwsl",
     "afl",
@@ -31,7 +32,7 @@
     "ehfcl",
     "uel"
   ],
-  "generated": "2026-12-20T16:22:26Z",
+  "generated": "2026-12-20T23:35:19Z",
   "builds": {
     "nfl": {
       "ok": true,
@@ -152,6 +153,10 @@
     "uel": {
       "ok": true,
       "at": "2026-12-20T14:11:32Z"
+    },
+    "wcvb": {
+      "ok": true,
+      "at": "2026-12-20T23:35:19Z"
     }
   }
 }

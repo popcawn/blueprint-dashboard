@@ -1,6 +1,6 @@
 {
  "about": "Season calendar for every blueprint (site boards + chat-only), read by the Season clock panel and each board's timeline. start = first regular-season game, po = first playoff game (the user's betting window closes here; null = no playoffs), final = the day the title is decided, next = next season's start once this one is over. approx lists the dates that are estimates. Dates from ESPN season calendars (US leagues), Squiggle (AFL, the 2027 fixture), Rugby League Project (NRL, Super League: 2027 projected from the 2024-26 pattern), the engines' own data (CFL, NWSL, MLS) and the published schedules; refresh each new season.",
- "updated": "2026-12-14",
+ "updated": "2026-12-20",
  "leagues": [
   {"key": "nfl", "name": "NFL", "title": "Super Bowl", "site": true, "start": "2026-09-09", "po": "2027-01-16", "final": "2027-02-14", "next": "2027-09-09", "approx": ["next"]},
   {"key": "cfb", "name": "College football", "title": "CFP title", "site": true, "start": "2026-08-29", "po": "2026-12-18", "final": "2027-01-25", "next": "2027-08-26", "approx": ["final", "next"]},
@@ -12,6 +12,7 @@
   {"key": "wcbb", "name": "Women's college hoops", "title": "Final Four", "site": true, "start": "2026-11-01", "po": "2027-03-17", "final": "2027-04-04", "next": "2027-11-01", "approx": ["final", "next"]},
   {"key": "mls", "name": "MLS", "title": "MLS Cup", "site": true, "start": "2026-02-21", "po": "2026-11-19", "final": "2026-12-18", "next": "2027-02-13", "approx": ["next"]},
   {"key": "fcs", "name": "FCS", "title": "FCS title", "site": true, "start": "2026-08-27", "po": "2026-11-28", "final": "2027-01-11", "next": "2027-08-28", "approx": ["next"]},
+  {"key": "wcvb", "name": "Women's college volleyball", "title": "NCAA final", "site": true, "start": "2026-08-28", "po": "2026-12-03", "final": "2026-12-20", "next": "2027-08-27", "approx": ["next"], "short": "Volleyball"},
   {"key": "cfl", "name": "CFL", "title": "Grey Cup", "site": true, "start": "2026-06-04", "po": "2026-10-31", "final": "2026-11-15", "next": "2027-05-20", "approx": []},
   {"key": "nwsl", "name": "NWSL", "title": "NWSL final", "site": true, "start": "2026-03-13", "po": "2026-11-06", "final": "2026-11-21", "next": "2027-02-11", "approx": []},
   {"key": "afl", "name": "AFL", "title": "Grand Final", "site": true, "start": "2027-03-17", "po": "2027-09-02", "final": "2027-10-02", "approx": ["po"], "short": "AFL"},
