@@ -1,7 +1,7 @@
 {
   "sport": "AHL",
   "season": "2026-27",
-  "generated": "2026-12-20T15:29:32Z",
+  "generated": "2026-12-21T20:18:25Z",
   "cats": [
     "Rating top-14",
     "Form (pts%, last 10) \u2265 0.450",
@@ -20,8 +20,8 @@
     {
       "name": "Grand Rapids Griffins",
       "conf": "1st",
-      "rec": "22-6-3 \u00b7 47 pts \u00b7 +35",
-      "gp": 31,
+      "rec": "22-7-3 \u00b7 47 pts \u00b7 +33",
+      "gp": 32,
       "score": 5,
       "q": [
         true,
@@ -31,71 +31,27 @@
         true
       ],
       "vals": [
-        "+0.56 #2",
-        "0.550 #15",
-        "0.725 #3",
-        "0.767 #2",
-        "0.750 #3"
+        "+0.49 #4",
+        "0.500 #19",
+        "0.675 #6",
+        "0.767 #1",
+        "0.706 #3"
       ],
-      "index": 98.2,
-      "rtg": 0.56,
+      "index": 98.4,
+      "rtg": 0.49,
       "reg": null,
       "pos": 1,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 15.2,
-      "fair_odds": "+556",
+      "fair_pct": 13.7,
+      "fair_odds": "+630",
       "read": null,
-      "mk": 1000,
-      "market": "+1000",
-      "ev": 68,
-      "verdict": {
-        "kind": "best",
-        "label": "BEST VALUE",
-        "ev": 68
-      }
-    },
-    {
-      "name": "Laval Rocket",
-      "conf": "8th",
-      "rec": "17-9-4 \u00b7 38 pts \u00b7 +30",
-      "gp": 30,
-      "score": 4,
-      "q": [
-        true,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "+0.60 #1",
-        "0.500 #20",
-        "0.600 #11",
-        "0.462 #22",
-        "0.765 #2"
-      ],
-      "index": 97.4,
-      "rtg": 0.6,
-      "reg": null,
-      "pos": 8,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 10.3,
-      "fair_odds": "+868",
-      "read": null,
-      "mk": 900,
-      "market": "+900",
-      "ev": 3,
-      "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 3
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Rochester Americans",
@@ -111,13 +67,13 @@
         true
       ],
       "vals": [
-        "+0.53 #3",
-        "0.700 #5",
+        "+0.53 #1",
+        "0.700 #4",
         "0.750 #1",
-        "0.714 #6",
+        "0.714 #5",
         "0.633 #10"
       ],
-      "index": 94.3,
+      "index": 99.3,
       "rtg": 0.53,
       "reg": null,
       "pos": 6,
@@ -125,23 +81,19 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 9.1,
-      "fair_odds": "+1001",
+      "fair_pct": 10.0,
+      "fair_odds": "+905",
       "read": null,
-      "mk": 1400,
-      "market": "+1400",
-      "ev": 36,
-      "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 36
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Henderson Silver Knights",
-      "conf": "2nd",
-      "rec": "19-7-2 \u00b7 40 pts \u00b7 +23",
-      "gp": 28,
+      "conf": "4th",
+      "rec": "19-8-2 \u00b7 40 pts \u00b7 +22",
+      "gp": 29,
       "score": 5,
       "q": [
         true,
@@ -151,133 +103,157 @@
         true
       ],
       "vals": [
-        "+0.53 #4",
-        "0.750 #3",
+        "+0.50 #3",
+        "0.650 #7",
         "0.750 #1",
-        "0.813 #1",
+        "0.765 #2",
         "0.583 #15"
       ],
-      "index": 90.7,
-      "rtg": 0.53,
-      "reg": null,
-      "pos": 2,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 9.0,
-      "fair_odds": "+1008",
-      "read": null,
-      "mk": 1400,
-      "market": "+1400",
-      "ev": 35,
-      "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 35
-      }
-    },
-    {
-      "name": "Providence Bruins",
-      "conf": "12th",
-      "rec": "16-11-2 \u00b7 34 pts \u00b7 +18",
-      "gp": 29,
-      "score": 4,
-      "q": [
-        true,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "+0.42 #5",
-        "0.600 #11",
-        "0.700 #5",
-        "0.536 #14",
-        "0.633 #10"
-      ],
-      "index": 82.5,
-      "rtg": 0.42,
-      "reg": null,
-      "pos": 12,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 8.4,
-      "fair_odds": "+1088",
-      "read": null,
-      "mk": 1000,
-      "market": "+1000",
-      "ev": -7,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -7
-      }
-    },
-    {
-      "name": "Tucson Roadrunners",
-      "conf": "4th",
-      "rec": "18-7-4 \u00b7 40 pts \u00b7 +24",
-      "gp": 29,
-      "score": 4,
-      "q": [
-        true,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "+0.40 #6",
-        "0.550 #15",
-        "0.700 #5",
-        "0.607 #12",
-        "0.767 #1"
-      ],
-      "index": 86.1,
-      "rtg": 0.4,
+      "index": 92.9,
+      "rtg": 0.5,
       "reg": null,
       "pos": 4,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 5.8,
-      "fair_odds": "+1617",
+      "fair_pct": 8.8,
+      "fair_odds": "+1036",
       "read": null,
-      "mk": 1000,
-      "market": "+1000",
-      "ev": -36,
-      "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -36
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Laval Rocket",
+      "conf": "10th",
+      "rec": "17-10-4 \u00b7 38 pts \u00b7 +27",
+      "gp": 31,
+      "score": 3,
+      "q": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.51 #2",
+        "0.400 #26",
+        "0.550 #14",
+        "0.462 #23",
+        "0.722 #2"
+      ],
+      "index": 96,
+      "rtg": 0.51,
+      "reg": null,
+      "pos": 10,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 8.1,
+      "fair_odds": "+1131",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Tucson Roadrunners",
+      "conf": "2nd",
+      "rec": "19-7-4 \u00b7 42 pts \u00b7 +26",
+      "gp": 30,
+      "score": 4,
+      "q": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.44 #5",
+        "0.550 #14",
+        "0.700 #4",
+        "0.607 #12",
+        "0.781 #1"
+      ],
+      "index": 92.8,
+      "rtg": 0.44,
+      "reg": null,
+      "pos": 2,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 7.6,
+      "fair_odds": "+1220",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Providence Bruins",
+      "conf": "14th",
+      "rec": "16-12-2 \u00b7 34 pts \u00b7 +15",
+      "gp": 30,
+      "score": 4,
+      "q": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.36 #6",
+        "0.500 #19",
+        "0.650 #8",
+        "0.536 #14",
+        "0.594 #14"
+      ],
+      "index": 81.6,
+      "rtg": 0.36,
+      "reg": null,
+      "pos": 14,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 7.3,
+      "fair_odds": "+1277",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Milwaukee Admirals",
       "conf": "3rd",
       "rec": "20-8-2 \u00b7 42 pts \u00b7 +15",
       "gp": 30,
-      "score": 4,
+      "score": 5,
       "q": [
-        false,
+        true,
         true,
         true,
         true,
         true
       ],
       "vals": [
-        "+0.11 #15",
+        "+0.11 #14",
         "0.850 #1",
-        "0.700 #5",
+        "0.700 #4",
         "0.750 #3",
-        "0.667 #5"
+        "0.667 #6"
       ],
-      "index": 68.1,
+      "index": 71.6,
       "rtg": 0.11,
       "reg": null,
       "pos": 3,
@@ -285,17 +261,13 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 4.7,
-      "fair_odds": "+2030",
+      "fair_pct": 5.0,
+      "fair_odds": "+1906",
       "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": -1,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -1
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Utica Comets",
@@ -311,75 +283,31 @@
         true
       ],
       "vals": [
-        "+0.31 #8",
+        "+0.32 #8",
         "0.650 #7",
-        "0.675 #8",
+        "0.675 #6",
         "0.654 #9",
         "0.692 #4"
       ],
-      "index": 75.9,
-      "rtg": 0.31,
+      "index": 80,
+      "rtg": 0.32,
       "reg": null,
       "pos": 5,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 4.4,
-      "fair_odds": "+2165",
+      "fair_pct": 4.9,
+      "fair_odds": "+1935",
       "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": -7,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -7
-      }
-    },
-    {
-      "name": "Wilkes-Barre/Scranton Penguins",
-      "conf": "16th",
-      "rec": "16-12-3 \u00b7 35 pts \u00b7 +4",
-      "gp": 31,
-      "score": 4,
-      "q": [
-        true,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "+0.18 #12",
-        "0.700 #5",
-        "0.550 #15",
-        "0.467 #21",
-        "0.656 #8"
-      ],
-      "index": 63,
-      "rtg": 0.18,
-      "reg": null,
-      "pos": 16,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 4.3,
-      "fair_odds": "+2201",
-      "read": null,
-      "mk": 2800,
-      "market": "+2800",
-      "ev": 26,
-      "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 26
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Hershey Bears",
-      "conf": "9th",
+      "conf": "8th",
       "rec": "18-11 \u00b7 36 pts \u00b7 +15",
       "gp": 29,
       "score": 4,
@@ -391,71 +319,27 @@
         true
       ],
       "vals": [
-        "+0.17 #13",
+        "+0.16 #13",
         "0.600 #11",
         "0.600 #11",
         "0.647 #10",
         "0.583 #15"
       ],
-      "index": 70.7,
-      "rtg": 0.17,
+      "index": 74,
+      "rtg": 0.16,
       "reg": null,
-      "pos": 9,
+      "pos": 8,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 4.0,
-      "fair_odds": "+2372",
+      "fair_pct": 4.7,
+      "fair_odds": "+2012",
       "read": null,
-      "mk": 1600,
-      "market": "+1600",
-      "ev": -31,
-      "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -31
-      }
-    },
-    {
-      "name": "Calgary Wranglers",
-      "conf": "7th",
-      "rec": "20-10-1 \u00b7 41 pts \u00b7 +19",
-      "gp": 31,
-      "score": 5,
-      "q": [
-        true,
-        true,
-        true,
-        true,
-        true
-      ],
-      "vals": [
-        "+0.29 #9",
-        "0.800 #2",
-        "0.725 #3",
-        "0.731 #5",
-        "0.611 #12"
-      ],
-      "index": 77.2,
-      "rtg": 0.29,
-      "reg": null,
-      "pos": 7,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 3.9,
-      "fair_odds": "+2454",
-      "read": null,
-      "mk": 2500,
-      "market": "+2500",
-      "ev": 2,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": 2
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Toronto Marlies",
@@ -472,12 +356,12 @@
       ],
       "vals": [
         "+0.32 #7",
-        "0.550 #15",
+        "0.550 #14",
         "0.600 #11",
         "0.536 #14",
-        "0.667 #5"
+        "0.667 #6"
       ],
-      "index": 75.1,
+      "index": 79,
       "rtg": 0.32,
       "reg": null,
       "pos": 11,
@@ -485,21 +369,125 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.9,
-      "fair_odds": "+2477",
+      "fair_pct": 4.5,
+      "fair_odds": "+2108",
       "read": null,
-      "mk": 900,
-      "market": "+900",
-      "ev": -61,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -61
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Wilkes-Barre/Scranton Penguins",
+      "conf": "16th",
+      "rec": "16-12-3 \u00b7 35 pts \u00b7 +4",
+      "gp": 31,
+      "score": 4,
+      "q": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.17 #12",
+        "0.700 #4",
+        "0.550 #14",
+        "0.467 #21",
+        "0.656 #8"
+      ],
+      "index": 66,
+      "rtg": 0.17,
+      "reg": null,
+      "pos": 16,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 4.3,
+      "fair_odds": "+2207",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Calgary Wranglers",
+      "conf": "7th",
+      "rec": "20-10-2 \u00b7 42 pts \u00b7 +18",
+      "gp": 32,
+      "score": 5,
+      "q": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "vals": [
+        "+0.27 #9",
+        "0.850 #1",
+        "0.750 #1",
+        "0.714 #5",
+        "0.611 #12"
+      ],
+      "index": 79.4,
+      "rtg": 0.27,
+      "reg": null,
+      "pos": 7,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 3.7,
+      "fair_odds": "+2588",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Ontario Reign",
+      "conf": "13th",
+      "rec": "17-12-2 \u00b7 36 pts \u00b7 +3",
+      "gp": 31,
+      "score": 4,
+      "q": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.21 #10",
+        "0.550 #14",
+        "0.650 #8",
+        "0.533 #16",
+        "0.625 #11"
+      ],
+      "index": 67,
+      "rtg": 0.21,
+      "reg": null,
+      "pos": 13,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 2.5,
+      "fair_odds": "+3900",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Manitoba Moose",
-      "conf": "10th",
+      "conf": "9th",
       "rec": "20-12-2 \u00b7 42 pts \u00b7 +15",
       "gp": 34,
       "score": 4,
@@ -511,75 +499,31 @@
         true
       ],
       "vals": [
-        "-0.06 #18",
-        "0.450 #25",
-        "0.550 #15",
+        "-0.05 #19",
+        "0.450 #24",
+        "0.550 #14",
         "0.750 #3",
         "0.500 #19"
       ],
-      "index": 60.5,
-      "rtg": -0.06,
+      "index": 63.6,
+      "rtg": -0.05,
       "reg": null,
-      "pos": 10,
+      "pos": 9,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 2.4,
-      "fair_odds": "+4058",
+      "fair_pct": 2.5,
+      "fair_odds": "+3932",
       "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": -49,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -49
-      }
-    },
-    {
-      "name": "Ontario Reign",
-      "conf": "15th",
-      "rec": "16-12-2 \u00b7 34 pts \u00b7 +2",
-      "gp": 30,
-      "score": 4,
-      "q": [
-        true,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "+0.18 #11",
-        "0.550 #15",
-        "0.600 #11",
-        "0.533 #16",
-        "0.600 #14"
-      ],
-      "index": 61.7,
-      "rtg": 0.18,
-      "reg": null,
-      "pos": 15,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 2.3,
-      "fair_odds": "+4192",
-      "read": null,
-      "mk": 1800,
-      "market": "+1800",
-      "ev": -56,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -56
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Syracuse Crunch",
-      "conf": "21st",
+      "conf": "20th",
       "rec": "12-11-5 \u00b7 29 pts \u00b7 -4",
       "gp": 28,
       "score": 4,
@@ -591,117 +535,33 @@
         true
       ],
       "vals": [
-        "+0.21 #10",
-        "0.500 #20",
-        "0.550 #15",
-        "0.462 #22",
+        "+0.21 #11",
+        "0.500 #19",
+        "0.550 #14",
+        "0.462 #23",
         "0.567 #17"
       ],
-      "index": 58.6,
+      "index": 61.8,
       "rtg": 0.21,
       "reg": null,
-      "pos": 21,
+      "pos": 20,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 2.1,
-      "fair_odds": "+4651",
+      "fair_pct": 2.3,
+      "fair_odds": "+4229",
       "read": null,
-      "mk": 2800,
-      "market": "+2800",
-      "ev": -39,
-      "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -39
-      }
-    },
-    {
-      "name": "San Diego Gulls",
-      "conf": "13th",
-      "rec": "15-10-5 \u00b7 35 pts \u00b7 +10",
-      "gp": 30,
-      "score": 5,
-      "q": [
-        true,
-        true,
-        true,
-        true,
-        true
-      ],
-      "vals": [
-        "+0.16 #14",
-        "0.650 #7",
-        "0.625 #9",
-        "0.667 #8",
-        "0.500 #19"
-      ],
-      "index": 66.6,
-      "rtg": 0.16,
-      "reg": null,
-      "pos": 13,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 2.1,
-      "fair_odds": "+4778",
-      "read": null,
-      "mk": 2500,
-      "market": "+2500",
-      "ev": -47,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -47
-      }
-    },
-    {
-      "name": "Charlotte Checkers",
-      "conf": "18th",
-      "rec": "16-14-1 \u00b7 33 pts \u00b7 -3",
-      "gp": 31,
-      "score": 1,
-      "q": [
-        false,
-        true,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "+0.03 #17",
-        "0.500 #20",
-        "0.475 #25",
-        "0.633 #11",
-        "0.438 #29"
-      ],
-      "index": 52.7,
-      "rtg": 0.03,
-      "reg": null,
-      "pos": 18,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 2.0,
-      "fair_odds": "+4976",
-      "read": null,
-      "mk": 1600,
-      "market": "+1600",
-      "ev": -67,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -67
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Hartford Wolf Pack",
-      "conf": "17th",
-      "rec": "15-12-3 \u00b7 33 pts \u00b7 -2",
-      "gp": 30,
+      "conf": "15th",
+      "rec": "16-12-3 \u00b7 35 pts \u00b7 +1",
+      "gp": 31,
       "score": 3,
       "q": [
         false,
@@ -711,77 +571,105 @@
         true
       ],
       "vals": [
-        "-0.10 #20",
-        "0.500 #20",
-        "0.625 #9",
-        "0.423 #26",
+        "-0.02 #17",
+        "0.600 #11",
+        "0.650 #8",
+        "0.464 #22",
         "0.647 #9"
       ],
-      "index": 48.2,
-      "rtg": -0.1,
+      "index": 56.3,
+      "rtg": -0.02,
+      "reg": null,
+      "pos": 15,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 1.9,
+      "fair_odds": "+5163",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "San Diego Gulls",
+      "conf": "17th",
+      "rec": "15-11-5 \u00b7 35 pts \u00b7 +7",
+      "gp": 31,
+      "score": 3,
+      "q": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "vals": [
+        "+0.09 #15",
+        "0.550 #14",
+        "0.575 #13",
+        "0.667 #8",
+        "0.469 #25"
+      ],
+      "index": 64.7,
+      "rtg": 0.09,
       "reg": null,
       "pos": 17,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.1,
-      "fair_odds": "+8869",
+      "fair_pct": 1.4,
+      "fair_odds": "+7307",
       "read": null,
-      "mk": 3500,
-      "market": "+3500",
-      "ev": -60,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -60
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
-      "name": "Colorado Eagles",
-      "conf": "25th",
-      "rec": "12-12-6 \u00b7 30 pts \u00b7 -3",
-      "gp": 30,
-      "score": 2,
+      "name": "Charlotte Checkers",
+      "conf": "22nd",
+      "rec": "16-15-1 \u00b7 33 pts \u00b7 -7",
+      "gp": 32,
+      "score": 0,
       "q": [
         false,
-        true,
         false,
         false,
-        true
+        false,
+        false
       ],
       "vals": [
-        "+0.11 #16",
-        "0.450 #25",
-        "0.425 #27",
-        "0.500 #19",
-        "0.500 #19"
+        "-0.06 #21",
+        "0.400 #26",
+        "0.425 #26",
+        "0.594 #13",
+        "0.438 #30"
       ],
-      "index": 55.6,
-      "rtg": 0.11,
+      "index": 49.2,
+      "rtg": -0.06,
       "reg": null,
-      "pos": 25,
+      "pos": 22,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.1,
-      "fair_odds": "+8991",
+      "fair_pct": 1.2,
+      "fair_odds": "+8130",
       "read": null,
-      "mk": 2800,
-      "market": "+2800",
-      "ev": -68,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -68
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Abbotsford Canucks",
-      "conf": "14th",
-      "rec": "14-10-5 \u00b7 33 pts \u00b7 -2",
-      "gp": 29,
+      "conf": "12th",
+      "rec": "15-10-5 \u00b7 35 pts \u00b7 -1",
+      "gp": 30,
       "score": 2,
       "q": [
         false,
@@ -791,35 +679,67 @@
         false
       ],
       "vals": [
-        "-0.07 #19",
-        "0.600 #11",
+        "-0.04 #18",
+        "0.700 #4",
         "0.500 #22",
         "0.688 #7",
-        "0.423 #30"
+        "0.464 #28"
       ],
-      "index": 49.6,
-      "rtg": -0.07,
+      "index": 54,
+      "rtg": -0.04,
       "reg": null,
-      "pos": 14,
+      "pos": 12,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.7,
-      "fair_odds": "+13505",
+      "fair_pct": 1.0,
+      "fair_odds": "+10317",
       "read": null,
-      "mk": 2800,
-      "market": "+2800",
-      "ev": -79,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -79
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Coachella Valley Firebirds",
+      "conf": "18th",
+      "rec": "15-12-5 \u00b7 35 pts \u00b7 -7",
+      "gp": 32,
+      "score": 1,
+      "q": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "vals": [
+        "-0.06 #20",
+        "0.350 #29",
+        "0.550 #14",
+        "0.618 #11",
+        "0.467 #27"
+      ],
+      "index": 49.3,
+      "rtg": -0.06,
+      "reg": null,
+      "pos": 18,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.9,
+      "fair_odds": "+11136",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Chicago Wolves",
-      "conf": "22nd",
+      "conf": "21st",
       "rec": "14-13-2 \u00b7 30 pts \u00b7 -13",
       "gp": 29,
       "score": 2,
@@ -837,65 +757,93 @@
         "0.531 #18",
         "0.500 #19"
       ],
-      "index": 34.8,
+      "index": 36.6,
       "rtg": -0.25,
       "reg": null,
-      "pos": 22,
+      "pos": 21,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.7,
-      "fair_odds": "+13505",
+      "fair_pct": 0.9,
+      "fair_odds": "+11329",
       "read": null,
-      "mk": 3500,
-      "market": "+3500",
-      "ev": -74,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -74
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
-      "name": "Coachella Valley Firebirds",
+      "name": "Springfield Thunderbirds",
       "conf": "19th",
-      "rec": "14-12-5 \u00b7 33 pts \u00b7 -10",
-      "gp": 31,
-      "score": 1,
+      "rec": "12-10-6 \u00b7 30 pts \u00b7 -11",
+      "gp": 28,
+      "score": 3,
       "q": [
         false,
-        false,
+        true,
         true,
         false,
-        false
+        true
       ],
       "vals": [
-        "-0.13 #21",
-        "0.350 #29",
-        "0.550 #15",
-        "0.594 #13",
-        "0.467 #27"
+        "-0.14 #22",
+        "0.650 #7",
+        "0.550 #14",
+        "0.400 #27",
+        "0.692 #4"
       ],
-      "index": 42.1,
-      "rtg": -0.13,
+      "index": 42.3,
+      "rtg": -0.14,
       "reg": null,
       "pos": 19,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.6,
-      "fair_odds": "+15404",
+      "fair_pct": 0.8,
+      "fair_odds": "+12246",
       "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": -86,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -86
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Colorado Eagles",
+      "conf": "25th",
+      "rec": "12-13-6 \u00b7 30 pts \u00b7 -5",
+      "gp": 31,
+      "score": 1,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.06 #16",
+        "0.400 #26",
+        "0.400 #28",
+        "0.472 #20",
+        "0.500 #19"
+      ],
+      "index": 55.3,
+      "rtg": 0.06,
+      "reg": null,
+      "pos": 25,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.8,
+      "fair_odds": "+12639",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Belleville Senators",
@@ -911,13 +859,13 @@
         true
       ],
       "vals": [
-        "-0.14 #22",
-        "0.500 #20",
+        "-0.14 #23",
+        "0.500 #19",
         "0.500 #22",
         "0.500 #19",
         "0.500 #19"
       ],
-      "index": 42.7,
+      "index": 44.9,
       "rtg": -0.14,
       "reg": null,
       "pos": 24,
@@ -925,57 +873,13 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.5,
-      "fair_odds": "+19702",
+      "fair_pct": 0.6,
+      "fair_odds": "+17918",
       "read": null,
-      "mk": 3500,
-      "market": "+3500",
-      "ev": -82,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -82
-      }
-    },
-    {
-      "name": "Springfield Thunderbirds",
-      "conf": "20th",
-      "rec": "11-10-6 \u00b7 28 pts \u00b7 -15",
-      "gp": 27,
-      "score": 3,
-      "q": [
-        false,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "-0.23 #23",
-        "0.650 #7",
-        "0.550 #15",
-        "0.400 #27",
-        "0.667 #5"
-      ],
-      "index": 33.3,
-      "rtg": -0.23,
-      "reg": null,
-      "pos": 20,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.4,
-      "fair_odds": "+22122",
-      "read": null,
-      "mk": 3500,
-      "market": "+3500",
-      "ev": -84,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -84
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Iowa Wild",
@@ -992,12 +896,12 @@
       ],
       "vals": [
         "-0.38 #27",
-        "0.550 #15",
+        "0.550 #14",
         "0.500 #22",
-        "0.344 #28",
+        "0.344 #29",
         "0.607 #13"
       ],
-      "index": 28.8,
+      "index": 30.1,
       "rtg": -0.38,
       "reg": null,
       "pos": 26,
@@ -1005,17 +909,13 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.4,
-      "fair_odds": "+25541",
+      "fair_pct": 0.3,
+      "fair_odds": "+30669",
       "read": null,
-      "mk": 5000,
-      "market": "+5000",
-      "ev": -80,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -80
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "San Jose Barracuda",
@@ -1035,9 +935,9 @@
         "0.750 #3",
         "0.525 #20",
         "0.533 #16",
-        "0.469 #26"
+        "0.469 #25"
       ],
-      "index": 32.8,
+      "index": 34.6,
       "rtg": -0.3,
       "reg": null,
       "pos": 23,
@@ -1045,17 +945,49 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
+      "fair_pct": 0.2,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Rockford IceHogs",
+      "conf": "29th",
+      "rec": "12-17-1 \u00b7 25 pts \u00b7 -21",
+      "gp": 30,
+      "score": 2,
+      "q": [
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "-0.48 #29",
+        "0.500 #19",
+        "0.425 #26",
+        "0.313 #30",
+        "0.536 #18"
+      ],
+      "index": 21.7,
+      "rtg": -0.48,
+      "reg": null,
+      "pos": 29,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
       "fair_pct": 0.1,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 5000,
-      "market": "+5000",
-      "ev": -93,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -93
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Cleveland Monsters",
@@ -1071,14 +1003,14 @@
         false
       ],
       "vals": [
-        "-0.35 #26",
+        "-0.36 #26",
         "0.350 #29",
         "0.375 #29",
-        "0.438 #24",
-        "0.458 #28"
+        "0.438 #25",
+        "0.458 #29"
       ],
-      "index": 25.2,
-      "rtg": -0.35,
+      "index": 26.3,
+      "rtg": -0.36,
       "reg": null,
       "pos": 27,
       "minor_pct": null,
@@ -1088,60 +1020,16 @@
       "fair_pct": 0.1,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 5000,
-      "market": "+5000",
-      "ev": -97,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -97
-      }
-    },
-    {
-      "name": "Rockford IceHogs",
-      "conf": "29th",
-      "rec": "11-17-1 \u00b7 23 pts \u00b7 -23",
-      "gp": 29,
-      "score": 1,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        true
-      ],
-      "vals": [
-        "-0.55 #29",
-        "0.400 #28",
-        "0.425 #27",
-        "0.267 #32",
-        "0.536 #18"
-      ],
-      "index": 16.1,
-      "rtg": -0.55,
-      "reg": null,
-      "pos": 29,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 6500,
-      "market": "+6500",
-      "ev": -97,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -97
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Hamilton Hammers",
       "conf": "28th",
-      "rec": "12-17-2 \u00b7 26 pts \u00b7 -27",
-      "gp": 31,
+      "rec": "13-17-2 \u00b7 28 pts \u00b7 -24",
+      "gp": 32,
       "score": 2,
       "q": [
         false,
@@ -1151,14 +1039,14 @@
         true
       ],
       "vals": [
-        "-0.51 #28",
+        "-0.40 #28",
         "0.600 #11",
-        "0.475 #25",
-        "0.292 #29",
+        "0.500 #22",
+        "0.346 #28",
         "0.500 #19"
       ],
-      "index": 16.1,
-      "rtg": -0.51,
+      "index": 24.1,
+      "rtg": -0.4,
       "reg": null,
       "pos": 28,
       "minor_pct": null,
@@ -1168,14 +1056,10 @@
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 5000,
-      "market": "+5000",
-      "ev": -99,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -99
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Texas Stars",
@@ -1194,10 +1078,10 @@
         "-0.65 #30",
         "0.100 #32",
         "0.350 #30",
-        "0.438 #24",
+        "0.438 #25",
         "0.214 #32"
       ],
-      "index": 5.3,
+      "index": 5.7,
       "rtg": -0.65,
       "reg": null,
       "pos": 31,
@@ -1208,14 +1092,10 @@
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 5000,
-      "market": "+5000",
-      "ev": -100,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -100
-      }
+      "mk": null,
+      "market": null,
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Lehigh Valley Phantoms",
@@ -1231,14 +1111,14 @@
         true
       ],
       "vals": [
-        "-0.69 #32",
-        "0.450 #25",
+        "-0.70 #32",
+        "0.450 #24",
         "0.325 #31",
-        "0.281 #30",
+        "0.281 #31",
         "0.500 #19"
       ],
-      "index": 2.8,
-      "rtg": -0.69,
+      "index": 2.9,
+      "rtg": -0.7,
       "reg": null,
       "pos": 30,
       "minor_pct": null,
@@ -1248,8 +1128,8 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": 6500,
-      "market": "+6500",
+      "mk": null,
+      "market": null,
       "ev": null,
       "verdict": null
     },
@@ -1270,10 +1150,10 @@
         "-0.67 #31",
         "0.200 #31",
         "0.275 #32",
-        "0.269 #31",
+        "0.269 #32",
         "0.344 #31"
       ],
-      "index": 0.9,
+      "index": 1,
       "rtg": -0.67,
       "reg": null,
       "pos": 32,
@@ -1284,26 +1164,26 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": 5000,
-      "market": "+5000",
+      "mk": null,
+      "market": null,
       "ev": null,
       "verdict": null
     }
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 20",
+  "market_asof": null,
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
   "premier": null,
-  "games_left": 678,
+  "games_left": 670,
   "sims": 20000,
   "hfa2": null,
   "sig": 2.8,
   "prediction": {
     "pick": "Grand Rapids Griffins",
-    "why": "<b>Grand Rapids Griffins</b> is the model's #1: 15.2% to win the Calder Cup (fair +556). 678 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>Grand Rapids Griffins</b> is the model's #1: 13.7% to win the Calder Cup (fair +630). 670 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 42,
   "gp_min": 26,
@@ -1325,19 +1205,6 @@
     "trust": 36,
     "games": 72
   },
-  "value_plays": [
-    {
-      "name": "Grand Rapids Griffins",
-      "ev": 68,
-      "market": "+1000",
-      "fair_odds": "+556"
-    },
-    {
-      "name": "Rochester Americans",
-      "ev": 36,
-      "market": "+1400",
-      "fair_odds": "+1001"
-    }
-  ],
+  "value_plays": [],
   "alias": {}
 }
