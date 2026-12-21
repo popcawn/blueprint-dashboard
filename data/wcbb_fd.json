@@ -1,0 +1,64 @@
+{
+ "books": {
+  "DraftKings": {
+   "date": "2026-12-20",
+   "odds": {
+    "Michigan Wolverines": 500,
+    "South Carolina Gamecocks": 175,
+    "LSU Tigers": 1200,
+    "Texas Longhorns": 1300,
+    "USC Trojans": 600,
+    "Kentucky Wildcats": 5000,
+    "Notre Dame Fighting Irish": 2500,
+    "UCLA Bruins": 3000,
+    "Iowa Hawkeyes": 5000,
+    "UConn Huskies": 520,
+    "Virginia Tech Hokies": 18000,
+    "Nebraska Cornhuskers": 1000,
+    "West Virginia Mountaineers": 30000,
+    "Michigan State Spartans": 30000
+   }
+  },
+  "FanDuel": {
+   "date": "2026-12-20",
+   "odds": {
+    "Michigan Wolverines": 550,
+    "South Carolina Gamecocks": 150,
+    "LSU Tigers": 1600,
+    "Texas Longhorns": 1500,
+    "USC Trojans": 500,
+    "Kentucky Wildcats": 4000,
+    "Notre Dame Fighting Irish": 2000,
+    "Illinois Fighting Illini": 10000,
+    "UCLA Bruins": 7500,
+    "Iowa Hawkeyes": 4000,
+    "Virginia Tech Hokies": 15000,
+    "Colorado Buffaloes": 25000,
+    "Nebraska Cornhuskers": 10000,
+    "West Virginia Mountaineers": 15000,
+    "Michigan State Spartans": 20000
+   }
+  }
+ },
+ "date": "2026-12-20",
+ "book": "DraftKings",
+ "odds": {
+  "Michigan Wolverines": 550,
+  "South Carolina Gamecocks": 175,
+  "LSU Tigers": 1600,
+  "Texas Longhorns": 1500,
+  "USC Trojans": 600,
+  "Kentucky Wildcats": 5000,
+  "Notre Dame Fighting Irish": 2500,
+  "UCLA Bruins": 7500,
+  "Iowa Hawkeyes": 5000,
+  "UConn Huskies": 520,
+  "Virginia Tech Hokies": 18000,
+  "Nebraska Cornhuskers": 10000,
+  "West Virginia Mountaineers": 30000,
+  "Michigan State Spartans": 30000,
+  "Illinois Fighting Illini": 10000,
+  "Colorado Buffaloes": 25000
+ },
+ "source": "restored 2026-12-21 from data/prices (refreshes used to delete pasted prices)"
+}

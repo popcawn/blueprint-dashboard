@@ -2255,6 +2255,15 @@ def log_history(name, data):
     snap = {"date": data["generated"][:10], "gp": data.get("gp_max"), **({"mx": len(data["cats"])} if data.get("cats") else {}),
             "teams": {t["name"]: {"sc": t["score"], "idx": t["index"], "fp": t.get("fair_pct"),
                                   "mkt": t.get("market"), "ev": t.get("ev"), **({"mw": t["mw"]} if t.get("mw") is not None else {})} for t in data["teams"]}}   # mw: CFB's pick order
+    # (2026-12-21, user: "board refresh should save picks and odds") the day's picks, as the board showed them: top pick (best title odds),
+    # best value (the card crowned "best"), every value play, and the date of the prices they were judged on
+    fp_teams = [t for t in data["teams"] if t.get("fair_pct")]
+    if fp_teams: snap["top"] = max(fp_teams, key=lambda t: t["fair_pct"])["name"]
+    best = next((t["name"] for t in data["teams"] if (t.get("verdict") or {}).get("kind") == "best"), None)
+    if best: snap["best"] = best
+    if data.get("value_plays"): snap["vp"] = [v["name"] for v in data["value_plays"]]
+    if data.get("market_asof"): snap["asof"] = data["market_asof"]
+    if data.get("book_dates"): snap["book_dates"] = data["book_dates"]
     if hist and hist[-1]["date"] == snap["date"]: hist[-1] = snap   # same-day re-run replaces
     else: hist.append(snap)
     json.dump(hist[-400:], open(hp, "w", encoding="utf-8"), indent=1)
@@ -2271,7 +2280,7 @@ def _am_int(px):
 def log_prices(name, data):
     """(2026-11-25, user: "save every price the boards see") The permanent price log, data/prices/<name>.json.
        Every build writes down each book's title prices exactly as the board saw them -- the odds feed (FanDuel / DraftKings) and
-       pasted screenshots alike -- so a price is never lost when a screenshot is dropped after its build, or when a later run the same
+       pasted screenshots alike -- so a price is never lost when a newer screenshot replaces it, or when a later run the same
        day replaces the history snapshot (which keeps only the best price, not each book's).
        One entry per book per CHANGE: {"book", "from", "to", "odds": {team: American odds}} plus "asof" for a screenshot (the date
        the user read it). A build that sees the same prices only moves "to" (the last time the board showed them). Never trimmed."""
@@ -3333,7 +3342,7 @@ def board_aliases(name):
        matches with, put on the board as data["alias"] = {book name: board team}: this board's FOOTY alias list (the one the builder
        matches with -- the box used to have only its own shorter list, so "Canes", "Saders", "Zurich", "Geneva" never matched) plus every
        name the user tied to a team by hand in the box. Those come in the saved price file's "alias" and are kept for good in
-       data/aliases.json, because the workflow deletes the price file after the build."""
+       data/aliases.json, so a name stays tied even after a newer paste replaces the price file."""
     pp = os.path.join(DATA, "aliases.json")
     try: learned = json.load(open(pp, encoding="utf-8"))
     except Exception: learned = {}
