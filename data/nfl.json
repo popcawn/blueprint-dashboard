@@ -1,261 +1,21 @@
 {
   "sport": "NFL",
   "season": "2026",
-  "generated": "2026-12-20T16:22:23Z",
-  "odds_remaining": "19105",
+  "generated": "2026-12-21T11:03:15Z",
+  "odds_remaining": "19102",
   "prediction": {
     "pick": "San Francisco 49ers",
-    "why": "<b>San Francisco 49ers</b> is the pick \u2014 the best title odds on the board (fair +290). The Read: The two traits that survive single-elimination: dominant margin (#1) and a top-8 defense. Complete and earned \u2014 trust it."
+    "why": "<b>San Francisco 49ers</b> is the pick \u2014 the best title odds on the board (fair +299). The Read: The two traits that survive single-elimination: dominant margin (#1) and a top-7 defense. Complete and earned \u2014 trust it."
   },
   "game_lines": {
     "book": "FanDuel",
-    "at": "2026-12-20T16:22:23Z",
+    "at": "2026-12-21T11:03:15Z",
     "games": [
-      {
-        "home": "Washington Commanders",
-        "away": "Atlanta Falcons",
-        "commence": "2026-12-20T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Atlanta Falcons": 235,
-          "Washington Commanders": -290
-        },
-        "spread": {
-          "Atlanta Falcons": [
-            5.5,
-            -110
-          ],
-          "Washington Commanders": [
-            -5.5,
-            -110
-          ]
-        }
-      },
-      {
-        "home": "Pittsburgh Steelers",
-        "away": "Baltimore Ravens",
-        "commence": "2026-12-20T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Baltimore Ravens": 124,
-          "Pittsburgh Steelers": -146
-        },
-        "spread": {
-          "Baltimore Ravens": [
-            2.5,
-            -105
-          ],
-          "Pittsburgh Steelers": [
-            -2.5,
-            -115
-          ]
-        }
-      },
-      {
-        "home": "Carolina Panthers",
-        "away": "Cincinnati Bengals",
-        "commence": "2026-12-20T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Carolina Panthers": 150,
-          "Cincinnati Bengals": -178
-        },
-        "spread": {
-          "Carolina Panthers": [
-            3.5,
-            -120
-          ],
-          "Cincinnati Bengals": [
-            -3.5,
-            100
-          ]
-        }
-      },
-      {
-        "home": "New York Giants",
-        "away": "Cleveland Browns",
-        "commence": "2026-12-20T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Cleveland Browns": 130,
-          "New York Giants": -154
-        },
-        "spread": {
-          "Cleveland Browns": [
-            2.5,
-            100
-          ],
-          "New York Giants": [
-            -2.5,
-            -120
-          ]
-        }
-      },
-      {
-        "home": "Green Bay Packers",
-        "away": "Miami Dolphins",
-        "commence": "2026-12-20T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Green Bay Packers": -1100,
-          "Miami Dolphins": 700
-        },
-        "spread": {
-          "Green Bay Packers": [
-            -13.5,
-            -105
-          ],
-          "Miami Dolphins": [
-            13.5,
-            -115
-          ]
-        }
-      },
-      {
-        "home": "Houston Texans",
-        "away": "Jacksonville Jaguars",
-        "commence": "2026-12-20T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Houston Texans": -215,
-          "Jacksonville Jaguars": 180
-        },
-        "spread": {
-          "Houston Texans": [
-            -4.5,
-            -105
-          ],
-          "Jacksonville Jaguars": [
-            4.5,
-            -115
-          ]
-        }
-      },
-      {
-        "home": "Tennessee Titans",
-        "away": "Indianapolis Colts",
-        "commence": "2026-12-20T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Indianapolis Colts": 106,
-          "Tennessee Titans": -124
-        },
-        "spread": {
-          "Indianapolis Colts": [
-            1.5,
-            -110
-          ],
-          "Tennessee Titans": [
-            -1.5,
-            -110
-          ]
-        }
-      },
-      {
-        "home": "Tampa Bay Buccaneers",
-        "away": "New Orleans Saints",
-        "commence": "2026-12-20T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "New Orleans Saints": 260,
-          "Tampa Bay Buccaneers": -320
-        },
-        "spread": {
-          "New Orleans Saints": [
-            6.5,
-            -110
-          ],
-          "Tampa Bay Buccaneers": [
-            -6.5,
-            -110
-          ]
-        }
-      },
-      {
-        "home": "Arizona Cardinals",
-        "away": "New York Jets",
-        "commence": "2026-12-20T21:05:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Arizona Cardinals": 194,
-          "New York Jets": -240
-        },
-        "spread": {
-          "Arizona Cardinals": [
-            4.5,
-            -110
-          ],
-          "New York Jets": [
-            -4.5,
-            -110
-          ]
-        }
-      },
-      {
-        "home": "Los Angeles Rams",
-        "away": "Dallas Cowboys",
-        "commence": "2026-12-20T21:25:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Dallas Cowboys": 172,
-          "Los Angeles Rams": -205
-        },
-        "spread": {
-          "Dallas Cowboys": [
-            3.5,
-            -105
-          ],
-          "Los Angeles Rams": [
-            -3.5,
-            -115
-          ]
-        }
-      },
-      {
-        "home": "Las Vegas Raiders",
-        "away": "Denver Broncos",
-        "commence": "2026-12-20T21:25:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Denver Broncos": -300,
-          "Las Vegas Raiders": 245
-        },
-        "spread": {
-          "Denver Broncos": [
-            -6.5,
-            -120
-          ],
-          "Las Vegas Raiders": [
-            6.5,
-            100
-          ]
-        }
-      },
-      {
-        "home": "Minnesota Vikings",
-        "away": "Detroit Lions",
-        "commence": "2026-12-21T01:20:00Z",
-        "updated": "2026-12-20T16:22:13Z",
-        "ml": {
-          "Detroit Lions": 168,
-          "Minnesota Vikings": -200
-        },
-        "spread": {
-          "Detroit Lions": [
-            3.5,
-            -105
-          ],
-          "Minnesota Vikings": [
-            -3.5,
-            -115
-          ]
-        }
-      },
       {
         "home": "Kansas City Chiefs",
         "away": "New England Patriots",
         "commence": "2026-12-22T01:15:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
           "Kansas City Chiefs": -650,
           "New England Patriots": 480
@@ -275,19 +35,19 @@
         "home": "Philadelphia Eagles",
         "away": "Houston Texans",
         "commence": "2026-12-25T01:15:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Houston Texans": -405,
-          "Philadelphia Eagles": 320
+          "Houston Texans": -300,
+          "Philadelphia Eagles": 245
         },
         "spread": {
           "Houston Texans": [
-            -8.5,
-            -105
+            -6.5,
+            -115
           ],
           "Philadelphia Eagles": [
-            8.5,
-            -115
+            6.5,
+            -105
           ]
         }
       },
@@ -295,19 +55,19 @@
         "home": "Chicago Bears",
         "away": "Green Bay Packers",
         "commence": "2026-12-25T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Chicago Bears": -245,
-          "Green Bay Packers": 200
+          "Chicago Bears": -200,
+          "Green Bay Packers": 168
         },
         "spread": {
           "Chicago Bears": [
-            -4.5,
-            -110
+            -3.5,
+            -114
           ],
           "Green Bay Packers": [
-            4.5,
-            -110
+            3.5,
+            -106
           ]
         }
       },
@@ -315,19 +75,19 @@
         "home": "Denver Broncos",
         "away": "Buffalo Bills",
         "commence": "2026-12-25T21:30:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Buffalo Bills": -148,
-          "Denver Broncos": 126
+          "Buffalo Bills": -172,
+          "Denver Broncos": 144
         },
         "spread": {
           "Buffalo Bills": [
-            -2.5,
-            -120
+            -3.0,
+            -115
           ],
           "Denver Broncos": [
-            2.5,
-            100
+            3.0,
+            -105
           ]
         }
       },
@@ -335,10 +95,10 @@
         "home": "Seattle Seahawks",
         "away": "Los Angeles Rams",
         "commence": "2026-12-26T01:15:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Los Angeles Rams": 190,
-          "Seattle Seahawks": -230
+          "Los Angeles Rams": 200,
+          "Seattle Seahawks": -245
         },
         "spread": {
           "Los Angeles Rams": [
@@ -355,19 +115,19 @@
         "home": "Indianapolis Colts",
         "away": "Cincinnati Bengals",
         "commence": "2026-12-26T21:30:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Cincinnati Bengals": -400,
-          "Indianapolis Colts": 315
+          "Cincinnati Bengals": -390,
+          "Indianapolis Colts": 310
         },
         "spread": {
           "Cincinnati Bengals": [
             -7.5,
-            -110
+            -106
           ],
           "Indianapolis Colts": [
             7.5,
-            -110
+            -114
           ]
         }
       },
@@ -375,10 +135,10 @@
         "home": "Minnesota Vikings",
         "away": "Washington Commanders",
         "commence": "2026-12-27T01:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Minnesota Vikings": -295,
-          "Washington Commanders": 240
+          "Minnesota Vikings": -270,
+          "Washington Commanders": 220
         },
         "spread": {
           "Minnesota Vikings": [
@@ -395,19 +155,19 @@
         "home": "New Orleans Saints",
         "away": "Arizona Cardinals",
         "commence": "2026-12-27T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Arizona Cardinals": 136,
-          "New Orleans Saints": -164
+          "Arizona Cardinals": 225,
+          "New Orleans Saints": -275
         },
         "spread": {
           "Arizona Cardinals": [
-            3.0,
-            -110
+            5.5,
+            -105
           ],
           "New Orleans Saints": [
-            -3.0,
-            -110
+            -5.5,
+            -115
           ]
         }
       },
@@ -415,19 +175,19 @@
         "home": "Atlanta Falcons",
         "away": "Tampa Bay Buccaneers",
         "commence": "2026-12-27T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Atlanta Falcons": 168,
-          "Tampa Bay Buccaneers": -200
+          "Atlanta Falcons": 132,
+          "Tampa Bay Buccaneers": -154
         },
         "spread": {
           "Atlanta Falcons": [
-            3.5,
-            -105
+            2.5,
+            102
           ],
           "Tampa Bay Buccaneers": [
-            -3.5,
-            -115
+            -2.5,
+            -122
           ]
         }
       },
@@ -435,19 +195,19 @@
         "home": "Baltimore Ravens",
         "away": "Cleveland Browns",
         "commence": "2026-12-27T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Baltimore Ravens": -116,
-          "Cleveland Browns": -102
+          "Baltimore Ravens": -144,
+          "Cleveland Browns": 122
         },
         "spread": {
           "Baltimore Ravens": [
-            -1.5,
-            -105
+            -2.5,
+            -114
           ],
           "Cleveland Browns": [
-            1.5,
-            -115
+            2.5,
+            -106
           ]
         }
       },
@@ -455,19 +215,19 @@
         "home": "Pittsburgh Steelers",
         "away": "Carolina Panthers",
         "commence": "2026-12-27T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Carolina Panthers": 114,
-          "Pittsburgh Steelers": -134
+          "Carolina Panthers": -126,
+          "Pittsburgh Steelers": 108
         },
         "spread": {
           "Carolina Panthers": [
-            2.5,
-            -115
-          ],
-          "Pittsburgh Steelers": [
             -2.5,
             -105
+          ],
+          "Pittsburgh Steelers": [
+            2.5,
+            -115
           ]
         }
       },
@@ -475,19 +235,19 @@
         "home": "Las Vegas Raiders",
         "away": "Tennessee Titans",
         "commence": "2026-12-27T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Las Vegas Raiders": -146,
-          "Tennessee Titans": 124
+          "Las Vegas Raiders": -142,
+          "Tennessee Titans": 120
         },
         "spread": {
           "Las Vegas Raiders": [
             -2.5,
-            -115
+            -110
           ],
           "Tennessee Titans": [
             2.5,
-            -105
+            -110
           ]
         }
       },
@@ -495,19 +255,19 @@
         "home": "Miami Dolphins",
         "away": "Los Angeles Chargers",
         "commence": "2026-12-27T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Los Angeles Chargers": -205,
-          "Miami Dolphins": 172
+          "Los Angeles Chargers": -215,
+          "Miami Dolphins": 180
         },
         "spread": {
           "Los Angeles Chargers": [
-            -3.5,
-            -114
+            -4.5,
+            -105
           ],
           "Miami Dolphins": [
-            3.5,
-            -106
+            4.5,
+            -115
           ]
         }
       },
@@ -515,19 +275,19 @@
         "home": "New York Jets",
         "away": "New England Patriots",
         "commence": "2026-12-27T18:00:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "New England Patriots": 118,
-          "New York Jets": -138
+          "New England Patriots": 142,
+          "New York Jets": -168
         },
         "spread": {
           "New England Patriots": [
-            2.5,
-            -110
+            3.0,
+            -105
           ],
           "New York Jets": [
-            -2.5,
-            -110
+            -3.0,
+            -115
           ]
         }
       },
@@ -535,10 +295,10 @@
         "home": "Kansas City Chiefs",
         "away": "San Francisco 49ers",
         "commence": "2026-12-27T21:25:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Kansas City Chiefs": 124,
-          "San Francisco 49ers": -146
+          "Kansas City Chiefs": 122,
+          "San Francisco 49ers": -144
         },
         "spread": {
           "Kansas City Chiefs": [
@@ -555,19 +315,19 @@
         "home": "Dallas Cowboys",
         "away": "Jacksonville Jaguars",
         "commence": "2026-12-28T01:20:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Dallas Cowboys": 172,
-          "Jacksonville Jaguars": -205
+          "Dallas Cowboys": 164,
+          "Jacksonville Jaguars": -196
         },
         "spread": {
           "Dallas Cowboys": [
             3.5,
-            -105
+            -110
           ],
           "Jacksonville Jaguars": [
             -3.5,
-            -115
+            -110
           ]
         }
       },
@@ -575,19 +335,19 @@
         "home": "Detroit Lions",
         "away": "New York Giants",
         "commence": "2026-12-29T01:15:00Z",
-        "updated": "2026-12-20T16:22:13Z",
+        "updated": "2026-12-21T11:03:09Z",
         "ml": {
-          "Detroit Lions": -300,
-          "New York Giants": 245
+          "Detroit Lions": -295,
+          "New York Giants": 240
         },
         "spread": {
           "Detroit Lions": [
             -6.5,
-            -110
+            -105
           ],
           "New York Giants": [
             6.5,
-            -110
+            -115
           ]
         }
       }
@@ -600,7 +360,7 @@
   "sig": 13.5,
   "gp_min": 13,
   "gp_max": 14,
-  "season_pct": 78,
+  "season_pct": 82,
   "cats": [
     "Win% \u2265.625",
     "Pt Diff top-6",
@@ -633,37 +393,37 @@
         "0.929",
         "+148 #1",
         "30.5 #1",
-        "19.9 #8",
+        "19.9 #7",
         "+10.6"
       ],
       "rtg": 7.6,
-      "fair_pct": 25.6,
-      "fair_odds": "+290",
-      "market": "+270",
+      "fair_pct": 25.0,
+      "fair_odds": "+299",
+      "market": "+250",
       "books": {
-        "FanDuel": 260,
-        "theScore Bet": 270,
+        "FanDuel": 250,
+        "theScore Bet": 240,
         "DraftKings": 240,
         "BetMGM": 240
       },
-      "ev": -5,
+      "ev": -12,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -5
+        "kind": "fade",
+        "label": "fade",
+        "ev": -12
       },
       "read": {
         "v": "trust",
-        "why": "The two traits that survive single-elimination: dominant margin (#1) and a top-8 defense. Complete and earned \u2014 trust it."
+        "why": "The two traits that survive single-elimination: dominant margin (#1) and a top-7 defense. Complete and earned \u2014 trust it."
       },
       "avail": 0.85
     },
     {
       "name": "Jacksonville Jaguars",
       "conf": "AFC",
-      "rec": "9-4",
+      "rec": "10-4",
       "score": 5,
-      "index": 82.4,
+      "index": 83.9,
       "q": [
         true,
         true,
@@ -672,27 +432,27 @@
         true
       ],
       "vals": [
-        "0.692",
-        "+137 #2",
-        "27.7 #6",
-        "17.2 #4",
-        "+10.5"
+        "0.714",
+        "+143 #2",
+        "26.9 #8",
+        "16.6 #4",
+        "+10.2"
       ],
-      "rtg": 8.1,
-      "fair_pct": 11.6,
-      "fair_odds": "+765",
+      "rtg": 8.0,
+      "fair_pct": 12.5,
+      "fair_odds": "+702",
       "market": "+1100",
       "books": {
-        "FanDuel": 900,
+        "FanDuel": 850,
         "theScore Bet": 1100,
-        "DraftKings": 1000,
-        "BetMGM": 1000
+        "DraftKings": 850,
+        "BetMGM": 950
       },
-      "ev": 39,
+      "ev": 50,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 39
+        "ev": 50
       },
       "read": {
         "v": "trust",
@@ -701,11 +461,53 @@
       "avail": 0.875
     },
     {
+      "name": "Chicago Bears",
+      "conf": "NFC",
+      "rec": "11-3",
+      "score": 5,
+      "index": 83.4,
+      "q": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "vals": [
+        "0.786",
+        "+87 #6",
+        "27.5 #6",
+        "21.3 #10",
+        "+6.2"
+      ],
+      "rtg": 4.4,
+      "fair_pct": 7.1,
+      "fair_odds": "+1318",
+      "market": "+850",
+      "books": {
+        "FanDuel": 850,
+        "theScore Bet": 750,
+        "DraftKings": 850,
+        "BetMGM": 850
+      },
+      "ev": -33,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -33
+      },
+      "read": {
+        "v": "trust",
+        "why": "The two traits that survive single-elimination: dominant margin (#6) and a top-10 defense. Complete and earned \u2014 trust it."
+      },
+      "avail": 0.813
+    },
+    {
       "name": "Seattle Seahawks",
       "conf": "NFC",
       "rec": "9-5",
       "score": 5,
-      "index": 79.6,
+      "index": 79.5,
       "q": [
         true,
         true,
@@ -721,20 +523,20 @@
         "+7.6"
       ],
       "rtg": 6.8,
-      "fair_pct": 6.3,
-      "fair_odds": "+1495",
-      "market": "+1600",
+      "fair_pct": 5.0,
+      "fair_odds": "+1911",
+      "market": "+1800",
       "books": {
-        "FanDuel": 1400,
-        "theScore Bet": 1600,
+        "FanDuel": 1500,
+        "theScore Bet": 1800,
         "DraftKings": 1400,
         "BetMGM": 1400
       },
-      "ev": 7,
+      "ev": -6,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 7
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -6
       },
       "read": {
         "v": "trust",
@@ -747,7 +549,7 @@
       "conf": "AFC",
       "rec": "9-4",
       "score": 5,
-      "index": 76.8,
+      "index": 76.5,
       "q": [
         true,
         true,
@@ -763,20 +565,20 @@
         "+7.8"
       ],
       "rtg": 5.4,
-      "fair_pct": 5.7,
-      "fair_odds": "+1648",
+      "fair_pct": 5.5,
+      "fair_odds": "+1711",
       "market": "+1000",
       "books": {
         "FanDuel": 1000,
-        "theScore Bet": 1000,
-        "DraftKings": 900,
+        "theScore Bet": 950,
+        "DraftKings": 950,
         "BetMGM": 950
       },
-      "ev": -37,
+      "ev": -39,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -37
+        "ev": -39
       },
       "read": {
         "v": "trust",
@@ -789,7 +591,7 @@
       "conf": "AFC",
       "rec": "12-2",
       "score": 4,
-      "index": 92.6,
+      "index": 93.5,
       "q": [
         true,
         true,
@@ -801,18 +603,186 @@
         "0.857",
         "+115 #3",
         "30.3 #2",
-        "22.1 #14",
+        "22.1 #13",
         "+8.2"
       ],
       "rtg": 6.5,
-      "fair_pct": 19.5,
-      "fair_odds": "+412",
-      "market": "+490",
+      "fair_pct": 20.0,
+      "fair_odds": "+400",
+      "market": "+470",
       "books": {
-        "FanDuel": 480,
-        "theScore Bet": 475,
-        "DraftKings": 490,
-        "BetMGM": 475
+        "FanDuel": 470,
+        "theScore Bet": 450,
+        "DraftKings": 470,
+        "BetMGM": 450
+      },
+      "ev": 14,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 14
+      },
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #2 unit, but the #13 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.833
+    },
+    {
+      "name": "Detroit Lions",
+      "conf": "NFC",
+      "rec": "11-3",
+      "score": 3,
+      "index": 80.1,
+      "q": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "0.786",
+        "+82 #7",
+        "28.6 #5",
+        "22.8 #16",
+        "+5.9"
+      ],
+      "rtg": 4.5,
+      "fair_pct": 4.8,
+      "fair_odds": "+1992",
+      "market": "+1700",
+      "books": {
+        "FanDuel": 1700,
+        "theScore Bet": 1600,
+        "DraftKings": 1700,
+        "BetMGM": 1600
+      },
+      "ev": -14,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -14
+      },
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #5 unit, but the #16 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.781
+    },
+    {
+      "name": "Minnesota Vikings",
+      "conf": "NFC",
+      "rec": "10-4",
+      "score": 2,
+      "index": 74.4,
+      "q": [
+        true,
+        false,
+        false,
+        true,
+        false
+      ],
+      "vals": [
+        "0.714",
+        "+50 #10",
+        "19.9 #25",
+        "16.3 #1",
+        "+3.6"
+      ],
+      "rtg": 2.5,
+      "fair_pct": 5.0,
+      "fair_odds": "+1903",
+      "market": "+2500",
+      "books": {
+        "FanDuel": 2200,
+        "theScore Bet": 2500,
+        "DraftKings": 2200,
+        "BetMGM": 2200
+      },
+      "ev": 30,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 30
+      },
+      "read": {
+        "v": "caution",
+        "why": "Wins ugly, and that plays in the playoffs \u2014 elite #1 defense, but a #25 offense that can't go cold at the wrong time."
+      },
+      "avail": 0.88
+    },
+    {
+      "name": "Cincinnati Bengals",
+      "conf": "AFC",
+      "rec": "9-5",
+      "score": 2,
+      "index": 62.7,
+      "q": [
+        true,
+        false,
+        true,
+        false,
+        false
+      ],
+      "vals": [
+        "0.643",
+        "+61 #8",
+        "26.9 #7",
+        "22.6 #15",
+        "+4.4"
+      ],
+      "rtg": 2.2,
+      "fair_pct": 2.3,
+      "fair_odds": "+4335",
+      "market": "+1600",
+      "books": {
+        "FanDuel": 1300,
+        "theScore Bet": 1600,
+        "DraftKings": 1400,
+        "BetMGM": 1400
+      },
+      "ev": -62,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -62
+      },
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #7 unit, but the #15 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.916
+    },
+    {
+      "name": "Denver Broncos",
+      "conf": "AFC",
+      "rec": "11-3",
+      "score": 1,
+      "index": 74.9,
+      "q": [
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "0.786",
+        "+38 #11",
+        "24.1 #12",
+        "21.4 #11",
+        "+2.7"
+      ],
+      "rtg": 2.6,
+      "fair_pct": 6.0,
+      "fair_odds": "+1559",
+      "market": "+1800",
+      "books": {
+        "FanDuel": 1700,
+        "theScore Bet": 1800,
+        "DraftKings": 1500,
+        "BetMGM": 1600
       },
       "ev": 15,
       "verdict": {
@@ -822,226 +792,16 @@
       },
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #2 unit, but the #14 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.833
-    },
-    {
-      "name": "Chicago Bears",
-      "conf": "NFC",
-      "rec": "11-3",
-      "score": 4,
-      "index": 82.2,
-      "q": [
-        true,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "0.786",
-        "+87 #6",
-        "27.5 #7",
-        "21.3 #11",
-        "+6.2"
-      ],
-      "rtg": 4.4,
-      "fair_pct": 6.9,
-      "fair_odds": "+1356",
-      "market": "+900",
-      "books": {
-        "FanDuel": 900,
-        "theScore Bet": 850,
-        "DraftKings": 880,
-        "BetMGM": 850
-      },
-      "ev": -31,
-      "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -31
-      },
-      "read": {
-        "v": "trust",
-        "why": "The two traits that survive single-elimination: dominant margin (#6) and a top-11 defense. Complete and earned \u2014 trust it."
-      },
-      "avail": 0.813
-    },
-    {
-      "name": "Cincinnati Bengals",
-      "conf": "AFC",
-      "rec": "9-4",
-      "score": 4,
-      "index": 69.4,
-      "q": [
-        true,
-        false,
-        true,
-        true,
-        true
-      ],
-      "vals": [
-        "0.692",
-        "+86 #7",
-        "27.5 #8",
-        "20.8 #10",
-        "+6.6"
-      ],
-      "rtg": 3.6,
-      "fair_pct": 3.6,
-      "fair_odds": "+2660",
-      "market": "+1100",
-      "books": {
-        "FanDuel": 1100,
-        "theScore Bet": 1100,
-        "DraftKings": 1050,
-        "BetMGM": 1100
-      },
-      "ev": -57,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -57
-      },
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #7 unit, but the #10 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.916
-    },
-    {
-      "name": "Detroit Lions",
-      "conf": "NFC",
-      "rec": "10-3",
-      "score": 3,
-      "index": 77.2,
-      "q": [
-        true,
-        false,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "0.769",
-        "+79 #8",
-        "28.8 #4",
-        "22.7 #16",
-        "+6.1"
-      ],
-      "rtg": 4.6,
-      "fair_pct": 3.8,
-      "fair_odds": "+2557",
-      "market": "+2200",
-      "books": {
-        "FanDuel": 2000,
-        "theScore Bet": 2200,
-        "DraftKings": 2000,
-        "BetMGM": 2000
-      },
-      "ev": -13,
-      "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -13
-      },
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #4 unit, but the #16 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.781
-    },
-    {
-      "name": "Minnesota Vikings",
-      "conf": "NFC",
-      "rec": "10-3",
-      "score": 2,
-      "index": 77.0,
-      "q": [
-        true,
-        false,
-        false,
-        true,
-        false
-      ],
-      "vals": [
-        "0.769",
-        "+53 #9",
-        "19.5 #27",
-        "15.5 #1",
-        "+4.1"
-      ],
-      "rtg": 2.8,
-      "fair_pct": 5.4,
-      "fair_odds": "+1736",
-      "market": "+1900",
-      "books": {
-        "FanDuel": 1900,
-        "theScore Bet": 1800,
-        "DraftKings": 1900,
-        "BetMGM": 1900
-      },
-      "ev": 9,
-      "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 9
-      },
-      "read": {
-        "v": "caution",
-        "why": "Wins ugly, and that plays in the playoffs \u2014 elite #1 defense, but a #27 offense that can't go cold at the wrong time."
-      },
-      "avail": 0.88
-    },
-    {
-      "name": "Denver Broncos",
-      "conf": "AFC",
-      "rec": "10-3",
-      "score": 2,
-      "index": 74.6,
-      "q": [
-        true,
-        false,
-        false,
-        true,
-        false
-      ],
-      "vals": [
-        "0.769",
-        "+37 #11",
-        "23.5 #14",
-        "20.7 #9",
-        "+2.8"
-      ],
-      "rtg": 2.7,
-      "fair_pct": 5.5,
-      "fair_odds": "+1728",
-      "market": "+1800",
-      "books": {
-        "FanDuel": 1800,
-        "theScore Bet": 1600,
-        "DraftKings": 1600,
-        "BetMGM": 1700
-      },
-      "ev": 4,
-      "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 4
-      },
-      "read": {
-        "v": "caution",
-        "why": "A record that outruns the margin \u2014 #4 by win%, only #11 in point differential. Close-game records don't persist, and single-elimination January is where they come due."
+        "why": "A record that outruns the margin \u2014 #3 by win%, only #11 in point differential. Close-game records don't persist, and single-elimination January is where they come due."
       },
       "avail": 0.918
     },
     {
       "name": "Los Angeles Rams",
       "conf": "NFC",
-      "rec": "7-6",
+      "rec": "8-6",
       "score": 1,
-      "index": 66.7,
+      "index": 68.5,
       "q": [
         false,
         false,
@@ -1050,40 +810,40 @@
         false
       ],
       "vals": [
-        "0.538",
-        "+52 #10",
-        "22.8 #16",
-        "18.8 #6",
-        "+4.0"
+        "0.571",
+        "+59 #9",
+        "23.3 #14",
+        "19.1 #6",
+        "+4.2"
       ],
-      "rtg": 4.2,
-      "fair_pct": 1.1,
-      "fair_odds": "+8916",
+      "rtg": 4.3,
+      "fair_pct": 1.3,
+      "fair_odds": "+7687",
       "market": "+5000",
       "books": {
         "FanDuel": 4500,
         "theScore Bet": 5000,
-        "DraftKings": 4500,
+        "DraftKings": 5000,
         "BetMGM": 4500
       },
-      "ev": -43,
+      "ev": -35,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -43
+        "kind": "fade",
+        "label": "fade",
+        "ev": -35
       },
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #6 unit, but the #16 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #6 unit, but the #14 area is where a good playoff team picks it apart."
       },
       "avail": 0.846
     },
     {
       "name": "Pittsburgh Steelers",
       "conf": "AFC",
-      "rec": "8-5",
+      "rec": "8-5-1",
       "score": 1,
-      "index": 59.5,
+      "index": 57.1,
       "q": [
         false,
         false,
@@ -1092,40 +852,40 @@
         false
       ],
       "vals": [
-        "0.615",
-        "+20 #13",
-        "20.2 #25",
-        "18.7 #5",
-        "+1.5"
+        "0.607",
+        "+20 #15",
+        "19.7 #26",
+        "18.3 #5",
+        "+1.4"
       ],
-      "rtg": 1.1,
+      "rtg": 1.0,
       "fair_pct": 1.4,
-      "fair_odds": "+6804",
-      "market": "+8000",
+      "fair_odds": "+7159",
+      "market": "+9000",
       "books": {
-        "FanDuel": 7500,
-        "theScore Bet": 6000,
-        "DraftKings": 7400,
+        "FanDuel": 8000,
+        "theScore Bet": 9000,
+        "DraftKings": 8000,
         "BetMGM": 8000
       },
-      "ev": 17,
+      "ev": 25,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 17
+        "ev": 25
       },
       "read": {
         "v": "caution",
-        "why": "Wins ugly, and that plays in the playoffs \u2014 elite #5 defense, but a #25 offense that can't go cold at the wrong time."
+        "why": "Wins ugly, and that plays in the playoffs \u2014 elite #5 defense, but a #26 offense that can't go cold at the wrong time."
       },
       "avail": 0.909
     },
     {
       "name": "Carolina Panthers",
       "conf": "NFC",
-      "rec": "7-6",
+      "rec": "8-6",
       "score": 1,
-      "index": 49.9,
+      "index": 56.6,
       "q": [
         false,
         false,
@@ -1134,40 +894,40 @@
         false
       ],
       "vals": [
-        "0.538",
-        "+7 #14",
-        "27.8 #5",
-        "27.2 #27",
-        "+0.5"
+        "0.571",
+        "+32 #12",
+        "29.0 #4",
+        "26.7 #27",
+        "+2.3"
       ],
-      "rtg": -0.3,
-      "fair_pct": 1.1,
-      "fair_odds": "+9104",
-      "market": "+6000",
+      "rtg": 0.9,
+      "fair_pct": 1.8,
+      "fair_odds": "+5453",
+      "market": "+5000",
       "books": {
-        "FanDuel": 5000,
-        "theScore Bet": 4000,
-        "DraftKings": 5000,
-        "BetMGM": 6000
+        "FanDuel": 3500,
+        "theScore Bet": 5000,
+        "DraftKings": 4000,
+        "BetMGM": 4500
       },
-      "ev": -34,
+      "ev": -8,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -34
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -8
       },
       "read": {
         "v": "fools_gold",
-        "why": "All gas, no brakes \u2014 #5 offense but a #27 defense. Playoff football tightens and defense travels; the first time they're held near their floor, they're done."
+        "why": "All gas, no brakes \u2014 #4 offense but a #27 defense. Playoff football tightens and defense travels; the first time they're held near their floor, they're done."
       },
       "avail": 0.802
     },
     {
-      "name": "Cleveland Browns",
+      "name": "Houston Texans",
       "conf": "AFC",
-      "rec": "8-5",
+      "rec": "5-9",
       "score": 1,
-      "index": 48.4,
+      "index": 47.0,
       "q": [
         false,
         false,
@@ -1176,40 +936,78 @@
         false
       ],
       "vals": [
-        "0.615",
-        "-4 #19",
-        "19.6 #26",
-        "19.9 #7",
-        "-0.3"
+        "0.357",
+        "+28 #13",
+        "23.1 #15",
+        "21.1 #9",
+        "+2.0"
       ],
-      "rtg": -1.1,
-      "fair_pct": 0.3,
-      "fair_odds": "+32898",
-      "market": "+10000",
+      "rtg": 2.3,
+      "fair_pct": null,
+      "fair_odds": null,
+      "market": "+100000",
+      "books": {
+        "FanDuel": 100000,
+        "theScore Bet": 100000,
+        "DraftKings": 100000,
+        "BetMGM": 100000
+      },
+      "ev": null,
+      "verdict": null,
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #9 unit, but the #15 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.853
+    },
+    {
+      "name": "Cleveland Browns",
+      "conf": "AFC",
+      "rec": "8-6",
+      "score": 1,
+      "index": 44.7,
+      "q": [
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "vals": [
+        "0.571",
+        "-12 #19",
+        "19.1 #27",
+        "20.0 #8",
+        "-0.9"
+      ],
+      "rtg": -1.5,
+      "fair_pct": 0.2,
+      "fair_odds": "+42899",
+      "market": "+12500",
       "books": {
         "FanDuel": 10000,
-        "theScore Bet": 10000,
-        "DraftKings": 9000,
+        "theScore Bet": 12500,
+        "DraftKings": 10000,
         "BetMGM": 10000
       },
-      "ev": -69,
+      "ev": -71,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -69
+        "ev": -71
       },
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #7 unit, but the #26 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #8 unit, but the #27 area is where a good playoff team picks it apart."
       },
       "avail": 0.909
     },
     {
       "name": "Dallas Cowboys",
       "conf": "NFC",
-      "rec": "5-8",
+      "rec": "5-9",
       "score": 1,
-      "index": 35.0,
+      "index": 32.9,
       "q": [
         false,
         false,
@@ -1218,28 +1016,19 @@
         false
       ],
       "vals": [
-        "0.385",
-        "-2 #18",
-        "29.6 #3",
+        "0.357",
+        "-9 #18",
+        "29.1 #3",
         "29.8 #31",
-        "-0.2"
+        "-0.6"
       ],
-      "rtg": -0.5,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
-      "market": "+50000",
-      "books": {
-        "FanDuel": 30000,
-        "theScore Bet": 35000,
-        "DraftKings": 50000,
-        "BetMGM": 50000
-      },
-      "ev": -91,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -91
-      },
+      "rtg": -0.8,
+      "fair_pct": null,
+      "fair_odds": null,
+      "market": null,
+      "books": null,
+      "ev": null,
+      "verdict": null,
       "read": {
         "v": "fools_gold",
         "why": "Shootout-or-bust: a #3 offense papering over a #31 defense. You can't out-score a real team in January when you can't get a stop. Fade."
@@ -1247,11 +1036,49 @@
       "avail": 0.887
     },
     {
+      "name": "Las Vegas Raiders",
+      "conf": "AFC",
+      "rec": "5-9",
+      "score": 1,
+      "index": 26.1,
+      "q": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "vals": [
+        "0.357",
+        "-73 #26",
+        "24.2 #10",
+        "29.4 #30",
+        "-5.2"
+      ],
+      "rtg": -5.2,
+      "fair_pct": null,
+      "fair_odds": null,
+      "market": "+200000",
+      "books": {
+        "FanDuel": 100000,
+        "theScore Bet": 150000,
+        "DraftKings": 100000,
+        "BetMGM": 200000
+      },
+      "ev": null,
+      "verdict": null,
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #10 unit, but the #30 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.947
+    },
+    {
       "name": "New England Patriots",
       "conf": "AFC",
       "rec": "7-6",
       "score": 0,
-      "index": 60.6,
+      "index": 61.2,
       "q": [
         false,
         false,
@@ -1261,39 +1088,39 @@
       ],
       "vals": [
         "0.538",
-        "+5 #15",
-        "22.4 #19",
-        "22.0 #13",
+        "+5 #16",
+        "22.4 #18",
+        "22.0 #12",
         "+0.4"
       ],
       "rtg": 1.8,
-      "fair_pct": 1.2,
-      "fair_odds": "+8512",
-      "market": "+8000",
+      "fair_pct": 1.4,
+      "fair_odds": "+7246",
+      "market": "+7500",
       "books": {
-        "FanDuel": 6500,
-        "theScore Bet": 6000,
+        "FanDuel": 5500,
+        "theScore Bet": 7500,
         "DraftKings": 6500,
-        "BetMGM": 8000
+        "BetMGM": 6600
       },
-      "ev": -6,
+      "ev": 3,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -6
+        "kind": "small",
+        "label": "small value",
+        "ev": 3
       },
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #13 unit, but the #19 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #12 unit, but the #18 area is where a good playoff team picks it apart."
       },
       "avail": 0.755
     },
     {
       "name": "Green Bay Packers",
       "conf": "NFC",
-      "rec": "7-6",
+      "rec": "8-6",
       "score": 0,
-      "index": 56.3,
+      "index": 61.1,
       "q": [
         false,
         false,
@@ -1302,82 +1129,40 @@
         false
       ],
       "vals": [
-        "0.538",
-        "+2 #17",
-        "23.8 #12",
-        "23.6 #18",
-        "+0.2"
+        "0.571",
+        "+23 #14",
+        "24.1 #12",
+        "22.4 #14",
+        "+1.6"
       ],
-      "rtg": 0.4,
+      "rtg": 1.4,
       "fair_pct": 0.2,
       "fair_odds": "+50000+",
-      "market": "+9000",
+      "market": "+10000",
       "books": {
         "FanDuel": 8000,
-        "theScore Bet": 9000,
-        "DraftKings": 7400,
+        "theScore Bet": 10000,
+        "DraftKings": 8000,
         "BetMGM": 8000
       },
-      "ev": -85,
+      "ev": -80,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -85
+        "ev": -80
       },
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #12 unit, but the #18 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #12 unit, but the #14 area is where a good playoff team picks it apart."
       },
       "avail": 0.822
     },
     {
-      "name": "Houston Texans",
-      "conf": "AFC",
-      "rec": "5-8",
-      "score": 0,
-      "index": 49.4,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.385",
-        "+34 #12",
-        "24.2 #11",
-        "21.5 #12",
-        "+2.6"
-      ],
-      "rtg": 2.7,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
-      "market": "+50000",
-      "books": {
-        "FanDuel": 50000,
-        "theScore Bet": 40000,
-        "DraftKings": 40000,
-        "BetMGM": 50000
-      },
-      "ev": -99,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -99
-      },
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #11 unit, but the #12 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.853
-    },
-    {
       "name": "New York Giants",
       "conf": "NFC",
-      "rec": "7-5-1",
+      "rec": "8-5-1",
       "score": 0,
-      "index": 45.3,
+      "index": 47.7,
       "q": [
         false,
         false,
@@ -1386,40 +1171,40 @@
         false
       ],
       "vals": [
-        "0.577",
-        "-22 #21",
-        "22.5 #18",
-        "24.2 #20",
-        "-1.7"
+        "0.607",
+        "-14 #20",
+        "22.4 #17",
+        "23.4 #18",
+        "-1.0"
       ],
-      "rtg": -1.6,
-      "fair_pct": 0.5,
-      "fair_odds": "+18672",
-      "market": "+6600",
+      "rtg": -1.2,
+      "fair_pct": 0.6,
+      "fair_odds": "+16351",
+      "market": "+6000",
       "books": {
-        "FanDuel": 5500,
+        "FanDuel": 4500,
         "theScore Bet": 5000,
-        "DraftKings": 6500,
-        "BetMGM": 6600
+        "DraftKings": 4500,
+        "BetMGM": 6000
       },
-      "ev": -64,
+      "ev": -63,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -64
+        "ev": -63
       },
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #18 unit, but the #21 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #17 unit, but the #20 area is where a good playoff team picks it apart."
       },
       "avail": 0.833
     },
     {
       "name": "Tampa Bay Buccaneers",
       "conf": "NFC",
-      "rec": "5-8",
+      "rec": "5-9",
       "score": 0,
-      "index": 41.9,
+      "index": 38.1,
       "q": [
         false,
         false,
@@ -1428,229 +1213,31 @@
         false
       ],
       "vals": [
-        "0.385",
-        "+5 #15",
-        "22.8 #16",
-        "22.4 #15",
-        "+0.4"
+        "0.357",
+        "-7 #17",
+        "22.6 #16",
+        "23.1 #17",
+        "-0.5"
       ],
-      "rtg": -0.0,
-      "fair_pct": 0.2,
-      "fair_odds": "+50000+",
-      "market": "+25000",
-      "books": {
-        "FanDuel": 25000,
-        "theScore Bet": 25000,
-        "DraftKings": 20000,
-        "BetMGM": 25000
-      },
-      "ev": -61,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -61
-      },
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #15 unit, but the #16 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.926
-    },
-    {
-      "name": "Washington Commanders",
-      "conf": "NFC",
-      "rec": "6-6-1",
-      "score": 0,
-      "index": 39.1,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.500",
-        "-19 #20",
-        "22.1 #20",
-        "23.5 #17",
-        "-1.5"
-      ],
-      "rtg": -1.8,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
-      "market": "+15000",
-      "books": {
-        "FanDuel": 10000,
-        "theScore Bet": 10000,
-        "DraftKings": 13000,
-        "BetMGM": 15000
-      },
-      "ev": -84,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -84
-      },
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #17 unit, but the #20 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.794
-    },
-    {
-      "name": "Baltimore Ravens",
-      "conf": "AFC",
-      "rec": "4-9",
-      "score": 0,
-      "index": 28.8,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.308",
-        "-56 #23",
-        "22.8 #15",
-        "27.2 #26",
-        "-4.3"
-      ],
-      "rtg": -2.6,
+      "rtg": -0.6,
       "fair_pct": null,
       "fair_odds": null,
-      "market": "+150000",
-      "books": {
-        "FanDuel": 100000,
-        "theScore Bet": 150000,
-        "DraftKings": 100000,
-        "BetMGM": 100000
-      },
-      "ev": null,
-      "verdict": null,
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #15 unit, but the #26 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.853
-    },
-    {
-      "name": "Indianapolis Colts",
-      "conf": "AFC",
-      "rec": "4-9",
-      "score": 0,
-      "index": 28.7,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.308",
-        "-63 #24",
-        "20.6 #22",
-        "25.5 #21",
-        "-4.8"
-      ],
-      "rtg": -2.6,
-      "fair_pct": null,
-      "fair_odds": null,
-      "market": "+200000",
-      "books": {
-        "FanDuel": 100000,
-        "theScore Bet": 90000,
-        "DraftKings": 100000,
-        "BetMGM": 200000
-      },
-      "ev": null,
-      "verdict": null,
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #21 unit, but the #24 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.807
-    },
-    {
-      "name": "Las Vegas Raiders",
-      "conf": "AFC",
-      "rec": "5-8",
-      "score": 0,
-      "index": 27.0,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.385",
-        "-72 #25",
-        "23.8 #12",
-        "29.3 #30",
-        "-5.5"
-      ],
-      "rtg": -5.4,
-      "fair_pct": null,
-      "fair_odds": null,
-      "market": "+150000",
-      "books": {
-        "FanDuel": 100000,
-        "theScore Bet": 150000,
-        "DraftKings": 100000,
-        "BetMGM": 100000
-      },
-      "ev": null,
-      "verdict": null,
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #12 unit, but the #30 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.947
-    },
-    {
-      "name": "Atlanta Falcons",
-      "conf": "NFC",
-      "rec": "3-10",
-      "score": 0,
-      "index": 23.3,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.231",
-        "-93 #27",
-        "18.5 #30",
-        "25.6 #22",
-        "-7.2"
-      ],
-      "rtg": -5.1,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
       "market": null,
       "books": null,
       "ev": null,
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #22 unit, but the #30 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #16 unit, but the #17 area is where a good playoff team picks it apart."
       },
-      "avail": 0.87
+      "avail": 0.926
     },
     {
-      "name": "New York Jets",
-      "conf": "AFC",
-      "rec": "4-9",
+      "name": "Washington Commanders",
+      "conf": "NFC",
+      "rec": "6-7-1",
       "score": 0,
-      "index": 22.3,
+      "index": 35.7,
       "q": [
         false,
         false,
@@ -1659,36 +1246,115 @@
         false
       ],
       "vals": [
-        "0.308",
-        "-48 #22",
-        "20.5 #24",
-        "24.2 #19",
-        "-3.7"
+        "0.464",
+        "-20 #21",
+        "22.0 #21",
+        "23.4 #18",
+        "-1.4"
       ],
-      "rtg": -4.3,
+      "rtg": -1.8,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "market": "+40000",
+      "books": {
+        "FanDuel": 30000,
+        "theScore Bet": 40000,
+        "DraftKings": 40000,
+        "BetMGM": 40000
+      },
+      "ev": -94,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -94
+      },
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #18 unit, but the #21 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.794
+    },
+    {
+      "name": "Baltimore Ravens",
+      "conf": "AFC",
+      "rec": "4-9-1",
+      "score": 0,
+      "index": 30.2,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "0.321",
+        "-56 #23",
+        "22.1 #20",
+        "26.1 #23",
+        "-4.0"
+      ],
+      "rtg": -2.4,
       "fair_pct": null,
       "fair_odds": null,
-      "market": "+200000",
-      "books": {
-        "FanDuel": 100000,
-        "theScore Bet": 150000,
-        "DraftKings": 100000,
-        "BetMGM": 200000
-      },
+      "market": null,
+      "books": null,
       "ev": null,
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #19 unit, but the #24 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #20 unit, but the #23 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.853
+    },
+    {
+      "name": "New York Jets",
+      "conf": "AFC",
+      "rec": "5-9",
+      "score": 0,
+      "index": 28.0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "0.357",
+        "-27 #22",
+        "21.5 #22",
+        "23.4 #18",
+        "-1.9"
+      ],
+      "rtg": -3.1,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "market": "+200000",
+      "books": {
+        "FanDuel": 100000,
+        "theScore Bet": 200000,
+        "DraftKings": 100000,
+        "BetMGM": 200000
+      },
+      "ev": -96,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -96
+      },
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #18 unit, but the #22 area is where a good playoff team picks it apart."
       },
       "avail": 0.843
     },
     {
-      "name": "Philadelphia Eagles",
+      "name": "Atlanta Falcons",
       "conf": "NFC",
       "rec": "4-10",
       "score": 0,
-      "index": 19.9,
+      "index": 26.9,
       "q": [
         false,
         false,
@@ -1698,45 +1364,10 @@
       ],
       "vals": [
         "0.286",
-        "-105 #28",
-        "18.6 #29",
-        "26.1 #23",
-        "-7.5"
-      ],
-      "rtg": -4.5,
-      "fair_pct": null,
-      "fair_odds": null,
-      "market": "+100000",
-      "books": {
-        "FanDuel": 100000
-      },
-      "ev": null,
-      "verdict": null,
-      "read": {
-        "v": "caution",
-        "why": "A middling profile \u2014 leads with its #23 unit, but the #29 area is where a good playoff team picks it apart."
-      },
-      "avail": 0.823
-    },
-    {
-      "name": "New Orleans Saints",
-      "conf": "NFC",
-      "rec": "3-10",
-      "score": 0,
-      "index": 18.0,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "0.231",
-        "-82 #26",
-        "21.5 #21",
-        "27.8 #28",
-        "-6.3"
+        "-92 #27",
+        "18.7 #28",
+        "25.3 #22",
+        "-6.6"
       ],
       "rtg": -4.8,
       "fair_pct": null,
@@ -1747,16 +1378,16 @@
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #21 unit, but the #28 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #22 unit, but the #28 area is where a good playoff team picks it apart."
       },
-      "avail": 0.799
+      "avail": 0.87
     },
     {
-      "name": "Arizona Cardinals",
-      "conf": "NFC",
-      "rec": "4-9",
+      "name": "Indianapolis Colts",
+      "conf": "AFC",
+      "rec": "4-10",
       "score": 0,
-      "index": 18.0,
+      "index": 25.2,
       "q": [
         false,
         false,
@@ -1765,13 +1396,13 @@
         false
       ],
       "vals": [
-        "0.308",
-        "-141 #31",
-        "19.0 #28",
-        "29.8 #32",
-        "-10.8"
+        "0.286",
+        "-69 #24",
+        "20.1 #24",
+        "25.1 #21",
+        "-4.9"
       ],
-      "rtg": -8.3,
+      "rtg": -2.8,
       "fair_pct": null,
       "fair_odds": null,
       "market": null,
@@ -1780,7 +1411,106 @@
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #28 unit, but the #32 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #21 unit, but the #24 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.807
+    },
+    {
+      "name": "New Orleans Saints",
+      "conf": "NFC",
+      "rec": "4-10",
+      "score": 0,
+      "index": 24.6,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "0.286",
+        "-70 #25",
+        "22.2 #19",
+        "27.2 #28",
+        "-5.0"
+      ],
+      "rtg": -4.0,
+      "fair_pct": null,
+      "fair_odds": null,
+      "market": null,
+      "books": null,
+      "ev": null,
+      "verdict": null,
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #19 unit, but the #28 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.799
+    },
+    {
+      "name": "Philadelphia Eagles",
+      "conf": "NFC",
+      "rec": "4-10",
+      "score": 0,
+      "index": 19.4,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "0.286",
+        "-105 #29",
+        "18.6 #29",
+        "26.1 #23",
+        "-7.5"
+      ],
+      "rtg": -4.5,
+      "fair_pct": null,
+      "fair_odds": null,
+      "market": null,
+      "books": null,
+      "ev": null,
+      "verdict": null,
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #23 unit, but the #29 area is where a good playoff team picks it apart."
+      },
+      "avail": 0.823
+    },
+    {
+      "name": "Arizona Cardinals",
+      "conf": "NFC",
+      "rec": "4-10",
+      "score": 0,
+      "index": 13.2,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "0.286",
+        "-162 #31",
+        "18.6 #29",
+        "30.2 #32",
+        "-11.6"
+      ],
+      "rtg": -8.9,
+      "fair_pct": null,
+      "fair_odds": null,
+      "market": null,
+      "books": null,
+      "ev": null,
+      "verdict": null,
+      "read": {
+        "v": "caution",
+        "why": "A middling profile \u2014 leads with its #29 unit, but the #32 area is where a good playoff team picks it apart."
       },
       "avail": 0.757
     },
@@ -1789,7 +1519,7 @@
       "conf": "AFC",
       "rec": "2-12",
       "score": 0,
-      "index": 12.8,
+      "index": 12.6,
       "q": [
         false,
         false,
@@ -1820,9 +1550,9 @@
     {
       "name": "Tennessee Titans",
       "conf": "AFC",
-      "rec": "2-11",
+      "rec": "3-11",
       "score": 0,
-      "index": 4.5,
+      "index": 8.3,
       "q": [
         false,
         false,
@@ -1831,13 +1561,13 @@
         false
       ],
       "vals": [
-        "0.154",
-        "-110 #29",
-        "20.6 #22",
-        "29.1 #29",
-        "-8.5"
+        "0.214",
+        "-104 #28",
+        "20.6 #23",
+        "28.0 #29",
+        "-7.4"
       ],
-      "rtg": -7.3,
+      "rtg": -6.7,
       "fair_pct": null,
       "fair_odds": null,
       "market": null,
@@ -1846,16 +1576,16 @@
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #22 unit, but the #29 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #23 unit, but the #29 area is where a good playoff team picks it apart."
       },
       "avail": 0.906
     },
     {
       "name": "Miami Dolphins",
       "conf": "AFC",
-      "rec": "1-12",
+      "rec": "1-13",
       "score": 0,
-      "index": 4.0,
+      "index": 1.7,
       "q": [
         false,
         false,
@@ -1864,13 +1594,13 @@
         false
       ],
       "vals": [
-        "0.077",
-        "-141 #31",
-        "15.5 #32",
-        "26.4 #24",
-        "-10.8"
+        "0.071",
+        "-162 #31",
+        "14.9 #32",
+        "26.5 #26",
+        "-11.6"
       ],
-      "rtg": -7.8,
+      "rtg": -8.4,
       "fair_pct": null,
       "fair_odds": null,
       "market": null,
@@ -1879,7 +1609,7 @@
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "A middling profile \u2014 leads with its #24 unit, but the #32 area is where a good playoff team picks it apart."
+        "why": "A middling profile \u2014 leads with its #26 unit, but the #32 area is where a good playoff team picks it apart."
       },
       "avail": 0.874
     }
@@ -1899,9 +1629,9 @@
   "value_plays": [
     {
       "name": "Jacksonville Jaguars",
-      "ev": 39,
+      "ev": 50,
       "market": "+1100",
-      "fair_odds": "+765"
+      "fair_odds": "+702"
     }
   ],
   "alias": {}
