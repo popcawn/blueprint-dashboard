@@ -1,7 +1,7 @@
 {
   "sport": "URC",
   "season": "2026-27",
-  "generated": "2026-12-16T18:22:00Z",
+  "generated": "2026-12-21T20:20:43Z",
   "cats": [
     "Percentage (PF/PA) \u2265 124.9",
     "Points for/game top-7",
@@ -19,9 +19,9 @@
   "teams": [
     {
       "name": "Leinster",
-      "conf": "4th",
-      "rec": "4-2 \u00b7 23 pts \u00b7 +106",
-      "gp": 6,
+      "conf": "1st",
+      "rec": "5-2 \u00b7 28 pts \u00b7 +131",
+      "gp": 7,
       "score": 5,
       "q": [
         true,
@@ -31,117 +31,37 @@
         true
       ],
       "vals": [
-        "220.5 #1",
-        "32.33 #2",
-        "14.67 #1",
-        "+17.7 #1",
-        "0.500 #6"
+        "228.4 #1",
+        "33.29 #3",
+        "14.57 #1",
+        "+18.7 #1",
+        "0.500 #5"
       ],
       "index": 100,
-      "rtg": 14.48,
+      "rtg": 14.69,
       "reg": "IRE",
-      "pos": 4,
-      "minor_pct": 80.5,
+      "pos": 1,
+      "minor_pct": 81.8,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 67.4,
-      "fair_odds": "-206",
+      "fair_pct": 66.6,
+      "fair_odds": "-200",
       "read": null,
-      "mk": 135,
-      "market": "+135",
-      "ev": 58,
+      "mk": 130,
+      "market": "+130",
+      "ev": 53,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 58
+        "ev": 53
       }
     },
     {
       "name": "Bulls",
-      "conf": "5th",
-      "rec": "4-2 \u00b7 22 pts \u00b7 +99",
-      "gp": 6,
-      "score": 3,
-      "q": [
-        true,
-        true,
-        false,
-        true,
-        false
-      ],
-      "vals": [
-        "168.3 #2",
-        "40.67 #1",
-        "24.17 #9",
-        "+16.5 #2",
-        "0.333 #9"
-      ],
-      "index": 86.2,
-      "rtg": 10.34,
-      "reg": "RSA",
-      "pos": 5,
-      "minor_pct": 6.8,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 14.9,
-      "fair_odds": "+573",
-      "read": null,
-      "mk": 350,
-      "market": "+350",
-      "ev": -33,
-      "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -33
-      }
-    },
-    {
-      "name": "Stormers",
-      "conf": "6th",
-      "rec": "4-2 \u00b7 22 pts \u00b7 +51",
-      "gp": 6,
-      "score": 3,
-      "q": [
-        true,
-        true,
-        false,
-        true,
-        false
-      ],
-      "vals": [
-        "136.7 #3",
-        "31.67 #3",
-        "23.17 #8",
-        "+8.5 #3",
-        "0.333 #9"
-      ],
-      "index": 77.9,
-      "rtg": 7.86,
-      "reg": "RSA",
-      "pos": 6,
-      "minor_pct": 3.0,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 7.1,
-      "fair_odds": "+1301",
-      "read": null,
-      "mk": 450,
-      "market": "+450",
-      "ev": -61,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -61
-      }
-    },
-    {
-      "name": "Sharks",
-      "conf": "2nd",
-      "rec": "5-1 \u00b7 24 pts \u00b7 +47",
-      "gp": 6,
+      "conf": "3rd",
+      "rec": "5-2 \u00b7 26 pts \u00b7 +108",
+      "gp": 7,
       "score": 4,
       "q": [
         true,
@@ -151,117 +71,197 @@
         true
       ],
       "vals": [
-        "135.9 #4",
-        "29.67 #4",
-        "21.83 #6",
-        "+7.8 #4",
-        "0.667 #2"
+        "167.9 #2",
+        "38.14 #1",
+        "22.71 #8",
+        "+15.4 #2",
+        "0.500 #5"
       ],
-      "index": 71.9,
-      "rtg": 6.06,
+      "index": 86.6,
+      "rtg": 10.68,
       "reg": "RSA",
-      "pos": 2,
-      "minor_pct": 7.6,
+      "pos": 3,
+      "minor_pct": 8.8,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 7.1,
-      "fair_odds": "+1310",
+      "fair_pct": 16.0,
+      "fair_odds": "+523",
       "read": null,
-      "mk": 1400,
-      "market": "+1400",
-      "ev": 6,
+      "mk": 350,
+      "market": "+350",
+      "ev": -28,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 6
+        "kind": "fade",
+        "label": "fade",
+        "ev": -28
       }
     },
     {
-      "name": "Glasgow Warriors",
-      "conf": "1st",
-      "rec": "4-0-2 \u00b7 25 pts \u00b7 +36",
-      "gp": 6,
-      "score": 5,
+      "name": "Stormers",
+      "conf": "2nd",
+      "rec": "5-2 \u00b7 27 pts \u00b7 +93",
+      "gp": 7,
+      "score": 3,
       "q": [
         true,
         true,
+        false,
         true,
+        false
+      ],
+      "vals": [
+        "160.4 #3",
+        "35.29 #2",
+        "22.00 #6",
+        "+13.3 #3",
+        "0.333 #11"
+      ],
+      "index": 82.5,
+      "rtg": 9.45,
+      "reg": "RSA",
+      "pos": 2,
+      "minor_pct": 6.6,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 11.7,
+      "fair_odds": "+757",
+      "read": null,
+      "mk": 350,
+      "market": "+350",
+      "ev": -47,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -47
+      }
+    },
+    {
+      "name": "Sharks",
+      "conf": "6th",
+      "rec": "5-2 \u00b7 24 pts \u00b7 +38",
+      "gp": 7,
+      "score": 3,
+      "q": [
+        false,
+        true,
+        false,
         true,
         true
       ],
       "vals": [
-        "129.5 #5",
-        "26.33 #5",
-        "20.33 #5",
-        "+6.0 #5",
-        "1.000 #1"
+        "124.7 #4",
+        "27.43 #5",
+        "22.00 #6",
+        "+5.4 #4",
+        "0.667 #1"
       ],
-      "index": 64.7,
-      "rtg": 3.91,
-      "reg": "SCO",
-      "pos": 1,
+      "index": 70,
+      "rtg": 5.69,
+      "reg": "RSA",
+      "pos": 6,
       "minor_pct": 2.1,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 2.8,
-      "fair_odds": "+3434",
+      "fair_pct": 3.9,
+      "fair_odds": "+2445",
       "read": null,
-      "mk": 400,
-      "market": "+400",
-      "ev": -86,
+      "mk": 1200,
+      "market": "+1200",
+      "ev": -49,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -86
+        "ev": -49
+      }
+    },
+    {
+      "name": "Glasgow Warriors",
+      "conf": "5th",
+      "rec": "4-1-2 \u00b7 25 pts \u00b7 +11",
+      "gp": 7,
+      "score": 1,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "106.8 #8",
+        "24.57 #9",
+        "23.00 #9",
+        "+1.6 #7",
+        "0.667 #1"
+      ],
+      "index": 62.7,
+      "rtg": 3.49,
+      "reg": "SCO",
+      "pos": 5,
+      "minor_pct": 0.7,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 1.3,
+      "fair_odds": "+7563",
+      "read": null,
+      "mk": 500,
+      "market": "+500",
+      "ev": -92,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -92
       }
     },
     {
       "name": "Ulster",
-      "conf": "12th",
-      "rec": "1-3-2 \u00b7 14 pts \u00b7 -29",
-      "gp": 6,
-      "score": 0,
+      "conf": "10th",
+      "rec": "2-3-2 \u00b7 19 pts \u00b7 +7",
+      "gp": 7,
+      "score": 1,
       "q": [
         false,
-        false,
+        true,
         false,
         false,
         false
       ],
       "vals": [
-        "84.0 #11",
-        "25.33 #8",
-        "30.17 #11",
-        "-4.8 #11",
-        "0.375 #8"
+        "103.6 #10",
+        "28.86 #4",
+        "27.86 #11",
+        "+1.0 #9",
+        "0.375 #10"
       ],
-      "index": 56,
-      "rtg": 1.31,
+      "index": 59.6,
+      "rtg": 2.58,
       "reg": "IRE",
-      "pos": 12,
+      "pos": 10,
       "minor_pct": 0.0,
       "premier": false,
       "alive": null,
       "bet_ok": true,
       "fair_pct": 0.2,
-      "fair_odds": "+42453",
+      "fair_odds": "+48680",
       "read": null,
-      "mk": 4000,
-      "market": "+4000",
-      "ev": -90,
+      "mk": 2500,
+      "market": "+2500",
+      "ev": -95,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -90
+        "ev": -95
       }
     },
     {
       "name": "Munster",
       "conf": "9th",
-      "rec": "2-3-1 \u00b7 15 pts \u00b7 +1",
-      "gp": 6,
+      "rec": "3-3-1 \u00b7 19 pts \u00b7 +11",
+      "gp": 7,
       "score": 2,
       "q": [
         false,
@@ -271,57 +271,57 @@
         true
       ],
       "vals": [
-        "100.8 #9",
-        "19.83 #14",
-        "19.67 #4",
-        "+0.2 #9",
-        "0.500 #6"
+        "109.3 #7",
+        "18.43 #15",
+        "16.86 #2",
+        "+1.6 #7",
+        "0.500 #5"
       ],
-      "index": 57,
-      "rtg": 1.62,
+      "index": 56.2,
+      "rtg": 1.54,
       "reg": "IRE",
       "pos": 9,
-      "minor_pct": null,
+      "minor_pct": 0.0,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.2,
+      "fair_pct": 0.1,
       "fair_odds": "+50000+",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": -95,
+      "ev": -96,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -95
+        "ev": -96
       }
     },
     {
       "name": "Edinburgh",
-      "conf": "3rd",
-      "rec": "5-1 \u00b7 24 pts \u00b7 +33",
-      "gp": 6,
+      "conf": "4th",
+      "rec": "5-2 \u00b7 26 pts \u00b7 +30",
+      "gp": 7,
       "score": 3,
       "q": [
-        true,
         false,
         true,
         false,
+        true,
         true
       ],
       "vals": [
-        "128.4 #6",
-        "24.83 #9",
-        "19.33 #3",
-        "+5.5 #6",
-        "0.667 #2"
+        "120.4 #5",
+        "25.29 #6",
+        "21.00 #4",
+        "+4.3 #5",
+        "0.500 #5"
       ],
-      "index": 45.7,
-      "rtg": -1.77,
+      "index": 46.3,
+      "rtg": -1.42,
       "reg": "SCO",
-      "pos": 3,
-      "minor_pct": 0.1,
+      "pos": 4,
+      "minor_pct": 0.0,
       "premier": false,
       "alive": null,
       "bet_ok": true,
@@ -330,75 +330,35 @@
       "read": null,
       "mk": 4000,
       "market": "+4000",
-      "ev": -94,
+      "ev": -98,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -94
-      }
-    },
-    {
-      "name": "Lions",
-      "conf": "11th",
-      "rec": "3-3 \u00b7 14 pts \u00b7 -46",
-      "gp": 6,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "76.0 #13",
-        "24.33 #10",
-        "32.00 #13",
-        "-7.7 #13",
-        "0.000 #14"
-      ],
-      "index": 53.6,
-      "rtg": 0.6,
-      "reg": "RSA",
-      "pos": 11,
-      "minor_pct": 0.0,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 6500,
-      "market": "+6500",
-      "ev": -92,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -92
+        "ev": -98
       }
     },
     {
       "name": "Connacht",
       "conf": "7th",
-      "rec": "3-3 \u00b7 15 pts \u00b7 -42",
-      "gp": 6,
-      "score": 1,
+      "rec": "4-3 \u00b7 20 pts \u00b7 -39",
+      "gp": 7,
+      "score": 2,
       "q": [
         false,
-        false,
+        true,
         false,
         false,
         true
       ],
       "vals": [
-        "77.3 #12",
-        "23.83 #11",
-        "30.83 #12",
-        "-7.0 #12",
-        "0.667 #2"
+        "81.7 #12",
+        "24.86 #7",
+        "30.43 #12",
+        "-5.6 #12",
+        "0.667 #1"
       ],
-      "index": 50.6,
-      "rtg": -0.29,
+      "index": 49.3,
+      "rtg": -0.51,
       "reg": "IRE",
       "pos": 7,
       "minor_pct": null,
@@ -408,20 +368,20 @@
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 10000,
-      "market": "+10000",
-      "ev": -95,
+      "mk": 5000,
+      "market": "+5000",
+      "ev": -99,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -95
+        "ev": -99
       }
     },
     {
       "name": "Cardiff Blues",
-      "conf": "10th",
-      "rec": "3-3 \u00b7 14 pts \u00b7 -4",
-      "gp": 6,
+      "conf": "8th",
+      "rec": "4-3 \u00b7 19 pts \u00b7 +7",
+      "gp": 7,
       "score": 1,
       "q": [
         false,
@@ -431,22 +391,22 @@
         true
       ],
       "vals": [
-        "97.1 #10",
-        "22.33 #12",
-        "23.00 #7",
-        "-0.7 #10",
-        "0.667 #2"
+        "104.6 #9",
+        "22.86 #11",
+        "21.86 #5",
+        "+1.0 #9",
+        "0.667 #1"
       ],
       "index": 42.4,
-      "rtg": -2.77,
+      "rtg": -2.6,
       "reg": "WAL",
-      "pos": 10,
+      "pos": 8,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": null,
-      "fair_odds": null,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
       "read": null,
       "mk": null,
       "market": null,
@@ -454,118 +414,10 @@
       "verdict": null
     },
     {
-      "name": "Benetton Treviso",
+      "name": "Lions",
       "conf": "13th",
-      "rec": "1-3-2 \u00b7 13 pts \u00b7 +11",
-      "gp": 6,
-      "score": 1,
-      "q": [
-        false,
-        false,
-        true,
-        false,
-        false
-      ],
-      "vals": [
-        "109.6 #7",
-        "20.83 #13",
-        "19.00 #2",
-        "+1.8 #7",
-        "0.250 #12"
-      ],
-      "index": 32.8,
-      "rtg": -5.64,
-      "reg": "ITA",
-      "pos": 13,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": null,
-      "fair_odds": null,
-      "read": null,
-      "mk": 30000,
-      "market": "+30000",
-      "ev": null,
-      "verdict": null
-    },
-    {
-      "name": "Scarlets",
-      "conf": "15th",
-      "rec": "1-5 \u00b7 10 pts \u00b7 -67",
-      "gp": 6,
-      "score": 1,
-      "q": [
-        false,
-        true,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "70.2 #14",
-        "26.33 #5",
-        "37.50 #15",
-        "-11.2 #14",
-        "0.000 #14"
-      ],
-      "index": 32.7,
-      "rtg": -5.66,
-      "reg": "WAL",
-      "pos": 15,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": null,
-      "fair_odds": null,
-      "read": null,
-      "mk": 50000,
-      "market": "+50000",
-      "ev": null,
-      "verdict": null
-    },
-    {
-      "name": "Dragons",
-      "conf": "8th",
-      "rec": "2-3-1 \u00b7 15 pts \u00b7 +4",
-      "gp": 6,
-      "score": 1,
-      "q": [
-        false,
-        true,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "102.6 #8",
-        "26.33 #5",
-        "25.67 #10",
-        "+0.7 #8",
-        "0.167 #13"
-      ],
-      "index": 24.3,
-      "rtg": -8.19,
-      "reg": "WAL",
-      "pos": 8,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": null,
-      "fair_odds": null,
-      "read": null,
-      "mk": 50000,
-      "market": "+50000",
-      "ev": null,
-      "verdict": null
-    },
-    {
-      "name": "Ospreys",
-      "conf": "14th",
-      "rec": "2-4 \u00b7 11 pts \u00b7 -73",
-      "gp": 6,
+      "rec": "3-4 \u00b7 14 pts \u00b7 -88",
+      "gp": 7,
       "score": 0,
       "q": [
         false,
@@ -575,16 +427,56 @@
         false
       ],
       "vals": [
-        "62.0 #15",
-        "19.83 #14",
-        "32.00 #13",
-        "-12.2 #15",
-        "0.333 #9"
+        "64.7 #14",
+        "23.00 #10",
+        "35.57 #16",
+        "-12.6 #14",
+        "0.000 #14"
       ],
-      "index": 30.2,
-      "rtg": -6.42,
-      "reg": "WAL",
-      "pos": 14,
+      "index": 47.6,
+      "rtg": -1.03,
+      "reg": "RSA",
+      "pos": 13,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 6500,
+      "market": "+6500",
+      "ev": -99,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -99
+      }
+    },
+    {
+      "name": "Benetton Treviso",
+      "conf": "11th",
+      "rec": "2-3-2 \u00b7 17 pts \u00b7 +15",
+      "gp": 7,
+      "score": 2,
+      "q": [
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "111.5 #6",
+        "20.86 #13",
+        "18.71 #3",
+        "+2.1 #6",
+        "0.500 #5"
+      ],
+      "index": 31.8,
+      "rtg": -5.77,
+      "reg": "ITA",
+      "pos": 11,
       "minor_pct": null,
       "premier": false,
       "alive": null,
@@ -598,10 +490,10 @@
       "verdict": null
     },
     {
-      "name": "Zebre",
-      "conf": "16th",
-      "rec": "0-6 \u00b7 2 pts \u00b7 -127",
-      "gp": 6,
+      "name": "Scarlets",
+      "conf": "15th",
+      "rec": "1-6 \u00b7 10 pts \u00b7 -77",
+      "gp": 7,
       "score": 0,
       "q": [
         false,
@@ -611,14 +503,122 @@
         false
       ],
       "vals": [
-        "43.6 #16",
-        "16.33 #16",
-        "37.50 #15",
-        "-21.2 #16",
+        "67.2 #13",
+        "22.57 #12",
+        "33.57 #13",
+        "-11.0 #13",
+        "0.000 #14"
+      ],
+      "index": 33.1,
+      "rtg": -5.39,
+      "reg": "WAL",
+      "pos": 15,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": null,
+      "fair_odds": null,
+      "read": null,
+      "mk": 80000,
+      "market": "+80000",
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Ospreys",
+      "conf": "14th",
+      "rec": "2-5 \u00b7 11 pts \u00b7 -109",
+      "gp": 7,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "55.0 #15",
+        "19.00 #14",
+        "34.57 #14",
+        "-15.6 #15",
+        "0.250 #12"
+      ],
+      "index": 25.3,
+      "rtg": -7.72,
+      "reg": "WAL",
+      "pos": 14,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": null,
+      "fair_odds": null,
+      "read": null,
+      "mk": 20000,
+      "market": "+20000",
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Dragons",
+      "conf": "12th",
+      "rec": "2-4-1 \u00b7 15 pts \u00b7 -7",
+      "gp": 7,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "96.1 #11",
+        "24.71 #8",
+        "25.71 #10",
+        "-1.0 #11",
+        "0.125 #13"
+      ],
+      "index": 23.2,
+      "rtg": -8.35,
+      "reg": "WAL",
+      "pos": 12,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": null,
+      "fair_odds": null,
+      "read": null,
+      "mk": 80000,
+      "market": "+80000",
+      "ev": null,
+      "verdict": null
+    },
+    {
+      "name": "Zebre",
+      "conf": "16th",
+      "rec": "0-7 \u00b7 3 pts \u00b7 -131",
+      "gp": 7,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "46.7 #16",
+        "16.43 #16",
+        "35.14 #15",
+        "-18.7 #16",
         "0.000 #14"
       ],
       "index": 0,
-      "rtg": -15.45,
+      "rtg": -15.32,
       "reg": "ITA",
       "pos": 16,
       "minor_pct": null,
@@ -628,33 +628,33 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": 150000,
-      "market": "+150000",
+      "mk": 250000,
+      "market": "+250000",
       "ev": null,
       "verdict": null
     }
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 16",
+  "market_asof": "Dec 21",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2027,
   "premier": null,
-  "games_left": 96,
+  "games_left": 88,
   "sims": 20000,
   "hfa2": {
-    "same": 3.43,
-    "inter": 6.86
+    "same": 4.18,
+    "inter": 7.07
   },
   "sig": 12,
   "prediction": {
     "pick": "Leinster",
-    "why": "<b>Leinster</b> is the model's #1: 67.4% to win the URC title (fair -206). 96 regular-season games left are simulated, then the play-offs (20,000 runs). Bet window open until the first final."
+    "why": "<b>Leinster</b> is the model's #1: 66.6% to win the URC title (fair -200). 88 regular-season games left are simulated, then the play-offs (20,000 runs). Bet window open until the first final."
   },
-  "season_pct": 33,
-  "gp_min": 6,
-  "gp_max": 6,
+  "season_pct": 39,
+  "gp_min": 7,
+  "gp_max": 7,
   "bet_url": [
     "DraftKings",
     "https://sportsbook.draftkings.com/leagues/rugbyunion/united-rugby-championship"
@@ -665,7 +665,7 @@
     "status": "firming",
     "emoji": "\ud83d\udfe1",
     "label": "Firming up",
-    "note": "6 games in \u2014 directional, but records still carry schedule noise. Lean on point differential."
+    "note": "7 games in \u2014 directional, but records still carry schedule noise. Lean on point differential."
   },
   "sig_th": {
     "firm": 5,
@@ -675,9 +675,9 @@
   "value_plays": [
     {
       "name": "Leinster",
-      "ev": 58,
-      "market": "+135",
-      "fair_odds": "-206"
+      "ev": 53,
+      "market": "+130",
+      "fair_odds": "-200"
     }
   ],
   "alias": {
