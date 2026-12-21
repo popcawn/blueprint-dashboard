@@ -2277,6 +2277,37 @@ def _am_int(px):
     try: return int(float(x))
     except Exception: return None
 
+def archive_entry(data):
+    """One refresh as the board showed it: every team's rank, fair %, price, each book's price, EV and tag, plus the day's picks."""
+    teams = [t for t in data.get("teams") or [] if t.get("fair_pct") or t.get("market")]
+    order = sorted(teams, key=lambda t: -(t.get("fair_pct") or 0))
+    best = next((t["name"] for t in teams if (t.get("verdict") or {}).get("kind") == "best"), None)
+    return {"at": data.get("generated"), "pct": data.get("season_pct"), "stage": data.get("stage"),
+            "asof": data.get("market_asof"), **({"book_dates": data["book_dates"]} if data.get("book_dates") else {}),
+            "top": order[0]["name"] if order and order[0].get("fair_pct") else None, "best": best,
+            "vp": [v["name"] for v in data.get("value_plays") or []],
+            # team -> [rank by fair %, fair %, best price, EV %, tag, {book: price}]
+            "teams": {t["name"]: [i + 1, t.get("fair_pct"), t.get("market"), t.get("ev"), (t.get("verdict") or {}).get("kind"),
+                                  t.get("books") or {}] for i, t in enumerate(order)}}
+
+def log_archive(name, data):
+    """(2026-12-21, user: "when i refresh the boards with fresh odds, the old odds and tags should be saved in the background to reference
+       for future use") data/archive/<name>.json: every refresh's prices and tags, never trimmed. The board itself shows only the fresh
+       odds; the history file keeps one snapshot a day (a same-day refresh replaces it), so this is where every earlier refresh lives.
+       A refresh that changes nothing (same prices, ranks, tags) only moves the last entry's "to"."""
+    if data.get("status") == "preseason" or not data.get("teams"): return
+    e = archive_entry(data)
+    ap = os.path.join(DATA, "archive", f"{name}.json")
+    os.makedirs(os.path.dirname(ap), exist_ok=True)
+    try: arc = json.load(open(ap, encoding="utf-8"))
+    except Exception: arc = {"about": "Every board refresh: at, season %, stage, price date(s), top pick, best value, value plays, and teams = "
+                                      "{team: [rank, fair %, best price, EV %, tag, {book: price}]}. 'to' = the last refresh that showed the same.",
+                             "log": []}
+    same = lambda a, b: {k: v for k, v in a.items() if k not in ("at", "to", "pct")} == {k: v for k, v in b.items() if k not in ("at", "to", "pct")}
+    if arc["log"] and same(arc["log"][-1], e): arc["log"][-1]["to"] = e["at"]
+    else: arc["log"].append(e)
+    with open(ap, "w", encoding="utf-8", newline="\n") as fh: json.dump(arc, fh, separators=(",", ":"), ensure_ascii=False)
+
 def log_prices(name, data):
     """(2026-11-25, user: "save every price the boards see") The permanent price log, data/prices/<name>.json.
        Every build writes down each book's title prices exactly as the board saw them -- the odds feed (FanDuel / DraftKings) and
@@ -3417,6 +3448,8 @@ def main():
                 json.dump(data, f, indent=2)
             log_history(name, data)
             log_prices(name, data)
+            try: log_archive(name, data)
+            except Exception as e: print(f"  {name}: archive skipped: {e}", file=sys.stderr)
             if data.get("status") == "preseason":
                 built[name] = "preseason (no games yet)"
             else:
