@@ -164,9 +164,12 @@
   .sportbar button.off{color:var(--ink3);font-weight:500}
   .sportbar button.on{background:var(--ink);color:var(--bg)}
   .sbarr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-size:16px;line-height:1;cursor:pointer;display:none;padding:0}
-  .sbarr.l{left:-4px} .sbarr.r{right:-4px}
+  .sbarr.l{left:2px} .sbarr.r{right:2px}   /* (2026-12-21, user: "i trigger refresh on accident while clicking scroll") arrows stay inside the strip */
   .sbwrap.cl .sbarr.l,.sbwrap.cr .sbarr.r{display:block}
-  .tbbtns{flex:0 0 auto;display:flex;gap:6px}
+  .tbbtns{flex:0 0 auto;display:flex;gap:6px;margin-left:6px;padding-left:12px;border-left:1px solid var(--line)}
+  /* Refresh needs a second tap within 3 s: the first one only arms it */
+  .ib{position:relative} .ib.arm{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+  .ib.arm::after{content:"Tap again to refresh";position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;font:600 11px var(--sans);background:var(--ink);color:var(--panel);padding:4px 8px;border-radius:6px;z-index:30;pointer-events:none}
   .ib{width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink2);cursor:pointer}
   .ib:hover{color:var(--ink);border-color:var(--line2)} .ib:disabled{opacity:.45;cursor:default}
   .ib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -398,7 +401,7 @@
 <header class="topbar"><div class="tb">
   <a class="brand">Champions</a>
   <div class="sbwrap" id="sbwrap"><button class="sbarr l" onclick="sbScroll(-1)" aria-label="Earlier sports">‹</button><nav class="sportbar" id="tabs" onscroll="sbArrows()"></nav><button class="sbarr r" onclick="sbScroll(1)" aria-label="Later sports">›</button></div>
-  <div class="tbbtns"><button class="ib" id="rfbtn" aria-label="Refresh this board" onclick="runBlueprint([cur],'rfmsg')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><button class="ib" aria-label="Settings: rebuild several boards, theme, GitHub token" title="Settings: rebuild several boards, theme, GitHub token" onclick="toggleMore()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+  <div class="tbbtns"><button class="ib" id="rfbtn" aria-label="Refresh this board (tap twice)" onclick="rfTap()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><button class="ib" aria-label="Settings: rebuild several boards, theme, GitHub token" title="Settings: rebuild several boards, theme, GitHub token" onclick="toggleMore()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
 </div></header>
 <div class="layout"><main class="wrap">
   <div class="strip" id="strip"></div>
@@ -686,7 +689,7 @@ async function loadParlay(force){
 function drawParlay(){
   const el=document.getElementById('wkparlay'); if(!el||!WKP) return;
   const d=DATA.nfl, bank=+(bankDefault()||0), sev=e=>(e>=0?'+':'')+(100*e).toFixed(1)+'%', GL=d.game_lines;
-  const hdr=s=>`<summary>This week's parlay <span class="musub">· ${s}</span></summary><div class="munote" style="margin:0 0 4px">Automatic: the two moneyline TAKEs with the biggest stakes. <button class="rfb rf" title="Pull fresh FanDuel prices: rebuilds the NFL board (~1–2 min, 3 Odds API credits)" onclick="document.getElementById('rfbtn').click()">↻ FanDuel</button></div>`;
+  const hdr=s=>`<summary>This week's parlay <span class="musub">· ${s}</span></summary><div class="munote" style="margin:0 0 4px">Automatic: the two moneyline TAKEs with the biggest stakes. <button class="rfb rf" title="Pull fresh FanDuel prices: rebuilds the NFL board (~1–2 min, 3 Odds API credits)" onclick="rfTap(true)">↻ FanDuel</button></div>`;
   if(WKP.err){ el.innerHTML=hdr("couldn't load")+`<div class="munote">Couldn't load this week's lines from ESPN (${WKP.err}).</div>`; return; }
   if(WKP.season.type&&WKP.season.type!==2){ el.innerHTML=hdr("regular season only")+`<div class="munote">Regular season only — the rule was never tested on ${WKP.season.type===3?'playoff':'preseason'} games.</div>`; return; }
   if(!GL||!(GL.games||[]).length){ el.innerHTML=hdr("no game lines yet")+`<div class="munote">No FanDuel game lines yet — they come with the NFL board's next build (press Run, or ↻ FanDuel).</div>`; return; }
@@ -1778,6 +1781,11 @@ function projHTML(p,ch){ if(!p) return "";
     +(p.won.length?`<div class="blpw">${p.won.map(k=>`<span>✓ ${esc(nm(k))}</span>`).join("")}</div>`:"")
     +(near.length?`<div class="blwg">Closest to cashing</div>`+near.map(srow).join(""):"")
     +`<details class="blpm"><summary>By team · what rides on each</summary>${p.teams.filter(o=>o.ride>=1).map(row).join("")}</details></details>`; }
+// (2026-12-21, user: "i trigger refresh on accident while clicking scroll") the header Refresh arms on the first tap, runs on a second within 3 s
+let RF_ARM=0;
+function rfTap(force){ const b=document.getElementById("rfbtn"); if(!b||b.disabled) return;
+  if(force||Date.now()<RF_ARM){ RF_ARM=0; b.classList.remove("arm"); return runBlueprint([cur],"rfmsg"); }
+  RF_ARM=Date.now()+3000; b.classList.add("arm"); setTimeout(()=>{ if(Date.now()>=RF_ARM) b.classList.remove("arm"); },3050); }
 let BL_MOPEN=false, SL_FILT=[], SL_ALL=true;   // (2026-12-11, user: "default to all")
 // tap a team in Your slips -> add it to the picked teams (slips with ALL of them; the switch makes it any of them); tap it again to drop it; Show all clears
 function slFilt(el){ const k=el&&el.dataset?el.dataset.k:null; if(!k) SL_FILT=[]; else SL_FILT=SL_FILT.includes(k)?SL_FILT.filter(x=>x!==k):[...SL_FILT,k]; if(SL_FILT.length<2) SL_ALL=true; renderBlends(); }
