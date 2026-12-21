@@ -315,14 +315,17 @@
   .blw1 i{font-style:normal;font-size:10.5px;color:var(--ink3);white-space:nowrap} .blw1 span{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink2)}
   .blw2{font-size:11.5px;color:var(--ink3)}
   .blwg{font-size:11px;font-weight:600;color:var(--ink2);margin-top:12px;padding-bottom:2px;border-bottom:1px solid var(--line,rgba(127,127,127,.2))}
-  .blsl{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+  /* Your slips (2026-12-21, user: "make the my slips section more noticable, everything seems to blend in"): its own tinted block with an accent edge, slips as cards */
+  .blsl{margin-top:14px;padding:10px 10px 10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);box-shadow:inset 3px 0 0 var(--accent)}
   .blpd{font-size:11.5px;margin-top:4px} .blpd.up{color:var(--good)} .blpd.dn{color:var(--bad)}
   .blpw{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px} .blpw span{font-size:11.5px;color:var(--good);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
   .blpm>summary{cursor:pointer;font-size:11.5px;color:var(--ink3);margin-top:6px}
   .blpj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:10px;padding:8px 4px;border-radius:9px;background:var(--panel2);text-align:center}
   .blpj b{display:block;font:600 13.5px var(--mono);color:var(--ink)} .blpj span{font-size:10.5px;color:var(--ink3)}
-  .blsl>summary{cursor:pointer;list-style:none;font-size:12.5px;color:var(--ink2)} .blsl>summary::-webkit-details-marker{display:none}
-  .blsl>summary::before{content:"\25B8  ";color:var(--ink3)} .blsl[open]>summary::before{content:"\25BE  "}
+  .blsl>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .blsl>summary::-webkit-details-marker{display:none}
+  .blsl>summary .slt{font:700 15px var(--head);color:var(--ink)} .blsl>summary .slm{order:3;flex-basis:100%;font-size:12px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+  .blsl>summary .ck-car{color:var(--accent)} .blsl[open]>summary{padding-bottom:6px;margin-bottom:4px;border-bottom:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}
+  .blsl .slp{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px;margin-top:6px} .blsl .slp:first-of-type{border-top:1px solid var(--line);margin-top:8px}
   .blexp{font-size:11px;color:var(--ink3);margin-top:3px}
   .slp{padding:7px 0;border-top:1px solid var(--line);font-size:12.5px} .slp:first-of-type{border-top:0;margin-top:4px}
   .slh{display:flex;align-items:baseline;gap:6px;color:var(--ink2)} .slh b{font:600 12.5px var(--mono);color:var(--ink)}
@@ -1732,7 +1735,7 @@ function blendsHTML(){
   const fNm=k=>k.slice(k.indexOf("|")+1), fName=SL_FILT.map(k=>`<b>${esc(fNm(k))}</b>`).join(SL_ALL?" + ":" or "), fMoney=shown.filter(x=>x.st==="live").reduce((m,x)=>m+(+x.s.stake||0),0);
   h+=calHTML();
   h+=projHTML(R.proj,R.slipCh);
-  h+=`<details class="blsl"><summary>Your slips · ${live.length} live · ${money(Math.round(live.reduce((m,x)=>m+(+x.s.stake||0),0)))} in</summary>`
+  h+=`<details class="blsl"><summary><span class="slt">Your slips</span><span class="slm">${live.length} live · ${money(Math.round(live.reduce((m,x)=>m+(+x.s.stake||0),0)))} in${live.length&&R.cov?` · ${covP(R.cov.any)} cashes`:""}</span><i class="ck-car">▾</i></summary>`
     +(live.length&&R.cov?`<div class="blexp">Something cashes <b>${covP(R.cov.any)}</b></div>`:"")
     +(R.disc.bankSet?`<div class="blexp">Futures bankroll <b>${money(R.disc.bank)}</b> left to stake · <button class="lnk" onclick="setBank()">change</button></div>`:"")
     +(most?`<div class="blexp">Most on: ${most}</div>`:"")
