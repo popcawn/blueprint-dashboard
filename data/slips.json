@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:10:34.000Z",
+ "updated": "2026-12-22T16:08:13.000Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -839,6 +839,72 @@
      "lg": "wcvb",
      "team": "Pittsburgh",
      "res": "won"
+    }
+   ]
+  },
+  {
+   "id": "s38",
+   "book": "DraftKings",
+   "stake": 5,
+   "pays": 228217.5,
+   "added": "2026-12-22",
+   "legs": [
+    {
+     "lg": "liiga",
+     "team": "Lukko"
+    },
+    {
+     "lg": "urc",
+     "team": "Leinster"
+    },
+    {
+     "lg": "ehfcl",
+     "team": "Barcelona"
+    },
+    {
+     "lg": "uel",
+     "team": "Benfica"
+    },
+    {
+     "lg": "wcbb",
+     "team": "Michigan Wolverines"
+    },
+    {
+     "lg": "ahl",
+     "team": "Rochester Americans"
+    }
+   ]
+  },
+  {
+   "id": "s39",
+   "book": "DraftKings",
+   "stake": 5,
+   "pays": 167359.5,
+   "added": "2026-12-22",
+   "legs": [
+    {
+     "lg": "liiga",
+     "team": "Lukko"
+    },
+    {
+     "lg": "urc",
+     "team": "Leinster"
+    },
+    {
+     "lg": "ehfcl",
+     "team": "Barcelona"
+    },
+    {
+     "lg": "uel",
+     "team": "Benfica"
+    },
+    {
+     "lg": "wcbb",
+     "team": "Michigan Wolverines"
+    },
+    {
+     "lg": "ahl",
+     "team": "Grand Rapids Griffins"
     }
    ]
   }
