@@ -93,7 +93,10 @@
   .warn{color:var(--warn)}
   .preseason{text-align:center;color:var(--ink3);padding:56px 16px}.preseason .big{font-size:46px;margin-bottom:12px}
   .pop{position:fixed;inset:0;background:#0f172699;display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
-  .pop.on{display:flex} .pop .box{background:var(--panel);border-radius:16px;padding:20px;max-width:470px;width:100%;box-shadow:var(--shadow)}
+  .pop.on{display:flex} .pop .box{background:var(--panel);border-radius:16px;padding:20px;max-width:470px;width:100%;box-shadow:var(--shadow);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  /* (2026-12-22, user: on mobile a pasted screenshot pushed Save off-screen) the box scrolls inside the screen; Save/Cancel stay pinned at its bottom */
+  .pop .pfoot{display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:-20px;margin:0 -20px -20px;padding:10px 20px 14px;background:var(--panel);border-top:1px solid var(--line);z-index:2}
+  @media(max-width:620px){.ppimgwrap{max-height:170px}}
   .pop input{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;color:var(--ink);padding:9px;margin:9px 0;font-size:13px}
   .pop p{font-size:12.5px;color:var(--ink2);line-height:1.5}
   #pop{z-index:90} .pplink{font-size:12px;color:var(--ink3);margin-left:auto}
@@ -422,7 +425,7 @@
   <div class="ppstat" id="ppstat"></div>
   <div class="ppgrid"><textarea id="pptxt" rows="9" spellcheck="false" placeholder="Paste a screenshot here, or type prices:&#10;Nashville SC: +350&#10;Vancouver Whitecaps: +450" oninput="PPTOUCH.add(PPBK);checkPP()"></textarea><div class="ppimgwrap"><img id="ppprev" alt="your screenshot" hidden></div></div>
   <div class="ppcheck" id="ppcheck"></div>
-  <div style="display:flex;gap:8px;justify-content:flex-end">
+  <div class="pfoot">
     <button class="btn ghost" onclick="closePP()">Cancel</button>
     <button class="btn" id="ppsave" onclick="savePrices()">Save &amp; rebuild</button>
   </div>
@@ -434,7 +437,7 @@
   <div class="pprow"><label class="btn sm">Pick screenshots<input id="bkimg" type="file" accept="image/*" multiple hidden onchange="bulkAdd(this.files);this.value=''"></label><span class="sub">or paste / drop images here</span></div>
   <div class="ppstat" id="bkstat"></div>
   <div id="bklist" class="bklist"></div>
-  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn ghost" onclick="closeBulk()">Cancel</button><button class="btn" id="bksave" onclick="bulkSave()" disabled>Save all &amp; rebuild</button></div>
+  <div class="pfoot"><button class="btn ghost" onclick="closeBulk()">Cancel</button><button class="btn" id="bksave" onclick="bulkSave()" disabled>Save all &amp; rebuild</button></div>
 </div></div>
 
 <div class="pop" id="slpop"><div class="box wide">
@@ -444,7 +447,7 @@
     <input id="slstake" inputmode="decimal" placeholder="Stake $" style="width:110px;margin:0" oninput="slStakeIn()"><input id="slpays" inputmode="decimal" placeholder="Pays $" style="width:130px;margin:0" oninput="SL_PAYS_EDIT=true"></div>
   <textarea id="sltxt" rows="6" spellcheck="false" placeholder="Jaguars&#10;Montana State&#10;Canes" oninput="checkSlip()"></textarea>
   <div class="ppcheck" id="slcheck"></div><div class="ppstat" id="slstat"></div>
-  <div style="display:flex;gap:8px;justify-content:flex-end">
+  <div class="pfoot">
     <button class="btn ghost" onclick="document.getElementById('slpop').classList.remove('on')">Cancel</button>
     <button class="btn" id="slsave" onclick="addSlip()">Save slip</button>
   </div>
@@ -457,7 +460,7 @@
   <form id="tokForm" action="#" method="post" onsubmit="event.preventDefault();saveTok()" style="margin:0">
   <input type="text" name="username" autocomplete="username" value="dashboard-bot" readonly tabindex="-1" aria-hidden="true" style="position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;pointer-events:none">
   <input id="tok" name="password" type="password" placeholder="github_pat_…" autocomplete="current-password" autocapitalize="off" spellcheck="false">
-  <div style="display:flex;gap:8px;justify-content:flex-end">
+  <div class="pfoot">
     <button type="button" class="btn ghost" onclick="document.getElementById('pop').classList.remove('on')">Cancel</button>
     <button type="submit" class="btn">Save</button>
   </div>
