@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T16:10:34.000Z",
+ "updated": "2026-12-22T16:07:14.000Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -839,6 +839,32 @@
      "lg": "wcvb",
      "team": "Pittsburgh",
      "res": "won"
+    }
+   ]
+  },
+  {
+   "id": "s38",
+   "book": "DraftKings",
+   "stake": 5,
+   "pays": 55,
+   "added": "2026-12-22",
+   "legs": [
+    {
+     "lg": "ahl",
+     "team": "Grand Rapids Griffins"
+    }
+   ]
+  },
+  {
+   "id": "s39",
+   "book": "DraftKings",
+   "stake": 5,
+   "pays": 75,
+   "added": "2026-12-22",
+   "legs": [
+    {
+     "lg": "ahl",
+     "team": "Rochester Americans"
     }
    ]
   }
