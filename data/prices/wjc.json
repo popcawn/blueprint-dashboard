@@ -2,6 +2,8 @@
  "about": "Every title price the wjc board has seen, per book. One entry per change: from/to = the first and last build that showed these prices (UTC); asof = the date on a pasted screenshot; odds = American. Entries with src 'history' were rebuilt from the board's saved snapshots (best price only). Written by scripts/build.py log_prices; never trimmed.",
  "log": [
   {"book":"FanDuel","from":"2026-12-14T17:34:26Z","to":"2026-12-14T17:34:52Z","asof":"Dec 14","odds":{"Canada":105,"Sweden":500,"USA":300,"Czechia":500,"Finland":900,"Slovakia":3500,"Switzerland":6500,"Latvia":50000,"Germany":10000,"Norway":50000}},
-  {"book":"DraftKings","from":"2026-12-14T17:34:26Z","to":"2026-12-14T17:34:52Z","asof":"Dec 14","odds":{"Canada":-110,"Sweden":450,"USA":300,"Czechia":950,"Finland":1200,"Slovakia":4500,"Switzerland":12500,"Latvia":50000,"Germany":35000,"Norway":50000}}
+  {"book":"DraftKings","from":"2026-12-14T17:34:26Z","to":"2026-12-14T17:34:52Z","asof":"Dec 14","odds":{"Canada":-110,"Sweden":450,"USA":300,"Czechia":950,"Finland":1200,"Slovakia":4500,"Switzerland":12500,"Latvia":50000,"Germany":35000,"Norway":50000}},
+  {"book":"DraftKings","from":"2026-12-23T17:03:25Z","to":"2026-12-23T17:03:25Z","asof":"Dec 23","odds":{"Canada":-135,"Sweden":650,"USA":350,"Czechia":600,"Finland":1200,"Slovakia":3500,"Switzerland":10000,"Latvia":50000,"Germany":25000,"Norway":50000}},
+  {"book":"FanDuel","from":"2026-12-23T17:03:25Z","to":"2026-12-23T17:03:25Z","asof":"Dec 23","odds":{"Canada":110,"Sweden":1300,"USA":600,"Finland":15000,"Slovakia":4000,"Switzerland":15000,"Germany":40000,"Norway":50000}}
  ]
 }

@@ -75,5 +75,93 @@
     "ev": null
    }
   }
+ },
+ {
+  "date": "2026-12-23",
+  "gp": 0,
+  "mx": 1,
+  "teams": {
+   "Canada": {
+    "sc": 1,
+    "idx": 100,
+    "fp": 30.0,
+    "mkt": "+110",
+    "ev": -37
+   },
+   "Sweden": {
+    "sc": 1,
+    "idx": 95.8,
+    "fp": 25.7,
+    "mkt": "+1300",
+    "ev": 260
+   },
+   "USA": {
+    "sc": 1,
+    "idx": 91.3,
+    "fp": 19.6,
+    "mkt": "+600",
+    "ev": 37
+   },
+   "Czechia": {
+    "sc": 1,
+    "idx": 87.4,
+    "fp": 14.4,
+    "mkt": "+600",
+    "ev": 1
+   },
+   "Finland": {
+    "sc": 0,
+    "idx": 79.2,
+    "fp": 8.6,
+    "mkt": "+15000",
+    "ev": 1197
+   },
+   "Slovakia": {
+    "sc": 0,
+    "idx": 52.6,
+    "fp": 0.8,
+    "mkt": "+4000",
+    "ev": -68
+   },
+   "Switzerland": {
+    "sc": 0,
+    "idx": 49.1,
+    "fp": 0.7,
+    "mkt": "+15000",
+    "ev": -1
+   },
+   "Latvia": {
+    "sc": 0,
+    "idx": 41.4,
+    "fp": 0.3,
+    "mkt": "+50000",
+    "ev": 30
+   },
+   "Germany": {
+    "sc": 0,
+    "idx": 22.7,
+    "fp": 0.0,
+    "mkt": "+40000",
+    "ev": -98
+   },
+   "Norway": {
+    "sc": 0,
+    "idx": 0,
+    "fp": null,
+    "mkt": "+50000",
+    "ev": null
+   }
+  },
+  "top": "Canada",
+  "best": "Sweden",
+  "vp": [
+   "Sweden",
+   "USA"
+  ],
+  "asof": "Dec 23",
+  "book_dates": {
+   "DraftKings": "2026-12-23",
+   "FanDuel": "2026-12-23"
+  }
  }
 ]
