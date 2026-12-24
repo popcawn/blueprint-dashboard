@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:30:56.000Z",
+ "updated": "2026-12-24",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -955,6 +955,31 @@
     {
      "lg": "nba",
      "team": "Boston Celtics"
+    }
+   ]
+  },
+  {
+   "id": "s42",
+   "book": "DraftKings",
+   "stake": 7,
+   "pays": 3803.62,
+   "added": "2026-12-24",
+   "legs": [
+    {
+     "lg": "liiga",
+     "team": "Lukko"
+    },
+    {
+     "lg": "urc",
+     "team": "Leinster"
+    },
+    {
+     "lg": "ehfcl",
+     "team": "Barcelona"
+    },
+    {
+     "lg": "wjc",
+     "team": "Sweden"
     }
    ]
   }
