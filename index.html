@@ -18,6 +18,7 @@
     --shadow:0 1px 2px rgba(13,17,23,.05);
     --head:"Space Grotesk",Inter,system-ui,sans-serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
     --radius:12px;
+    --dkfg:#2E8A18; --dkbg:#F0FBEC; --dkln:#3FB423; --fdfg:#0B6FCC; --fdbg:#EAF4FF; --fdln:#1493FF;   /* book colors (2026-12-26, user: DraftKings green, FanDuel blue) */
   }
   /* dark look (2026-11-23): follows the device unless the Theme switch under the gear says otherwise (localStorage bp_theme) */
   @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
@@ -26,6 +27,7 @@
     --ink:#e9edf2; --ink2:#aab4c2; --ink3:#818c9b;
     --good:#3fcf8e; --goodbg:#0f2a1f; --bad:#ff6f7d; --badbg:#35171c; --warn:#e5b454; --warnbg:#2f2510; --star:#e5b454;
     --accent:#74a9ff; --accent2:#74a9ff; --onacc:#0a0d12; --shadow:none;
+    --dkfg:#6BE04E; --dkbg:#10240C; --dkln:#3FB423; --fdfg:#6CB8FF; --fdbg:#0B1E33; --fdln:#1493FF;
   } }
   :root[data-theme="dark"]{
     color-scheme:dark;
@@ -33,6 +35,7 @@
     --ink:#e9edf2; --ink2:#aab4c2; --ink3:#818c9b;
     --good:#3fcf8e; --goodbg:#0f2a1f; --bad:#ff6f7d; --badbg:#35171c; --warn:#e5b454; --warnbg:#2f2510; --star:#e5b454;
     --accent:#74a9ff; --accent2:#74a9ff; --onacc:#0a0d12; --shadow:none;
+    --dkfg:#6BE04E; --dkbg:#10240C; --dkln:#3FB423; --fdfg:#6CB8FF; --fdbg:#0B1E33; --fdln:#1493FF;
   }
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -309,6 +312,9 @@
   .blpay b{font:700 18px var(--head);color:var(--ink);margin-left:3px}
   .blsub{font-size:11px;color:var(--ink3);margin-top:2px}
   .betlnk{text-decoration:none;color:var(--accent);font-weight:600} .betlnk:hover{text-decoration:underline}
+  .status .pr.betlnk.bk-dk{border:1.5px solid var(--dkln);background:var(--dkbg);color:var(--dkfg)} .status .pr.betlnk.bk-fd{border:1.5px solid var(--fdln);background:var(--fdbg);color:var(--fdfg)}
+  .bkc.bk-dk,.bkc.bk-fd{font:700 10.5px var(--mono);padding:0 4px;border-radius:4px;border:1.5px solid;line-height:14px;display:inline-block;vertical-align:1px}
+  .bkc.bk-dk{color:var(--dkfg);background:var(--dkbg);border-color:var(--dkln)} .bkc.bk-fd{color:var(--fdfg);background:var(--fdbg);border-color:var(--fdln)}
   .blnet{font-size:11px;color:var(--ink2);margin-top:3px} .blnet b{font:600 11px var(--mono);color:var(--ink)}
   .blnet.warn b{color:var(--warn)} .blnet.bad b{color:var(--bad)}
   .blcov{font-size:11px;color:var(--ink2);margin-top:3px} .blcov b{font:600 11px var(--mono);color:var(--ink)}
@@ -754,6 +760,7 @@ const MK=sp=>(DATA[sp]&&DATA[sp].market_name)||"FanDuel";
 // (2026-11-16) boards priced off FanDuel AND DraftKings: t.books = {book: price}, t.market = the better one (the EV uses it)
 const fmtA=p=>(p>0?"+":"")+p, BKAB={FanDuel:"FD",DraftKings:"DK",BetMGM:"MGM",Caesars:"CZR",Fanatics:"FAN",BetRivers:"BR","theScore Bet":"SCR"};
 const bestBk=t=>{ const e=t.books&&Object.entries(t.books).find(([b,p])=>fmtA(p)===t.market); return e?e[0]:null; };
+const bkCls=a=>a==="DK"||a==="DraftKings"?" bk-dk":a==="FD"||a==="FanDuel"?" bk-fd":"";   // book color chips (2026-12-26)
 const bkAb=(t,sp)=>{ const b=bestBk(t); return b?(BKAB[b]||b):(MK(sp)==="FanDuel"?"FD":MK(sp)); };   // screenshot-priced boards (MLS/FCS/WCBB) carry the saved book's name
 const shortNm=n=>n? n.split(" ").slice(-1)[0] : "—";
 function spark(v){ if(v.length<2)return""; const w=56,h=15,mn=Math.min(...v),mx=Math.max(...v),r=(mx-mn)||1;
@@ -826,7 +833,7 @@ function row(t,sp,mv){
     <span class="who"><span class="nm">${t.name}</span>${t.confirmed===true?`<span class="okm" title="rotation confirmed in real games">✓</span>`:""}<span class="rec">${t.rec||""}</span>${t.conf?`<span class="conf${CONFC[t.conf]?" "+CONFC[t.conf]:""}">${t.conf}</span>`:""}${move}${flag}</span>
     ${dots}<span class="c idx">${t.index??"—"}</span>
     <span class="c fair"><span class="lb">fair </span>${t.fair_odds||"—"}${t.fair_pct?`<small>${t.fair_pct}%</small>`:""}</span>
-    <span class="c px">${t.market?`${t.market}<small>${BKAB[bk]||bk}</small>`:"—"}</span>
+    <span class="c px">${t.market?`${t.market}<small class="bkc${bkCls(BKAB[bk]||bk)}">${BKAB[bk]||bk}</small>`:"—"}</span>
     <span class="tg">${verdictPill(rowTag(t,n))}${losingTag(t,sp)}</span><span class="tr">${c.spark}</span><span class="ch"></span></summary>
     <div class="tmb">${read}<div class="chips">${pre}${chips}</div>
     <div class="foot">${t.rec?`<div><span class="k">record</span>${t.rec}${t.conf?` · ${t.conf}`:""}</div>`:""}<div${t.vs500?` title="vs .500+ teams: ${t.vs500} (half the NBA index)"`:""}><span class="k">index</span><b>${t.index??"—"}</b></div><div${t.avail!=null?` title="${cur==="nfl"?"Starter availability":"Rotation availability"} ${Math.round(t.avail*100)}% (games its ${cur==="nfl"?"top 22 starters":"top 10 players"} have played) — title odds × availability²"`:""}><span class="k">fair</span><b>${t.fair_odds||"—"}</b>${t.fair_pct?` · ${t.fair_pct}%`:""}</div>
@@ -1207,7 +1214,7 @@ function statusRow(d,pct){
   const b=BUILDS[cur], failed=b&&b.ok===false?`<span class="pr stale" title="${esc(b.error||"")}">⚠ last refresh failed ${ago(b.at)} — this is the ${ago(d.generated)} build</span>`:"";
   const tl=timeline(d,pct);   // the season timeline replaces the small bar when the board has dates in data/seasons.json
   return `<div class="status">${sig}${proj}${tl?"":`<span class="bar" title="${pct}% of the regular season played (games played ${d.gp_min}–${d.gp_max})"><i style="width:${pct}%"></i></span>`}`
-    +`<span>${tl?"":pct+"% of season · "}updated <b title="${new Date(d.generated).toLocaleString()}">${ago(d.generated)}</b></span>${prices}${dkbtn}${(d.bet_url?(Array.isArray(d.bet_url[0])?d.bet_url:[d.bet_url]):[]).map(b=>`<a class="pr betlnk" href="${b[1]}" target="_blank" rel="noopener" title="Where a US book sells this league's title futures">Bet at ${b[0]} ↗</a>`).join("")}${failed}</div>${tl}${warn}`;
+    +`<span>${tl?"":pct+"% of season · "}updated <b title="${new Date(d.generated).toLocaleString()}">${ago(d.generated)}</b></span>${prices}${dkbtn}${(d.bet_url?(Array.isArray(d.bet_url[0])?d.bet_url:[d.bet_url]):[]).map(b=>`<a class="pr betlnk${bkCls(b[0])}" href="${b[1]}" target="_blank" rel="noopener" title="Where a US book sells this league's title futures">Bet at ${b[0]} ↗</a>`).join("")}${failed}</div>${tl}${warn}`;
 }
 function trustDetails(d){
   const c=CAL[cur], lvl=!c?null:c.c==="low"?"weak":c.c==="ok"?"fair":"strong";
@@ -1752,7 +1759,7 @@ function blendsHTML(){
     +(SL_FILT.length?`<div class="slf"><span>${SL_FILT.length>1&&SL_ALL?"Slips with":"Only"} ${fName} · ${shown.length} slip${shown.length===1?"":"s"}${fMoney?` · ${money(Math.round(fMoney))} live`:""}</span>${SL_FILT.length>1?`<button onclick="SL_ALL=!SL_ALL;renderBlends()" title="Any = slips with at least one of these teams · All = only slips with every one of them">${SL_ALL?"All ⇄ any":"Any ⇄ all"}</button>`:""}<button onclick="slFilt(null)">Show all</button></div>`
       +(slOpts?`<select class="sladd" aria-label="Add a team" onchange="if(this.value)slFilt({dataset:{k:this.value}})"><option value="">+ add a team</option>${slOpts}</select>`:"")
       +(!shown.length?`<div class="blexp">No slip has all of these teams.</div>`:""):"")
-    +order.map(({s,st})=>`<div class="slp ${st}"><div class="slh"><span>${BLAB[s.book]||esc(s.book)}</span><b>${money(s.stake)} → ${money(s.pays)}</b>${st!=="live"?`<span class="stt">${st}</span>`:`<span class="slch" title="Chance this slip cashes">${covP(R.slipCh[s.id])}</span>`}<button class="x" title="Remove this slip" aria-label="Remove this slip" onclick="removeSlip('${esc(s.id)}')">×</button></div>
+    +order.map(({s,st})=>`<div class="slp ${st}"><div class="slh"><span class="bkc${bkCls(s.book)}">${BLAB[s.book]||esc(s.book)}</span><b>${money(s.stake)} → ${money(s.pays)}</b>${st!=="live"?`<span class="stt">${st}</span>`:`<span class="slch" title="Chance this slip cashes">${covP(R.slipCh[s.id])}</span>`}<button class="x" title="Remove this slip" aria-label="Remove this slip" onclick="removeSlip('${esc(s.id)}')">×</button></div>
       <div class="slg">${s.legs.map(L=>{ const k=legState(L,s.added), lk=legKey(L); return `<span class="${k}${SL_FILT.includes(lk)?" on":""}" data-k="${esc(lk)}" role="button" tabindex="0" onclick="slFilt(this)" onkeydown="if(event.key==='Enter')slFilt(this)" title="${esc(L.team)} · ${SPORTS[L.lg]||L.lg}${k!=="open"?" · "+k:""} · tap to pick this team (pick several to see their slips together)">${k==="won"?"✓ ":""}${esc(blNm(L.lg,L.team))}</span>`; }).join("")}</div></div>`).join("")
     +`<button class="btn ghost sm bladd" onclick="openSlip()">Add a slip</button></details>`;
   return {h,n:R.pick.length,lab:"Nothing to place"};
