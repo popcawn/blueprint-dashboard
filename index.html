@@ -18,7 +18,8 @@
     --shadow:0 1px 2px rgba(13,17,23,.05);
     --head:"Space Grotesk",Inter,system-ui,sans-serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
     --radius:12px;
-    --dkfg:#2E8A18; --dkbg:#F0FBEC; --dkln:#3FB423; --fdfg:#0B6FCC; --fdbg:#EAF4FF; --fdln:#1493FF;   /* book colors (2026-12-26, user: DraftKings green, FanDuel blue) */
+    --dkfg:#2E8A18; --dkbg:#F0FBEC; --dkln:#3FB423; --fdfg:#0B6FCC; --fdbg:#EAF4FF; --fdln:#1493FF;
+    --mgfg:#8A6A2C; --mgbg:#FBF6EC; --mgln:#B9975B; --scfg:#1A1A1A; --scbg:#F1F1F1; --scln:#1A1A1A; --czfg:#1E3A6E; --czbg:#EDF1F8; --czln:#1E3A6E; --fafg:#B5122B; --fabg:#FDECEF; --faln:#E31837;   /* book colors (2026-12-26, user: DraftKings green, FanDuel blue) */
   }
   /* dark look (2026-11-23): follows the device unless the Theme switch under the gear says otherwise (localStorage bp_theme) */
   @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
@@ -28,6 +29,7 @@
     --good:#3fcf8e; --goodbg:#0f2a1f; --bad:#ff6f7d; --badbg:#35171c; --warn:#e5b454; --warnbg:#2f2510; --star:#e5b454;
     --accent:#74a9ff; --accent2:#74a9ff; --onacc:#0a0d12; --shadow:none;
     --dkfg:#6BE04E; --dkbg:#10240C; --dkln:#3FB423; --fdfg:#6CB8FF; --fdbg:#0B1E33; --fdln:#1493FF;
+    --mgfg:#DCC08A; --mgbg:#2A2112; --mgln:#B9975B; --scfg:#F2F2F2; --scbg:#000000; --scln:#BDBDBD; --czfg:#A7BDE6; --czbg:#111A2C; --czln:#4C6CAB; --fafg:#FF7C8E; --fabg:#2E0F14; --faln:#E31837;
   } }
   :root[data-theme="dark"]{
     color-scheme:dark;
@@ -36,6 +38,7 @@
     --good:#3fcf8e; --goodbg:#0f2a1f; --bad:#ff6f7d; --badbg:#35171c; --warn:#e5b454; --warnbg:#2f2510; --star:#e5b454;
     --accent:#74a9ff; --accent2:#74a9ff; --onacc:#0a0d12; --shadow:none;
     --dkfg:#6BE04E; --dkbg:#10240C; --dkln:#3FB423; --fdfg:#6CB8FF; --fdbg:#0B1E33; --fdln:#1493FF;
+    --mgfg:#DCC08A; --mgbg:#2A2112; --mgln:#B9975B; --scfg:#F2F2F2; --scbg:#000000; --scln:#BDBDBD; --czfg:#A7BDE6; --czbg:#111A2C; --czln:#4C6CAB; --fafg:#FF7C8E; --fabg:#2E0F14; --faln:#E31837;
   }
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg);font-family:var(--sans);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -312,9 +315,10 @@
   .blpay b{font:700 18px var(--head);color:var(--ink);margin-left:3px}
   .blsub{font-size:11px;color:var(--ink3);margin-top:2px}
   .betlnk{text-decoration:none;color:var(--accent);font-weight:600} .betlnk:hover{text-decoration:underline}
-  .status .pr.betlnk.bk-dk{border:1.5px solid var(--dkln);background:var(--dkbg);color:var(--dkfg)} .status .pr.betlnk.bk-fd{border:1.5px solid var(--fdln);background:var(--fdbg);color:var(--fdfg)}
-  .bkc.bk-dk,.bkc.bk-fd{font:700 10.5px var(--mono);padding:0 4px;border-radius:4px;border:1.5px solid;line-height:14px;display:inline-block;vertical-align:1px}
-  .bkc.bk-dk{color:var(--dkfg);background:var(--dkbg);border-color:var(--dkln)} .bkc.bk-fd{color:var(--fdfg);background:var(--fdbg);border-color:var(--fdln)}
+  .bk-dk{--bf:var(--dkfg);--bb:var(--dkbg);--bl:var(--dkln)} .bk-fd{--bf:var(--fdfg);--bb:var(--fdbg);--bl:var(--fdln)} .bk-mgm{--bf:var(--mgfg);--bb:var(--mgbg);--bl:var(--mgln)}
+  .bk-scr{--bf:var(--scfg);--bb:var(--scbg);--bl:var(--scln)} .bk-czr{--bf:var(--czfg);--bb:var(--czbg);--bl:var(--czln)} .bk-fan{--bf:var(--fafg);--bb:var(--fabg);--bl:var(--faln)}
+  .status .pr.betlnk[class*="bk-"]{border:1.5px solid var(--bl);background:var(--bb);color:var(--bf)}
+  .bkc[class*="bk-"]{font:700 10.5px var(--mono);padding:0 4px;border-radius:4px;border:1.5px solid var(--bl);line-height:14px;display:inline-block;vertical-align:1px;color:var(--bf);background:var(--bb)}
   .blnet{font-size:11px;color:var(--ink2);margin-top:3px} .blnet b{font:600 11px var(--mono);color:var(--ink)}
   .blnet.warn b{color:var(--warn)} .blnet.bad b{color:var(--bad)}
   .blcov{font-size:11px;color:var(--ink2);margin-top:3px} .blcov b{font:600 11px var(--mono);color:var(--ink)}
@@ -760,7 +764,7 @@ const MK=sp=>(DATA[sp]&&DATA[sp].market_name)||"FanDuel";
 // (2026-11-16) boards priced off FanDuel AND DraftKings: t.books = {book: price}, t.market = the better one (the EV uses it)
 const fmtA=p=>(p>0?"+":"")+p, BKAB={FanDuel:"FD",DraftKings:"DK",BetMGM:"MGM",Caesars:"CZR",Fanatics:"FAN",BetRivers:"BR","theScore Bet":"SCR"};
 const bestBk=t=>{ const e=t.books&&Object.entries(t.books).find(([b,p])=>fmtA(p)===t.market); return e?e[0]:null; };
-const bkCls=a=>a==="DK"||a==="DraftKings"?" bk-dk":a==="FD"||a==="FanDuel"?" bk-fd":"";   // book color chips (2026-12-26)
+const BKCL={DK:"dk",DraftKings:"dk",FD:"fd",FanDuel:"fd",MGM:"mgm",BetMGM:"mgm",SCR:"scr","theScore Bet":"scr",theScore:"scr",CZR:"czr",Caesars:"czr",FAN:"fan",Fanatics:"fan"}, bkCls=a=>BKCL[a]?" bk-"+BKCL[a]:"";   // book color chips (2026-12-26)
 const bkAb=(t,sp)=>{ const b=bestBk(t); return b?(BKAB[b]||b):(MK(sp)==="FanDuel"?"FD":MK(sp)); };   // screenshot-priced boards (MLS/FCS/WCBB) carry the saved book's name
 const shortNm=n=>n? n.split(" ").slice(-1)[0] : "—";
 function spark(v){ if(v.length<2)return""; const w=56,h=15,mn=Math.min(...v),mx=Math.max(...v),r=(mx-mn)||1;
