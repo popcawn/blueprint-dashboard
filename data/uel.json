@@ -1,7 +1,7 @@
 {
   "sport": "Europa League",
   "season": "2026-27",
-  "generated": "2026-12-20T14:11:32Z",
+  "generated": "2026-12-26T11:16:07Z",
   "cats": [
     "Rating"
   ],
@@ -29,17 +29,21 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 19.9,
-      "fair_odds": "+404",
+      "fair_pct": 20.1,
+      "fair_odds": "+398",
       "read": null,
       "mk": 600,
       "market": "+600",
-      "ev": 39,
+      "ev": 40,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE \u00b7 price only",
-        "ev": 39,
+        "ev": 40,
         "norule": true
+      },
+      "books": {
+        "FanDuel": 600,
+        "DraftKings": 600
       }
     },
     {
@@ -52,26 +56,30 @@
         true
       ],
       "vals": [
-        "+1.19 #2"
+        "+1.18 #2"
       ],
-      "index": 99.8,
-      "rtg": 1.19,
+      "index": 99.6,
+      "rtg": 1.18,
       "reg": null,
       "pos": 2,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 19.5,
-      "fair_odds": "+412",
+      "fair_pct": 19.0,
+      "fair_odds": "+426",
       "read": null,
       "mk": 550,
       "market": "+550",
-      "ev": 27,
+      "ev": 24,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 27
+        "ev": 24
+      },
+      "books": {
+        "FanDuel": 550,
+        "DraftKings": 550
       }
     },
     {
@@ -86,7 +94,7 @@
       "vals": [
         "+1.15 #3"
       ],
-      "index": 98,
+      "index": 98.1,
       "rtg": 1.15,
       "reg": null,
       "pos": 1,
@@ -94,16 +102,20 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 18.2,
-      "fair_odds": "+450",
+      "fair_pct": 17.8,
+      "fair_odds": "+463",
       "read": null,
       "mk": 600,
       "market": "+600",
-      "ev": 27,
+      "ev": 24,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 27
+        "ev": 24
+      },
+      "books": {
+        "FanDuel": 600,
+        "DraftKings": 600
       }
     },
     {
@@ -126,16 +138,20 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 15.6,
-      "fair_odds": "+541",
+      "fair_pct": 15.5,
+      "fair_odds": "+546",
       "read": null,
       "mk": 450,
       "market": "+450",
-      "ev": -14,
+      "ev": -15,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -14
+        "ev": -15
+      },
+      "books": {
+        "FanDuel": 450,
+        "DraftKings": 450
       }
     },
     {
@@ -150,7 +166,7 @@
       "vals": [
         "+0.97 #5"
       ],
-      "index": 87.3,
+      "index": 87.4,
       "rtg": 0.97,
       "reg": null,
       "pos": 14,
@@ -158,16 +174,20 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 6.2,
-      "fair_odds": "+1521",
+      "fair_pct": 6.4,
+      "fair_odds": "+1464",
       "read": null,
       "mk": 1400,
       "market": "+1400",
-      "ev": -7,
+      "ev": -4,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": -7
+        "ev": -4
+      },
+      "books": {
+        "FanDuel": 1400,
+        "DraftKings": 1400
       }
     },
     {
@@ -190,48 +210,20 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 4.3,
-      "fair_odds": "+2207",
+      "fair_pct": 4.4,
+      "fair_odds": "+2181",
       "read": null,
       "mk": 1600,
       "market": "+1600",
-      "ev": -26,
+      "ev": -25,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -26
-      }
-    },
-    {
-      "name": "Olympiacos",
-      "conf": "9th",
-      "rec": "3-1-2 \u00b7 11 pts \u00b7 +1",
-      "gp": 6,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.76 #10"
-      ],
-      "index": 75.4,
-      "rtg": 0.76,
-      "reg": null,
-      "pos": 9,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 3.0,
-      "fair_odds": "+3228",
-      "read": null,
-      "mk": 3300,
-      "market": "+3300",
-      "ev": 2,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": 2
+        "ev": -25
+      },
+      "books": {
+        "FanDuel": 1600,
+        "DraftKings": 1600
       }
     },
     {
@@ -246,7 +238,7 @@
       "vals": [
         "+0.82 #7"
       ],
-      "index": 78.9,
+      "index": 78.8,
       "rtg": 0.82,
       "reg": null,
       "pos": 13,
@@ -254,16 +246,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 2.9,
-      "fair_odds": "+3313",
+      "fair_pct": 3.1,
+      "fair_odds": "+3108",
       "read": null,
       "mk": 1600,
       "market": "+1600",
-      "ev": -50,
+      "ev": -47,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -50
+        "ev": -47
+      },
+      "books": {
+        "FanDuel": 1600,
+        "DraftKings": 1600
+      }
+    },
+    {
+      "name": "Olympiacos",
+      "conf": "9th",
+      "rec": "3-1-2 \u00b7 11 pts \u00b7 +1",
+      "gp": 6,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+0.77 #10"
+      ],
+      "index": 76.1,
+      "rtg": 0.77,
+      "reg": null,
+      "pos": 9,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 2.9,
+      "fair_odds": "+3301",
+      "read": null,
+      "mk": 3300,
+      "market": "+3300",
+      "ev": 0,
+      "verdict": {
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": 0
+      },
+      "books": {
+        "FanDuel": 3300,
+        "DraftKings": 3300
       }
     },
     {
@@ -276,9 +308,9 @@
         false
       ],
       "vals": [
-        "+0.79 #8"
+        "+0.79 #9"
       ],
-      "index": 77.4,
+      "index": 77.2,
       "rtg": 0.79,
       "reg": null,
       "pos": 18,
@@ -287,15 +319,19 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 2.1,
-      "fair_odds": "+4623",
+      "fair_odds": "+4702",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": -45,
+      "ev": -46,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -45
+        "ev": -46
+      },
+      "books": {
+        "FanDuel": 2500,
+        "DraftKings": 2500
       }
     },
     {
@@ -308,26 +344,30 @@
         false
       ],
       "vals": [
-        "+0.79 #9"
+        "+0.80 #8"
       ],
-      "index": 77,
-      "rtg": 0.79,
+      "index": 77.9,
+      "rtg": 0.8,
       "reg": null,
       "pos": 24,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 1.5,
-      "fair_odds": "+6726",
+      "fair_pct": 1.6,
+      "fair_odds": "+6170",
       "read": null,
       "mk": 6600,
       "market": "+6600",
-      "ev": -2,
+      "ev": 7,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -2
+        "kind": "small",
+        "label": "small value",
+        "ev": 7
+      },
+      "books": {
+        "FanDuel": 6600,
+        "DraftKings": 6600
       }
     },
     {
@@ -340,26 +380,30 @@
         false
       ],
       "vals": [
-        "+0.61 #12"
+        "+0.62 #12"
       ],
-      "index": 66.8,
-      "rtg": 0.61,
+      "index": 67.3,
+      "rtg": 0.62,
       "reg": null,
       "pos": 8,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 1.3,
-      "fair_odds": "+7852",
+      "fair_pct": 1.4,
+      "fair_odds": "+7226",
       "read": null,
       "mk": 3300,
       "market": "+3300",
-      "ev": -57,
+      "ev": -54,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -57
+        "ev": -54
+      },
+      "books": {
+        "FanDuel": 3300,
+        "DraftKings": 3300
       }
     },
     {
@@ -374,7 +418,7 @@
       "vals": [
         "+0.68 #11"
       ],
-      "index": 70.9,
+      "index": 71,
       "rtg": 0.68,
       "reg": null,
       "pos": 20,
@@ -383,7 +427,7 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 0.9,
-      "fair_odds": "+10919",
+      "fair_odds": "+10567",
       "read": null,
       "mk": 2500,
       "market": "+2500",
@@ -392,6 +436,10 @@
         "kind": "bigfade",
         "label": "big fade",
         "ev": -76
+      },
+      "books": {
+        "FanDuel": 2500,
+        "DraftKings": 2500
       }
     },
     {
@@ -404,10 +452,10 @@
         false
       ],
       "vals": [
-        "+0.58 #14"
+        "+0.60 #13"
       ],
-      "index": 65.2,
-      "rtg": 0.58,
+      "index": 66.5,
+      "rtg": 0.6,
       "reg": null,
       "pos": 10,
       "minor_pct": null,
@@ -415,15 +463,91 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 0.8,
-      "fair_odds": "+12598",
+      "fair_odds": "+11876",
       "read": null,
       "mk": 3300,
       "market": "+3300",
-      "ev": -73,
+      "ev": -72,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -73
+        "ev": -72
+      },
+      "books": {
+        "FanDuel": 3300,
+        "DraftKings": 3300
+      }
+    },
+    {
+      "name": "Viktoria Plzen",
+      "conf": "16th",
+      "rec": "3-3 \u00b7 9 pts \u00b7 +1",
+      "gp": 6,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+0.56 #16"
+      ],
+      "index": 64.3,
+      "rtg": 0.56,
+      "reg": null,
+      "pos": 16,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.7,
+      "fair_odds": "+14288",
+      "read": null,
+      "mk": 20000,
+      "market": "+20000",
+      "ev": 40,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 40
+      },
+      "books": {
+        "FanDuel": 20000,
+        "DraftKings": 20000
+      }
+    },
+    {
+      "name": "Stade Rennais",
+      "conf": "17th",
+      "rec": "2-1-3 \u00b7 9 pts \u00b7 +0",
+      "gp": 6,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+0.58 #15"
+      ],
+      "index": 65.4,
+      "rtg": 0.58,
+      "reg": null,
+      "pos": 17,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.7,
+      "fair_odds": "+14445",
+      "read": null,
+      "mk": 4000,
+      "market": "+4000",
+      "ev": -72,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -72
+      },
+      "books": {
+        "FanDuel": 4000,
+        "DraftKings": 4000
       }
     },
     {
@@ -446,80 +570,20 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 0.8,
-      "fair_odds": "+13101",
+      "fair_pct": 0.7,
+      "fair_odds": "+15109",
       "read": null,
       "mk": 3300,
       "market": "+3300",
-      "ev": -74,
+      "ev": -78,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -74
-      }
-    },
-    {
-      "name": "Viktoria Plzen",
-      "conf": "16th",
-      "rec": "3-3 \u00b7 9 pts \u00b7 +1",
-      "gp": 6,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.57 #15"
-      ],
-      "index": 64.3,
-      "rtg": 0.57,
-      "reg": null,
-      "pos": 16,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 0.7,
-      "fair_odds": "+14825",
-      "read": null,
-      "mk": 20000,
-      "market": "+20000",
-      "ev": 35,
-      "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 35
-      }
-    },
-    {
-      "name": "Stade Rennais",
-      "conf": "17th",
-      "rec": "2-1-3 \u00b7 9 pts \u00b7 +0",
-      "gp": 6,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.56 #16"
-      ],
-      "index": 64.1,
-      "rtg": 0.56,
-      "reg": null,
-      "pos": 17,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 0.6,
-      "fair_odds": "+17521",
-      "read": null,
-      "mk": 4000,
-      "market": "+4000",
-      "ev": -77,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -77
+        "ev": -78
+      },
+      "books": {
+        "FanDuel": 3300,
+        "DraftKings": 3300
       }
     },
     {
@@ -532,10 +596,10 @@
         false
       ],
       "vals": [
-        "+0.49 #18"
+        "+0.50 #17"
       ],
-      "index": 60.1,
-      "rtg": 0.49,
+      "index": 60.6,
+      "rtg": 0.5,
       "reg": null,
       "pos": 15,
       "minor_pct": null,
@@ -543,15 +607,19 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 0.4,
-      "fair_odds": "+25216",
+      "fair_odds": "+24290",
       "read": null,
       "mk": 5000,
       "market": "+5000",
-      "ev": -80,
+      "ev": -79,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -80
+        "ev": -79
+      },
+      "books": {
+        "FanDuel": 5000,
+        "DraftKings": 5000
       }
     },
     {
@@ -566,7 +634,7 @@
       "vals": [
         "+0.40 #21"
       ],
-      "index": 55,
+      "index": 54.8,
       "rtg": 0.4,
       "reg": null,
       "pos": 6,
@@ -575,47 +643,19 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 0.4,
-      "fair_odds": "+26390",
+      "fair_odds": "+26567",
       "read": null,
       "mk": 8000,
       "market": "+8000",
-      "ev": -69,
+      "ev": -70,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -69
-      }
-    },
-    {
-      "name": "Celta Vigo",
-      "conf": "32nd",
-      "rec": "1-4-1 \u00b7 4 pts \u00b7 -3",
-      "gp": 6,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.60 #13"
-      ],
-      "index": 66.2,
-      "rtg": 0.6,
-      "reg": null,
-      "pos": 32,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 0.3,
-      "fair_odds": "+30908",
-      "read": null,
-      "mk": 10000,
-      "market": "+10000",
-      "ev": -67,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -67
+        "ev": -70
+      },
+      "books": {
+        "FanDuel": 8000,
+        "DraftKings": 8000
       }
     },
     {
@@ -628,10 +668,10 @@
         false
       ],
       "vals": [
-        "+0.42 #20"
+        "+0.43 #20"
       ],
-      "index": 56,
-      "rtg": 0.42,
+      "index": 56.8,
+      "rtg": 0.43,
       "reg": null,
       "pos": 11,
       "minor_pct": null,
@@ -639,15 +679,55 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 0.3,
-      "fair_odds": "+36937",
+      "fair_odds": "+31396",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -94,
+      "ev": -93,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -94
+        "ev": -93
+      },
+      "books": {
+        "FanDuel": 2000,
+        "DraftKings": 2000
+      }
+    },
+    {
+      "name": "Celta Vigo",
+      "conf": "32nd",
+      "rec": "1-4-1 \u00b7 4 pts \u00b7 -3",
+      "gp": 6,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+0.59 #14"
+      ],
+      "index": 65.8,
+      "rtg": 0.59,
+      "reg": null,
+      "pos": 32,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.3,
+      "fair_odds": "+32158",
+      "read": null,
+      "mk": 10000,
+      "market": "+10000",
+      "ev": -69,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -69
+      },
+      "books": {
+        "FanDuel": 10000,
+        "DraftKings": 10000
       }
     },
     {
@@ -660,7 +740,7 @@
         false
       ],
       "vals": [
-        "+0.50 #17"
+        "+0.50 #18"
       ],
       "index": 60.4,
       "rtg": 0.5,
@@ -671,15 +751,19 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 0.3,
-      "fair_odds": "+37636",
+      "fair_odds": "+35298",
       "read": null,
       "mk": 8000,
       "market": "+8000",
-      "ev": -79,
+      "ev": -77,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -79
+        "ev": -77
+      },
+      "books": {
+        "FanDuel": 8000,
+        "DraftKings": 8000
       }
     },
     {
@@ -694,7 +778,7 @@
       "vals": [
         "+0.29 #22"
       ],
-      "index": 48.6,
+      "index": 48.7,
       "rtg": 0.29,
       "reg": null,
       "pos": 22,
@@ -707,11 +791,15 @@
       "read": null,
       "mk": 3300,
       "market": "+3300",
-      "ev": -97,
+      "ev": -95,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -97
+        "ev": -95
+      },
+      "books": {
+        "FanDuel": 3300,
+        "DraftKings": 3300
       }
     },
     {
@@ -739,11 +827,15 @@
       "read": null,
       "mk": 20000,
       "market": "+20000",
-      "ev": -86,
+      "ev": -89,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -86
+        "ev": -89
+      },
+      "books": {
+        "FanDuel": 20000,
+        "DraftKings": 20000
       }
     },
     {
@@ -771,43 +863,15 @@
       "read": null,
       "mk": 20000,
       "market": "+20000",
-      "ev": -94,
+      "ev": -95,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -94
-      }
-    },
-    {
-      "name": "Dinamo Zagreb",
-      "conf": "23rd",
-      "rec": "2-3-1 \u00b7 7 pts \u00b7 -2",
-      "gp": 6,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.21 #25"
-      ],
-      "index": 44,
-      "rtg": 0.21,
-      "reg": null,
-      "pos": 23,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 6600,
-      "market": "+6600",
-      "ev": -99,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -99
+        "ev": -95
+      },
+      "books": {
+        "FanDuel": 20000,
+        "DraftKings": 20000
       }
     },
     {
@@ -867,21 +931,21 @@
       "verdict": null
     },
     {
-      "name": "Jagiellonia Bialystok",
-      "conf": "29th",
-      "rec": "1-3-2 \u00b7 5 pts \u00b7 -3",
+      "name": "Dinamo Zagreb",
+      "conf": "23rd",
+      "rec": "2-3-1 \u00b7 7 pts \u00b7 -2",
       "gp": 6,
       "score": 0,
       "q": [
         false
       ],
       "vals": [
-        "+0.10 #28"
+        "+0.21 #25"
       ],
-      "index": 37.8,
-      "rtg": 0.1,
+      "index": 44.1,
+      "rtg": 0.21,
       "reg": null,
-      "pos": 29,
+      "pos": 23,
       "minor_pct": null,
       "premier": false,
       "alive": null,
@@ -889,10 +953,18 @@
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 6600,
+      "market": "+6600",
+      "ev": -99,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -99
+      },
+      "books": {
+        "FanDuel": 6600,
+        "DraftKings": 6600
+      }
     },
     {
       "name": "SK Sturm Graz",
@@ -923,59 +995,27 @@
       "verdict": null
     },
     {
-      "name": "Sparta Prague",
-      "conf": "31st",
-      "rec": "1-4-1 \u00b7 4 pts \u00b7 -3",
+      "name": "Jagiellonia Bialystok",
+      "conf": "29th",
+      "rec": "1-3-2 \u00b7 5 pts \u00b7 -3",
       "gp": 6,
       "score": 0,
       "q": [
         false
       ],
       "vals": [
-        "+0.08 #29"
+        "+0.10 #28"
       ],
-      "index": 36.8,
-      "rtg": 0.08,
+      "index": 37.9,
+      "rtg": 0.1,
       "reg": null,
-      "pos": 31,
+      "pos": 29,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": false,
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
-      "read": null,
-      "mk": 40000,
-      "market": "+40000",
-      "ev": -99,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -99
-      }
-    },
-    {
-      "name": "OFI Crete",
-      "conf": "28th",
-      "rec": "2-4 \u00b7 6 pts \u00b7 -6",
-      "gp": 6,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "-0.07 #31"
-      ],
-      "index": 27.9,
-      "rtg": -0.07,
-      "reg": null,
-      "pos": 28,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": null,
-      "fair_odds": null,
       "read": null,
       "mk": null,
       "market": null,
@@ -1002,11 +1042,79 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 40000,
+      "market": "+40000",
+      "ev": -99,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -99
+      },
+      "books": {
+        "FanDuel": 40000,
+        "DraftKings": 40000
+      }
+    },
+    {
+      "name": "Sparta Prague",
+      "conf": "31st",
+      "rec": "1-4-1 \u00b7 4 pts \u00b7 -3",
+      "gp": 6,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+0.08 #29"
+      ],
+      "index": 36.7,
+      "rtg": 0.08,
+      "reg": null,
+      "pos": 31,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
       "mk": 40000,
       "market": "+40000",
+      "ev": null,
+      "verdict": null,
+      "books": {
+        "FanDuel": 40000,
+        "DraftKings": 40000
+      }
+    },
+    {
+      "name": "OFI Crete",
+      "conf": "28th",
+      "rec": "2-4 \u00b7 6 pts \u00b7 -6",
+      "gp": 6,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "-0.06 #31"
+      ],
+      "index": 28.7,
+      "rtg": -0.06,
+      "reg": null,
+      "pos": 28,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": null,
+      "fair_odds": null,
+      "read": null,
+      "mk": null,
+      "market": null,
       "ev": null,
       "verdict": null
     },
@@ -1020,10 +1128,10 @@
         false
       ],
       "vals": [
-        "-0.14 #33"
+        "-0.13 #33"
       ],
-      "index": 24,
-      "rtg": -0.14,
+      "index": 24.3,
+      "rtg": -0.13,
       "reg": null,
       "pos": 35,
       "minor_pct": null,
@@ -1050,7 +1158,7 @@
       "vals": [
         "-0.22 #34"
       ],
-      "index": 19.5,
+      "index": 19.4,
       "rtg": -0.22,
       "reg": null,
       "pos": 25,
@@ -1061,10 +1169,14 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": null,
-      "market": null,
+      "mk": 50000,
+      "market": "+50000",
       "ev": null,
-      "verdict": null
+      "verdict": null,
+      "books": {
+        "FanDuel": 50000,
+        "DraftKings": 50000
+      }
     },
     {
       "name": "Lillestrom",
@@ -1124,8 +1236,8 @@
     }
   ],
   "odds_remaining": null,
-  "market_name": "FanDuel",
-  "market_asof": "Dec 14",
+  "market_name": "FanDuel / DraftKings",
+  "market_asof": "Dec 26",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -1136,12 +1248,15 @@
   "sig": null,
   "prediction": {
     "pick": "Benfica",
-    "why": "<b>Benfica</b> is the model's #1: 19.9% to win the Europa League (fair +404). 36 league-phase games left are simulated, then the knockouts (40,000 runs). Shortlist only until the league phase ends (Jan 28). Value plays from then until the knockouts start (Feb 18)."
+    "why": "<b>Benfica</b> is the model's #1: 20.1% to win the Europa League (fair +398). 36 league-phase games left are simulated, then the knockouts (40,000 runs). Shortlist only until the league phase ends (Jan 28). Value plays from then until the knockouts start (Feb 18)."
   },
   "season_pct": 75,
   "gp_min": 6,
   "gp_max": 6,
-  "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/soccer/europa-league?category=futures&subcategory=team-futures&nav_1=winner"],
+  "bet_url": [
+    "DraftKings",
+    "https://sportsbook.draftkings.com/leagues/soccer/europa-league?category=futures&subcategory=team-futures&nav_1=winner"
+  ],
   "pools_end": "2027-01-28",
   "hist_off": false,
   "signal": {
@@ -1154,6 +1269,10 @@
     "firm": 1,
     "trust": 8,
     "games": 8
+  },
+  "book_dates": {
+    "FanDuel": "2026-12-26",
+    "DraftKings": "2026-12-26"
   },
   "value_plays": [],
   "alias": {
