@@ -1,7 +1,7 @@
 {
   "sport": "German DEL",
   "season": "2026-27",
-  "generated": "2026-12-20T13:25:50Z",
+  "generated": "2026-12-27T01:03:13Z",
   "cats": [
     "Rating"
   ],
@@ -12,371 +12,308 @@
     {
       "name": "Eisb\u00e4ren Berlin",
       "conf": "2nd",
-      "rec": "19-8 \u00b7 55 pts \u00b7 +36",
-      "gp": 27,
+      "rec": "20-9 \u00b7 57 pts \u00b7 +36",
+      "gp": 29,
       "score": 1,
       "q": [
         true
       ],
       "vals": [
-        "+0.94 #1"
+        "+0.91 #1"
       ],
       "index": 98.6,
-      "rtg": 0.94,
+      "rtg": 0.91,
       "reg": null,
       "pos": 2,
-      "minor_pct": 36.4,
+      "minor_pct": 21.0,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 34.5,
-      "fair_odds": "+190",
+      "fair_pct": 32.2,
+      "fair_odds": "+210",
       "read": null,
       "mk": 175,
       "market": "+175",
-      "ev": -5,
+      "ev": -11,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -5
+        "kind": "fade",
+        "label": "fade",
+        "ev": -11
       }
     },
     {
       "name": "EHC Munich",
       "conf": "1st",
-      "rec": "20-7 \u00b7 60 pts \u00b7 +21",
-      "gp": 27,
+      "rec": "22-7 \u00b7 66 pts \u00b7 +25",
+      "gp": 29,
       "score": 1,
       "q": [
         true
       ],
       "vals": [
-        "+0.75 #2"
+        "+0.76 #2"
       ],
-      "index": 91.7,
-      "rtg": 0.75,
+      "index": 93.7,
+      "rtg": 0.76,
       "reg": null,
       "pos": 1,
-      "minor_pct": 60.2,
+      "minor_pct": 74.3,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 26.3,
-      "fair_odds": "+281",
+      "fair_pct": 27.6,
+      "fair_odds": "+262",
       "read": null,
       "mk": 300,
       "market": "+300",
-      "ev": 5,
+      "ev": 11,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 5
+        "kind": "best",
+        "label": "BEST VALUE \u00b7 price only",
+        "ev": 11,
+        "norule": true
       }
     },
     {
       "name": "Adler Mannheim",
       "conf": "4th",
-      "rec": "16-12 \u00b7 49 pts \u00b7 +13",
-      "gp": 28,
+      "rec": "17-13 \u00b7 53 pts \u00b7 +15",
+      "gp": 30,
       "score": 1,
       "q": [
         true
       ],
       "vals": [
-        "+0.51 #3"
+        "+0.53 #3"
       ],
-      "index": 69.7,
-      "rtg": 0.51,
+      "index": 71.6,
+      "rtg": 0.53,
       "reg": null,
       "pos": 4,
-      "minor_pct": 1.7,
+      "minor_pct": 1.8,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 12.3,
-      "fair_odds": "+711",
+      "fair_pct": 13.4,
+      "fair_odds": "+647",
       "read": null,
       "mk": 350,
       "market": "+350",
-      "ev": -45,
+      "ev": -40,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -45
-      }
-    },
-    {
-      "name": "Straubing Tigers",
-      "conf": "5th",
-      "rec": "15-12 \u00b7 44 pts \u00b7 +7",
-      "gp": 27,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.32 #6"
-      ],
-      "index": 54,
-      "rtg": 0.32,
-      "reg": null,
-      "pos": 5,
-      "minor_pct": 0.2,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 6.4,
-      "fair_odds": "+1462",
-      "read": null,
-      "mk": 1800,
-      "market": "+1800",
-      "ev": 22,
-      "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 22
+        "ev": -40
       }
     },
     {
       "name": "N\u00fcrnberg Ice Tigers",
       "conf": "3rd",
-      "rec": "16-12 \u00b7 50 pts \u00b7 +23",
-      "gp": 28,
+      "rec": "18-12 \u00b7 56 pts \u00b7 +29",
+      "gp": 30,
       "score": 0,
       "q": [
         false
       ],
       "vals": [
-        "+0.22 #7"
+        "+0.28 #5"
       ],
-      "index": 53.3,
-      "rtg": 0.22,
+      "index": 57.8,
+      "rtg": 0.28,
       "reg": null,
       "pos": 3,
-      "minor_pct": 1.3,
+      "minor_pct": 2.6,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 6.0,
-      "fair_odds": "+1579",
+      "fair_pct": 7.5,
+      "fair_odds": "+1229",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": 73,
+      "ev": 118,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 73
+        "ev": 118
       }
     },
     {
       "name": "ERC Ingolstadt",
-      "conf": "8th",
-      "rec": "14-14 \u00b7 41 pts \u00b7 -1",
-      "gp": 28,
+      "conf": "7th",
+      "rec": "15-15 \u00b7 45 pts \u00b7 -1",
+      "gp": 30,
       "score": 1,
       "q": [
         true
       ],
       "vals": [
-        "+0.38 #4"
+        "+0.40 #4"
       ],
-      "index": 55.3,
-      "rtg": 0.38,
-      "reg": null,
-      "pos": 8,
-      "minor_pct": 0.1,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 5.5,
-      "fair_odds": "+1708",
-      "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": 16,
-      "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 16
-      }
-    },
-    {
-      "name": "K\u00f6lner Haie",
-      "conf": "9th",
-      "rec": "13-15 \u00b7 39 pts \u00b7 -4",
-      "gp": 28,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.33 #5"
-      ],
-      "index": 63.2,
-      "rtg": 0.33,
-      "reg": null,
-      "pos": 9,
-      "minor_pct": 0.0,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 4.1,
-      "fair_odds": "+2345",
-      "read": null,
-      "mk": 1100,
-      "market": "+1100",
-      "ev": -51,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -51
-      }
-    },
-    {
-      "name": "Pinguins Bremerhaven",
-      "conf": "7th",
-      "rec": "12-15 \u00b7 40 pts \u00b7 -1",
-      "gp": 27,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.22 #8"
-      ],
-      "index": 40.6,
-      "rtg": 0.22,
+      "index": 60.4,
+      "rtg": 0.4,
       "reg": null,
       "pos": 7,
       "minor_pct": 0.0,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.7,
-      "fair_odds": "+2574",
+      "fair_pct": 6.5,
+      "fair_odds": "+1431",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -21,
+      "ev": 37,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -21
+        "kind": "value",
+        "label": "value",
+        "ev": 37
       }
     },
     {
-      "name": "Augsburger Panther",
+      "name": "Straubing Tigers",
       "conf": "6th",
-      "rec": "15-12 \u00b7 43 pts \u00b7 +2",
-      "gp": 27,
+      "rec": "15-14 \u00b7 44 pts \u00b7 +2",
+      "gp": 29,
       "score": 0,
       "q": [
         false
       ],
       "vals": [
-        "-0.23 #10"
+        "+0.26 #7"
       ],
-      "index": 33.9,
-      "rtg": -0.23,
+      "index": 50.1,
+      "rtg": 0.26,
       "reg": null,
       "pos": 6,
+      "minor_pct": 0.1,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 4.6,
+      "fair_odds": "+2074",
+      "read": null,
+      "mk": 1800,
+      "market": "+1800",
+      "ev": -13,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -13
+      }
+    },
+    {
+      "name": "Pinguins Bremerhaven",
+      "conf": "8th",
+      "rec": "13-16 \u00b7 43 pts \u00b7 -1",
+      "gp": 29,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+0.21 #8"
+      ],
+      "index": 42.8,
+      "rtg": 0.21,
+      "reg": null,
+      "pos": 8,
       "minor_pct": 0.0,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.7,
-      "fair_odds": "+14288",
+      "fair_pct": 3.5,
+      "fair_odds": "+2786",
+      "read": null,
+      "mk": 2000,
+      "market": "+2000",
+      "ev": -27,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -27
+      }
+    },
+    {
+      "name": "K\u00f6lner Haie",
+      "conf": "9th",
+      "rec": "14-16 \u00b7 41 pts \u00b7 -6",
+      "gp": 30,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "+0.28 #6"
+      ],
+      "index": 62.6,
+      "rtg": 0.28,
+      "reg": null,
+      "pos": 9,
+      "minor_pct": 0.0,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 2.9,
+      "fair_odds": "+3319",
+      "read": null,
+      "mk": 100,
+      "market": "+100",
+      "ev": -94,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -94
+      }
+    },
+    {
+      "name": "Augsburger Panther",
+      "conf": "5th",
+      "rec": "17-12 \u00b7 48 pts \u00b7 +6",
+      "gp": 29,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "-0.16 #9"
+      ],
+      "index": 41.2,
+      "rtg": -0.16,
+      "reg": null,
+      "pos": 5,
+      "minor_pct": 0.0,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 1.3,
+      "fair_odds": "+7592",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": -80,
+      "ev": -62,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -80
+        "ev": -62
       }
     },
     {
-      "name": "Krefeld Pinguine",
-      "conf": "12th",
-      "rec": "10-18 \u00b7 31 pts \u00b7 -12",
-      "gp": 28,
+      "name": "Schwenninger Wild Wings",
+      "conf": "11th",
+      "rec": "13-18 \u00b7 37 pts \u00b7 -25",
+      "gp": 31,
       "score": 0,
       "q": [
         false
       ],
       "vals": [
-        "-0.22 #9"
+        "-0.27 #11"
       ],
-      "index": 24.1,
-      "rtg": -0.22,
+      "index": 25.1,
+      "rtg": -0.27,
       "reg": null,
-      "pos": 12,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 10000,
-      "market": "+10000",
-      "ev": -87,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -87
-      }
-    },
-    {
-      "name": "Iserlohn Roosters",
-      "conf": "10th",
-      "rec": "12-15 \u00b7 36 pts \u00b7 -19",
-      "gp": 27,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "-0.41 #13"
-      ],
-      "index": 10,
-      "rtg": -0.41,
-      "reg": null,
-      "pos": 10,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 10000,
-      "market": "+10000",
-      "ev": -87,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -87
-      }
-    },
-    {
-      "name": "Grizzlys Wolfsburg",
-      "conf": "13th",
-      "rec": "11-17 \u00b7 31 pts \u00b7 -17",
-      "gp": 28,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "-0.23 #11"
-      ],
-      "index": 21.3,
-      "rtg": -0.23,
-      "reg": null,
-      "pos": 13,
+      "pos": 11,
       "minor_pct": null,
       "premier": false,
       "alive": null,
@@ -394,21 +331,21 @@
       }
     },
     {
-      "name": "Schwenninger Wild Wings",
-      "conf": "11th",
-      "rec": "12-17 \u00b7 34 pts \u00b7 -25",
-      "gp": 29,
+      "name": "Grizzlys Wolfsburg",
+      "conf": "12th",
+      "rec": "12-18 \u00b7 34 pts \u00b7 -17",
+      "gp": 30,
       "score": 0,
       "q": [
         false
       ],
       "vals": [
-        "-0.29 #12"
+        "-0.22 #10"
       ],
-      "index": 23.9,
-      "rtg": -0.29,
+      "index": 25.3,
+      "rtg": -0.22,
       "reg": null,
-      "pos": 11,
+      "pos": 12,
       "minor_pct": null,
       "premier": false,
       "alive": null,
@@ -418,68 +355,139 @@
       "read": null,
       "mk": 5000,
       "market": "+5000",
-      "ev": -95,
+      "ev": -94,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -95
+        "ev": -94
       }
     },
     {
-      "name": "L\u00f6wen Frankfurt",
-      "conf": "14th",
-      "rec": "8-19 \u00b7 26 pts \u00b7 -23",
-      "gp": 27,
+      "name": "Iserlohn Roosters",
+      "conf": "10th",
+      "rec": "12-17 \u00b7 37 pts \u00b7 -22",
+      "gp": 29,
       "score": 0,
       "q": [
         false
       ],
       "vals": [
-        "-0.63 #14"
+        "-0.43 #13"
       ],
-      "index": 12.9,
-      "rtg": -0.63,
+      "index": 10.2,
+      "rtg": -0.43,
+      "reg": null,
+      "pos": 10,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.1,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 10000,
+      "market": "+10000",
+      "ev": -93,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -93
+      }
+    },
+    {
+      "name": "Krefeld Pinguine",
+      "conf": "13th",
+      "rec": "10-20 \u00b7 32 pts \u00b7 -15",
+      "gp": 30,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "-0.27 #12"
+      ],
+      "index": 22.5,
+      "rtg": -0.27,
+      "reg": null,
+      "pos": 13,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.1,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 10000,
+      "market": "+10000",
+      "ev": -94,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -94
+      }
+    },
+    {
+      "name": "L\u00f6wen Frankfurt",
+      "conf": "14th",
+      "rec": "9-20 \u00b7 28 pts \u00b7 -26",
+      "gp": 29,
+      "score": 0,
+      "q": [
+        false
+      ],
+      "vals": [
+        "-0.65 #14"
+      ],
+      "index": 11.7,
+      "rtg": -0.65,
       "reg": null,
       "pos": 14,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": null,
-      "fair_odds": null,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": null,
-      "verdict": null
+      "ev": -99,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -99
+      }
     }
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 20",
+  "market_asof": "Dec 26",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
   "premier": null,
-  "games_left": 171,
+  "games_left": 157,
   "sims": 20000,
   "hfa2": null,
   "sig": 2.6,
   "prediction": {
     "pick": "Eisb\u00e4ren Berlin",
-    "why": "<b>Eisb\u00e4ren Berlin</b> is the model's #1: 34.5% to win the DEL title (fair +190). 171 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>Eisb\u00e4ren Berlin</b> is the model's #1: 32.2% to win the DEL title (fair +210). 157 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
-  "season_pct": 53,
-  "gp_min": 27,
-  "gp_max": 29,
-  "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/hockey/german-del?category=team-futures&subcategory=champion"],
+  "season_pct": 57,
+  "gp_min": 29,
+  "gp_max": 31,
+  "bet_url": [
+    "DraftKings",
+    "https://sportsbook.draftkings.com/leagues/hockey/german-del?category=team-futures&subcategory=champion"
+  ],
   "pools_end": null,
   "hist_off": false,
   "signal": {
     "status": "trust",
     "emoji": "\ud83d\udfe2",
     "label": "Trust the board",
-    "note": "29 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
+    "note": "31 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
   "sig_th": {
     "firm": 6,
