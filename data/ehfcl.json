@@ -1,12 +1,20 @@
 {
   "sport": "Handball Champions League",
   "season": "2026-27",
-  "generated": "2026-12-27T13:14:28Z",
+  "generated": "2026-12-27T15:49:55Z",
   "cats": [
-    "Rating"
+    "Goal diff/g \u2265 +1.07",
+    "Goals for/g \u2265 28.85",
+    "Goals against/g \u2264 29.93",
+    "Rating \u2265 +1.51",
+    "Pre-season rating top-15"
   ],
   "labels": [
-    "Rating top 4"
+    "Goal diff/g",
+    "Goals for/g",
+    "Goals against/g",
+    "Rating",
+    "Pre-season rating"
   ],
   "teams": [
     {
@@ -14,12 +22,20 @@
       "conf": "2nd",
       "rec": "Gr II \u00b7 9-1 \u00b7 10 pts \u00b7 +56",
       "gp": 10,
-      "score": 1,
+      "score": 5,
       "q": [
+        true,
+        true,
+        true,
+        true,
         true
       ],
       "vals": [
-        "+5.4 #1"
+        "+5.60",
+        "33.90",
+        "28.30",
+        "+5.44",
+        "+4.99 #1"
       ],
       "index": 100,
       "rtg": 5.44,
@@ -47,12 +63,20 @@
       "conf": "1st",
       "rec": "Gr II \u00b7 10-0 \u00b7 12 pts \u00b7 +59",
       "gp": 10,
-      "score": 1,
+      "score": 5,
       "q": [
+        true,
+        true,
+        true,
+        true,
         true
       ],
       "vals": [
-        "+4.2 #2"
+        "+5.90",
+        "35.70",
+        "29.80",
+        "+4.15",
+        "+2.92 #2"
       ],
       "index": 79.3,
       "rtg": 4.15,
@@ -79,12 +103,20 @@
       "conf": "1st",
       "rec": "Gr I \u00b7 9-0-1 \u00b7 11 pts \u00b7 +58",
       "gp": 10,
-      "score": 1,
+      "score": 5,
       "q": [
+        true,
+        true,
+        true,
+        true,
         true
       ],
       "vals": [
-        "+3.9 #3"
+        "+5.80",
+        "34.60",
+        "28.80",
+        "+3.91",
+        "+2.65 #4"
       ],
       "index": 75.4,
       "rtg": 3.91,
@@ -111,12 +143,20 @@
       "conf": "3rd",
       "rec": "Gr II \u00b7 6-3-1 \u00b7 6 pts \u00b7 +29",
       "gp": 10,
-      "score": 0,
+      "score": 4,
       "q": [
-        false
+        true,
+        true,
+        false,
+        true,
+        true
       ],
       "vals": [
-        "+2.0 #6"
+        "+2.90",
+        "36.00",
+        "33.10",
+        "+2.01",
+        "+1.05 #7"
       ],
       "index": 44.9,
       "rtg": 2.01,
@@ -143,12 +183,20 @@
       "conf": "3rd",
       "rec": "Gr I \u00b7 6-2-2 \u00b7 6 pts \u00b7 +19",
       "gp": 10,
-      "score": 0,
+      "score": 4,
       "q": [
-        false
+        true,
+        true,
+        false,
+        true,
+        true
       ],
       "vals": [
-        "+2.3 #5"
+        "+1.90",
+        "32.00",
+        "30.10",
+        "+2.31",
+        "+2.16 #6"
       ],
       "index": 49.7,
       "rtg": 2.31,
@@ -175,12 +223,20 @@
       "conf": "6th",
       "rec": "Gr I \u00b7 5-4-1 \u00b7 3 pts \u00b7 +16",
       "gp": 10,
-      "score": 1,
+      "score": 4,
       "q": [
+        true,
+        true,
+        false,
+        true,
         true
       ],
       "vals": [
-        "+2.8 #4"
+        "+1.60",
+        "35.10",
+        "33.50",
+        "+2.83",
+        "+2.89 #3"
       ],
       "index": 58,
       "rtg": 2.83,
@@ -207,12 +263,20 @@
       "conf": "2nd",
       "rec": "Gr I \u00b7 6-2-2 \u00b7 8 pts \u00b7 +29",
       "gp": 10,
-      "score": 0,
+      "score": 4,
       "q": [
-        false
+        true,
+        true,
+        false,
+        true,
+        true
       ],
       "vals": [
-        "+1.8 #7"
+        "+2.90",
+        "34.50",
+        "31.60",
+        "+1.77",
+        "+0.52 #10"
       ],
       "index": 41,
       "rtg": 1.77,
@@ -239,12 +303,20 @@
       "conf": "4th",
       "rec": "Gr II \u00b7 6-4 \u00b7 4 pts \u00b7 +5",
       "gp": 10,
-      "score": 0,
+      "score": 2,
       "q": [
-        false
+        false,
+        true,
+        false,
+        false,
+        true
       ],
       "vals": [
-        "+1.0 #10"
+        "+0.50",
+        "31.70",
+        "31.20",
+        "+1.04",
+        "+0.70 #9"
       ],
       "index": 29.3,
       "rtg": 1.04,
@@ -271,12 +343,20 @@
       "conf": "5th",
       "rec": "Gr I \u00b7 4-4-2 \u00b7 4 pts \u00b7 +6",
       "gp": 10,
-      "score": 0,
+      "score": 4,
       "q": [
-        false
+        false,
+        true,
+        true,
+        true,
+        true
       ],
       "vals": [
-        "+1.5 #8"
+        "+0.60",
+        "29.20",
+        "28.60",
+        "+1.54",
+        "+0.37 #11"
       ],
       "index": 37.3,
       "rtg": 1.54,
@@ -303,12 +383,20 @@
       "conf": "4th",
       "rec": "Gr I \u00b7 4-5-1 \u00b7 4 pts \u00b7 -4",
       "gp": 10,
-      "score": 0,
+      "score": 1,
       "q": [
+        false,
+        false,
+        true,
+        false,
         false
       ],
       "vals": [
-        "+1.3 #9"
+        "-0.40",
+        "28.70",
+        "29.10",
+        "+1.29",
+        "-3.00 #18"
       ],
       "index": 33.3,
       "rtg": 1.29,
@@ -335,12 +423,20 @@
       "conf": "5th",
       "rec": "Gr II \u00b7 4-4-2 \u00b7 3 pts \u00b7 -2",
       "gp": 10,
-      "score": 0,
+      "score": 2,
       "q": [
-        false
+        false,
+        true,
+        false,
+        false,
+        true
       ],
       "vals": [
-        "-0.2 #11"
+        "-0.20",
+        "34.00",
+        "34.20",
+        "-0.22",
+        "-1.26 #14"
       ],
       "index": 9,
       "rtg": -0.22,
@@ -367,12 +463,20 @@
       "conf": "6th",
       "rec": "Gr II \u00b7 2-6-2 \u00b7 1 pts \u00b7 -24",
       "gp": 10,
-      "score": 0,
+      "score": 1,
       "q": [
-        false
+        false,
+        false,
+        false,
+        false,
+        true
       ],
       "vals": [
-        "-0.8 #12"
+        "-2.40",
+        "28.30",
+        "30.70",
+        "-0.78",
+        "-1.09 #13"
       ],
       "index": 0,
       "rtg": -0.78,

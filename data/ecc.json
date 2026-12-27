@@ -1,12 +1,16 @@
 {
   "sport": "Champions Cup",
   "season": "2026-27",
-  "generated": "2026-12-27T13:39:27Z",
+  "generated": "2026-12-27T15:49:54Z",
   "cats": [
-    "Rating"
+    "Points for/game top-8",
+    "Points against/game top-9",
+    "Rating top-7"
   ],
   "labels": [
-    "Rating top 8"
+    "Points for/game",
+    "Points against/game",
+    "Rating"
   ],
   "teams": [
     {
@@ -14,11 +18,15 @@
       "conf": "1st",
       "rec": "Pool 2 \u00b7 2-0 \u00b7 10 pts \u00b7 +24",
       "gp": 2,
-      "score": 1,
+      "score": 3,
       "q": [
+        true,
+        true,
         true
       ],
       "vals": [
+        "35.5 #6",
+        "23.5 #8",
         "+12.0 #2"
       ],
       "index": 89.7,
@@ -29,16 +37,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 28.3,
-      "fair_odds": "+254",
+      "fair_pct": 27.6,
+      "fair_odds": "+263",
       "read": null,
       "mk": 200,
       "market": "+200",
-      "ev": -15,
+      "ev": -17,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -15
+        "ev": -17
       },
       "books": {
         "DraftKings": 200,
@@ -50,11 +58,15 @@
       "conf": "2nd",
       "rec": "Pool 1 \u00b7 1-1 \u00b7 7 pts \u00b7 +22",
       "gp": 2,
-      "score": 1,
+      "score": 2,
       "q": [
+        true,
+        false,
         true
       ],
       "vals": [
+        "39.5 #3",
+        "28.5 #12",
         "+13.6 #1"
       ],
       "index": 100,
@@ -65,8 +77,8 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 19.7,
-      "fair_odds": "+408",
+      "fair_pct": 19.6,
+      "fair_odds": "+409",
       "read": null,
       "mk": 600,
       "market": "+600",
@@ -86,11 +98,15 @@
       "conf": "1st",
       "rec": "Pool 4 \u00b7 2-0 \u00b7 10 pts \u00b7 +39",
       "gp": 2,
-      "score": 1,
+      "score": 3,
       "q": [
+        true,
+        true,
         true
       ],
       "vals": [
+        "42.5 #2",
+        "23.0 #7",
         "+9.9 #3"
       ],
       "index": 76.5,
@@ -101,16 +117,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 14.4,
-      "fair_odds": "+596",
+      "fair_pct": 14.7,
+      "fair_odds": "+578",
       "read": null,
       "mk": 1400,
       "market": "+1400",
-      "ev": 116,
+      "ev": 121,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE \u00b7 price only",
-        "ev": 116,
+        "ev": 121,
         "norule": true
       },
       "books": {
@@ -123,11 +139,15 @@
       "conf": "1st",
       "rec": "Pool 1 \u00b7 2-0 \u00b7 10 pts \u00b7 +51",
       "gp": 2,
-      "score": 1,
+      "score": 3,
       "q": [
+        true,
+        true,
         true
       ],
       "vals": [
+        "45.0 #1",
+        "19.5 #1",
         "+7.5 #6"
       ],
       "index": 61.7,
@@ -138,16 +158,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 13.0,
-      "fair_odds": "+672",
+      "fair_pct": 12.5,
+      "fair_odds": "+701",
       "read": null,
       "mk": 1200,
       "market": "+1200",
-      "ev": 68,
+      "ev": 62,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 68
+        "ev": 62
       },
       "books": {
         "DraftKings": 1200,
@@ -159,11 +179,15 @@
       "conf": "2nd",
       "rec": "Pool 3 \u00b7 1-1 \u00b7 8 pts \u00b7 +14",
       "gp": 2,
-      "score": 1,
+      "score": 3,
       "q": [
+        true,
+        true,
         true
       ],
       "vals": [
+        "33.5 #7",
+        "26.5 #9",
         "+7.5 #7"
       ],
       "index": 61.3,
@@ -174,8 +198,8 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 6.3,
-      "fair_odds": "+1496",
+      "fair_pct": 6.1,
+      "fair_odds": "+1543",
       "read": null,
       "mk": 225,
       "market": "+225",
@@ -195,11 +219,15 @@
       "conf": "2nd",
       "rec": "Pool 4 \u00b7 2-0 \u00b7 10 pts \u00b7 +23",
       "gp": 2,
-      "score": 1,
+      "score": 2,
       "q": [
-        true
+        true,
+        true,
+        false
       ],
       "vals": [
+        "33.0 #8",
+        "21.5 #4",
         "+6.7 #8"
       ],
       "index": 56.4,
@@ -210,16 +238,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 5.0,
-      "fair_odds": "+1914",
+      "fair_pct": 4.9,
+      "fair_odds": "+1935",
       "read": null,
       "mk": 1200,
       "market": "+1200",
-      "ev": -35,
+      "ev": -36,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -35
+        "ev": -36
       },
       "books": {
         "DraftKings": 1200,
@@ -231,11 +259,15 @@
       "conf": "3rd",
       "rec": "Pool 3 \u00b7 1-1 \u00b7 5 pts \u00b7 +23",
       "gp": 2,
-      "score": 1,
+      "score": 3,
       "q": [
+        true,
+        true,
         true
       ],
       "vals": [
+        "33.0 #8",
+        "21.5 #4",
         "+9.0 #4"
       ],
       "index": 71.2,
@@ -246,16 +278,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 4.5,
-      "fair_odds": "+2105",
+      "fair_pct": 4.8,
+      "fair_odds": "+1992",
       "read": null,
       "mk": 2700,
       "market": "+2700",
-      "ev": 27,
+      "ev": 34,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 27
+        "ev": 34
       },
       "books": {
         "DraftKings": 2500,
@@ -267,11 +299,15 @@
       "conf": "3rd",
       "rec": "Pool 4 \u00b7 1-1 \u00b7 7 pts \u00b7 +15",
       "gp": 2,
-      "score": 0,
+      "score": 1,
       "q": [
+        false,
+        true,
         false
       ],
       "vals": [
+        "29.0 #15",
+        "21.5 #4",
         "+6.5 #9"
       ],
       "index": 55.2,
@@ -282,16 +318,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 2.8,
-      "fair_odds": "+3523",
+      "fair_pct": 3.0,
+      "fair_odds": "+3184",
       "read": null,
       "mk": 1800,
       "market": "+1800",
-      "ev": -48,
+      "ev": -42,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -48
+        "ev": -42
       },
       "books": {
         "DraftKings": 1600,
@@ -303,11 +339,15 @@
       "conf": "1st",
       "rec": "Pool 3 \u00b7 2-0 \u00b7 9 pts \u00b7 +9",
       "gp": 2,
-      "score": 0,
+      "score": 1,
       "q": [
+        false,
+        true,
         false
       ],
       "vals": [
+        "24.0 #19",
+        "19.5 #1",
         "+4.0 #13"
       ],
       "index": 39.4,
@@ -318,16 +358,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 2.1,
-      "fair_odds": "+4708",
+      "fair_pct": 2.2,
+      "fair_odds": "+4456",
       "read": null,
       "mk": 4000,
       "market": "+4000",
-      "ev": -15,
+      "ev": -10,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -15
+        "ev": -10
       },
       "books": {
         "DraftKings": 4000,
@@ -339,11 +379,15 @@
       "conf": "2nd",
       "rec": "Pool 2 \u00b7 2-0 \u00b7 10 pts \u00b7 +20",
       "gp": 2,
-      "score": 0,
+      "score": 1,
       "q": [
+        false,
+        true,
         false
       ],
       "vals": [
+        "30.0 #12",
+        "20.0 #3",
         "+2.3 #16"
       ],
       "index": 28.5,
@@ -355,15 +399,15 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 1.3,
-      "fair_odds": "+7837",
+      "fair_odds": "+7592",
       "read": null,
       "mk": 1200,
       "market": "+1200",
-      "ev": -84,
+      "ev": -83,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -84
+        "ev": -83
       },
       "books": {
         "DraftKings": 1200,
@@ -371,51 +415,19 @@
       }
     },
     {
-      "name": "Bath Rugby",
-      "conf": "4th",
-      "rec": "Pool 4 \u00b7 1-1 \u00b7 5 pts \u00b7 -13",
-      "gp": 2,
-      "score": 1,
-      "q": [
-        true
-      ],
-      "vals": [
-        "+8.6 #5"
-      ],
-      "index": 68.2,
-      "rtg": 8.6,
-      "reg": null,
-      "pos": 4,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 1.1,
-      "fair_odds": "+9117",
-      "read": null,
-      "mk": 2700,
-      "market": "+2700",
-      "ev": -70,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -70
-      },
-      "books": {
-        "DraftKings": 2500,
-        "FanDuel": 2700
-      }
-    },
-    {
       "name": "Connacht",
       "conf": "3rd",
       "rec": "Pool 2 \u00b7 2-0 \u00b7 10 pts \u00b7 +18",
       "gp": 2,
-      "score": 0,
+      "score": 1,
       "q": [
+        true,
+        false,
         false
       ],
       "vals": [
+        "36.5 #5",
+        "27.5 #10",
         "+2.6 #15"
       ],
       "index": 30.5,
@@ -426,20 +438,59 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 1.0,
-      "fair_odds": "+9656",
+      "fair_pct": 1.2,
+      "fair_odds": "+8199",
       "read": null,
       "mk": 15000,
       "market": "+15000",
-      "ev": 55,
+      "ev": 82,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 55
+        "ev": 82
       },
       "books": {
         "DraftKings": 15000,
         "FanDuel": 12500
+      }
+    },
+    {
+      "name": "Bath Rugby",
+      "conf": "4th",
+      "rec": "Pool 4 \u00b7 1-1 \u00b7 5 pts \u00b7 -13",
+      "gp": 2,
+      "score": 1,
+      "q": [
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "27.0 #16",
+        "33.5 #17",
+        "+8.6 #5"
+      ],
+      "index": 68.2,
+      "rtg": 8.6,
+      "reg": null,
+      "pos": 4,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 1.2,
+      "fair_odds": "+8268",
+      "read": null,
+      "mk": 2700,
+      "market": "+2700",
+      "ev": -67,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -67
+      },
+      "books": {
+        "FanDuel": 2700
       }
     },
     {
@@ -449,9 +500,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "22.5 #21",
+        "27.5 #10",
         "+5.2 #11"
       ],
       "index": 46.8,
@@ -462,16 +517,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 0.3,
-      "fair_odds": "+30669",
+      "fair_pct": 0.4,
+      "fair_odds": "+23710",
       "read": null,
       "mk": 15000,
       "market": "+15000",
-      "ev": -51,
+      "ev": -37,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -51
+        "kind": "fade",
+        "label": "fade",
+        "ev": -37
       },
       "books": {
         "DraftKings": 15000,
@@ -485,9 +540,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "26.5 #17",
+        "30.0 #15",
         "+4.3 #12"
       ],
       "index": 41.5,
@@ -503,11 +562,11 @@
       "read": null,
       "mk": 25000,
       "market": "+25000",
-      "ev": -52,
+      "ev": -57,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -52
+        "ev": -57
       },
       "books": {
         "DraftKings": 25000,
@@ -521,9 +580,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "31.0 #10",
+        "37.0 #20",
         "+5.4 #10"
       ],
       "index": 48.1,
@@ -534,16 +597,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 0.2,
+      "fair_pct": 0.1,
       "fair_odds": "+50000+",
       "read": null,
       "mk": 25000,
       "market": "+25000",
-      "ev": -59,
+      "ev": -65,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -59
+        "ev": -65
       },
       "books": {
         "DraftKings": 25000,
@@ -551,51 +614,19 @@
       }
     },
     {
-      "name": "Sale Sharks",
-      "conf": "5th",
-      "rec": "Pool 1 \u00b7 1-1 \u00b7 5 pts \u00b7 -17",
-      "gp": 2,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+1.4 #18"
-      ],
-      "index": 22.7,
-      "rtg": 1.4,
-      "reg": null,
-      "pos": 5,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 15000,
-      "market": "+15000",
-      "ev": -91,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -91
-      },
-      "books": {
-        "DraftKings": 15000,
-        "FanDuel": 15000
-      }
-    },
-    {
       "name": "Racing 92",
       "conf": "4th",
       "rec": "Pool 3 \u00b7 1-1 \u00b7 5 pts \u00b7 +20",
       "gp": 2,
-      "score": 0,
+      "score": 1,
       "q": [
+        true,
+        false,
         false
       ],
       "vals": [
+        "38.5 #4",
+        "28.5 #12",
         "+0.9 #20"
       ],
       "index": 19.7,
@@ -611,15 +642,95 @@
       "read": null,
       "mk": 12500,
       "market": "+12500",
-      "ev": -97,
+      "ev": -94,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -97
+        "ev": -94
       },
       "books": {
         "DraftKings": 10000,
         "FanDuel": 12500
+      }
+    },
+    {
+      "name": "Sale Sharks",
+      "conf": "5th",
+      "rec": "Pool 1 \u00b7 1-1 \u00b7 5 pts \u00b7 -17",
+      "gp": 2,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "30.5 #11",
+        "39.0 #22",
+        "+1.4 #18"
+      ],
+      "index": 22.7,
+      "rtg": 1.4,
+      "reg": null,
+      "pos": 5,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 15000,
+      "market": "+15000",
+      "ev": -95,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -95
+      },
+      "books": {
+        "DraftKings": 15000,
+        "FanDuel": 15000
+      }
+    },
+    {
+      "name": "Gloucester Rugby",
+      "conf": "5th",
+      "rec": "Pool 3 \u00b7 0-2 \u00b7 3 pts \u00b7 -28",
+      "gp": 2,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "30.0 #12",
+        "44.0 #23",
+        "+0.3 #22"
+      ],
+      "index": 16.1,
+      "rtg": 0.3,
+      "reg": null,
+      "pos": 5,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": false,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 50000,
+      "market": "+50000",
+      "ev": -85,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -85
+      },
+      "books": {
+        "DraftKings": 50000,
+        "FanDuel": 20000
       }
     },
     {
@@ -629,9 +740,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "29.5 #14",
+        "35.5 #19",
         "+2.2 #17"
       ],
       "index": 27.9,
@@ -647,11 +762,11 @@
       "read": null,
       "mk": 50000,
       "market": "+50000",
-      "ev": -95,
+      "ev": -90,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -95
+        "ev": -90
       },
       "books": {
         "DraftKings": 50000,
@@ -665,9 +780,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "13.0 #23",
+        "32.0 #16",
         "+3.6 #14"
       ],
       "index": 36.4,
@@ -701,9 +820,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "25.5 #18",
+        "47.0 #24",
         "+0.9 #19"
       ],
       "index": 19.7,
@@ -733,9 +856,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "18.5 #22",
+        "38.0 #21",
         "+0.8 #21"
       ],
       "index": 18.7,
@@ -749,43 +876,12 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": 20000,
-      "market": "+20000",
+      "mk": 100000,
+      "market": "+100000",
       "ev": null,
       "verdict": null,
       "books": {
-        "FanDuel": 20000
-      }
-    },
-    {
-      "name": "Gloucester Rugby",
-      "conf": "5th",
-      "rec": "Pool 3 \u00b7 0-2 \u00b7 3 pts \u00b7 -28",
-      "gp": 2,
-      "score": 0,
-      "q": [
-        false
-      ],
-      "vals": [
-        "+0.3 #22"
-      ],
-      "index": 16.1,
-      "rtg": 0.3,
-      "reg": null,
-      "pos": 5,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": false,
-      "fair_pct": null,
-      "fair_odds": null,
-      "read": null,
-      "mk": 50000,
-      "market": "+50000",
-      "ev": null,
-      "verdict": null,
-      "books": {
-        "DraftKings": 50000,
+        "DraftKings": 100000,
         "FanDuel": 20000
       }
     },
@@ -796,9 +892,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "10.5 #24",
+        "29.5 #14",
         "-0.1 #23"
       ],
       "index": 13.5,
@@ -828,9 +928,13 @@
       "gp": 2,
       "score": 0,
       "q": [
+        false,
+        false,
         false
       ],
       "vals": [
+        "23.5 #20",
+        "34.0 #18",
         "-2.2 #24"
       ],
       "index": 0,
@@ -844,11 +948,12 @@
       "fair_pct": null,
       "fair_odds": null,
       "read": null,
-      "mk": 20000,
-      "market": "+20000",
+      "mk": 100000,
+      "market": "+100000",
       "ev": null,
       "verdict": null,
       "books": {
+        "DraftKings": 100000,
         "FanDuel": 20000
       }
     }
@@ -866,7 +971,7 @@
   "sig": 11,
   "prediction": {
     "pick": "Stade Toulousain",
-    "why": "<b>Stade Toulousain</b> is the model's #1: 28.3% to win the Champions Cup (fair +254). 24 pool games left are simulated, then the knockouts (20,000 runs). Shortlist only until the pools finish (Jan 17): before then the model lost to last season's finish in recent years. Value plays from then until the round of 16."
+    "why": "<b>Stade Toulousain</b> is the model's #1: 27.6% to win the Champions Cup (fair +263). 24 pool games left are simulated, then the knockouts (20,000 runs). Shortlist only until the pools finish (Jan 17): before then the model lost to last season's finish in recent years. Value plays from then until the round of 16."
   },
   "season_pct": 50,
   "gp_min": 2,
@@ -895,7 +1000,7 @@
     "games": 4
   },
   "book_dates": {
-    "DraftKings": "2026-12-26",
+    "DraftKings": "2026-12-27",
     "FanDuel": "2026-12-27"
   },
   "value_plays": [],

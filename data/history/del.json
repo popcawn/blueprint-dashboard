@@ -1476,104 +1476,105 @@
   "teams": {
    "Eisb\u00e4ren Berlin": {
     "sc": 1,
-    "idx": 98.6,
-    "fp": 33.1,
+    "idx": 98.8,
+    "fp": 33.4,
     "mkt": "+175",
-    "ev": -9
+    "ev": -8
    },
    "EHC Munich": {
     "sc": 1,
-    "idx": 93.7,
-    "fp": 26.9,
+    "idx": 93.5,
+    "fp": 27.5,
     "mkt": "+300",
-    "ev": 8
+    "ev": 10
    },
    "Adler Mannheim": {
-    "sc": 1,
-    "idx": 71.6,
-    "fp": 13.4,
+    "sc": 0,
+    "idx": 70.3,
+    "fp": 13.0,
     "mkt": "+350",
-    "ev": -40
+    "ev": -42
    },
    "N\u00fcrnberg Ice Tigers": {
     "sc": 0,
-    "idx": 57.8,
-    "fp": 7.7,
+    "idx": 59.3,
+    "fp": 7.6,
     "mkt": "+2800",
-    "ev": 123
+    "ev": 120
    },
    "ERC Ingolstadt": {
-    "sc": 1,
-    "idx": 60.4,
-    "fp": 6.7,
+    "sc": 0,
+    "idx": 58.6,
+    "fp": 5.9,
     "mkt": "+2000",
-    "ev": 40
+    "ev": 24
    },
    "Straubing Tigers": {
     "sc": 0,
-    "idx": 50.1,
-    "fp": 4.3,
+    "idx": 49.9,
+    "fp": 4.8,
     "mkt": "+1800",
-    "ev": -18
+    "ev": -10
    },
    "Pinguins Bremerhaven": {
     "sc": 0,
-    "idx": 42.8,
+    "idx": 42.2,
     "fp": 3.4,
     "mkt": "+2000",
     "ev": -29
    },
    "K\u00f6lner Haie": {
     "sc": 0,
-    "idx": 62.6,
-    "fp": 2.9,
-    "mkt": "+100",
-    "ev": -94
+    "idx": 61.3,
+    "fp": 3.1,
+    "mkt": "+1100",
+    "ev": -63
    },
    "Augsburger Panther": {
     "sc": 0,
-    "idx": 41.2,
-    "fp": 1.2,
+    "idx": 39.5,
+    "fp": 1.0,
     "mkt": "+2800",
-    "ev": -65
-   },
-   "Grizzlys Wolfsburg": {
-    "sc": 0,
-    "idx": 25.3,
-    "fp": 0.1,
-    "mkt": "+5000",
-    "ev": -92
-   },
-   "Iserlohn Roosters": {
-    "sc": 0,
-    "idx": 10.2,
-    "fp": 0.1,
-    "mkt": "+10000",
-    "ev": -90
+    "ev": -72
    },
    "Schwenninger Wild Wings": {
     "sc": 0,
-    "idx": 25.1,
+    "idx": 24.5,
     "fp": 0.1,
     "mkt": "+5000",
-    "ev": -96
+    "ev": -93
+   },
+   "Grizzlys Wolfsburg": {
+    "sc": 0,
+    "idx": 23.9,
+    "fp": 0.1,
+    "mkt": "+5000",
+    "ev": -95
+   },
+   "Iserlohn Roosters": {
+    "sc": 0,
+    "idx": 10.1,
+    "fp": 0.1,
+    "mkt": "+10000",
+    "ev": -93
    },
    "Krefeld Pinguine": {
     "sc": 0,
-    "idx": 22.5,
+    "idx": 20,
     "fp": 0.1,
     "mkt": "+10000",
-    "ev": -92
+    "ev": -94
    },
    "L\u00f6wen Frankfurt": {
     "sc": 0,
-    "idx": 11.7,
+    "idx": 11.3,
     "fp": null,
     "mkt": "+10000",
     "ev": null
    }
   },
   "top": "Eisb\u00e4ren Berlin",
-  "asof": "Dec 26"
+  "best": "EHC Munich",
+  "asof": "Dec 27"
  }
 ]
