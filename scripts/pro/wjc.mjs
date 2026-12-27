@@ -107,7 +107,9 @@ function parse(Y, txt) {
   }
   games.sort((x, y) => x.d.localeCompare(y.d));
   const grp = {A: [], B: []}; for (const g of games) if (g.k === 'GA' || g.k === 'GB') for (const t of [g.a, g.b]) if (!grp[g.k[1]].includes(t)) grp[g.k[1]].push(t);
-  if (!grp.A.length && tables.A) { grp.A = tables.A.slice(); grp.B = (tables.B || []).slice(); }   // a coming edition: groups from the tables only
+  // a coming edition: groups from the tables; (2026-12-27) and ALWAYS add the table teams -- once day 1 was played, the groups held only the
+  // 4 teams that had played (Canada + USA vanished from the board, Czechia/Sweden 42% each)
+  for (const L of ['A', 'B']) for (const t of tables[L] || []) if (!grp[L].includes(t)) grp[L].push(t);
   const f = games.find(g => g.k === 'F'), champ = f ? (f.as > f.bs ? f.a : f.b) : null;
   const ko = games.filter(g => /QF|SF/.test(g.k)).map(g => g.d).sort()[0] || null;
   return {Y, host, games, grp, tables, champ, first: games.filter(g => g.k !== 'X')[0]?.d || null, ko, skipped};
