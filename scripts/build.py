@@ -13,6 +13,17 @@ Ported from the Claude Code /nfl-blueprint and /cfb-blueprint engines:
 """
 import json, math, os, re, sys, time, datetime, urllib.request
 
+def run_engine(cmd, timeout=1500):
+    """Run a Node engine. Its error text still goes to the Actions log, and a failure now names the reason
+    (2026-12-27: the Czech board failed for a week as just 'exit status 1', with no way to see why from the site)."""
+    import subprocess
+    r = subprocess.run(cmd, timeout=timeout, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+    if r.stderr: sys.stderr.write(r.stderr)
+    if r.returncode:
+        tail = " | ".join([l.strip() for l in r.stderr.splitlines() if len(l.strip()) > 2 and not re.match(r"\s*(at |Node\.js v|\^|[{}\[\]])", l)][-2:])   # skip stack frames / code excerpts
+        raise RuntimeError(f"{os.path.basename(cmd[1])} {' '.join(str(c) for c in cmd[2:3])} exited {r.returncode}: {tail or 'no error text'}")
+
+
 YEAR = int(os.environ.get("SEASON_YEAR", datetime.datetime.now().year if datetime.datetime.now().month >= 7 else datetime.datetime.now().year - 1))
 ODDS_KEY = os.environ.get("ODDS_API_KEY", "").strip()
 LEAGUES = [x.strip() for x in os.environ.get("LEAGUES", "nfl,cfb,nhl,nba,wnba,mlb,cbb,wcbb,mls,fcs,wcvb,cfl,nwsl,afl,nrl,superleague,euroleague,nbl,aleague,liiga,ligamx,superrugby,urc,ahl,swissnl,czech,del,wjc,ecc,ehfcl,uel").split(",") if x.strip()]  # which to build (run-button inputs)
@@ -2765,7 +2776,7 @@ def build_mls():
        screenshot in data/mls_dk.json, shown while it is <= 14 days old."""
     import subprocess, tempfile
     out = os.path.join(tempfile.gettempdir(), "mls_export.json")
-    subprocess.run(["node", os.path.join(HERE, "scripts", "mls", "soccer.mjs"), "mls", "--export", out], check=True, timeout=1500, stdout=subprocess.DEVNULL)
+    run_engine(["node", os.path.join(HERE, "scripts", "mls", "soccer.mjs"), "mls", "--export", out])
     E = json.load(open(out, encoding="utf-8"))
     # betting window (2026-11-07 fix): the engine now FREEZES the odds at the start of the playoffs (before, its sim ignored playoff results and
     # eliminated clubs kept their odds). Once a playoff match is played: EV only against a screenshot saved BEFORE the first playoff match of
@@ -2851,7 +2862,7 @@ def _build_college(sk):
     import subprocess, tempfile
     C = CBOARD[sk]
     out = os.path.join(tempfile.gettempdir(), f"{sk}_export.json")
-    subprocess.run(["node", os.path.join(HERE, "scripts", "college", "run.mjs"), sk, "--export", out], check=True, timeout=1500, stdout=subprocess.DEVNULL)
+    run_engine(["node", os.path.join(HERE, "scripts", "college", "run.mjs"), sk, "--export", out])
     E = json.load(open(out, encoding="utf-8"))
     snap = {}
     try: snap = load_pasted(f"{sk}_book.json")
@@ -2935,7 +2946,7 @@ def build_cfl():
     import subprocess, tempfile
     eng = os.path.join(HERE, "scripts", "college", "cfl.mjs")
     out = os.path.join(tempfile.gettempdir(), "cfl_export.json")
-    subprocess.run(["node", eng, "--export", out], check=True, timeout=1500, stdout=subprocess.DEVNULL)
+    run_engine(["node", eng, "--export", out])
     E = json.load(open(out, encoding="utf-8"))
     stage = E.get("stage")
     if not E.get("teams"): raise RuntimeError(f"CFL engine returned no teams for {E.get('season')} (stage {stage})")
@@ -2944,7 +2955,7 @@ def build_cfl():
     pre = {}
     if closed:
         outp = os.path.join(tempfile.gettempdir(), "cfl_export_pre.json")
-        subprocess.run(["node", eng, "--preplayoff", "--export", outp], check=True, timeout=1500, stdout=subprocess.DEVNULL)
+        run_engine(["node", eng, "--preplayoff", "--export", outp])
         pre = {t["name"]: t["p"] for t in json.load(open(outp, encoding="utf-8"))["teams"]}
     snap = {}
     try: snap = load_pasted("cfl_book.json")
@@ -3008,7 +3019,7 @@ def build_nwsl():
        betting window is open (bracket set, no playoff game played) and <= 14 days old."""
     import subprocess, tempfile
     out = os.path.join(tempfile.gettempdir(), "nwsl_export.json")
-    subprocess.run(["node", os.path.join(HERE, "scripts", "mls", "soccer.mjs"), "nwsl", "--export", out], check=True, timeout=1500, stdout=subprocess.DEVNULL)
+    run_engine(["node", os.path.join(HERE, "scripts", "mls", "soccer.mjs"), "nwsl", "--export", out])
     E = json.load(open(out, encoding="utf-8"))
     stage = E.get("stage")
     closed = stage in ("playoffs", "done")
@@ -3258,7 +3269,7 @@ def build_footy(key):
     import subprocess, tempfile
     C = FOOTY[key]
     out = os.path.join(tempfile.gettempdir(), f"{key}_export.json")
-    subprocess.run(["node", os.path.join(HERE, "scripts", "pro", C["eng"][0]), *C["eng"][1:], "--export", out], check=True, timeout=1500, stdout=subprocess.DEVNULL)
+    run_engine(["node", os.path.join(HERE, "scripts", "pro", C["eng"][0]), *C["eng"][1:], "--export", out])
     E = json.load(open(out, encoding="utf-8"))
     if key in BB_FOOTY: E = _norm_bb(key, E)
     stage, Y, PY = E["stage"], E["season"], E["profile_season"]

@@ -64,7 +64,10 @@ export async function harch(L, Y, {alias = {}, names = {}, live = false} = {}) {
 
 // ---------- this season, from the leagues' own pages (results + the games still to play) ----------
 const txt = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;?/g, ' ').replace(/&amp;/g, '&').replace(/[\s\u00a0\ufeff]+/g, ' ').trim();
-async function get(u) { for (let a = 0; a < 3; a++) { try { const r = await fetch(u, {headers: {'User-Agent': UA}, signal: AbortSignal.timeout(60e3)}); if (r.ok) return await r.text(); } catch {} await new Promise(q => setTimeout(q, 1500 * (a + 1))); } return null; }
+// (2026-12-27) full browser headers + the reason on failure: hokej.cz sits behind Cloudflare, and a bot build that can't reach it used to die as a bare 'exit status 1'
+const HDR = {'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'cs,en;q=0.8'};
+async function get(u) { let why = ''; for (let a = 0; a < 3; a++) { try { const r = await fetch(u, {headers: HDR, signal: AbortSignal.timeout(60e3)}); if (r.ok) return await r.text(); why = `HTTP ${r.status}${r.headers.get('cf-mitigated') ? ' (Cloudflare challenge)' : r.headers.get('server') === 'cloudflare' ? ' (Cloudflare)' : ''}`; } catch (e) { why = e.name === 'TimeoutError' ? 'timed out' : e.message; } await new Promise(q => setTimeout(q, 1500 * (a + 1))); }
+  console.error(`${new URL(u).host}: ${why}`); return null; }
 async function cachedJSON(name, hours, make) {   // a failed pull falls back to the saved copy for 4 days, then fails loudly (the site keeps its old board) -- never a board without the games left
   const f = path.join(DIR, name), age = fs.existsSync(f) ? (Date.now() - fs.statSync(f).mtimeMs) / 3600e3 : Infinity, read = () => JSON.parse(fs.readFileSync(f, 'utf8'));
   if (age < hours) return read();

@@ -1045,6 +1045,9 @@ function bulkDraw(keepOpen){ const el=document.getElementById("bklist"); if(!el)
       +`<details data-i="${i}"${open.has(i)?" open":""}><summary class="sub">see / fix the prices</summary><textarea spellcheck="false" oninput="bulkSet(${i},'text',this.value)" onchange="bulkDraw()">${esc(it.text||"")}</textarea></details></div>`; }).join("");
   const ok=BK.some(it=>it.state==="done"&&it.sp&&bulkCount(it)&&!(it.book==="FanDuel"&&!PRICE_FILES[it.sp]));
   document.getElementById("bksave").disabled=!ok||_bkBusy; }
+// (2026-12-27) a 2nd screenshot of the same book on the same day ADDS to that day's list (one list, scrolled): a team the 2nd shot
+// missed keeps today's price -- the Czech favorite Pardubice lost its +115 that way on Dec 26. An older day's list is still replaced.
+function sameDay(prev,b,today,o){ const p=prev&&prev[b]; return p&&p.odds&&String(p.date).slice(0,10)===today?{...p.odds,...o}:o; }
 // one price file: merge new books into what's saved (the other book stays), same shape savePrices writes
 async function putPrices(sp,mode,NEW){ const d=DATA[sp], path=mode==="dk"?DK_FILES[sp]:PRICE_FILES[sp]; if(!d||!path) throw new Error(`${sp}: no price file`);
   if(d.window_closed) throw new Error(`${d.sport}: the playoffs have started, the board stays on its pre-playoff prices`);
@@ -1054,9 +1057,9 @@ async function putPrices(sp,mode,NEW){ const d=DATA[sp], path=mode==="dk"?DK_FIL
     else if(d.market_asof&&d.market_name&&!d.market_name.includes("/")){ const y=new Date().getFullYear(); let dt=new Date(`${d.market_asof} ${y} 12:00`); if(dt-Date.now()>864e5) dt=new Date(`${d.market_asof} ${y-1} 12:00`);
       const m={}; teams.forEach(t=>{ if(t.market) m[t.name]=_parseOdds(t.market); }); if(!isNaN(dt)&&Object.keys(m).length) o[d.market_name]={date:dt.toLocaleDateString("en-CA"),odds:m}; }
     return o; };
-  const mkBody=prev=>{ if(mode==="dk") return {date:today,book:"DraftKings",source:`user screenshot, saved from the site (${d.sport} board, all-boards box)`,odds:NEW[0][1]};
+  const mkBody=prev=>{ if(mode==="dk") return {date:today,book:"DraftKings",source:`user screenshot, saved from the site (${d.sport} board, all-boards box)`,odds:sameDay(prev,"DraftKings",today,NEW[0][1])};
     const nb=new Set(NEW.map(x=>x[0])), books={}; for(const [b,e] of Object.entries(prev||{})) if(!nb.has(b)&&e&&e.odds&&okDate(String(e.date).slice(0,10))) books[b]={date:String(e.date).slice(0,10),odds:e.odds};
-    for(const [b,o] of NEW) books[b]={date:today,odds:o};
+    for(const [b,o] of NEW) books[b]={date:today,odds:sameDay(prev,b,today,o)};
     const all={}; for(const e of Object.values(books)) for(const [n,p] of Object.entries(e.odds)) if(all[n]==null||_dec(p)>_dec(all[n])) all[n]=p;
     return {books,date:Object.values(books).map(e=>e.date).sort().pop(),book:Object.keys(books).join(" / "),source:`user screenshots, saved from the site (${d.sport} board)`,odds:all}; };
   const url=`https://api.github.com/repos/${REPO}/contents/${path}`, H={Authorization:`Bearer ${tok()}`,Accept:"application/vnd.github+json"};
@@ -1376,9 +1379,9 @@ async function savePrices(){ const d=DATA[cur], path=ppPath(), st=document.getEl
       const m={}; teams.forEach(t=>{ if(t.market) m[t.name]=_parseOdds(t.market); }); if(!isNaN(dt)&&Object.keys(m).length) o[d.market_name]={date:dt.toLocaleDateString("en-CA"),odds:m}; }
     return o; };
   const learned=Object.keys(PPLEARN).length?{alias:{...PPLEARN}}:{};   // names tied to a team by hand -> build.py adds them to data/aliases.json
-  const mkBody0=prev=>{ if(!multi) return {date:today,book,source:`user screenshot, saved from the site (${d.sport} board)`,odds};
+  const mkBody0=prev=>{ if(!multi) return {date:today,book,source:`user screenshot, saved from the site (${d.sport} board)`,odds:sameDay(prev,book,today,odds)};
     const nb=new Set(NEW.map(x=>x[0])), books={}; for(const [b,e] of Object.entries(prev||{})) if(!nb.has(b)&&e&&e.odds&&okDate(String(e.date).slice(0,10))) books[b]={date:String(e.date).slice(0,10),odds:e.odds};
-    for(const [b,o] of NEW) books[b]={date:today,odds:o};
+    for(const [b,o] of NEW) books[b]={date:today,odds:sameDay(prev,b,today,o)};
     const all={}; for(const e of Object.values(books)) for(const [n,p] of Object.entries(e.odds)) if(all[n]==null||_dec(p)>_dec(all[n])) all[n]=p;
     return {books,date:Object.values(books).map(e=>e.date).sort().pop(),book:Object.keys(books).join(" / "),source:`user screenshots, saved from the site (${d.sport} board)`,odds:all}; };
   const mkBody=prev=>({...mkBody0(prev),...learned});
