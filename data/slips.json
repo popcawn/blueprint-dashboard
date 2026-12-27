@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-27",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -980,6 +980,31 @@
     {
      "lg": "wjc",
      "team": "Sweden"
+    }
+   ]
+  },
+  {
+   "id": "s43",
+   "book": "DraftKings",
+   "stake": 10,
+   "pays": 2300.79,
+   "added": "2026-12-27",
+   "legs": [
+    {
+     "lg": "fcs",
+     "team": "South Dakota State"
+    },
+    {
+     "lg": "cfb",
+     "team": "Georgia Bulldogs"
+    },
+    {
+     "lg": "nfl",
+     "team": "Buffalo Bills"
+    },
+    {
+     "lg": "wjc",
+     "team": "Finland"
     }
    ]
   }
