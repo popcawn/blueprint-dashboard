@@ -32,7 +32,7 @@
     "ehfcl",
     "uel"
   ],
-  "generated": "2026-12-27T01:29:56Z",
+  "generated": "2026-12-27T01:42:24Z",
   "builds": {
     "nfl": {
       "ok": true,
@@ -140,8 +140,8 @@
     },
     "czech": {
       "ok": false,
-      "at": "2026-12-27T01:29:56Z",
-      "error": "CalledProcessError: Command '['node', '/home/runner/work/blueprint-dashboard/blueprint-dashboard/scripts/pro/euhockey.mjs', 'czech', 'live', '--export', '/tmp/czech_export.json']' returned non-zero exit status 1."
+      "at": "2026-12-27T01:42:24Z",
+      "error": "RuntimeError: euhockey.mjs czech exited 1: www.hokej.cz: HTTP 403 (Cloudflare challenge) | live_cz_2027.json: no schedule data"
     },
     "del": {
       "ok": true,
