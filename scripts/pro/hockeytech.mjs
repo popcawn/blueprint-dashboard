@@ -53,6 +53,10 @@ const FEATSOF = {
 // index (`index` mode, ties = mid-rank): champion's rank in the playoff field. AHL rating 50 + goal diff/g 50: avg #4.05 (3.90 | 4.20), #1 7/20 vs rating alone
 // #4.15 (3.90 | 4.40). ECHL same weights: avg #3.47 (3.00 | 4.00), #1 6/15 vs rating alone #3.67 (3.38 | 4.00) -> matched or beat the rating in both halves
 const IDXWOF = {ahl: {rtg: 50, mgn: 50}, echl: {rtg: 50, mgn: 50}};
+// 2026-12-27 (user: "yes switch ahl"): title odds = 75% simulation + 25% softmax(12 x index/100) over the teams (the playoff field once the playoffs
+// start). baseball-blueprint/pro/hockeytech-idxtest.mjs ahl idxtest, 20 seasons, 4 runs: champion log-loss 2.392 -> 2.337, better in both halves at 50%,
+// 75% and the playoff start every run (slopes 10-15 pass; 50%+ index weights failed the 75% 2nd half -- low-index champions 2016, 2025, 2026).
+const BLENDOF = {ahl: {w: 0.25, b: 12}};
 
 const [lk, mode0 = 'live', ...rest] = process.argv.slice(2);
 const L = CFG[lk]; if (!L) { console.log('usage: node hockeytech.mjs <ahl|echl> [check|backtest|dump|index|live] [--log] [--book "..."] [--export f] [--sims N]'); process.exit(1); }
@@ -406,6 +410,11 @@ if (mode === 'backtest' || mode === 'index') {
   const cuts = FEATS.length ? tierCuts(TS, FEATS, 1) : [];
   for (const r of rows) tierScore(r, FEATS, cuts);
   addIndex(rows);
+  if (BLENDOF[lk] && PY === Y) {   // (2026-12-27) blend the simulated title odds with an index softmax (BLENDOF)
+    const {w, b} = BLENDOF[lk], F = poStarted ? new Set(endField(Sy).groups.flatMap(g => g.seeds)) : null;
+    const R = rows.filter(r => !F || F.has(r.id)), z = R.reduce((a, r) => a + Math.exp(b * r.idx / 100), 0), I = new Map(R.map(r => [r.id, Math.exp(b * r.idx / 100) / z]));
+    for (const id of new Set([...T.keys(), ...I.keys()])) T.set(id, (1 - w) * (T.get(id) || 0) + w * (I.get(id) || 0));
+  }
   const prof = new Map(rows.map(r => [r.id, r])), played = reg.filter(g => g.fin).length;
   const lad = ladder([...table(reg, Sy.teams).values()], Y, reg);
   const fair = p => p < 0.001 ? '—' : p >= 0.5 ? '-' + Math.round(100 * p / (1 - p)) : '+' + Math.round(100 * (1 - p) / p);

@@ -450,6 +450,14 @@ for (const g of PO.filter(g => !g.fin)) { const p = pAdvance(M, g.h, g.a, g.neut
 const TS = await tierSeasons(P), cuts = tierCuts(TS.map(t => t.champ), FEATS, COVER), prof = profile(cur, G, frozen ? first : new Date(Date.parse(today + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10), P);
 for (const r of prof) tierScore(r, FEATS, cuts);
 addIndex(prof);   // scaled across the whole league, before narrowing to the playoff teams
+// 2026-12-27 (user: "yes switch ahl, nwsl"): NWSL title odds = 50% bracket model + 50% softmax(6 x index/100) over the bracket teams.
+// baseball-blueprint/pro/soccer-idxtest.mjs nwsl idxtest, 9 seasons at the bracket start (the only point this board has odds; exact odds, no sim noise):
+// champion log-loss 1.282|2.035 -> 1.144|1.890 (the bracket model alone was worse than equal odds in 2022-25). Thin sample: the slope picked on the
+// 1st half alone (9.5) failed the 2nd half, so a gentle slope.
+// (once frozen, T IS Tp: the Set blends it once)
+if (lk === 'nwsl') { const w = 0.5, b = 6, ix = new Map(prof.map(r => [r.id, r.idx]));
+  for (const Mx of new Set([T, Tp])) { if (!Mx.size) continue; const ids = [...Mx.keys()].filter(id => ix.get(id) != null), z = ids.reduce((a, id) => a + Math.exp(b * ix.get(id) / 100), 0);
+    for (const id of ids) Mx.set(id, (1 - w) * Mx.get(id) + w * Math.exp(b * ix.get(id) / 100) / z); } }
 printTiers(prof.filter(r => alive.has(r.id) || T.has(r.id)), cuts, id => T.get(id), id => names.get(id));
 if (arg('--export')) {   // board JSON for the blueprint dashboard (scripts/build.py build_nwsl; added 2026-11-07, user: "add nwsl to the site")
   // Title odds exist once the playoff bracket is set (this engine does not simulate the rest of the regular season). They are FROZEN
