@@ -265,18 +265,7 @@
   /* the full card, shown when a row is opened */
   .tmb{padding:6px 14px 14px 52px;background:var(--panel2)}
   /* (2026-12-27, user: "like a stock chart with different selectors for time frame") one frame for the board's trend lines + a chart in each team card */
-  .tfbar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:2px 0 2px;font-size:12px;color:var(--ink3)}
-  .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
-  .seg button{all:unset;cursor:pointer;padding:3px 9px;border-radius:7px;font-size:12px;font-weight:600;color:var(--ink3)} .seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
   .spk{display:inline-flex;align-items:center;gap:5px;line-height:0} .spk b{font:600 11px var(--mono);min-width:30px;text-align:right;line-height:1}
-  .tch{position:relative;margin:6px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px}
-  .tch .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:6px 12px;flex-wrap:wrap}
-  .tch .sub{font-size:12px;color:var(--ink3);font-weight:600} .tch .big{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--ink)} .tch .chg{font-size:13px;font-weight:700;margin-left:6px} .tch .chg small{color:var(--ink3);font-weight:500}
-  .tch .tabs button{all:unset;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink3);margin-left:12px;padding-bottom:2px} .tch .tabs button.on{color:var(--ink);border-bottom:2px solid var(--ink)}
-  .tch svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair} .tch .none{font-size:12.5px;color:var(--ink3);padding:18px 0}
-  .tch .ft{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:2px;font-size:11.5px;color:var(--ink3)}
-  .tch .ft i{display:inline-block;width:7px;height:7px;border-radius:50%;border:2px solid var(--good);margin-right:4px;vertical-align:-1px} .tch .ft em{display:inline-block;width:14px;border-top:1.5px dashed var(--line2);margin:0 4px 0 10px;vertical-align:3px}
-  .tch .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);border-radius:7px;padding:5px 8px;font-size:11.5px;white-space:nowrap;display:none;z-index:2} .tch .tip b{font-size:13px}
   .read{display:flex;gap:9px;align-items:baseline;margin:4px 0 8px;padding:8px 11px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--warn);max-width:96ch}
   .rv{flex:0 0 auto;font:700 11px var(--sans);letter-spacing:.04em;color:var(--warn);white-space:nowrap}
   .rwhy{font-size:12.5px;color:var(--ink2)}
@@ -405,7 +394,7 @@
   /* the row drops its Trend column, then Index, as the board gets narrower (both stay in the opened card); the side panel takes 278px from 1200px up */
   @media (min-width:1200px) and (max-width:1299px),(max-width:1021px){
     .thead,.tm>summary{grid-template-columns:26px minmax(0,1fr) 70px 46px 98px 90px 184px 10px;grid-template-areas:"rk who dots idx fair px tg ch"}
-    .thead .tr,.tm .tr,.tfbar{display:none}
+    .thead .tr,.tm .tr{display:none}
   }
   @media(max-width:913px){
     .thead,.tm>summary{grid-template-columns:26px minmax(0,1fr) 70px 98px 90px 184px 10px;grid-template-areas:"rk who dots fair px tg ch"}
@@ -786,12 +775,11 @@ const bestBk=t=>{ const e=t.books&&Object.entries(t.books).find(([b,p])=>fmtA(p)
 const BKCL={DK:"dk",DraftKings:"dk",FD:"fd",FanDuel:"fd",MGM:"mgm",BetMGM:"mgm",SCR:"scr","theScore Bet":"scr",theScore:"scr",CZR:"czr",Caesars:"czr",FAN:"fan",Fanatics:"fan"}, bkCls=a=>BKCL[a]?" bk-"+BKCL[a]:"";   // book color chips (2026-12-26)
 const bkAb=(t,sp)=>{ const b=bestBk(t); return b?(BKAB[b]||b):(MK(sp)==="FanDuel"?"FD":MK(sp)); };   // screenshot-priced boards (MLS/FCS/WCBB) carry the saved book's name
 const shortNm=n=>n? n.split(" ").slice(-1)[0] : "—";
-// (2026-12-27, user: "make it like a stock chart with different selectors for time frame", 1M default) every trend line covers one frame:
+// (2026-12-27, user: "remove the chart and just make the trend line 1M") every trend line covers the past month (the frame selector and the
+// card chart of e3998dc are gone):
 // points spaced by DATE (a build is a point; gaps show), colour + number = change over the frame, this season only (a drop in games played =
 // a new season). A frame with fewer than 3 builds reaches back to the last 3.
-const TFS={"1W":7,"1M":30,"3M":91,"Season":0}, TFLAB={"1W":"past week","1M":"past month","3M":"past 3 months","Season":"this season"};
-let TF=(()=>{ try{ const v=localStorage.getItem("trend_tf"); return TFS[v]!=null?v:"1M"; }catch(e){ return "1M"; } })(), CTF="1M", CKEY="fp";
-function setTF(v){ TF=v; try{ localStorage.setItem("trend_tf",v); }catch(e){} render(); }
+const TFS={"1M":30}, TFLAB={"1M":"past month"}, TF="1M";
 const _md=x=>new Date(x).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
 function tSeries(sp,nm,key,tf){ const h=HIST[sp]||[]; let s0=0; for(let i=1;i<h.length;i++) if(h[i].gp!=null&&h[i-1].gp!=null&&h[i].gp<h[i-1].gp) s0=i;
   const all=[]; for(let i=s0;i<h.length;i++){ const x=h[i].teams&&h[i].teams[nm]; if(!x) continue;
@@ -805,33 +793,6 @@ function sparkTF(sp,nm){ const {pts,t0,t1}=tSeries(sp,nm,"idx",TF); if(pts.lengt
   const P=pts.map(p=>`${((p.t-t0)/sw*w).toFixed(1)},${(h-(p.v-mn)/r*(h-3)-1.5).toFixed(1)}`).join(" ");
   const d=Math.round((vs[vs.length-1]-vs[0])*10)/10, col=d>0?"var(--good)":d<0?"var(--bad)":"var(--ink3)";
   return `<span class="spk" title="Index, ${TFLAB[TF]}: ${_md(pts[0].t)} → ${_md(t1)}, ${vs[0]} → ${vs[vs.length-1]} (${pts.length} builds)"><svg width="${w}" height="${h}"><polyline points="${P}" fill="none" stroke="${col}" stroke-width="1.5"/></svg><b style="color:${col}">${d>0?"+":""}${d.toFixed(1)}</b></span>`; }
-const _am=p=>{ p=p/100; if(!(p>0&&p<1)) return "—"; return p>=.5?String(-Math.round(p/(1-p)*100)):"+"+Math.round((1-p)/p*100); };
-function tcDraw(el){ if(!el) return; const sp=el.dataset.sp, nm=el.dataset.nm, KL={fp:"Title odds",idx:"Index",px:"Price"};
-  const keys=Object.keys(KL).filter(k=>tSeries(sp,nm,k,"Season").pts.length>=2); if(!keys.length){ el.innerHTML=`<div class="none">Not enough builds yet for a chart.</div>`; return; }
-  const key=keys.includes(CKEY)?CKEY:keys[0], {pts,t0,t1}=tSeries(sp,nm,key,CTF), vs=pts.map(p=>p.v), first=vs[0], last=vs[vs.length-1], d=last-first;
-  const fv=v=>key==="fp"?v.toFixed(1)+"%":key==="idx"?String(Math.round(v*10)/10):_am(v), col=d>0?"var(--good)":d<0?"var(--bad)":"var(--ink3)";
-  const chg=key==="fp"?`${d>0?"▲":d<0?"▼":""} ${d>0?"+":""}${d.toFixed(1)} pts${first>0?` (${d>0?"+":""}${Math.round(d/first*100)}%)`:""}`:key==="idx"?`${d>0?"▲":d<0?"▼":""} ${d>0?"+":""}${d.toFixed(1)}`:`${d>0?"▲ shorter":d<0?"▼ longer":"same"} · was ${_am(first)}`;
-  const W=Math.max(260,Math.round(el.clientWidth-24)||520), H=170, PL=4, PR=46, PT=10, PB=22;
-  let mn=Math.min(...vs), mx=Math.max(...vs); const pad=(mx-mn)*.12||Math.max(1,Math.abs(mx)*.05); mn-=pad; mx+=pad;
-  const X=t=>PL+(t-t0)/((t1-t0)||1)*(W-PL-PR), Y=v=>PT+(1-(v-mn)/(mx-mn))*(H-PT-PB), gid="tg"+Math.random().toString(36).slice(2,8);
-  let g=""; for(let k=0;k<5;k++){ const v=mn+(mx-mn)*k/4, y=Y(v); g+=`<line x1="${PL}" x2="${W-PR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--line)"/><text x="${W-PR+6}" y="${(y+4).toFixed(1)}" font-size="10.5" fill="var(--ink3)">${key==="fp"?Math.round(v)+"%":key==="idx"?Math.round(v):_am(v)}</text>`; }
-  for(let k=0;k<3;k++){ const t=t0+(t1-t0)*k/2; g+=`<text x="${X(t).toFixed(1)}" y="${H-6}" font-size="10.5" fill="var(--ink3)" text-anchor="${["start","middle","end"][k]}">${_md(t)}</text>`; }
-  const L=pts.map(p=>`${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" "), A=`${X(pts[0].t).toFixed(1)},${H-PB} ${L} ${X(pts[pts.length-1].t).toFixed(1)},${H-PB}`;
-  const dots=pts.filter(p=>p.vp).map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3" fill="var(--panel)" stroke="var(--good)" stroke-width="1.8"/>`).join("");
-  const seg=Object.keys(TFS).map(f=>`<button class="${f===CTF?"on":""}" onclick="CTF='${f}';tcDraw(this.closest('.tch'));return false">${f}</button>`).join("");
-  const tabs=keys.map(k=>`<button class="${k===key?"on":""}" onclick="CKEY='${k}';tcDraw(this.closest('.tch'));return false">${KL[k]}</button>`).join("");
-  el.innerHTML=`<div class="hd"><div><div class="sub">${esc(nm)} · ${KL[key].toLowerCase()}</div><span class="big">${fv(last)}</span><span class="chg" style="color:${col}">${chg} <small>${TFLAB[CTF]}</small></span></div><div class="tabs">${tabs}</div></div>
-    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    ${g}<line x1="${PL}" x2="${W-PR}" y1="${Y(first).toFixed(1)}" y2="${Y(first).toFixed(1)}" stroke="var(--line2)" stroke-dasharray="3 3"/><polygon points="${A}" fill="url(#${gid})"/><polyline points="${L}" fill="none" stroke="${col}" stroke-width="2"/>${dots}
-    <line class="xh" y1="${PT}" y2="${H-PB}" stroke="var(--ink)" opacity=".3" visibility="hidden"/><circle class="xp" r="4" fill="${col}" stroke="var(--panel)" stroke-width="2" visibility="hidden"/></svg>
-    <div class="tip"></div><div class="ft"><span>${pts.some(p=>p.vp)?`<i></i>value play that day`:""}<em></em>where the frame started · ${pts.length} build${pts.length===1?"":"s"}</span><span class="seg">${seg}</span></div>`;
-  const sv=el.querySelector("svg"), tip=el.querySelector(".tip"), xh=sv.querySelector(".xh"), xp=sv.querySelector(".xp");
-  const move=e=>{ const b=sv.getBoundingClientRect(), x=(e.clientX-b.left)*W/b.width; let best=pts[0]; for(const p of pts) if(Math.abs(X(p.t)-x)<Math.abs(X(best.t)-x)) best=p;
-    const px=X(best.t), py=Y(best.v); xh.setAttribute("x1",px); xh.setAttribute("x2",px); xh.setAttribute("visibility","visible"); xp.setAttribute("cx",px); xp.setAttribute("cy",py); xp.setAttribute("visibility","visible");
-    tip.innerHTML=`${_md(best.t)}${best.vp?" · value play":""}<br><b>${fv(best.v)}</b>${key!=="px"&&best.px?` · price ${esc(String(best.px))}`:""}`; tip.style.display="block";
-    const e0=el.getBoundingClientRect(), sx=b.left-e0.left+px*b.width/W, tw=tip.offsetWidth;   // (an <svg> has no offsetTop: place the box from the boxes on screen)
-    tip.style.left=Math.max(4,sx+10+tw>e0.width-4?sx-tw-10:sx+10)+"px"; tip.style.top=(b.top-e0.top+6)+"px"; };
-  sv.addEventListener("pointermove",move); sv.addEventListener("pointerdown",move); sv.addEventListener("pointerleave",()=>{ tip.style.display="none"; xh.setAttribute("visibility","hidden"); xp.setAttribute("visibility","hidden"); }); }
 function consistency(sp,nm){ const h=HIST[sp]; if(!h||!h.length)return{spark:"",streak:0,star:false};
   const pr=h.map(s=>s.teams[nm]||null), idx=pr.filter(x=>x).map(x=>x.idx), mx=MAXCAT[sp]; let st=0, full=true;
   // (2026-11-25) a snapshot scored on a different number of checks than today's board is read on its own scale: `mx` on the snapshot (build.py
@@ -892,14 +853,14 @@ function row(t,sp,mv){
   const pass=t.q.filter(Boolean).length;
   const dots=flat?`<span class="dots"></span>`:`<span class="dots" title="${pass} of ${t.q.length} checks · ${esc(t.q.map((ok,i)=>(L[i]||i+1)+(ok?" ✓":" ✗")).join(" · "))}">${t.q.map(ok=>`<i class="${ok?'on':''}"></i>`).join("")}</span>`;
   const bk=bkAb(t,sp), rankTip=sp==="cfb"?"Rank by fair title odds: index × schedule strength × chance to make the field (the backtested order). Not the index rank.":"Rank by fair title odds (the board's pick order). Not the index rank.";
-  return `<details class="tm" ontoggle="if(this.open)tcDraw(this.querySelector('.tch'))"><summary>
+  return `<details class="tm"><summary>
     <span class="rk" title="${rankTip}">${n||""}</span>
     <span class="who"><span class="nm">${t.name}</span>${t.confirmed===true?`<span class="okm" title="rotation confirmed in real games">✓</span>`:""}<span class="rec">${t.rec||""}</span>${t.conf?`<span class="conf${CONFC[t.conf]?" "+CONFC[t.conf]:""}">${t.conf}</span>`:""}${move}${flag}</span>
     ${dots}<span class="c idx">${t.index??"—"}</span>
     <span class="c fair"><span class="lb">fair </span>${t.fair_odds||"—"}${t.fair_pct?`<small>${t.fair_pct}%</small>`:""}</span>
     <span class="c px">${t.market?`${t.market}<small class="bkc${bkCls(BKAB[bk]||bk)}">${BKAB[bk]||bk}</small>`:"—"}</span>
     <span class="tg">${verdictPill(rowTag(t,n))}${losingTag(t,sp)}</span><span class="tr">${c.spark}</span><span class="ch"></span></summary>
-    <div class="tmb">${read}<div class="tch" data-sp="${sp}" data-nm="${esc(t.name)}"></div><div class="chips">${pre}${chips}</div>
+    <div class="tmb">${read}<div class="chips">${pre}${chips}</div>
     <div class="foot">${t.rec?`<div><span class="k">record</span>${t.rec}${t.conf?` · ${t.conf}`:""}</div>`:""}<div${t.vs500?` title="vs .500+ teams: ${t.vs500} (half the NBA index)"`:""}><span class="k">index</span><b>${t.index??"—"}</b></div><div${t.avail!=null?` title="${cur==="nfl"?"Starter availability":"Rotation availability"} ${Math.round(t.avail*100)}% (games its ${cur==="nfl"?"top 22 starters":"top 10 players"} have played) — title odds × availability²"`:""}><span class="k">fair</span><b>${t.fair_odds||"—"}</b>${t.fair_pct?` · ${t.fair_pct}%`:""}</div>
       ${t.books?Object.entries(t.books).map(([b,p])=>{const top=fmtA(p)===t.market&&new Set(Object.values(t.books)).size>1; return `<div${top?' title="The best price of the books — the EV on this card uses it"':''}><span class="k">${b}</span><b class="${top?'bestpx':''}">${fmtA(p)}</b></div>`;}).join(""):`<div><span class="k">${MK(sp)}</span><b>${t.market||"—"}</b></div>`}${t.alt&&DATA[sp].alt_name?`<div><span class="k" title="hand-entered sportsbook screenshot — not live">${DATA[sp].alt_name}</span><b>${t.alt}</b></div>`:""}${sp==="nba"&&t.ftt?`<div title="40 wins before 20 losses — 8/10 recent champs cleared it (a positive pedigree signal, not a requirement). Resolves ~game 50+."><span class="k">40-20</span><span class="ftt ${t.ftt}">${{pass:"✓ cleared",fail:"✗ missed",pending:"pending"}[t.ftt]||""}</span></div>`:""}${srs}${cons}</div></div></details>`;
 }
@@ -939,8 +900,7 @@ function render(){
   const mv=rankMoves(d,cur), byRank=(a,b)=>(a._irank||999)-(b._irank||999);
   const tierBox=(key,label,badge,tip,g,open)=>{ const o=TIER_OPEN[cur+":"+key]??open;
     return `<details class="tierd"${o?" open":""} ontoggle="TIER_OPEN['${cur}:${key}']=this.open"><summary class="tier">${label}<span class="n"${tip?` title="${tip}"`:""}>${badge}</span><span class="cnt">${plural(g.length,"team")}</span></summary><div class="rows">${g.slice().sort(byRank).map(t=>row(t,cur,mv)).join("")}</div></details>`; };
-  html+=`<div class="tfbar">Trend<span class="seg">${Object.keys(TFS).map(f=>`<button class="${f===TF?"on":""}" onclick="setTF('${f}')">${f}</button>`).join("")}</span></div>`;
-  html+=`<div class="thead" aria-hidden="true"><span class="rk">#</span><span class="who">Team</span><span class="dots">${NOPROFILE.includes(cur)?"":"Checks"}</span><span class="idx">Index</span><span class="fair">Fair odds</span><span class="px">Best price</span><span class="tg">Verdict</span><span class="tr">Trend · ${TF}</span><span class="ch"></span></div>`;
+  html+=`<div class="thead" aria-hidden="true"><span class="rk">#</span><span class="who">Team</span><span class="dots">${NOPROFILE.includes(cur)?"":"Checks"}</span><span class="idx">Index</span><span class="fair">Fair odds</span><span class="px">Best price</span><span class="tg">Verdict</span><span class="tr">Trend · 1M</span><span class="ch"></span></div>`;
   if(NOPROFILE.includes(cur)) html+=tierBox("all","By title odds","no checklist","No tiers on this board: its every-champion checklist did no better than a coin flip when tested on seasons it had not seen, so teams are listed by title odds. The stats in each team's card are context.",teams,true);
   else { let first=true; for(let sc=mx;sc>=0;sc--){ const g=teams.filter(t=>t.score===sc); if(!g.length)continue;
     // the top three tiers, whichever tier comes first, and any tier holding one of today's top 8 by odds start open; the rest start folded
