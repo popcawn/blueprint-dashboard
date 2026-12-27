@@ -158,7 +158,11 @@ const TUNE = {
       {k: 'gapg', dir: -1, kind: 'rank', label: 'Goals against/game'}, {k: 'appg', dir: 1, kind: 'rank', label: 'Away pts%'}], IDXW: {mgn: 60, ppg: 40}},
   // DEL: checklist failed in the 1st half (2.374 vs 2.200) -> none; the rework's honest recipe pick failed there too (2.260 vs 2.200). Index: rating 70 + away points % 30 (champ avg rank #2.56, 2.92 | 2.17; #1 in 13/25) beat the
   // rating alone (#2.84, 3.31 | 2.33; 9/25) in both halves.
-  del: {P0: {half: 240, lam: 10, sig: 2.6}, FEATS: [], IDXW: {rtg: 70, appg: 30}},
+  // 2026-12-27 (user: "create checklist based on past champs ... whether 1 champ or 500"): the every-champion list is back as CONTEXT ONLY -- study/criteria.mjs del,
+  // all 25 champions cleared all 5, ~5.5 of ~9.4 playoff teams do; hidden champion 20/25 (9/13 | 11/12), log-loss worse than a coin flip in the 1st half
+  del: {P0: {half: 240, lam: 10, sig: 2.6}, FEATS: [{k: 'gfpg', dir: 1, kind: 'value', label: 'Goals for/game'}, {k: 'rtg', dir: 1, kind: 'rank', label: 'Rating'},
+      {k: 'rwp', dir: 1, kind: 'rank', label: 'Regulation wins/game'}, {k: 'hppg', dir: 1, kind: 'value', label: 'Home pts%'}, {k: 'appg', dir: 1, kind: 'rank', label: 'Away pts%'}],
+    IDXW: {rtg: 70, appg: 30}},
 }[lg];
 const FEATS = TUNE.FEATS, IDXW = TUNE.IDXW;
 

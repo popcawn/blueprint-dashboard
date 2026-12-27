@@ -3237,10 +3237,8 @@ def _norm_bb(key, E):
         rk = sorted(E["teams"], key=lambda t: (-(t.get("ptp") or 0), -(t.get("pts") or 0)))
         for i, t in enumerate(rk): t["pos"] = i + 1
         for t in E["teams"]: t["pf"], t["pa"], t["d"] = t["gf"], t["ga"], t.get("otl", 0)
-    if key == "del":   # no checklist (failed the hidden-season test): one context line, the rating rank, like the World Juniors board
-        rk = sorted(E["teams"], key=lambda t: -(t.get("rtg") or 0))
-        for i, t in enumerate(rk): t["q"] = [i < 4]; t["score"] = int(i < 4); t["vals"] = [f"{t['rtg']:+.2f} #{i + 1}"]
-        E["cats"], E["labels"] = ["Rating"], ["Rating top 4"]
+    # (2026-12-27, user: "create checklist based on past champs ... whether 1 champ or 500") DEL's every-champion list comes from the engine again
+    # (euhockey.mjs TUNE.del FEATS; context only) -- the one-line "Rating top 4" stand-in that used to be set here is gone
     if key in ("liiga", "swissnl", "czech", "del"):   # hockey engine: season = END year (2027 = 2026-27) -> start year like the other cross-year boards
         E["stage"] = {"playoffs": "finals"}.get(E["stage"], E["stage"])
         E["season"] -= 1; E["profile_season"] = (E.get("profile_season") or E["season"] + 1) - 1
