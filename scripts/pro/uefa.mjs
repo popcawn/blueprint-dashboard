@@ -17,10 +17,12 @@
 // UEFA Cup 2001-03 (no group stage) and UCL 2001-02 (second group stage) are not in the title test.
 //   node uefa.mjs check                           seasons, formats, champions, fields
 //   node uefa.mjs backtest                        match tuning (1st half) + title test at two checkpoints, two halves, vs equal odds / rating-only / coefficient
+//   node uefa.mjs dump [--only uel]                every club's profile the day the knockout field is set -> baseball-blueprint/study/data/uel.json (2026-12-27, for study/criteria.mjs)
 //   node uefa.mjs live --only uel --light --export file   the site's Europa League board (2026-12-20, user: "Add Europa league"; odds frozen once the knockouts start)
 //   node uefa.mjs live [--book-uel "..."] [--book-uecl "..."] [--book-ucl "..."] [--sims N]   current boards (rest of the league phase + knockouts simulated)
 // NO KALSHI / Polymarket / sportsbook feeds / Odds API: prices only from the user's screenshots.
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import {rankRows, score as tierScore, cutLabel} from './tiers.mjs';
 
 const CACHE = path.join(os.tmpdir(), 'pro_bp_cache', 'uefa'); fs.mkdirSync(CACHE, {recursive: true});
 const TUNED = {half: 730, k: 5, rho: 0, op: 0.55, wU: 4, sig: 0.1, s: 1, hE: 1, sK: 1.1};   // fallback = what `backtest` wrote 2026-12-14 (round 2, seed 0; a seed-1 rerun chose sig 0.2 / sK 1.2 -- both within noise) -- keep equal by hand
@@ -317,6 +319,50 @@ function coefTable(UE, asOf, Snow) {
     if (!isGroupSlug(g.slug)) for (const t of [g.h, g.a]) { const k = t + '|' + g.L + g.S + g.slug; if (!rounds.has(k)) { rounds.add(k); add(t, 1); } } }
   return pts;
 }
+// ---------------------------------------------------------------- every-champion profile (2026-12-27, Europa League board; `dump` -> study/criteria.mjs)
+// euroProfile = one competition-season's teams at asOf: their group / league-phase games before asOf + the house rating (fit at asOf) + the rating at the
+// start of the group phase + European points over 5 seasons (coefTable). When the knockout field is set, field = the clubs in the first two knockout rounds.
+// Drop-ins (Champions League 3rds, uel 2004-23): stats from the Champions League group they actually played, finish = 3; rating / coefficient as for anyone.
+// fin = phase finish: 1 = group winner / league-phase top 8 (or a bye), 2 = runner-up / league-phase 9-24 (play-off), 3 = through as 3rd (UEFA Cup 2004-08) or a
+// Champions League drop-in, 4 = out.
+const PCANDS = [{k: 'fin', dir: -1, label: 'Phase finish', value: true, rank: false, dec: 0},
+  {k: 'ppg', dir: 1, label: 'Points/game', value: true, dec: 2}, {k: 'wp', dir: 1, label: 'Win %', value: true}, {k: 'mgn', dir: 1, label: 'Goal diff/game', value: true, dec: 2},
+  {k: 'gfpg', dir: 1, label: 'Goals for/game', value: true, dec: 2}, {k: 'gapg', dir: -1, label: 'Goals against/game', value: true, dec: 2},
+  {k: 'rtg', dir: 1, label: 'Rating', value: true, dec: 2}, {k: 'rtg0', dir: 1, label: 'Pre-season rating', value: true, dec: 2}, {k: 'coef', dir: 1, label: 'Euro points (5 yrs)', value: true, dec: 0}];
+function euroProfile(UE, M, M0, se, srcSE, asOf) {
+  const seen = g => g.fin && g.hs != null && g.d < asOf, own = new Set(se.teams), ko = !!se.koStart && se.koStart <= asOf;
+  const field = ko ? [...new Set(se.rounds.slice(0, 2).flatMap(r => r.gs.flatMap(g => [g.h, g.a])))] : se.teams.slice();
+  const drops = field.filter(t => !own.has(t)), ids = [...se.teams, ...drops];
+  const st = new Map(ids.map(t => [t, {gp: 0, w: 0, pts: 0, gf: 0, ga: 0}]));
+  const add = (g, ok) => { for (const [t, f, a] of [[g.h, g.hs, g.as], [g.a, g.as, g.hs]]) { const x = st.get(t); if (!x || !ok(t)) continue; x.gp++; x.gf += f; x.ga += a; if (f > a) { x.w++; x.pts += 3; } else if (f === a) x.pts++; } };
+  for (const g of se.grp) if (seen(g)) add(g, t => own.has(t));
+  const dS = new Set(drops); if (srcSE && dS.size) for (const g of srcSE.grp) if (seen(g)) add(g, t => dS.has(t));
+  const fin = new Map(), R = rng(3), played = se.grp.filter(seen);
+  if (played.length) {
+    if (se.fmt === 'L36') {
+      if (ko) { const r0 = new Set(se.rounds[0].gs.flatMap(g => [g.h, g.a])), r1 = new Set((se.rounds[1]?.gs || []).flatMap(g => [g.h, g.a]));
+        for (const t of se.teams) fin.set(t, r0.has(t) ? 2 : r1.has(t) ? 1 : 4); }
+      else leagueOrder(se.teams, played.map(g => [g.h, g.a, g.hs, g.as]), R).forEach((r, i) => fin.set(r.t, i < 8 ? 1 : i < 24 ? 2 : 4));
+    } else for (const grp of se.groups) { const G = new Set(grp), inF = new Set(ko ? field : grp);   // knockouts set: clubs that went through rank above those that didn't (UEFA's away-goals h2h rule, expulsions)
+      groupOrder(null, grp, played.filter(g => G.has(g.h) && G.has(g.a)).map(g => [g.h, g.a, g.hs, g.as]), R).sort((x, y) => inF.has(y.t) - inF.has(x.t)).forEach((r, i) => fin.set(r.t, i === 0 ? 1 : i === 1 ? 2 : i === 2 && se.fmt === 'U40' ? 3 : 4)); }
+    for (const t of drops) fin.set(t, 3);
+  }
+  const coef = coefTable(UE, asOf, se.S);
+  const rows = ids.map(t => { const x = st.get(t), n = x.gp;
+    return {id: t, gp: n, fin: fin.get(t) ?? null, ppg: n ? x.pts / n : null, wp: n ? x.w / n : null, mgn: n ? (x.gf - x.ga) / n : null, gfpg: n ? x.gf / n : null, gapg: n ? x.ga / n : null,
+      rtg: strength(M, t), rtg0: M0 ? strength(M0, t) : null, coef: coef.get(t) || 0}; });
+  return {rows, field, ko};
+}
+// Europa League every-champion checklist (2026-12-27, user: "create checklist based on past champs where there are 1 champ or 500" -- every board, however
+// few champions). `dump --only uel` (22 champions 2004-05..2025-26, profile on the day of the first knockout tie) -> study/criteria.mjs uel --kmin 2 --kmax 5.
+// Best honest result = the 3-metric rule (every one of the 22 champions cleared all 3; cutoff = the loosest champion): Goals against/game <= 2.00 (loosest: 2009 Atletico
+// + 2022 Sevilla, both Champions League drop-ins) · Rating top-18 (2021 Frankfurt) · Pre-season rating top-25 (2008 Shakhtar) -- ranks among every group / league-phase club + drop-ins.
+// Nested leave-one-season-out: the hidden champion cleared all 3 in 18/22 (1st half 8/11, 2nd half 10/11; misses 2004 CSKA, 2008 Shakhtar, 2009 Atletico,
+// 2021 Frankfurt), ~15.0 of ~30 knockout clubs clear all 3 per season; log-loss 3.248 vs a coin flip over the field 3.397 (1st half 3.474 vs 3.463 = no better,
+// 2nd half 3.021 vs 3.331). A loose profile: CONTEXT ONLY (tiers on the site), the title odds don't use it. Live = the same checks with these FIXED cutoffs on the
+// current season's league-phase games so far (ranks among its 36 clubs; frozen at the first knockout tie once the knockouts start).
+const UEL_FEATS = [{k: 'gapg', dir: -1, kind: 'value', label: 'Goals against/game', cut: 2}, {k: 'rtg', dir: 1, kind: 'rank', label: 'Rating', cut: 18},
+  {k: 'rtg0', dir: 1, kind: 'rank', label: 'Pre-season rating', cut: 25}];
 const softmax = (ids, score, beta, wt) => { const v = ids.map(t => beta * score(t)), m = Math.max(...v), e = v.map((x, i) => Math.exp(x - m) * (wt ? wt(ids[i]) : 1)), s = e.reduce((a, b) => a + b, 0); return new Map(ids.map((t, i) => [t, e[i] / s])); };
 
 // ---------------------------------------------------------------- name matching for the pasted boards
@@ -357,6 +403,25 @@ if (mode === 'check') {
     console.log(`${se.L.padEnd(4)} ${se.S}-${String(se.S + 1).slice(2)} ${String(se.fmt).padEnd(4)} groups ${gs.length > 30 ? se.groups.length + 'x' + se.groups[0].length : gs} (${se.grp.length} matches, ${se.grp.filter(g => g.fin).length} played) start ${se.start} | KO ${se.rounds.map(r => `${r.slug} ${r.gs.length}`).join(', ') || '—'} | champion ${cn ?? '—'}${ok}`);
   }
   console.log(`\nchampions vs the known list: ${bad ? bad + ' MISMATCH(ES)' : 'all match'}`);
+  process.exit(0);
+}
+
+// ================================================================ dump (2026-12-27): every team's profile the day the knockout field is set -> study/data/<L>.json (input for study/criteria.mjs)
+if (mode === 'dump') {
+  const L = arg('--only') || 'uel', {UE, DO, NM, CTY} = await loadAll(), P = loadP();
+  const out = {sport: L, label: `${COMPS[L]} title`, when: 'the day of the first knockout tie (knockout field set)', fieldLabel: 'the knockout teams (incl. Champions League drop-ins before 2024)',
+    universeLabel: 'every group / league-phase team + the drop-ins', cands: PCANDS, seasons: []};
+  for (let S = SEASONS[L][0]; S <= SEASONS[L][1]; S++) {
+    const se = season(UE, L, S); if (!se?.champ || !se.koStart) continue;
+    const src = hasDrop(L, S) ? season(UE, SRC[L], S) : null, {rows, field} = euroProfile(UE, fit(DO, UE, se.koStart, P), fit(DO, UE, se.start, P), se, src, se.koStart);
+    const fS = new Set(field), odd = rows.filter(r => (fS.has(r.id) && r.fin === 4) || (!fS.has(r.id) && r.fin != null && r.fin < (se.fmt === 'U40' ? 4 : 3)));
+    out.seasons.push({Y: S, champ: se.champ, champName: String(NM.get(se.champ)), field, rows: rows.map(r => ({...r, name: String(NM.get(r.id))}))});
+    const c = rows.find(r => r.id === se.champ);
+    console.log(`${S}-${String(S + 1).slice(2)} ${se.fmt.padEnd(4)} rows ${rows.length} field ${field.length} (drop-ins ${rows.length - se.teams.length}) · champ ${NM.get(se.champ)} fin ${c.fin} ppg ${c.ppg?.toFixed(2)} gd/g ${c.mgn?.toFixed(2)} rtg ${c.rtg.toFixed(2)} pre ${c.rtg0?.toFixed(2)} coef ${c.coef}${odd.length ? ` · finish vs field mismatch: ${odd.map(r => NM.get(r.id) + ' fin ' + r.fin).join(', ')}` : ''}`);
+  }
+  fs.mkdirSync('C:/Users/User/baseball-blueprint/study/data', {recursive: true});
+  fs.writeFileSync(`C:/Users/User/baseball-blueprint/study/data/${L}.json`, JSON.stringify(out));
+  console.log(`dumped ${out.seasons.length} seasons -> study/data/${L}.json`);
   process.exit(0);
 }
 
@@ -491,9 +556,15 @@ if (mode === 'backtest') {
         se.rounds.forEach((r, i) => { const P2 = new Map(); for (const g of r.gs) { const k = [g.h, g.a].sort().join('|'); (P2.get(k) || P2.set(k, []).get(k)).push(g); }
           for (const L2 of P2.values()) { const need = r === fin && champ ? 1 : 2; if (L2.filter(seen).length < Math.min(need, L2.length) || (L2.length < 2 && !(r === fin && champ))) continue; const [A, B] = [L2[0].h, L2[0].a]; const d = L2.reduce((q, g) => q + (g.h === A ? g.hs - g.as : g.as - g.hs), 0); if (champ && r === fin) out.add(champ === A ? B : A); else if (d) out.add(d > 0 ? B : A); else if (inNext(i, A)) out.add(B); else if (inNext(i, B)) out.add(A); } }); }
       const allDone = se.grp.every(seen), stage = champ ? 'done' : koOn ? 'finals' : played ? 'regular' : 'preseason', nm = t => String(NM.get(t));
-      fs.writeFileSync(arg('--export'), JSON.stringify({stage, season: S, season_label: `${S}-${String(S + 1).slice(2)}`, profile_season: S, cats: ['Rating'], labels: ['Rating top 4'], games_left: koOn ? 0 : se.grp.length - played, sims: N, sig: null, hfa: null, pools_done: allDone,
+      // checklist (uel: every-champion rule, see UEL_FEATS; the other two keep the single rating check)
+      const FE = L === 'uel' ? UEL_FEATS : null, fv = (k, v) => v == null || !isFinite(v) ? '—' : /rtg/.test(k) ? (v >= 0 ? '+' : '') + v.toFixed(2) : v.toFixed(2);
+      let prof = null;
+      if (FE) { const {rows: pr} = euroProfile(UE, Mf, fit(DO, UE, se.start, P), se, null, koOn ? se.koStart : asOf); rankRows(pr, FE); pr.forEach(r => tierScore(r, FE, FE.map(f => f.cut))); prof = new Map(pr.map(r => [r.id, r])); }
+      const chk = (t, k, v) => { const r = prof?.get(t); return !FE ? {score: k <= 4 ? 1 : 0, q: [k <= 4], vals: [`${v >= 0 ? '+' : ''}${v.toFixed(2)} #${k}`]}
+        : {score: r?.score ?? 0, q: r ? r.q.slice() : FE.map(() => false), vals: FE.map(f => !r ? '—' : `${fv(f.k, r[f.k])} #${r['r_' + f.k]}`)}; };
+      fs.writeFileSync(arg('--export'), JSON.stringify({stage, season: S, season_label: `${S}-${String(S + 1).slice(2)}`, profile_season: S, cats: FE ? FE.map(f => cutLabel(f, f.cut, v => (+v).toFixed(2))) : ['Rating'], labels: FE ? FE.map(f => f.label) : ['Rating top 4'], games_left: koOn ? 0 : se.grp.length - played, sims: N, sig: null, hfa: null, pools_done: allDone,
         pools_end: se.grp.map(g => g.d).sort().at(-1), gp_now: [Math.min(...tab.map(x => x.gp)), Math.max(...tab.map(x => x.gp))], pct: koOn ? 100 : Math.round(100 * played / se.grp.length), frac: played / se.grp.length, first_final: se.koStart || `${S + 1}-02-18`, premier: champ ? nm(champ) : null,
-        teams: tab.map((x, i) => { const v = st2(x.t), k = rk(x.t); return {name: nm(x.t), pos: i + 1, w: x.w, l: x.l, d: x.d, gp: x.gp, pf: x.gf, pa: x.ga, pts: x.pts, score: k <= 4 ? 1 : 0, q: [k <= 4], vals: [`${v >= 0 ? '+' : ''}${v.toFixed(2)} #${k}`], idx: hi > lo ? +(100 * (v - lo) / (hi - lo)).toFixed(1) : 50, rtg: +v.toFixed(2), reg: null, p: Tf.get(x.t) || 0, minor: null, alive: !koOn ? null : champ ? x.t === champ : !out.has(x.t)}; })}));
+        teams: tab.map((x, i) => { const v = st2(x.t), k = rk(x.t); return {name: nm(x.t), pos: i + 1, w: x.w, l: x.l, d: x.d, gp: x.gp, pf: x.gf, pa: x.ga, pts: x.pts, ...chk(x.t, k, v), idx: hi > lo ? +(100 * (v - lo) / (hi - lo)).toFixed(1) : 50, rtg: +v.toFixed(2), reg: null, p: Tf.get(x.t) || 0, minor: null, alive: !koOn ? null : champ ? x.t === champ : !out.has(x.t)}; })}));
       console.log('exported -> ' + arg('--export')); }
     const show = bk ? ids.filter((t, i) => i < 10 || book.has(t)) : ids.slice(0, 10);
     const pts = new Map(); for (const g of se.grp) if (g.fin && g.d < asOf) { for (const [t, p] of [[g.h, g.hs > g.as ? 3 : g.hs === g.as ? 1 : 0], [g.a, g.as > g.hs ? 3 : g.hs === g.as ? 1 : 0]]) pts.set(t, (pts.get(t) || 0) + p); }

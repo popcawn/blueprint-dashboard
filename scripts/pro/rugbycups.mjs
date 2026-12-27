@@ -7,8 +7,8 @@
 //   ECC: club strength from URC + Premiership + Top 14 + Champions Cup + Challenge Cup (ESPN), one rating scale linked by the European games.
 // Cache: %TEMP%/pro_bp_cache/rugbycups (union.mjs's caches for urc/premrugby/top14 are READ, never written). NO KALSHI / POLYMARKET / sportsbook
 // sites; prices only as typed by the user (--book or the FanDuel board below).
-//   node rugbycups.mjs <rwc|ecc> check | backtest | live [--sims N] [--book "Team:+250,..."]
-import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+//   node rugbycups.mjs <rwc|ecc> check | backtest | dump (ecc only) | live [--sims N] [--book "Team:+250,..."] [--export file (ecc)]
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {rankRows, score as tierScore, cutLabel} from './tiers.mjs';
 
 const [comp, mode = 'live', ...rest] = process.argv.slice(2);
 if (!['rwc', 'ecc'].includes(comp)) { console.log('usage: node rugbycups.mjs <rwc|ecc> [check|backtest|live] [--sims N] [--book "Team:+250,..."]'); process.exit(1); }
@@ -569,6 +569,43 @@ function eccTables(E, asOf) {   // from the games played before asOf; once the p
   if (E.off && E.koFirst && asOf >= E.koFirst) for (const T of T0) for (const r of T.values()) { const o = E.off.st.get(r.t); if (o && o.pts != null) { r.pts = o.pts; r.pf = o.pf ?? r.pf; r.pa = o.pa ?? r.pa; } }
   return T0;
 }
+// every-champion profile (2026-12-27): each pool team's numbers from the pool games played before asOf + the engine's rating then and before the pools.
+// Pool position / seed come from eccTables (official points once the pools are over). Tries = ESPN's play list where it adds up, else the median for that score.
+const ECC_CANDS = [{k: 'wp', dir: 1, label: 'Pool win %', value: true, dec: 3}, {k: 'ppg', dir: 1, label: 'Pool points/game', value: true, dec: 2},
+  {k: 'mgn', dir: 1, label: 'Points diff/game', value: true, dec: 1}, {k: 'pfpg', dir: 1, label: 'Points for/game', value: true, dec: 1}, {k: 'papg', dir: -1, label: 'Points against/game', value: true, dec: 1},
+  {k: 'tfpg', dir: 1, label: 'Tries for/game', value: true, dec: 2}, {k: 'tapg', dir: -1, label: 'Tries against/game', value: true, dec: 2}, {k: 'bppg', dir: 1, label: 'Bonus points/game', value: true, dec: 2},
+  {k: 'ppos', dir: -1, label: 'Pool position', value: true, rank: false, dec: 0}, {k: 'seed', dir: -1, label: 'Knock-out seed', value: true, rank: false, dec: 0},
+  {k: 'rtg', dir: 1, label: 'Rating', value: true, dec: 1}, {k: 'prertg', dir: 1, label: 'Pre-season rating', value: true, dec: 1}];
+function eccProfile(D, E, asOf, P) {
+  const A = new Map(E.field.map(t => [t, {id: t, gp: 0, w: 0, d: 0, pf: 0, pa: 0, tf: 0, ta: 0, bp: 0, lp: 0}]));
+  for (const g of E.pool) { if (!(g.fin && g.d < asOf)) continue; const [ht, at] = trOf(g);
+    for (const [me, f, a, tf, ta] of [[g.h, g.hs, g.as, ht, at], [g.a, g.as, g.hs, at, ht]]) { const r = A.get(me); if (!r) continue;
+      r.gp++; r.pf += f; r.pa += a; r.tf += tf; r.ta += ta; if (f > a) { r.w++; r.lp += 4; } else if (f === a) { r.d++; r.lp += 2; }
+      if (tf >= 4) r.bp++; if (a > f && a - f <= 7) r.bp++; } }
+  const tabs = eccTables(E, asOf).map(T => xorder([...T.values()])), ppos = new Map(), seeds = eccSeeds(E.fmt, tabs);
+  tabs.forEach(rows => rows.forEach((r, i) => ppos.set(r.t, i + 1)));
+  const M = fit(D.G, asOf, P, ECC_WIN), M0 = fit(D.G, E.first, P, ECC_WIN), per = (r, k) => r.gp ? r[k] / r.gp : null;
+  return [...A.values()].map(r => ({id: r.id, gp: r.gp, wp: r.gp ? (r.w + 0.5 * r.d) / r.gp : null, ppg: r.gp ? (r.lp + r.bp) / r.gp : null, mgn: r.gp ? (r.pf - r.pa) / r.gp : null,
+    pfpg: per(r, 'pf'), papg: per(r, 'pa'), tfpg: per(r, 'tf'), tapg: per(r, 'ta'), bppg: per(r, 'bp'), ppos: ppos.get(r.id) ?? null,
+    seed: seeds.includes(r.id) ? seeds.indexOf(r.id) + 1 : null, rtg: M.r.get(r.id) ?? 0, prertg: M0.r.get(r.id) ?? 0}));
+}
+// 2026-12-27 (user: "create checklist based on past champs where there are 1 champ or 500" -- an every-champion checklist on every board, however few
+// champions): `node rugbycups.mjs ecc dump` -> study/criteria.mjs ecc --kmin 2 --kmax 5, 18 champions 2008-09..2025-26 at the end of the pools (the bet
+// checkpoint). All 18 cleared all 3: top 8 in points for/game, top 9 in points against/game (pool games) and top 7 in the rating, of the 20-24 pool
+// teams; ~3.2 of the ~10.6 knock-out teams a season do. Honest test (whole search re-run without each season): hidden champion cleared all 3 in 15/18
+// (7/9 | 8/9), ~3.0 teams through per hidden season; log-loss beat a coin flip over the knock-out field in both halves (1.964 vs 2.079 | 1.454 vs 2.534).
+// Misses: 2009 Leinster, 2010 Toulouse, 2022 La Rochelle. The 4- and 5-check rules (+ pool points/game >= 3.33, + pool win % top-6) let fewer teams
+// through (2.8) but lost to the coin flip in the 1st half (2.277 / 2.253 vs 2.079) and caught 14/18 -> not used. CONTEXT ONLY (tiers): the title odds
+// are unchanged. Cutoffs FIXED (all seasons); live they run on the pool games played so far (noisy before the pools end); no pool game yet = only the rating.
+const ECC_FEATS = [{k: 'pfpg', dir: 1, kind: 'rank', label: 'Points for/game', cut: 8}, {k: 'papg', dir: -1, kind: 'rank', label: 'Points against/game', cut: 9},
+  {k: 'rtg', dir: 1, kind: 'rank', label: 'Rating', cut: 7}];
+function eccChecks(D, E, asOf, P) {
+  const rows = rankRows(eccProfile(D, E, asOf, P), ECC_FEATS), cuts = ECC_FEATS.map(f => f.cut);
+  for (const r of rows) { tierScore(r, ECC_FEATS, cuts); if (!r.gp) { r.q = r.q.map((x, i) => ECC_FEATS[i].k === 'rtg' && x); r.score = r.q.filter(Boolean).length; } }
+  const fv = (k, v) => v == null || !isFinite(v) ? '—' : k === 'rtg' ? (v >= 0 ? '+' : '') + v.toFixed(1) : v.toFixed(1);
+  for (const r of rows) r.vals = ECC_FEATS.map(f => r[f.k] == null ? '—' : `${fv(f.k, r[f.k])} #${r['r_' + f.k]}`);
+  return {map: new Map(rows.map(r => [r.id, r])), cats: ECC_FEATS.map(f => cutLabel(f, f.cut)), labels: ECC_FEATS.map(f => f.label)};
+}
 function eccSeeds(fmt, tabs) {   // ordered tables per pool -> seeds 1..N
   if (fmt === 'hc6' || fmt === 'cc5') { const W = xorder(tabs.map(t => t[0])), R = xorder(tabs.map(t => t[1])).slice(0, 8 - tabs.length); return W.concat(R).map(r => r.t); }
   if (fmt === 'p12') { const [A, B] = tabs[0][0].pts >= tabs[1][0].pts ? [tabs[0], tabs[1]] : [tabs[1], tabs[0]], s = []; for (let i = 0; i < 8; i++) s.push(A[i].t, B[i].t); return s; }
@@ -618,6 +655,17 @@ async function runECC() {
     return;
   }
   const P0 = loadP('ecc') || {half: 365, lam: 1, cap: 40, sig: 11};   // = the 2026-12-14 backtest's tuned params (the site's bot has no params file)
+  if (mode === 'dump') {   // (2026-12-27) every pool team's profile at the end of the pools (the day of the first knock-out game) -> study/data/ecc.json for study/criteria.mjs
+    const out = {sport: 'ecc', label: 'Champions Cup title', when: 'end of the pool stage (before the first knock-out game)', fieldLabel: 'the knock-out teams',
+      universeLabel: 'every pool-stage team', cands: ECC_CANDS, seasons: []};
+    for (const Y of evalY) { const e = E[Y], rows = eccProfile(D, e, e.koFirst, P0);
+      out.seasons.push({Y, champ: e.champ, champName: nm(e.champ), field: leaves(e.tree), rows: rows.map(r => ({...r, name: nm(r.id)}))}); }
+    fs.mkdirSync('C:/Users/User/baseball-blueprint/study/data', {recursive: true});
+    fs.writeFileSync('C:/Users/User/baseball-blueprint/study/data/ecc.json', JSON.stringify(out));
+    console.log(`dumped ${out.seasons.length} seasons -> study/data/ecc.json · champs: ${out.seasons.map(s => { const c = s.rows.find(r => r.id === s.champ);
+      return `${s.Y} ${s.champName} (pool #${c.ppos}, seed ${c.seed ?? '—'}, ${c.gp} games, field ${s.field.length} of ${s.rows.length})`; }).join(', ')}`);
+    return;
+  }
   if (mode === 'backtest') {
     console.log(`CHAMPIONS CUP backtest · ${evalY.length} editions ${evalY[0] - 1}-${String(evalY[0]).slice(2)} .. ${evalY[evalY.length - 1] - 1}-${String(evalY[evalY.length - 1]).slice(2)} (2007-08 = warm-up: no earlier season in the data)`);
     console.log(`halves: 1st ${H1.join(',')} | 2nd ${H2.join(',')} (season = the year it ends)`);
@@ -664,7 +712,9 @@ async function runECC() {
   const tabs = eccTables(e, today).map(T => xorder([...T.values()]));
   console.log('  pools now: ' + tabs.map((rows, i) => `P${i + 1}: ` + rows.map(r => `${nm(r.t)} ${r.pts}`).join(', ')).join(' | '));
   const named = new Map([...pre].map(([t, p]) => [nm(t), p])), rt = new Map([...M.r].map(([t, v]) => [nm(t), v]));
-  if (!arg('--export')) board(named, arg('--book') || ECC_BOOK, t => `${t} (r ${(rt.get(t) ?? 0).toFixed(1)})`);
+  if (!arg('--export')) { const CK = eccChecks(D, e, today, P);
+    console.log(`  checklist (every champion 2008-09 to 2025-26 cleared all ${ECC_FEATS.length}; context only, on the pool games so far): ${CK.cats.join(' · ')}`);
+    board(named, arg('--book') || ECC_BOOK, t => { const id = [...CK.map.keys()].find(k => nm(k) === t), c = CK.map.get(id); return `${t} (r ${(rt.get(t) ?? 0).toFixed(1)}${c ? `, ${c.score}/${ECC_FEATS.length}` : ''})`; }); }
   if (arg('--export')) {   // (2026-12-14) the site's board (blueprint-dashboard build_footy shape). Pools under way = 'regular' (value plays only once
     // every pool game is played -- the tested checkpoint; before that it lost to last season's finish), knockouts under way = 'finals' (odds frozen
     // at the end of the pools), final played = 'done'
@@ -673,13 +723,14 @@ async function runECC() {
     const playedP = e.pool.filter(g => g.fin && g.d < today).length, poolsDone = playedP === e.pool.length && e.pool.length > 0;
     const tabsNow = eccTables(e, stage === 'regular' ? today : asOf), row = new Map(), poolOf = new Map();
     tabsNow.forEach((Tb, i) => { const rows = xorder([...Tb.values()]); rows.forEach((r, k) => { row.set(r.t, r); poolOf.set(r.t, [i + 1, k + 1]); }); });
-    const R = e.field.map(t => Mf.r.get(t) ?? 0), lo = Math.min(...R), hi = Math.max(...R), rk = t => 1 + e.field.filter(u => (Mf.r.get(u) ?? 0) > (Mf.r.get(t) ?? 0) + 1e-9).length;
+    const R = e.field.map(t => Mf.r.get(t) ?? 0), lo = Math.min(...R), hi = Math.max(...R);
     const out = new Set(); if (stage !== 'regular') { const inKO = new Set(e.tree ? leaves(e.tree) : []); for (const t of e.field) if (inKO.size && !inKO.has(t)) out.add(t);
       for (const g of e.ko) if (g.fin && g.d < today) out.add(g.hs > g.as ? g.a : g.h); }
-    const teams = e.field.map(t => { const r = row.get(t) || {w: 0, gp: 0, pf: 0, pa: 0, pts: 0}, d = 0, rating = Mf.r.get(t) ?? 0, k = rk(t), [pn, pp] = poolOf.get(t) || [null, null];
-      return {name: nm(t), pool: pn, w: r.w, l: r.gp - r.w, d, gp: r.gp, pf: r.pf, pa: r.pa, pts: r.pts, score: k <= 8 ? 1 : 0, q: [k <= 8], vals: [`${rating >= 0 ? '+' : ''}${rating.toFixed(1)} #${k}`],
+    const CK = eccChecks(D, e, asOf, P);   // (2026-12-27) every-champion checklist (ECC_FEATS), context only
+    const teams = e.field.map(t => { const r = row.get(t) || {w: 0, gp: 0, pf: 0, pa: 0, pts: 0}, d = 0, rating = Mf.r.get(t) ?? 0, [pn, pp] = poolOf.get(t) || [null, null], c = CK.map.get(t);
+      return {name: nm(t), pool: pn, w: r.w, l: r.gp - r.w, d, gp: r.gp, pf: r.pf, pa: r.pa, pts: r.pts, score: c?.score ?? 0, q: c?.q ?? ECC_FEATS.map(() => false), vals: c?.vals ?? ECC_FEATS.map(() => '—'),
         idx: hi > lo ? Math.round(1000 * (rating - lo) / (hi - lo)) / 10 : 50, rtg: Math.round(10 * rating) / 10, reg: null, p: T.get(t) || 0, pos: pp, minor: null, alive: stage === 'regular' ? null : !out.has(t)}; });
-    fs.writeFileSync(arg('--export'), JSON.stringify({stage, season: cur - 1, season_label: `${cur - 1}-${String(cur).slice(2)}`, profile_season: cur - 1, teams, cats: ['Rating'], labels: ['Rating top 8'],
+    fs.writeFileSync(arg('--export'), JSON.stringify({stage, season: cur - 1, season_label: `${cur - 1}-${String(cur).slice(2)}`, profile_season: cur - 1, teams, cats: CK.cats, labels: CK.labels,
       games_left: stage === 'regular' ? e.pool.length - playedP : 0, sims: NSIM, sig: P.sig, hfa: null, pools_done: poolsDone,
       gp_now: [Math.min(...teams.map(t => t.gp)), Math.max(...teams.map(t => t.gp))], pct: stage === 'regular' ? Math.round(100 * playedP / Math.max(1, e.pool.length)) : 100,
       first_game: e.first, pools_end: e.pool.map(g => g.d).sort().at(-1) || null, frac: playedP / Math.max(1, e.pool.length), first_final: e.koFirst || `${cur}-04-02`, premier: stage === 'done' ? nm(e.champ) : null}));

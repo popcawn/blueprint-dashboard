@@ -17,9 +17,10 @@
 // previous-WJC finish 1.892 | 2.449 (nation history 1.914 | 1.869); after the group stage 1.301 | 1.424 vs equal 1.864 | 2.041 and group finish
 // 1.718 | 1.718. Model #1 won 13/31 pre-tournament (8/16 | 5/15), 18/31 after the groups. Not tested against real prices (none on file).
 // Tournament sim: group round robin (points, then head-to-head among the tied, goal diff, goals for) -> that era's bracket.
-//   node wjc.mjs check | backtest | [live] [--book "Canada:+105,USA:+300,..."] [--book2 "..."] [--sims N]
+//   node wjc.mjs check | backtest | dump | [live] [--book "Canada:+105,USA:+300,..."] [--book2 "..."] [--sims N]
 // NO KALSHI / Polymarket / sportsbook sites; no Odds API credits. Prices only from the user's screenshot (--book / --book2).
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+import {rankRows, score as tierScore, cutLabel} from './tiers.mjs';
 
 const [mode0 = 'live', ...rest0] = process.argv.slice(2);
 const mode = mode0.startsWith('--') ? 'live' : mode0, rest = mode0.startsWith('--') ? [mode0, ...rest0] : rest0;
@@ -224,6 +225,46 @@ const fair = p => p < 0.00005 ? '—' : p >= 0.5 ? '-' + Math.round(100 * p / (1
 const P0 = {half: 365, lam: 0.25, cap: 7, pm: -3, hfix: 0, sig: 2.6};   // = the 2026-12-14 backtest's tuned params (the site's bot has no cache); params.json after a newer `backtest` wins
 const loadP = () => { const f = path.join(CACHE, 'params.json'); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : P0; };
 
+// ---------- every-champion checklist (profile at the bet checkpoint = end of the group stage, before the first knockout game) ----------
+// CANDS = what `dump` writes for study/criteria.mjs (group-stage games only + the engine's ratings + the previous WJC finish).
+const CANDS = [{k: 'pos', dir: -1, label: 'Group position', value: true, rank: false, dec: 0}, {k: 'ppg', dir: 1, label: 'Points %', value: true},
+  {k: 'wp', dir: 1, label: 'Win %', value: true}, {k: 'rwp', dir: 1, label: 'Regulation wins/game', value: true},
+  {k: 'mgn', dir: 1, label: 'Goal diff/game', value: true}, {k: 'gfpg', dir: 1, label: 'Goals for/game', value: true}, {k: 'gapg', dir: -1, label: 'Goals against/game', value: true},
+  {k: 'rtg', dir: 1, label: 'Rating', value: true}, {k: 'rtg0', dir: 1, label: 'Pre-tournament rating', value: true},
+  {k: 'prev', dir: -1, label: 'Previous WJC finish', value: true, rank: false, dec: 1}];
+// FEATS = the every-champion rule (2026-12-27, user: "create checklist based on past champs ... whether 1 champ or 500"): `dump` -> study/criteria.mjs wjc
+// --kmin 2 --kmax 5, fewest knockout teams with every champion clearing it = the 5-check rule below, FIXED cutoffs = the loosest of the 31 champions
+// 1996-2026 (each one cleared all 5; ~3.8 of the ~7.1 knockout teams do). Honest test (whole search re-run without each edition): the hidden champion
+// cleared all 5 in 29/31 (15/16 | 14/15); log-loss beat a coin flip over the knockout field in both halves (1.528 vs 1.864 | 1.644 vs 2.041).
+// Misses: 2002 Russia (points %), 2019 Finland (rating). The 2-check rule (goal diff/g + pre-tournament rating) tested a hair better (30/31, 1.462 | 1.664)
+// but lets ~4.0 teams through. CONTEXT ONLY (tiers on the site) -- the title odds and the value rule do not use it. Live: the same cutoffs on the
+// group games played so far (a team with no game yet fails the group-stage checks).
+const FEATS = [{k: 'rwp', dir: 1, kind: 'value', label: 'Regulation wins/game', cut: 0.5}, {k: 'mgn', dir: 1, kind: 'value', label: 'Goal diff/game', cut: 1},
+  {k: 'gfpg', dir: 1, kind: 'value', label: 'Goals for/game', cut: 3}, {k: 'rtg', dir: 1, kind: 'rank', label: 'Rating', cut: 5},
+  {k: 'rtg0', dir: 1, kind: 'value', label: 'Pre-tournament rating', cut: 0.575}];
+const fv = (k, v) => v == null || !isFinite(v) ? '—' : k === 'rtg' || k === 'rtg0' || k === 'mgn' ? (v >= 0 ? '+' : '') + v.toFixed(2) : /ppg|wp|rwp/.test(k) ? v.toFixed(3) : k === 'pos' ? String(v) : v.toFixed(2);
+const cutTxt = f => cutLabel(f, f.cut, v => f.k === 'rtg0' ? '+' + (+v).toFixed(3) : fv(f.k, +v));   // 0.575 would print as 0.57
+const PREV = {'1': 1, '2': 2, '3': 3, '4': 4, '5-8': 6.5, '9-10': 9.5};   // finish bucket -> number (not in the top division the year before = 11)
+// every team of edition Y as of asOf: group games before asOf, rating fit on every game before asOf, pre-tournament rating (fit before the first game)
+function profile(E, Y, ALL, P, asOf) {
+  const e = E[Y], NT = newTeams(E, Y), M = fit(ALL, asOf, P, NT), M0 = e.first && e.first < asOf ? fit(ALL, e.first, P, NT) : M, mx = otEra(Y) ? 3 : 2;
+  const gs = e.games.filter(g => /^G[AB]$/.test(g.k) && g.d < asOf), PF = finish(E[Y - 1]);
+  const rows = teamsOf(e).map(t => { const s = {id: t, grp: e.grp.A.includes(t) ? 'A' : 'B', gp: 0, w: 0, rw: 0, p: 0, gf: 0, ga: 0};
+    for (const g of gs) { if (g.a !== t && g.b !== t) continue; const my = g.a === t ? g.as : g.bs, op = g.a === t ? g.bs : g.as;
+      s.gp++; s.gf += my; s.ga += op; s.p += ptsOf(Y, my, op, g.ot); if (my > op) { s.w++; if (!g.ot) s.rw++; } }
+    const n = s.gp || NaN;   // no game yet -> NaN (fails every group-stage check, ranked last)
+    return {...s, ppg: s.p / (mx * n), wp: s.w / n, rwp: s.rw / n, mgn: (s.gf - s.ga) / n, gfpg: s.gf / n, gapg: s.ga / n, rtg: rt(M, t), rtg0: rt(M0, t), prev: PREV[PF.get(t)] ?? 11}; });
+  // group position: the real final table once every group game is in; mid-group = points %, then goal diff/game, goals for/game (ties share the spot)
+  const full = gs.length >= e.grp.A.length * (e.grp.A.length - 1) / 2 + e.grp.B.length * (e.grp.B.length - 1) / 2;
+  for (const L of ['A', 'B']) {
+    const R = rows.filter(r => r.grp === L);
+    if (full) { const ord = realGroup(e, L).map(t => t.id); for (const r of R) r.pos = ord.indexOf(r.id) + 1; continue; }
+    const key = r => [r.gp ? r.ppg : -1, r.gp ? r.mgn : -99, r.gp ? r.gfpg : -99];
+    for (const r of R) r.pos = 1 + R.filter(o => { const a = key(o), b = key(r); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; }).length;
+  }
+  return {rows, M};
+}
+
 // ---------- check ----------
 if (mode === 'check') {
   const E = await loadAll();
@@ -243,6 +284,21 @@ if (mode === 'check') {
     }
     console.log(`${Y}: host ${e.host} · ${e.games.length} games ${JSON.stringify(cnt)} · groups A ${e.grp.A.join(',')} | B ${e.grp.B.join(',')} · champion ${e.champ || '—'} · ${e.first} .. KO ${e.ko}${note}${e.skipped.length ? ' · skipped: ' + e.skipped.join('; ') : ''}`);
   }
+  process.exit(0);
+}
+
+// ---------- dump: every title edition's end-of-group-stage profile -> study/data/wjc.json (input for study/criteria.mjs) ----------
+if (mode === 'dump') {
+  const E = await loadAll(), ALL = ALLG(E), P = loadP();
+  const out = {sport: 'wjc', label: 'IIHF World Junior Championship title', when: 'end of the group stage (before the first knockout game = when the bet window closes)',
+    fieldLabel: 'the knockout teams (top 4 per group; top 3 in the bye years)', universeLabel: 'all 10 teams of the edition', cands: CANDS, seasons: []};
+  for (let Y = TITLE0; Y < NEXT; Y++) { const e = E[Y]; if (!e || !fmtOf(Y) || !e.champ || !e.ko) continue;
+    const {rows} = profile(E, Y, ALL, P, e.ko), field = [...new Set(e.games.filter(g => /^(QF|SF|F|B)$/.test(g.k)).flatMap(g => [g.a, g.b]))];
+    out.seasons.push({Y, champ: e.champ, champName: nm(e.champ), field, rows: rows.map(r => Object.fromEntries([['id', r.id], ['name', nm(r.id)], ['gp', r.gp], ...CANDS.map(c => [c.k, r[c.k]])]))}); }
+  fs.mkdirSync('C:/Users/User/baseball-blueprint/study/data', {recursive: true});
+  fs.writeFileSync('C:/Users/User/baseball-blueprint/study/data/wjc.json', JSON.stringify(out));
+  console.log(`dumped ${out.seasons.length} editions -> study/data/wjc.json · champs: ${out.seasons.map(s => { const c = s.rows.find(r => r.id === s.champ);
+    return `${s.Y} ${s.champName} (grp #${c.pos}, ${c.gp} gp, field ${s.field.length})`; }).join(', ')}`);
   process.exit(0);
 }
 
@@ -341,22 +397,23 @@ if (mode === 'backtest') {
   // games already played before the knockouts are not re-simulated in this simple board: pre-tournament or after the group stage only
   const playedG = e.games.filter(g => /^G[AB]$/.test(g.k) && g.d < today);
   const T = simulate(e, M, P, N, groupsDone ? 'ko' : 'pre', sh, playedG);
+  // (2026-12-27) every-champion checklist (FEATS, fixed cutoffs) on the group games so far; frozen at the end of the group stage (the bet checkpoint)
+  const PR = new Map(rankRows(profile(E, Y, ALL, P, asOf).rows, FEATS).map(r => [r.id, tierScore(r, FEATS, FEATS.map(f => f.cut))]));
   if (arg('--export')) {   // (2026-12-14) the site's board (blueprint-dashboard build_footy shape): before the first quarterfinal = 'regular' (window open),
     // knockouts under way = 'finals' (odds frozen after the group stage), final played = 'done'
     const koPlayed = e.games.some(g => /QF|SF|^F$|^B$/.test(g.k) && g.d < today), stage = e.champ ? 'done' : koPlayed ? 'finals' : 'regular';
     const field = teamsOf(e), R = field.map(t => rt(M, t)), lo = Math.min(...R), hi = Math.max(...R);
-    const rank = t => 1 + field.filter(u => rt(M, u) > rt(M, t) + 1e-9).length;
     const gpl = e.games.filter(g => g.k !== 'X' && g.d < today);
     const out = new Set(); if (stage !== 'regular') { const adv = fmtOf(Y) === 'bye' ? 3 : 4; for (const L of ['A', 'B']) realGroup(e, L).slice(adv).forEach(t => out.add(t.id));
       for (const g of gpl) if (/QF|SF|^F$/.test(g.k)) out.add(g.as > g.bs ? g.b : g.a); }
     const teams = field.map(t => { const G = gpl.filter(g => g.a === t || g.b === t); let w = 0, l = 0, d = 0, pf = 0, pa = 0;
       for (const g of G) { const my = g.a === t ? g.as : g.bs, op = g.a === t ? g.bs : g.as; pf += my; pa += op; if (my > op) w++; else if (my < op) { if (g.ot) d++; else l++; } }
-      const r = rt(M, t), rk = rank(t);
-      return {name: nm(t), grp: e.grp.A.includes(t) ? 'A' : 'B', w, l, d, gp: G.length, pf, pa, score: rk <= 4 ? 1 : 0, q: [rk <= 4], vals: [`${r >= 0 ? '+' : ''}${r.toFixed(2)} #${rk}`],
+      const r = rt(M, t), pr = PR.get(t);
+      return {name: nm(t), grp: e.grp.A.includes(t) ? 'A' : 'B', w, l, d, gp: G.length, pf, pa, score: pr.score, q: pr.q, vals: FEATS.map(f => `${fv(f.k, pr[f.k])} #${pr['r_' + f.k]}`),
         idx: hi > lo ? Math.round(1000 * (r - lo) / (hi - lo)) / 10 : 50, rtg: Math.round(100 * r) / 100, reg: null, p: T.get(t) || 0, pos: null, minor: null,
         alive: stage === 'regular' ? null : !out.has(t)}; });
     const gLeft = 20 - playedG.length;
-    fs.writeFileSync(arg('--export'), JSON.stringify({stage, season: Y, season_label: String(Y), profile_season: Y, teams, cats: ['Rating'], labels: ['Rating top 4'],
+    fs.writeFileSync(arg('--export'), JSON.stringify({stage, season: Y, season_label: String(Y), profile_season: Y, teams, cats: FEATS.map(f => cutTxt(f)), labels: FEATS.map(f => f.label),
       games_left: stage === 'regular' ? gLeft : 0, sims: N, sig: P.sig, hfa: null, gp_now: [Math.min(...teams.map(t => t.gp)), Math.max(...teams.map(t => t.gp))],
       pct: stage === 'regular' ? Math.round(100 * playedG.length / 20) : 100, frac: playedG.length / 20, first_final: e.ko || `${Y}-01-02`, premier: e.champ ? nm(e.champ) : null,
       host: nm(e.host), groups: {A: e.grp.A.map(nm), B: e.grp.B.map(nm)}}));
@@ -366,10 +423,11 @@ if (mode === 'backtest') {
   const books = [['--book', 'FanDuel'], ['--book2', 'DraftKings']].map(([k, lab]) => [lab, Object.fromEntries((arg(k) || '').split(',').map(s => s.trim().match(/^(.*?):\s*([+-]?\d+)$/)).filter(Boolean).map(m => [code(m[1].trim()), +m[2]]))]);
   const dec = am => am > 0 ? 1 + am / 100 : 1 + 100 / -am, ams = am => am == null ? '—' : (am > 0 ? '+' : '') + am;
   const NEWT = newTeams(E, Y);
-  console.log(`\n  team          rating   title %   fair     ${books.map(([l]) => l.padEnd(10)).join(' ')} best     EV (best price)`);
+  console.log(`checklist (every champion 1996-2026 cleared all ${FEATS.length}; context only, not in the odds): ${FEATS.map(f => cutTxt(f)).join(' · ')}`);
+  console.log(`\n  team          rating   title %   fair     ${books.map(([l]) => l.padEnd(10)).join(' ')} best     EV (best price)   checks`);
   for (const [t, p] of [...teamsOf(e).map(t => [t, T.get(t) || 0])].sort((a, b) => b[1] - a[1])) {
     const pr = books.map(([, b]) => b[t]), bestAm = pr.filter(v => v != null).sort((x, y) => dec(y) - dec(x))[0], ev = bestAm != null ? p * dec(bestAm) - 1 : null;
-    console.log(`  ${(nm(t) + (NEWT.has(t) ? '*' : '')).padEnd(13)} ${(rt(M, t) >= 0 ? '+' : '') + rt(M, t).toFixed(2).padStart(5)}   ${(100 * p).toFixed(p < 0.01 ? 2 : 1).padStart(5)}%   ${fair(p).padEnd(7)}  ${pr.map(v => ams(v).padEnd(10)).join(' ')} ${ams(bestAm).padEnd(7)}  ${ev == null ? '—' : (ev >= 0 ? '+' : '') + (100 * ev).toFixed(0) + '%'}${ev != null && p > 0 ? `  (implied ${(100 / dec(bestAm)).toFixed(1)}%)` : ''}`);
+    console.log(`  ${(nm(t) + (NEWT.has(t) ? '*' : '')).padEnd(13)} ${(rt(M, t) >= 0 ? '+' : '') + rt(M, t).toFixed(2).padStart(5)}   ${(100 * p).toFixed(p < 0.01 ? 2 : 1).padStart(5)}%   ${fair(p).padEnd(7)}  ${pr.map(v => ams(v).padEnd(10)).join(' ')} ${ams(bestAm).padEnd(7)}  ${ev == null ? '—' : (ev >= 0 ? '+' : '') + (100 * ev).toFixed(0) + '%'}${ev != null && p > 0 ? `  (implied ${(100 / dec(bestAm)).toFixed(1)}%)` : ''}   ${PR.get(t).score}/${FEATS.length} ${PR.get(t).q.map(x => x ? '✓' : '✗').join('')}`);
   }
   if (NEWT.size) console.log(`  * new to the top division (shrunk toward the new-team prior ${P.pm})`);
   const ov = books.map(([l, b]) => [l, Object.values(b).reduce((s, am) => s + 1 / dec(am), 0)]).filter(([, s]) => s > 0);

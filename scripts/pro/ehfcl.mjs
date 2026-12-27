@@ -8,9 +8,18 @@
 // TEST (baseball-blueprint/study/ehfcl: bt2.mjs, bt3.mjs): 14 titles 2012-26 (2011 = run-up, 2020 knockouts cancelled). Log-loss at the start of the knockouts
 // 1.993 vs equal odds 2.670 vs group-finish history 2.542; halves 2.430 | 1.556, both better -> 🟡 fair but THIN: #1 won 6 of 14 (5 of them Barcelona), champion in the
 // top 3 in 8; with 2011 put back the 1st half only ties (2.540 vs 2.544); 41 of 45 settings pass it. During the groups (25-99% played) it also beat both baselines in both halves.
-// No checklist: "rating top 4" failed the 1st half. NO KALSHI. Prices = the user's DraftKings screenshot.
-//   node ehfcl.mjs [live] [--book "Barcelona:+350,..."] [--export file] [--sims N] | check        (BP_TODAY=YYYY-MM-DD rewinds)
-import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
+// CHECKLIST (2026-12-27, user: "create checklist based on past champs where there are 1 champ or 500" -- every board gets one, however few champions): the
+// old single check ("rating top 4", failed the 1st half) is replaced by the every-champion rule from `node ehfcl.mjs study` + study/criteria.mjs (14 champions
+// 2012-26, profile at the end of the group phase, before the first knockout leg; field = the knockout teams, avg 14.6). 5 checks, FIXED cutoffs = the loosest
+// champion: goal diff/g ≥ +1.07 · goals for/g ≥ 28.85 · goals against/g ≤ 29.93 · rating ≥ +1.51 · pre-season rating top 15 of the clubs in the competition.
+// All 5 cleared by avg 5.1 knockout teams a season. Honest test (nested leave-one-season-out, search + cutoffs refit without the hidden season): hidden champion
+// cleared all 5 in 11/14 (1st half 6/7, 2nd 5/7; missed 2018 Montpellier, 2023 Magdeburg, 2025 Magdeburg), log-loss 2.361 vs coin flip over the field 2.670
+// (halves 2.337 v 2.773 | 2.386 v 2.567, both better) -> CONTEXT ONLY: tiers, not the odds. Goals for/against are raw (scoring rose ~3/game since 2022;
+// league-relative versions tested worse). Live: computed on this season's group + main-round games so far -- the 2026-27 format (groups of 4, then a main
+// round) is new and the cutoffs come from the old one-group-phase formats; untested on it.
+// NO KALSHI. Prices = the user's DraftKings screenshot.
+//   node ehfcl.mjs [live] [--book "Barcelona:+350,..."] [--export file] [--sims N] | check | study        (BP_TODAY=YYYY-MM-DD rewinds)
+import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import {rankRows, score as tierScore, cutLabel} from './tiers.mjs';
 const rest = process.argv.slice(2), mode = rest[0] && !rest[0].startsWith('--') ? rest.shift() : 'live', arg = k => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : null; };
 const CACHE = path.join(os.tmpdir(), 'pro_bp_cache', 'ehfcl'); fs.mkdirSync(CACHE, {recursive: true});
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) blueprint-research-script', sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -103,6 +112,27 @@ const champOf = G => { const f = G.find(g => g.L === 'Final' && g.kind === 'f4')
 let Y = seasonOf(today); const ALL = []; for (let y = FIRST; y <= Y; y++) ALL.push(...await season(y));
 if (mode === 'dump') { const o = {}; for (let y = FIRST; y < seasonOf(real); y++) o[y] = SEAS[y].map(g => [g.d, g.h, g.a, g.hs, g.as, g.kind, g.L]); fs.writeFileSync(HIST, JSON.stringify(o)); console.log('wrote', Object.entries(o).map(([y, g]) => y + ':' + g.length).join(' ')); process.exit(0); }
 if (mode === 'check') { for (let y = FIRST; y <= Y; y++) { const G = SEAS[y] || [], c = k => G.filter(g => g.kind === k).length; console.log(`${y}: ${G.length} games (groups ${c('grp')}, main round ${c('mr')}, legs ${c('leg')}, final four ${c('f4')}) · played ${G.filter(g => g.fin).length} · undated ${G.filter(g => g.fin && !g.d).length} · champion ${champOf(G) ? nm(champOf(G)) : '—'}`); } process.exit(0); }
+// ---------- every-champion profile (2026-12-27) ----------
+// each club's record in this season's group-phase games (groups + main round), its group position, its rating at that point and its pre-season rating
+const CANDS = [{k: 'ppg', dir: 1, label: 'Points %', value: true, rank: false}, {k: 'mgn', dir: 1, label: 'Goal diff/game', value: true, rank: false, dec: 2},
+  {k: 'gfpg', dir: 1, label: 'Goals for/game', value: true, rank: false, dec: 2}, {k: 'gapg', dir: -1, label: 'Goals against/game', value: true, rank: false, dec: 2},
+  {k: 'pos', dir: -1, label: 'Group position', value: true, rank: false, dec: 0}, {k: 'rtg', dir: 1, label: 'Rating', value: true, dec: 2}, {k: 'pre', dir: 1, label: 'Pre-season rating', value: true, dec: 2}];
+function profile(pool, M, M0, posOf) { const rec = {}; for (const g of pool.filter(g => g.fin)) { add(rec[g.h] ||= blank(g.h), g.hs, g.as); add(rec[g.a] ||= blank(g.a), g.as, g.hs); }
+  return Object.values(rec).map(r => ({id: r.id, gp: r.gp, ppg: r.p / (2 * r.gp), mgn: gd(r) / r.gp, gfpg: r.pf / r.gp, gapg: r.pa / r.gp, pos: posOf[r.id] ?? null, rtg: R(M, r.id), pre: R(M0, r.id)})); }
+const FEATS = [{k: 'mgn', dir: 1, kind: 'value', label: 'Goal diff/g', cut: 1.07}, {k: 'gfpg', dir: 1, kind: 'value', label: 'Goals for/g', cut: 28.85},
+  {k: 'gapg', dir: -1, kind: 'value', label: 'Goals against/g', cut: 29.93}, {k: 'rtg', dir: 1, kind: 'value', label: 'Rating', cut: 1.51}, {k: 'pre', dir: 1, kind: 'rank', label: 'Pre-season rating', cut: 15}];
+const sgn = v => (v >= 0 ? '+' : '') + (+v).toFixed(2), fv = (k, v) => k === 'mgn' || k === 'rtg' || k === 'pre' ? sgn(v) : (+v).toFixed(2);
+const firstGame = G => G.filter(g => (g.kind === 'grp' || g.kind === 'mr') && g.d).map(g => g.d).sort()[0];
+if (mode === 'study') {   // past seasons at the bet checkpoint (group phase over, before the first knockout leg) -> study/data/ehfcl.json for study/criteria.mjs
+  const o = {sport: 'ehfcl', label: 'EHF Champions League title', when: 'end of the group phase (before the first knockout tie)', fieldLabel: 'the knockout teams (play-offs, last 16 / quarter-finals)', universeLabel: 'every group-phase club that season', cands: CANDS, seasons: []};
+  for (let y = 2012; y < seasonOf(real); y++) { if (y === 2020) continue;   // 2020: knockouts cancelled (COVID), Final Four seeded by ranking
+    const G = SEAS[y], ch = champOf(G), first = G.filter(g => g.kind === 'leg' && g.d).map(g => g.d).sort()[0]; if (!ch || !first) continue;
+    const pool = G.filter(g => g.kind === 'grp'), M = fit(ALL.filter(g => g.Y <= y), first), M0 = fit(ALL.filter(g => g.Y <= y), firstGame(G)), tb = tables(G, 'grp'), posOf = {};
+    for (const L in tb.T) order(Object.values(tb.T[L]), tb.use).forEach((t, i) => posOf[t.id] = i + 1);
+    const field = [...new Set(G.filter(g => (g.kind === 'leg' || g.kind === 'f4') && g.h && g.a).flatMap(g => [g.h, g.a]))];
+    o.seasons.push({Y: y, champ: ch, champName: nm(ch), field, rows: profile(pool, M, M0, posOf).map(r => ({...r, name: nm(r.id)}))}); }
+  fs.writeFileSync('C:/Users/User/baseball-blueprint/study/data/ehfcl.json', JSON.stringify(o));
+  console.log(`dumped ${o.seasons.length} seasons · ` + o.seasons.map(s => { const c = s.rows.find(r => r.id === s.champ); return `${s.Y} ${s.champName} (#${c.pos}, ${(100 * c.ppg).toFixed(0)}%, rtg ${c.rtg.toFixed(1)}, field ${s.field.length}/${s.rows.length})`; }).join(', ')); process.exit(0); }
 if (!(SEAS[Y] || []).some(g => g.kind === 'grp')) Y--;
 if (Y < 2027) { console.error(`${Y}: only the 2026-27 format is simulated`); process.exit(1); }
 const G = rewind(SEAS[Y]), pool = G.filter(g => g.kind === 'grp' || g.kind === 'mr'), koG = G.filter(g => g.kind === 'leg' || g.kind === 'f4'), koFirst = SEAS[Y].filter(g => g.kind === 'leg' && g.d).map(g => g.d).sort()[0] || `${Y}-03-24`;
@@ -116,9 +146,13 @@ if (started) for (const t of rows) if (!(T.Q[t.id] > 0.5)) out.add(t.id);   // n
 const rec = {}; for (const g of pool.filter(g => g.fin)) { add(rec[g.h] ||= blank(g.h), g.hs, g.as); add(rec[g.a] ||= blank(g.a), g.as, g.hs); }
 const rt = rows.map(t => R(M, t.id)), lo = Math.min(...rt), hi = Math.max(...rt), rk = t => 1 + rows.filter(u => R(M, u.id) > R(M, t) + 1e-9).length, fair = p => p < .0005 ? '—' : p >= .5 ? '-' + Math.round(100 * p / (1 - p)) : '+' + Math.round(100 * (1 - p) / p);
 rows.sort((a, b) => (T.C[b.id] || 0) - (T.C[a.id] || 0) || R(M, b.id) - R(M, a.id));
+// checklist (see the top): every club that has played this season's group phase, ranked among themselves (the pre-season-rating rank needs the whole field)
+const M0 = fit(ALL.filter(g => g.Y < Y), firstGame(SEAS[Y]) || `${Y - 1}-09-01`), PRO = new Map(rankRows(profile(pool, M, M0, Object.fromEntries(rows.map(t => [t.id, t.pos]))), FEATS).map(r => [r.id, tierScore(r, FEATS, FEATS.map(f => f.cut))]));
+const chk = id => { const r = PRO.get(id); return r ? {score: r.score, q: r.q, vals: FEATS.map(f => fv(f.k, r[f.k]) + (f.kind === 'rank' ? ` #${r['r_' + f.k]}` : ''))} : {score: 0, q: FEATS.map(() => false), vals: FEATS.map(() => '—')}; };
 console.log(`EHF Champions League odds -- ${Y - 1}-${String(Y).slice(2)}, through ${today} · ${played}/${total} group + main-round games · stage ${stage}${ch ? ' · CHAMPION ' + nm(ch) : ''} · home edge ${M.H.toFixed(2)}`);
-for (const t of rows) { const p = T.C[t.id] || 0, r = rec[t.id]; console.log(`  ${nm(t.id).padEnd(22)} ${t.L.padEnd(9)} #${t.pos} ${String(t.p).padStart(2)} pts | ${r ? `${r.w}-${r.l}-${r.d} ${gd(r) >= 0 ? '+' : ''}${gd(r)}` : '0-0'} | rating ${R(M, t.id).toFixed(2)} | QF ${(100 * (T.Q[t.id] || 0)).toFixed(0)}% | title ${(100 * p).toFixed(1)}% (${fair(p)})${started ? (out.has(t.id) ? ' out' : ' ◀') : ''}`); }
+for (const t of rows) { const p = T.C[t.id] || 0, r = rec[t.id]; console.log(`  ${nm(t.id).padEnd(22)} ${t.L.padEnd(9)} #${t.pos} ${String(t.p).padStart(2)} pts | ${r ? `${r.w}-${r.l}-${r.d} ${gd(r) >= 0 ? '+' : ''}${gd(r)}` : '0-0'} | rating ${R(M, t.id).toFixed(2)} | QF ${(100 * (T.Q[t.id] || 0)).toFixed(0)}% | title ${(100 * p).toFixed(1)}% (${fair(p)})${started ? (out.has(t.id) ? ' out' : ' ◀') : ''} | ${chk(t.id).score}/${FEATS.length} ${chk(t.id).q.map(x => x ? '✓' : '✗').join('')}`); }
+console.log(`  checklist (every champion 2012-26 cleared all ${FEATS.length}; context only): ${FEATS.map(f => cutLabel(f, f.cut, v => fv(f.k, v))).join(' · ')}`);
 if (arg('--book')) for (const x of arg('--book').split(',')) { const m = /^(.*?):([+-]?\d+)$/.exec(x.trim()); const t = m && rows.find(r => nm(r.id) === m[1]); if (t) { const a = +m[2], dec = a > 0 ? 1 + a / 100 : 1 + 100 / -a, ev = (T.C[t.id] || 0) * dec - 1; console.log(`  ${m[1]} ${m[2]} EV ${Math.round(100 * ev)}%`); } }
-if (arg('--export')) fs.writeFileSync(arg('--export'), JSON.stringify({stage, season: Y - 1, season_label: `${Y - 1}-${String(Y).slice(2)}`, profile_season: Y - 1, cats: ['Rating'], labels: ['Rating top 4'], games_left: started ? 0 : total - played, sims: NSIM, sig: P.sig, hfa: null,
+if (arg('--export')) fs.writeFileSync(arg('--export'), JSON.stringify({stage, season: Y - 1, season_label: `${Y - 1}-${String(Y).slice(2)}`, profile_season: Y - 1, cats: FEATS.map(f => cutLabel(f, f.cut, v => fv(f.k, v))), labels: FEATS.map(f => f.label), games_left: started ? 0 : total - played, sims: NSIM, sig: P.sig, hfa: null,
   pools_done: poolsDone, pools_end: SEAS[Y].filter(g => g.kind === 'mr' && g.d).map(g => g.d).sort().at(-1) || null, gp_now: [Math.min(...rows.map(t => rec[t.id]?.gp || 0)), Math.max(...rows.map(t => rec[t.id]?.gp || 0))], pct: started ? 100 : Math.round(100 * played / total), frac: played / total, first_final: koFirst, premier: ch ? nm(ch) : null,
-  teams: rows.map(t => { const r = rec[t.id] || blank(t.id), x = R(M, t.id), k = rk(t.id); return {name: nm(t.id), pool: t.L.replace('Group ', ''), pos: t.pos, w: r.w, l: r.l, d: r.d, gp: r.gp, pf: r.pf, pa: r.pa, pts: t.p, score: k <= 4 ? 1 : 0, q: [k <= 4], vals: [`${x >= 0 ? '+' : ''}${x.toFixed(1)} #${k}`], idx: hi > lo ? +(100 * (x - lo) / (hi - lo)).toFixed(1) : 50, rtg: +x.toFixed(2), reg: null, p: T.C[t.id] || 0, minor: null, alive: !started ? null : ch ? t.id === ch : !out.has(t.id)}; })}));
+  teams: rows.map(t => { const r = rec[t.id] || blank(t.id), x = R(M, t.id), k = rk(t.id); return {name: nm(t.id), pool: t.L.replace('Group ', ''), pos: t.pos, w: r.w, l: r.l, d: r.d, gp: r.gp, pf: r.pf, pa: r.pa, pts: t.p, ...chk(t.id), idx: hi > lo ? +(100 * (x - lo) / (hi - lo)).toFixed(1) : 50, rtg: +x.toFixed(2), reg: null, p: T.C[t.id] || 0, minor: null, alive: !started ? null : ch ? t.id === ch : !out.has(t.id)}; })}));
