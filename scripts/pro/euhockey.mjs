@@ -145,7 +145,13 @@ const TUNE = {
   swissnl: {P0: {half: 365, lam: 10, sig: 2.2},
     FEATS: [{k: 'pos', dir: -1, kind: 'value', label: 'Standings position'}, {k: 'ppg', dir: 1, kind: 'rank', label: 'Points %'}, {k: 'mgn', dir: 1, kind: 'rank', label: 'Goal diff/game'},
       {k: 'gfpg', dir: 1, kind: 'rank', label: 'Goals for/game'}],
-    IDXW: {mgn: 60, ppg: 40}},
+    IDXW: {mgn: 60, ppg: 40},
+    // 2026-12-27 (user: "test switching the Swiss board's odds to weight this season's index more heavily" -> "yes switch it to the moderate blend"):
+    // title odds = 50% the rating simulation + 50% softmax(12 x index/100) over the teams (the playoff field once the playoffs start).
+    // pro/euhockey-idxtest.mjs swissnl idxtest, 8 seasons: champion log-loss at 50% of the season 1.087|1.377 -> 1.013|1.252, at 75% 0.951|1.325
+    // -> 0.888|1.159, at the playoff start 0.949|1.252 -> 0.786|1.218 (both halves better at all three). Gentler slopes (4-8) gained nothing; the gain is
+    // trusting the index #1 (it won 7 of 8 at the playoff start), and the 2026 champion (low index) dropped to ~15%. Thin sample -> small stakes.
+    BLEND: {w: 0.5, b: 12}},
   // 2026-12-20 (DraftKings title futures confirmed by the user). 25 title seasons each, 2001-26 without 2020. P0 = tuned on 2001-13.
   // Czech: the 5-check every-champion list failed the hidden-season test (18/25, worse than a coin flip). Rework the same day (user: "Extra liga has no tiers";
   // study/improve-criteria-test.mjs czech del): 3 FIXED checks, top 4 in goal diff/g + rating, top 3 in the index -> hidden champion passed all 3 in 21/25
@@ -568,6 +574,12 @@ if (mode === 'backtest' || mode === 'index') {
   const cuts = FEATS.length ? tierCuts(TS, FEATS, 1) : [];   // each cutoff = the loosest champion (every champion cleared all of them)
   for (const r of rows) if (FEATS.length) tierScore(r, FEATS, cuts);
   addIndex(rows);
+  if (TUNE.BLEND && PY === Y) {   // (2026-12-27) Swiss NL: blend the simulated title odds with an index softmax (see TUNE.swissnl.BLEND)
+    const {w, b} = TUNE.BLEND, fieldIds = finalsStarted ? new Set(endSeeds(G).slice(0, fieldSize(f))) : null;
+    const R = rows.filter(r => !fieldIds || fieldIds.has(r.id)), z = R.reduce((a, r) => a + Math.exp(b * r.idx / 100), 0);
+    const I = new Map(R.map(r => [r.id, Math.exp(b * r.idx / 100) / z]));
+    for (const id of new Set([...T.keys(), ...I.keys()])) T.set(id, (1 - w) * (T.get(id) || 0) + w * (I.get(id) || 0));
+  }
   const prof = new Map(rows.map(r => [r.id, r])), left = reg.filter(g => !g.fin).length, curT = new Set(reg.flatMap(g => [g.h, g.a]));
   const lad = ladder([...table(reg).values()], Y);
   const fair = p => p < 0.001 ? '—' : p >= 0.5 ? '-' + Math.round(100 * p / (1 - p)) : '+' + Math.round(100 * (1 - p) / p);
