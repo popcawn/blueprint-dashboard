@@ -1,7 +1,7 @@
 {
   "sport": "Czech Extraliga",
   "season": "2026-27",
-  "generated": "2026-12-20T13:25:49Z",
+  "generated": "2026-12-27T02:41:44Z",
   "cats": [
     "Goal diff/game top-4",
     "Rating top-4",
@@ -16,8 +16,8 @@
     {
       "name": "Pardubice",
       "conf": "1st",
-      "rec": "21-6 \u00b7 62 pts \u00b7 +42",
-      "gp": 27,
+      "rec": "23-7 \u00b7 68 pts \u00b7 +43",
+      "gp": 30,
       "score": 3,
       "q": [
         true,
@@ -25,35 +25,35 @@
         true
       ],
       "vals": [
-        "+1.56 #1",
-        "+0.96 #1",
+        "+1.43 #1",
+        "+0.92 #1",
         "100 #1"
       ],
       "index": 100,
-      "rtg": 0.96,
+      "rtg": 0.92,
       "reg": null,
       "pos": 1,
-      "minor_pct": 89.0,
+      "minor_pct": 87.5,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 48.6,
-      "fair_odds": "+106",
+      "fair_pct": 43.8,
+      "fair_odds": "+128",
       "read": null,
       "mk": 115,
       "market": "+115",
-      "ev": 5,
+      "ev": -6,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 5
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -6
       }
     },
     {
       "name": "T\u0159inec",
       "conf": "2nd",
-      "rec": "19-8 \u00b7 56 pts \u00b7 +26",
-      "gp": 27,
+      "rec": "21-9 \u00b7 62 pts \u00b7 +30",
+      "gp": 30,
       "score": 3,
       "q": [
         true,
@@ -61,35 +61,35 @@
         true
       ],
       "vals": [
-        "+0.96 #2",
-        "+0.47 #2",
-        "73 #2"
+        "+1.00 #2",
+        "+0.48 #3",
+        "78 #2"
       ],
-      "index": 73.2,
-      "rtg": 0.47,
+      "index": 78.2,
+      "rtg": 0.48,
       "reg": null,
       "pos": 2,
-      "minor_pct": 10.5,
+      "minor_pct": 11.5,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 17.1,
-      "fair_odds": "+484",
+      "fair_pct": 17.0,
+      "fair_odds": "+489",
       "read": null,
       "mk": 350,
       "market": "+350",
-      "ev": -23,
+      "ev": -24,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -23
+        "ev": -24
       }
     },
     {
       "name": "Liberec",
-      "conf": "5th",
-      "rec": "13-14 \u00b7 43 pts \u00b7 +14",
-      "gp": 27,
+      "conf": "3rd",
+      "rec": "16-14 \u00b7 52 pts \u00b7 +21",
+      "gp": 30,
       "score": 3,
       "q": [
         true,
@@ -97,143 +97,143 @@
         true
       ],
       "vals": [
-        "+0.52 #3",
-        "+0.41 #3",
-        "63 #3"
+        "+0.70 #3",
+        "+0.50 #2",
+        "73 #3"
       ],
-      "index": 62.7,
-      "rtg": 0.41,
+      "index": 72.5,
+      "rtg": 0.5,
       "reg": null,
-      "pos": 5,
-      "minor_pct": 0.2,
+      "pos": 3,
+      "minor_pct": 0.9,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 9.9,
-      "fair_odds": "+913",
+      "fair_pct": 14.3,
+      "fair_odds": "+599",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": 157,
+      "ev": 272,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 157
-      }
-    },
-    {
-      "name": "Plze\u0148",
-      "conf": "3rd",
-      "rec": "18-9 \u00b7 45 pts \u00b7 +10",
-      "gp": 27,
-      "score": 2,
-      "q": [
-        true,
-        true,
-        false
-      ],
-      "vals": [
-        "+0.37 #4",
-        "+0.31 #4",
-        "57 #4"
-      ],
-      "index": 56.6,
-      "rtg": 0.31,
-      "reg": null,
-      "pos": 3,
-      "minor_pct": 0.2,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 7.7,
-      "fair_odds": "+1200",
-      "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": 62,
-      "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 62
-      }
-    },
-    {
-      "name": "Hradec Kr\u00e1lov\u00e9",
-      "conf": "7th",
-      "rec": "14-13 \u00b7 42 pts \u00b7 +8",
-      "gp": 27,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "+0.30 #5",
-        "+0.22 #6",
-        "53 #5"
-      ],
-      "index": 52.6,
-      "rtg": 0.22,
-      "reg": null,
-      "pos": 7,
-      "minor_pct": 0.1,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 4.9,
-      "fair_odds": "+1930",
-      "read": null,
-      "mk": 2800,
-      "market": "+2800",
-      "ev": 43,
-      "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 43
+        "ev": 272
       }
     },
     {
       "name": "Sparta Praha",
-      "conf": "10th",
-      "rec": "12-15 \u00b7 38 pts \u00b7 -2",
-      "gp": 27,
-      "score": 0,
+      "conf": "8th",
+      "rec": "15-15 \u00b7 46 pts \u00b7 +9",
+      "gp": 30,
+      "score": 1,
       "q": [
         false,
+        true,
+        false
+      ],
+      "vals": [
+        "+0.30 #6",
+        "+0.37 #4",
+        "61 #5"
+      ],
+      "index": 60.6,
+      "rtg": 0.37,
+      "reg": null,
+      "pos": 8,
+      "minor_pct": 0.1,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 7.2,
+      "fair_odds": "+1285",
+      "read": null,
+      "mk": 550,
+      "market": "+550",
+      "ev": -53,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -53
+      }
+    },
+    {
+      "name": "Plze\u0148",
+      "conf": "5th",
+      "rec": "19-11 \u00b7 48 pts \u00b7 +11",
+      "gp": 30,
+      "score": 1,
+      "q": [
+        true,
         false,
         false
       ],
       "vals": [
-        "-0.07 #7",
-        "+0.24 #5",
-        "46 #7"
+        "+0.37 #4",
+        "+0.33 #5",
+        "61 #4"
       ],
-      "index": 45.8,
-      "rtg": 0.24,
+      "index": 60.7,
+      "rtg": 0.33,
       "reg": null,
-      "pos": 10,
-      "minor_pct": 0.0,
+      "pos": 5,
+      "minor_pct": 0.1,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 4.4,
-      "fair_odds": "+2178",
+      "fair_pct": 7.0,
+      "fair_odds": "+1327",
       "read": null,
-      "mk": 550,
-      "market": "+550",
-      "ev": -71,
+      "mk": 2000,
+      "market": "+2000",
+      "ev": 47,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -71
+        "kind": "value",
+        "label": "value",
+        "ev": 47
       }
     },
     {
       "name": "Karlovy Vary",
-      "conf": "8th",
-      "rec": "14-13 \u00b7 41 pts \u00b7 +7",
-      "gp": 27,
+      "conf": "6th",
+      "rec": "16-14 \u00b7 47 pts \u00b7 +11",
+      "gp": 30,
+      "score": 1,
+      "q": [
+        true,
+        false,
+        false
+      ],
+      "vals": [
+        "+0.37 #4",
+        "+0.23 #6",
+        "58 #6"
+      ],
+      "index": 57.8,
+      "rtg": 0.23,
+      "reg": null,
+      "pos": 6,
+      "minor_pct": 0.0,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 4.6,
+      "fair_odds": "+2081",
+      "read": null,
+      "mk": 2500,
+      "market": "+2500",
+      "ev": 19,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 19
+      }
+    },
+    {
+      "name": "Hradec Kr\u00e1lov\u00e9",
+      "conf": "9th",
+      "rec": "15-15 \u00b7 45 pts \u00b7 +7",
+      "gp": 30,
       "score": 0,
       "q": [
         false,
@@ -241,35 +241,35 @@
         false
       ],
       "vals": [
-        "+0.26 #6",
-        "+0.16 #7",
-        "50 #6"
+        "+0.23 #7",
+        "+0.19 #7",
+        "54 #7"
       ],
-      "index": 49.8,
-      "rtg": 0.16,
+      "index": 53.7,
+      "rtg": 0.19,
       "reg": null,
-      "pos": 8,
+      "pos": 9,
       "minor_pct": 0.0,
       "premier": false,
       "alive": null,
       "bet_ok": true,
       "fair_pct": 3.6,
-      "fair_odds": "+2686",
+      "fair_odds": "+2713",
       "read": null,
-      "mk": 2500,
-      "market": "+2500",
-      "ev": -7,
+      "mk": 2800,
+      "market": "+2800",
+      "ev": 3,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -7
+        "kind": "small",
+        "label": "small value",
+        "ev": 3
       }
     },
     {
-      "name": "Kladno",
+      "name": "\u010cesk\u00e9 Bud\u011bjovice",
       "conf": "4th",
-      "rec": "15-12 \u00b7 45 pts \u00b7 -4",
-      "gp": 27,
+      "rec": "16-14 \u00b7 49 pts \u00b7 -4",
+      "gp": 30,
       "score": 0,
       "q": [
         false,
@@ -277,12 +277,12 @@
         false
       ],
       "vals": [
-        "-0.15 #8",
-        "-0.15 #9",
-        "32 #9"
+        "-0.13 #8",
+        "-0.14 #8",
+        "36 #8"
       ],
-      "index": 32.3,
-      "rtg": -0.15,
+      "index": 36.2,
+      "rtg": -0.14,
       "reg": null,
       "pos": 4,
       "minor_pct": 0.0,
@@ -290,22 +290,22 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 1.3,
-      "fair_odds": "+7476",
+      "fair_odds": "+7868",
       "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": -72,
+      "mk": 3500,
+      "market": "+3500",
+      "ev": -55,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -72
+        "ev": -55
       }
     },
     {
       "name": "Kometa Brno",
-      "conf": "9th",
-      "rec": "13-13 \u00b7 37 pts \u00b7 -4",
-      "gp": 26,
+      "conf": "10th",
+      "rec": "14-15 \u00b7 39 pts \u00b7 -8",
+      "gp": 29,
       "score": 0,
       "q": [
         false,
@@ -313,35 +313,35 @@
         false
       ],
       "vals": [
+        "-0.28 #9",
         "-0.15 #9",
-        "-0.10 #8",
-        "34 #8"
+        "33 #9"
       ],
-      "index": 33.9,
-      "rtg": -0.1,
+      "index": 33,
+      "rtg": -0.15,
       "reg": null,
-      "pos": 9,
+      "pos": 10,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.2,
-      "fair_odds": "+8411",
+      "fair_pct": 0.7,
+      "fair_odds": "+15052",
       "read": null,
       "mk": 1500,
       "market": "+1500",
-      "ev": -81,
+      "ev": -89,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -81
+        "ev": -89
       }
     },
     {
-      "name": "\u010cesk\u00e9 Bud\u011bjovice",
-      "conf": "6th",
-      "rec": "14-13 \u00b7 43 pts \u00b7 -5",
-      "gp": 27,
+      "name": "Kladno",
+      "conf": "7th",
+      "rec": "15-15 \u00b7 46 pts \u00b7 -12",
+      "gp": 30,
       "score": 0,
       "q": [
         false,
@@ -349,35 +349,35 @@
         false
       ],
       "vals": [
-        "-0.19 #10",
-        "-0.17 #10",
-        "31 #10"
+        "-0.40 #10",
+        "-0.25 #10",
+        "28 #10"
       ],
-      "index": 30.8,
-      "rtg": -0.17,
+      "index": 27.5,
+      "rtg": -0.25,
       "reg": null,
-      "pos": 6,
-      "minor_pct": 0.0,
+      "pos": 7,
+      "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.0,
-      "fair_odds": "+9469",
+      "fair_pct": 0.5,
+      "fair_odds": "+19702",
       "read": null,
-      "mk": 3500,
-      "market": "+3500",
-      "ev": -62,
+      "mk": 2000,
+      "market": "+2000",
+      "ev": -89,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -62
+        "ev": -89
       }
     },
     {
       "name": "V\u00edtkovice",
       "conf": "13th",
-      "rec": "9-19 \u00b7 27 pts \u00b7 -22",
-      "gp": 28,
+      "rec": "11-20 \u00b7 32 pts \u00b7 -22",
+      "gp": 31,
       "score": 0,
       "q": [
         false,
@@ -385,12 +385,12 @@
         false
       ],
       "vals": [
-        "-0.79 #12",
-        "-0.52 #11",
-        "8 #11"
+        "-0.71 #11",
+        "-0.48 #11",
+        "15 #11"
       ],
-      "index": 8.3,
-      "rtg": -0.52,
+      "index": 14.6,
+      "rtg": -0.48,
       "reg": null,
       "pos": 13,
       "minor_pct": null,
@@ -402,18 +402,18 @@
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -92,
+      "ev": -94,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -92
+        "ev": -94
       }
     },
     {
       "name": "Mlad\u00e1 Boleslav",
       "conf": "12th",
-      "rec": "9-18 \u00b7 30 pts \u00b7 -24",
-      "gp": 27,
+      "rec": "9-21 \u00b7 31 pts \u00b7 -31",
+      "gp": 30,
       "score": 0,
       "q": [
         false,
@@ -421,71 +421,35 @@
         false
       ],
       "vals": [
-        "-0.89 #13",
-        "-0.55 #12",
-        "5 #13"
+        "-1.03 #14",
+        "-0.63 #12",
+        "3 #13"
       ],
-      "index": 5.3,
-      "rtg": -0.55,
+      "index": 3.4,
+      "rtg": -0.63,
       "reg": null,
       "pos": 12,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.1,
+      "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -93,
+      "ev": -97,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -93
-      }
-    },
-    {
-      "name": "Litv\u00ednov",
-      "conf": "11th",
-      "rec": "11-16 \u00b7 32 pts \u00b7 -19",
-      "gp": 27,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "-0.70 #11",
-        "-0.65 #14",
-        "6 #12"
-      ],
-      "index": 5.8,
-      "rtg": -0.65,
-      "reg": null,
-      "pos": 11,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 6500,
-      "market": "+6500",
-      "ev": -96,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -96
+        "ev": -97
       }
     },
     {
       "name": "Olomouc",
       "conf": "14th",
-      "rec": "7-20 \u00b7 26 pts \u00b7 -27",
-      "gp": 27,
+      "rec": "8-22 \u00b7 30 pts \u00b7 -29",
+      "gp": 30,
       "score": 0,
       "q": [
         false,
@@ -493,12 +457,12 @@
         false
       ],
       "vals": [
-        "-1.00 #14",
-        "-0.62 #13",
-        "1 #14"
+        "-0.97 #13",
+        "-0.63 #13",
+        "5 #12"
       ],
-      "index": 0.9,
-      "rtg": -0.62,
+      "index": 4.8,
+      "rtg": -0.63,
       "reg": null,
       "pos": 14,
       "minor_pct": null,
@@ -516,34 +480,73 @@
         "label": "big fade",
         "ev": -99
       }
+    },
+    {
+      "name": "Litv\u00ednov",
+      "conf": "11th",
+      "rec": "12-18 \u00b7 35 pts \u00b7 -26",
+      "gp": 30,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "-0.87 #12",
+        "-0.74 #14",
+        "3 #14"
+      ],
+      "index": 3.4,
+      "rtg": -0.74,
+      "reg": null,
+      "pos": 11,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 6500,
+      "market": "+6500",
+      "ev": -99,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -99
+      }
     }
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 20",
+  "market_asof": "Dec 26",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
   "premier": null,
-  "games_left": 175,
+  "games_left": 154,
   "sims": 20000,
   "hfa2": null,
   "sig": 2.4,
   "prediction": {
     "pick": "Pardubice",
-    "why": "<b>Pardubice</b> is the model's #1: 48.6% to win the Czech title (fair +106). 175 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>Pardubice</b> is the model's #1: 43.8% to win the Czech title (fair +128). 154 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
-  "season_pct": 52,
-  "gp_min": 26,
-  "gp_max": 28,
-  "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/hockey/czech-extraliga?category=team-futures&subcategory=champion"],
+  "season_pct": 58,
+  "gp_min": 29,
+  "gp_max": 31,
+  "bet_url": [
+    "DraftKings",
+    "https://sportsbook.draftkings.com/leagues/hockey/czech-extraliga?category=team-futures&subcategory=champion"
+  ],
   "pools_end": null,
   "hist_off": false,
   "signal": {
     "status": "trust",
     "emoji": "\ud83d\udfe2",
     "label": "Trust the board",
-    "note": "28 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
+    "note": "31 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
   },
   "sig_th": {
     "firm": 11,
@@ -553,9 +556,9 @@
   "value_plays": [
     {
       "name": "Liberec",
-      "ev": 157,
+      "ev": 272,
       "market": "+2500",
-      "fair_odds": "+913"
+      "fair_odds": "+599"
     }
   ],
   "alias": {

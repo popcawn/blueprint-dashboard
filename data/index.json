@@ -32,7 +32,7 @@
     "ehfcl",
     "uel"
   ],
-  "generated": "2026-12-27T02:36:02Z",
+  "generated": "2026-12-27T02:41:44Z",
   "builds": {
     "nfl": {
       "ok": true,
@@ -139,9 +139,8 @@
       "at": "2026-12-26T11:13:51Z"
     },
     "czech": {
-      "ok": false,
-      "at": "2026-12-27T01:42:24Z",
-      "error": "RuntimeError: euhockey.mjs czech exited 1: www.hokej.cz: HTTP 403 (Cloudflare challenge) | live_cz_2027.json: no schedule data"
+      "ok": true,
+      "at": "2026-12-27T02:41:44Z"
     },
     "del": {
       "ok": true,
