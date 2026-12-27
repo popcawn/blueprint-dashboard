@@ -131,7 +131,11 @@ const TUNE = {
   liiga: {P0: {half: 120, lam: 10, sig: 2.4},
     FEATS: [{k: 'mgn', dir: 1, kind: 'rank', label: 'Goal diff/game'}, {k: 'gfpg', dir: 1, kind: 'value', label: 'Goals for/game'}, {k: 'rwp', dir: 1, kind: 'rank', label: 'Regulation wins/game'},
       {k: 'hppg', dir: 1, kind: 'rank', label: 'Home pts%'}, {k: 'appg', dir: 1, kind: 'value', label: 'Away pts%'}],
-    IDXW: {rtg: 100}},
+    IDXW: {rtg: 100},
+    // 2026-12-27 (user: "switch liiga to the blend"): title odds = 50% simulation + 50% softmax(12 x index/100), as Swiss NL. pro/euhockey-idxtest.mjs
+    // liiga idxtest, 22 seasons: champion log-loss at 50% of the season 1.516|1.440 -> 1.463|1.266, at 75% 1.799|1.482 -> 1.725|1.375, at the playoff
+    // start 1.444|1.394 -> 1.369|1.257 (both halves better at all three; slopes 8 and 10 pass too). Champion #1 at the playoff start 13 -> 15 of 22.
+    BLEND: {w: 0.5, b: 12}},
   // SHL: all 24 champions 2000-26 (minus 2007 + 2012, data gaps) cleared all 5; ~3.2 of the ~8.8 playoff teams do. Honest test: 19/24 (9/12 | 10/12);
   // log-loss beat a coin flip in both halves (2.052 vs 2.079 | 1.822 vs 2.265). Misses: 2006 + 2009 + 2022 Färjestad, 2010 HV71, 2021 Växjö.
   // Index: points % alone (champ avg rank #1.75, 1.33 | 2.17; #1 in 15/24) beat the rating (#2.50, 1.75 | 3.25) in both halves.
