@@ -32,7 +32,7 @@
     "ehfcl",
     "uel"
   ],
-  "generated": "2026-12-27T01:02:05Z",
+  "generated": "2026-12-27T01:02:54Z",
   "builds": {
     "nfl": {
       "ok": true,
@@ -139,8 +139,9 @@
       "at": "2026-12-26T11:13:51Z"
     },
     "czech": {
-      "ok": true,
-      "at": "2026-12-20T13:25:49Z"
+      "ok": false,
+      "at": "2026-12-27T01:02:54Z",
+      "error": "CalledProcessError: Command '['node', '/home/runner/work/blueprint-dashboard/blueprint-dashboard/scripts/pro/euhockey.mjs', 'czech', 'live', '--export', '/tmp/czech_export.json']' returned non-zero exit status 1."
     },
     "del": {
       "ok": true,
