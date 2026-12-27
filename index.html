@@ -940,9 +940,10 @@ function matchTeam(raw,teams,strict,sp){ const t=_matchTeam(raw,teams,strict,sp)
   if(n2!==n){ const t2=_matchTeam(n2,teams,strict,sp); if(t2) return t2; }
   // (2026-12-27) OCR slips only: the reader saw DraftKings' "Ilves" as "lives" and a highlighted "SaiPa" as "aiPa", and both lost their prices.
   // A screenshot word (4+ letters) is read as a team-name word when it differs ONLY by look-alike letters (I/l/1/j, O/0, S/5, B/8, G/9, Z/2;
-  // at most 2) or by a lost FIRST letter -- and exactly one team word fits. Looser rules matched "Gran"->Grand Rapids, "Pick"->Wolf Pack, Dynamo->Dinamo.
+  // at most 2), a lost FIRST letter or one stray i/l/1 -- and exactly one team word fits. Looser rules matched "Gran"->Grand Rapids, "Pick"->Wolf Pack, Dynamo->Dinamo.
   const LOOK=["il1j|!","o0","s5","b8","g9q","z2"], alike=(x,y)=>LOOK.some(g=>g.includes(x)&&g.includes(y));
   const ocr1=(w,x)=>{ if(w.length===x.length){ let d=0; for(let i=0;i<w.length;i++) if(w[i]!==x[i]){ if(!alike(w[i],x[i])) return false; d++; } return d>=1&&d<=2; }
+    if(w.length===x.length+1){ for(let i=0;i<w.length;i++) if(LOOK[0].includes(w[i])&&w.slice(0,i)+w.slice(i+1)===x) return true; return false; }   // a stray i/l/1: "Plzen" read as "Plizen"
     return w.length===x.length-1&&x.slice(1)===w; };
   const n3=n.split(" ").map(w=>{ if(w.length<4||W.has(w)) return w; const c=[...W].filter(x=>x.length>=4&&ocr1(w,x)); return c.length===1?c[0]:w; }).join(" ");
   return n3!==n?_matchTeam(n3,teams,strict,sp):null; }
