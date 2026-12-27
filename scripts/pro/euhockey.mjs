@@ -150,12 +150,9 @@ const TUNE = {
     FEATS: [{k: 'pos', dir: -1, kind: 'value', label: 'Standings position'}, {k: 'ppg', dir: 1, kind: 'rank', label: 'Points %'}, {k: 'mgn', dir: 1, kind: 'rank', label: 'Goal diff/game'},
       {k: 'gfpg', dir: 1, kind: 'rank', label: 'Goals for/game'}],
     IDXW: {mgn: 60, ppg: 40},
-    // 2026-12-27 (user: "test switching the Swiss board's odds to weight this season's index more heavily" -> "yes switch it to the moderate blend"):
-    // title odds = 50% the rating simulation + 50% softmax(12 x index/100) over the teams (the playoff field once the playoffs start).
-    // pro/euhockey-idxtest.mjs swissnl idxtest, 8 seasons: champion log-loss at 50% of the season 1.087|1.377 -> 1.013|1.252, at 75% 0.951|1.325
-    // -> 0.888|1.159, at the playoff start 0.949|1.252 -> 0.786|1.218 (both halves better at all three). Gentler slopes (4-8) gained nothing; the gain is
-    // trusting the index #1 (it won 7 of 8 at the playoff start), and the 2026 champion (low index) dropped to ~15%. Thin sample -> small stakes.
-    BLEND: {w: 0.5, b: 12}},
+    // 2026-12-27: an index blend (50%, slope 12) was live for a few hours and REVERTED (user: "yes make those three fixes"). It had been picked while looking at
+    // both halves; pro/nested-gate.mjs (pick on the other seasons only) FAILS: 0.894 v 0.999 | 1.622 v 1.315. Don't re-ship without a gate PASS.
+    },
   // 2026-12-20 (DraftKings title futures confirmed by the user). 25 title seasons each, 2001-26 without 2020. P0 = tuned on 2001-13.
   // Czech: the 5-check every-champion list failed the hidden-season test (18/25, worse than a coin flip). Rework the same day (user: "Extra liga has no tiers";
   // study/improve-criteria-test.mjs czech del): 3 FIXED checks, top 4 in goal diff/g + rating, top 3 in the index -> hidden champion passed all 3 in 21/25

@@ -284,6 +284,8 @@ def _value_plays(teams, maxcat, sport=None):
 # (2026-12-27, user: "switch what provides the best accuracy") site tiers per board = the most accurate rule from the hidden-season tests
 # (baseball-blueprint/study/improve-criteria-test.mjs; lowest log-loss among the rules that beat a coin flip over the play-off field in BOTH
 # halves). The engines' every-champion lists stay in the chat commands; here the board's checks are replaced. tier 2 = "the next 2" as tested.
+# CORRECTION the same day: these were the best of 52-62 rules on the SAME seasons. Picked without the season they are judged on, only URC's held in both
+# halves -> the others show a "context only" note (CTXCK in index.html). A rule may lose that note only with a nested PASS (pro/nested-gate.mjs idea).
 def _rank_checks(data, key, field_n, top, nxt, label, desc):
     T = [t for t in data["teams"] if t.get(key) is not None]
     for t in data["teams"]:
