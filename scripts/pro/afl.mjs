@@ -28,12 +28,21 @@ const STATE = {Adelaide: 'SA', 'Port Adelaide': 'SA', Fremantle: 'WA', 'West Coa
   Sydney: 'NSW', 'Greater Western Sydney': 'NSW'};   // everyone else is Victorian
 const stateOf = n => STATE[n] || 'VIC';
 async function getJson(u) { for (let a = 0; a < 5; a++) { try { const r = await fetch(u, {headers: {'User-Agent': UA}, signal: AbortSignal.timeout(40e3)}); if (r.ok) return await r.json(); } catch {} await sleep(1500 * (a + 1)); } throw new Error('fetch failed ' + u); }
+// (2026-12-27, user: "yes switch afl to scoring shots") the rating is fit on 25% actual margin + 75% SHOT margin: a team's shot score = scoring shots
+// (goals + behinds) x the league's points per scoring shot in the PREVIOUS season -- kicking accuracy is mostly luck. Tested with the options fixed in
+// advance (0/25/50/75/100%), 2000-2026: walk-forward game log-loss 0.582 -> 0.579 (both halves, 5,037 games, p~0.02; games pick 75%), premiership
+// log-loss 1.788 -> 1.700 (1.487|2.112 -> 1.454|1.966; nested + forward PASS, p~0.02). baseball-blueprint/pro/afl-shots-test.mjs, study/gate-general.mjs.
+// Only fit() changes: the ladder, percentage and the season simulation keep the real scores. A game without consistent goals/behinds uses its real margin.
+const SHOTW = 0.75, PPS = {};   // PPS[season] = league points per scoring shot over that season's completed games (filled by season())
+const fitMargin = g => { const k = PPS[g.Y - 1] ?? PPS[g.Y]; return g.sh == null || !k ? g.hs - g.as : (1 - SHOTW) * (g.hs - g.as) + SHOTW * (g.sh - g.sa) * k; };
 async function season(Y) {
   const f = path.join(CACHE, `g${Y}.json`);
   let j = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
   const done = j && j.games?.length && j.games.every(g => g.complete === 100) && j.games.some(g => g.is_grand_final);
   if (!done) { j = await getJson(`https://api.squiggle.com.au/?q=games;year=${Y}`); if (j?.games?.length && j.games.every(g => g.complete === 100)) fs.writeFileSync(f, JSON.stringify(j)); await sleep(800); }
-  return (j?.games || []).map(g => ({id: g.id, Y, d: String(g.date).slice(0, 10), rd: g.round, rn: g.roundname, h: g.hteamid, a: g.ateamid, hn: g.hteam, an: g.ateam,
+  const okS = g => g.complete === 100 && [g.hgoals, g.hbehinds, g.agoals, g.abehinds].every(v => v != null) && 6 * g.hgoals + g.hbehinds === g.hscore && 6 * g.agoals + g.abehinds === g.ascore;
+  { let pts = 0, n = 0; for (const g of j?.games || []) if (okS(g)) { pts += g.hscore + g.ascore; n += g.hgoals + g.hbehinds + g.agoals + g.abehinds; } if (n) PPS[Y] = pts / n; }
+  return (j?.games || []).map(g => ({id: g.id, Y, sh: okS(g) ? g.hgoals + g.hbehinds : null, sa: okS(g) ? g.agoals + g.abehinds : null, d: String(g.date).slice(0, 10), rd: g.round, rn: g.roundname, h: g.hteamid, a: g.ateamid, hn: g.hteam, an: g.ateam,
     hs: g.complete === 100 ? g.hscore : null, as: g.complete === 100 ? g.ascore : null, fin: g.complete === 100, final: !!g.is_final, gf: !!g.is_grand_final, venue: g.venue}))
     .filter(g => g.h && g.a).sort((x, y) => x.d.localeCompare(y.d) || x.id - y.id);
 }
@@ -44,7 +53,7 @@ const premier = G => { const gf = G.filter(g => g.gf && g.fin).sort((x, y) => x.
 function fit(games, asOf, P) {
   const G = games.filter(g => g.fin && g.d < asOf), t0 = Date.parse(asOf + 'T12:00:00Z');
   const w = G.map(g => Math.pow(0.5, (t0 - Date.parse(g.d + 'T12:00:00Z')) / 864e5 / P.half));
-  const inter = G.map(g => stateOf(g.hn) !== stateOf(g.an)), m = G.map(g => g.hs - g.as);
+  const inter = G.map(g => stateOf(g.hn) !== stateOf(g.an)), m = G.map(fitMargin);
   const T = [...new Set(G.flatMap(g => [g.h, g.a]))], r = new Map(T.map(t => [t, 0])), idx = new Map();
   for (const [i, g] of G.entries()) for (const t of [g.h, g.a]) { if (!idx.has(t)) idx.set(t, []); idx.get(t).push(i); }
   let Hs = 3, Hi = 10;
@@ -167,7 +176,8 @@ function addIndex(rows) {
   for (const r of rows) r.idx = Object.entries(IDXW).reduce((a, [k, w]) => a + w * N[k](r), 0) / tw;
 }
 const loadP = () => fs.existsSync(path.join(CACHE, 'params.json')) ? JSON.parse(fs.readFileSync(path.join(CACHE, 'params.json'), 'utf8')) : {half: 120, lam: 3, sig: 33};   // = what `backtest` tunes on 2000-13
-async function allSeasons() { const S = {}; for (const Y of [1998, 1999, ...SEASONS]) S[Y] = await season(Y); return S; }
+async function allSeasons() { const S = {}; await season(1997).catch(() => {});   // 1997 only for PPS (the 1998 games' previous season)
+  for (const Y of [1998, 1999, ...SEASONS]) S[Y] = await season(Y); return S; }
 const pool = (S, Y) => [...(S[Y - 2] || []), ...(S[Y - 1] || []), ...(S[Y] || [])];
 const nameMap = S => { const n = new Map(); for (const Y in S) for (const g of S[Y]) { n.set(g.h, g.hn); n.set(g.a, g.an); } return n; };
 
