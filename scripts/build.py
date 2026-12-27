@@ -281,6 +281,56 @@ def _value_plays(teams, maxcat, sport=None):
     out.sort(key=lambda x: -x["ev"])
     return out
 
+# (2026-12-27, user: "switch what provides the best accuracy") site tiers per board = the most accurate rule from the hidden-season tests
+# (baseball-blueprint/study/improve-criteria-test.mjs; lowest log-loss among the rules that beat a coin flip over the play-off field in BOTH
+# halves). The engines' every-champion lists stay in the chat commands; here the board's checks are replaced. tier 2 = "the next 2" as tested.
+def _rank_checks(data, key, field_n, top, nxt, label, desc):
+    T = [t for t in data["teams"] if t.get(key) is not None]
+    for t in data["teams"]:
+        r = t.get(key)
+        t["q"] = [r is not None and r <= top, r is not None and r <= top + nxt]
+        t["score"] = sum(t["q"]); t["vals"] = [f"#{r}" if r is not None else "—"] * 2
+    data["cats"] = [f"{label} top {top}{desc}", f"{label} top {top + nxt}{desc}"]
+    data["labels"] = [f"{label} top {top}", f"{label} top {top + nxt}"]
+
+def site_tiers(name, data):
+    T = data.get("teams") or []
+    if not T: return
+    if name in ("urc", "aleague"):   # URC: top half of the 8 play-off places by ladder (champion in it 15/17); A-League: top 2 of the 6 (18/21)
+        top = 4 if name == "urc" else 2
+        _rank_checks(data, "pos", 8 if name == "urc" else 6, top, 2, "Ladder", "")
+    elif name == "superleague":   # top half (3) of the 6 play-off places by index (21/22)
+        F = sorted([t for t in T if t.get("pos") and t["pos"] <= 6], key=lambda t: -(t.get("index") or 0))
+        for t in T: t["_fr"] = None
+        for i, t in enumerate(F): t["_fr"] = i + 1
+        _rank_checks(data, "_fr", 6, 3, 2, "Index", " of the play-off places")
+        for t in T: t.pop("_fr", None)
+    elif name == "swissnl":   # the engine's 4 checks + rating >= 0.533; top tier = 4 of the 5 (8/8, ~1.6 teams a season)
+        for t in T:
+            ok = t.get("rtg") is not None and t["rtg"] >= 0.533
+            t["q"] = list(t.get("q") or [])[:4] + [ok]; t["vals"] = list(t.get("vals") or [])[:4] + [f"{t['rtg']:+.2f}" if t.get("rtg") is not None else "—"]
+            t["score"] = sum(t["q"])
+        data["cats"] = list(data.get("cats") or [])[:4] + ["Rating ≥ +0.533"]; data["labels"] = list(data.get("labels") or [])[:4] + ["Rating"]
+    elif name in ("nwsl", "cfl", "del", "wjc"):   # one or two checks kept / one new
+        if name == "nwsl": keep = [3]   # goals against/game <= 1.09 (every champion; 8/8, ~3 teams a season)
+        elif name == "wjc": keep = [1, 4]   # goal diff/game >= +1.00 and pre-tournament rating >= +0.575 (30/31)
+        else: keep = None
+        if keep is not None:
+            for t in T:
+                t["q"] = [t["q"][i] for i in keep]; t["vals"] = [t["vals"][i] for i in keep]; t["score"] = sum(t["q"])
+            data["cats"] = [data["cats"][i] for i in keep]; data["labels"] = [data["labels"][i] for i in keep]
+        elif name == "cfl":   # division place <= 2 (16/17, 4 teams)
+            for t in T:
+                try: pl = int(str((t.get("vals") or [None] * 4)[3]).strip())
+                except (TypeError, ValueError): pl = None
+                t["q"] = [pl is not None and pl <= 2]; t["vals"] = [str(pl) if pl else "—"]; t["score"] = sum(t["q"])
+            data["cats"], data["labels"] = ["Division place ≤ 2"], ["Division place"]
+        else:   # del: index >= 81.4 (the cutoff 80% of the 25 champions cleared; 20/25, ~2.6 teams)
+            for t in T:
+                ok = t.get("index") is not None and t["index"] >= 81.4
+                t["q"] = [ok]; t["vals"] = [f"{t['index']:.1f}" if t.get("index") is not None else "—"]; t["score"] = int(ok)
+            data["cats"], data["labels"] = ["Index ≥ 81.4"], ["Index"]
+
 def signal_status(sport, gp):
     trust, firm = SIGNAL_THRESH[sport]
     if sport == "ecc":   # (2026-12-14) tested only after the pools (beat both baselines both halves); before them it lost the 2nd half
@@ -3424,6 +3474,7 @@ def main():
         try:
             print(f"building {name}...")
             data = fn()
+            site_tiers(name, data)
             if data.get("status") != "preseason" and data.get("gp_max") is not None:
                 data["signal"] = signal_status(name, data["gp_max"])
                 data["sig_th"] = {"firm": SIGNAL_THRESH[name][1], "trust": SIGNAL_THRESH[name][0], "games": SEASON_GAMES[name]}   # (2026-12-07) checkpoints drawn on the season bar
