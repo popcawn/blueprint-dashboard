@@ -1,0 +1,87 @@
+{
+ "about": "Picks logged in chat BEFORE the playoffs, for seasons that were decided before the site board existed (user, 2026-12-27: 'i was running mlb and wnba in this chat well before the board was built'). Every such season is listed, winners or not. fair = the chat run's own fair % that day; price = the real book price nearest that day. Read by tools/forward_test.py.",
+ "entries": [
+  {
+   "k": "mlb",
+   "season": 2026,
+   "date": "2026-09-27",
+   "champion": "Brewers",
+   "source": "baseball-blueprint/history.md, entry '2026-09-27 (FINAL regular season, 162 G)': fair odds Dodgers +525 (16%), Brewers +525 (16%), Yankees 12%, Rays 11%, Cubs 8%, Braves 7%, Padres 6%, Red Sox 3%. Prices: FanDuel, Odds API snapshot 2026-09-29 11:55Z, the morning of the first Wild Card game (data/mlb_book.json).",
+   "teams": {
+    "Dodgers": [
+     16,
+     230
+    ],
+    "Brewers": [
+     16,
+     500
+    ],
+    "Yankees": [
+     12,
+     800
+    ],
+    "Rays": [
+     11,
+     750
+    ],
+    "Cubs": [
+     8,
+     1900
+    ],
+    "Braves": [
+     7,
+     1400
+    ],
+    "Padres": [
+     6,
+     2200
+    ],
+    "Red Sox": [
+     3,
+     1600
+    ]
+   }
+  },
+  {
+   "k": "wnba",
+   "season": 2026,
+   "date": "2026-09-28",
+   "champion": "Golden State Valkyries",
+   "source": "baseball-blueprint/wnba-history.md, entry '2026-09-28 (FINAL, 44 GP)': fair odds Valkyries +233 (30%), Lynx +285 (26%), Dream 14%, Aces 12%, Fever 8%, Wings 4%, Mystics 3%, Liberty 3%; the Valkyries had been the logged #1 since late August. Prices: DraftKings as printed Sep 25, 2026 (data/wnba_book.json); the user's own Sep 8 screenshot had the Valkyries at +800.",
+   "teams": {
+    "Golden State Valkyries": [
+     30,
+     600
+    ],
+    "Minnesota Lynx": [
+     26,
+     115
+    ],
+    "Atlanta Dream": [
+     14,
+     750
+    ],
+    "Las Vegas Aces": [
+     12,
+     475
+    ],
+    "Indiana Fever": [
+     8,
+     950
+    ],
+    "Dallas Wings": [
+     4,
+     8000
+    ],
+    "Washington Mystics": [
+     3,
+     6500
+    ],
+    "New York Liberty": [
+     3,
+     1400
+    ]
+   }
+  }
+ ]
+}
