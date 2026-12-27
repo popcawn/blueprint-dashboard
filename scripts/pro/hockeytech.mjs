@@ -53,10 +53,9 @@ const FEATSOF = {
 // index (`index` mode, ties = mid-rank): champion's rank in the playoff field. AHL rating 50 + goal diff/g 50: avg #4.05 (3.90 | 4.20), #1 7/20 vs rating alone
 // #4.15 (3.90 | 4.40). ECHL same weights: avg #3.47 (3.00 | 4.00), #1 6/15 vs rating alone #3.67 (3.38 | 4.00) -> matched or beat the rating in both halves
 const IDXWOF = {ahl: {rtg: 50, mgn: 50}, echl: {rtg: 50, mgn: 50}};
-// 2026-12-27 (user: "yes switch ahl"): title odds = 75% simulation + 25% softmax(12 x index/100) over the teams (the playoff field once the playoffs
-// start). baseball-blueprint/pro/hockeytech-idxtest.mjs ahl idxtest, 20 seasons, 4 runs: champion log-loss 2.392 -> 2.337, better in both halves at 50%,
-// 75% and the playoff start every run (slopes 10-15 pass; 50%+ index weights failed the 75% 2nd half -- low-index champions 2016, 2025, 2026).
-const BLENDOF = {ahl: {w: 0.25, b: 12}};
+// 2026-12-27: a 25% index blend for the AHL was live for a few hours and REVERTED (user: "the better option of each"). It was picked after seeing both halves;
+// picked without the judged season it loses (study/gate-verify.mjs ahl: 2.205 v 2.242 | 2.592 v 2.542). Don't re-ship without a gate PASS.
+const BLENDOF = {};
 
 const [lk, mode0 = 'live', ...rest] = process.argv.slice(2);
 const L = CFG[lk]; if (!L) { console.log('usage: node hockeytech.mjs <ahl|echl> [check|backtest|dump|index|live] [--log] [--book "..."] [--export f] [--sims N]'); process.exit(1); }

@@ -1,7 +1,7 @@
 {
   "sport": "AHL",
   "season": "2026-27",
-  "generated": "2026-12-27T15:49:34Z",
+  "generated": "2026-12-27T13:09:26Z",
   "cats": [
     "Rating top-14",
     "Form (pts%, last 10) \u2265 0.450",
@@ -45,16 +45,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 15.2,
-      "fair_odds": "+557",
+      "fair_pct": 13.5,
+      "fair_odds": "+642",
       "read": null,
       "mk": 1000,
       "market": "+1000",
-      "ev": 67,
+      "ev": 48,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 67
+        "ev": 48
       }
     },
     {
@@ -85,56 +85,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 14.7,
-      "fair_odds": "+579",
+      "fair_pct": 10.3,
+      "fair_odds": "+869",
       "read": null,
       "mk": 1400,
       "market": "+1400",
-      "ev": 121,
+      "ev": 55,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 121
-      }
-    },
-    {
-      "name": "Laval Rocket",
-      "conf": "10th",
-      "rec": "17-10-4 \u00b7 38 pts \u00b7 +27",
-      "gp": 31,
-      "score": 3,
-      "q": [
-        true,
-        false,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "+0.51 #2",
-        "0.400 #26",
-        "0.550 #14",
-        "0.462 #23",
-        "0.722 #2"
-      ],
-      "index": 95.3,
-      "rtg": 0.51,
-      "reg": null,
-      "pos": 10,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 10.2,
-      "fair_odds": "+877",
-      "read": null,
-      "mk": 900,
-      "market": "+900",
-      "ev": 2,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": 2
+        "ev": 55
       }
     },
     {
@@ -165,16 +125,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 9.6,
-      "fair_odds": "+944",
+      "fair_pct": 8.8,
+      "fair_odds": "+1030",
       "read": null,
       "mk": 1400,
       "market": "+1400",
-      "ev": 44,
+      "ev": 33,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 44
+        "ev": 33
+      }
+    },
+    {
+      "name": "Laval Rocket",
+      "conf": "10th",
+      "rec": "17-10-4 \u00b7 38 pts \u00b7 +27",
+      "gp": 31,
+      "score": 3,
+      "q": [
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.51 #2",
+        "0.400 #26",
+        "0.550 #14",
+        "0.462 #23",
+        "0.722 #2"
+      ],
+      "index": 95.3,
+      "rtg": 0.51,
+      "reg": null,
+      "pos": 10,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 8.0,
+      "fair_odds": "+1150",
+      "read": null,
+      "mk": 900,
+      "market": "+900",
+      "ev": -20,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -20
       }
     },
     {
@@ -205,16 +205,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 8.2,
-      "fair_odds": "+1114",
+      "fair_pct": 7.4,
+      "fair_odds": "+1248",
       "read": null,
       "mk": 1000,
       "market": "+1000",
-      "ev": -9,
+      "ev": -18,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -9
+        "kind": "fade",
+        "label": "fade",
+        "ev": -18
       }
     },
     {
@@ -245,56 +245,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 6.1,
-      "fair_odds": "+1546",
+      "fair_pct": 7.2,
+      "fair_odds": "+1290",
       "read": null,
       "mk": 1000,
       "market": "+1000",
-      "ev": -33,
+      "ev": -21,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -33
-      }
-    },
-    {
-      "name": "Toronto Marlies",
-      "conf": "11th",
-      "rec": "15-9-5 \u00b7 35 pts \u00b7 +13",
-      "gp": 29,
-      "score": 4,
-      "q": [
-        true,
-        true,
-        true,
-        false,
-        true
-      ],
-      "vals": [
-        "+0.32 #7",
-        "0.550 #14",
-        "0.600 #11",
-        "0.536 #14",
-        "0.667 #5"
-      ],
-      "index": 78.5,
-      "rtg": 0.32,
-      "reg": null,
-      "pos": 11,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 4.1,
-      "fair_odds": "+2337",
-      "read": null,
-      "mk": 900,
-      "market": "+900",
-      "ev": -59,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -59
+        "ev": -21
       }
     },
     {
@@ -325,16 +285,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.8,
-      "fair_odds": "+2527",
+      "fair_pct": 5.0,
+      "fair_odds": "+1888",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -20,
+      "ev": 6,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -20
+        "kind": "small",
+        "label": "small value",
+        "ev": 6
       }
     },
     {
@@ -365,16 +325,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.8,
-      "fair_odds": "+2545",
+      "fair_pct": 4.7,
+      "fair_odds": "+2025",
       "read": null,
       "mk": 1600,
       "market": "+1600",
-      "ev": -36,
+      "ev": -20,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -36
+        "ev": -20
+      }
+    },
+    {
+      "name": "Toronto Marlies",
+      "conf": "11th",
+      "rec": "15-9-5 \u00b7 35 pts \u00b7 +13",
+      "gp": 29,
+      "score": 4,
+      "q": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.32 #7",
+        "0.550 #14",
+        "0.600 #11",
+        "0.536 #14",
+        "0.667 #5"
+      ],
+      "index": 78.5,
+      "rtg": 0.32,
+      "reg": null,
+      "pos": 11,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 4.4,
+      "fair_odds": "+2186",
+      "read": null,
+      "mk": 900,
+      "market": "+900",
+      "ev": -56,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -56
       }
     },
     {
@@ -405,16 +405,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.8,
-      "fair_odds": "+2545",
+      "fair_pct": 4.4,
+      "fair_odds": "+2188",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -21,
+      "ev": -8,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -21
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -8
       }
     },
     {
@@ -445,16 +445,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.4,
-      "fair_odds": "+2830",
+      "fair_pct": 4.1,
+      "fair_odds": "+2345",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": -1,
+      "ev": 19,
       "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": -1
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 19
       }
     },
     {
@@ -485,56 +485,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.3,
-      "fair_odds": "+2890",
+      "fair_pct": 3.9,
+      "fair_odds": "+2448",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": -13,
+      "ev": 2,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -13
-      }
-    },
-    {
-      "name": "Manitoba Moose",
-      "conf": "9th",
-      "rec": "20-12-2 \u00b7 42 pts \u00b7 +15",
-      "gp": 34,
-      "score": 4,
-      "q": [
-        false,
-        true,
-        true,
-        true,
-        true
-      ],
-      "vals": [
-        "-0.05 #19",
-        "0.450 #24",
-        "0.550 #14",
-        "0.750 #3",
-        "0.500 #19"
-      ],
-      "index": 63.4,
-      "rtg": -0.05,
-      "reg": null,
-      "pos": 9,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 2.3,
-      "fair_odds": "+4336",
-      "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": -53,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -53
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": 2
       }
     },
     {
@@ -565,16 +525,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 2.1,
-      "fair_odds": "+4656",
+      "fair_pct": 2.7,
+      "fair_odds": "+3590",
       "read": null,
       "mk": 1800,
       "market": "+1800",
-      "ev": -60,
+      "ev": -49,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -60
+        "ev": -49
+      }
+    },
+    {
+      "name": "Manitoba Moose",
+      "conf": "9th",
+      "rec": "20-12-2 \u00b7 42 pts \u00b7 +15",
+      "gp": 34,
+      "score": 4,
+      "q": [
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "vals": [
+        "-0.05 #19",
+        "0.450 #24",
+        "0.550 #14",
+        "0.750 #3",
+        "0.500 #19"
+      ],
+      "index": 63.4,
+      "rtg": -0.05,
+      "reg": null,
+      "pos": 9,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 2.7,
+      "fair_odds": "+3597",
+      "read": null,
+      "mk": 2000,
+      "market": "+2000",
+      "ev": -43,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -43
       }
     },
     {
@@ -605,16 +605,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.6,
-      "fair_odds": "+6147",
+      "fair_pct": 2.3,
+      "fair_odds": "+4183",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": -54,
+      "ev": -32,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -54
+        "kind": "fade",
+        "label": "fade",
+        "ev": -32
       }
     },
     {
@@ -645,16 +645,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.4,
-      "fair_odds": "+7178",
+      "fair_pct": 1.9,
+      "fair_odds": "+5276",
       "read": null,
       "mk": 3500,
       "market": "+3500",
-      "ev": -51,
+      "ev": -33,
       "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -51
+        "kind": "fade",
+        "label": "fade",
+        "ev": -33
       }
     },
     {
@@ -685,16 +685,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.2,
-      "fair_odds": "+8234",
+      "fair_pct": 1.5,
+      "fair_odds": "+6501",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": -69,
+      "ev": -61,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -69
+        "ev": -61
       }
     },
     {
@@ -725,16 +725,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.8,
-      "fair_odds": "+11697",
+      "fair_pct": 1.2,
+      "fair_odds": "+8164",
       "read": null,
       "mk": 1600,
       "market": "+1600",
-      "ev": -86,
+      "ev": -79,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -86
+        "ev": -79
       }
     },
     {
@@ -765,56 +765,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.8,
-      "fair_odds": "+12294",
+      "fair_pct": 1.0,
+      "fair_odds": "+9562",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": -77,
+      "ev": -70,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -77
-      }
-    },
-    {
-      "name": "Coachella Valley Firebirds",
-      "conf": "18th",
-      "rec": "15-12-5 \u00b7 35 pts \u00b7 -7",
-      "gp": 32,
-      "score": 1,
-      "q": [
-        false,
-        false,
-        true,
-        false,
-        false
-      ],
-      "vals": [
-        "-0.06 #20",
-        "0.350 #29",
-        "0.550 #14",
-        "0.618 #11",
-        "0.467 #27"
-      ],
-      "index": 49,
-      "rtg": -0.06,
-      "reg": null,
-      "pos": 18,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.7,
-      "fair_odds": "+15128",
-      "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": -86,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -86
+        "ev": -70
       }
     },
     {
@@ -845,56 +805,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.7,
-      "fair_odds": "+15233",
+      "fair_pct": 1.0,
+      "fair_odds": "+9801",
       "read": null,
       "mk": 3500,
       "market": "+3500",
-      "ev": -77,
+      "ev": -64,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -77
+        "ev": -64
       }
     },
     {
-      "name": "Colorado Eagles",
-      "conf": "25th",
-      "rec": "12-13-6 \u00b7 30 pts \u00b7 -5",
-      "gp": 31,
+      "name": "Coachella Valley Firebirds",
+      "conf": "18th",
+      "rec": "15-12-5 \u00b7 35 pts \u00b7 -7",
+      "gp": 32,
       "score": 1,
       "q": [
         false,
         false,
+        true,
         false,
-        false,
-        true
+        false
       ],
       "vals": [
-        "+0.06 #16",
-        "0.400 #26",
-        "0.400 #28",
-        "0.472 #20",
-        "0.500 #19"
+        "-0.06 #20",
+        "0.350 #29",
+        "0.550 #14",
+        "0.618 #11",
+        "0.467 #27"
       ],
-      "index": 54.9,
-      "rtg": 0.06,
+      "index": 49,
+      "rtg": -0.06,
       "reg": null,
-      "pos": 25,
+      "pos": 18,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.6,
-      "fair_odds": "+15374",
+      "fair_pct": 0.9,
+      "fair_odds": "+11329",
       "read": null,
-      "mk": 2800,
-      "market": "+2800",
-      "ev": -81,
+      "mk": 2000,
+      "market": "+2000",
+      "ev": -82,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -81
+        "ev": -82
       }
     },
     {
@@ -925,16 +885,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.6,
-      "fair_odds": "+16284",
+      "fair_pct": 0.9,
+      "fair_odds": "+11665",
       "read": null,
       "mk": 3500,
       "market": "+3500",
-      "ev": -78,
+      "ev": -69,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -78
+        "ev": -69
+      }
+    },
+    {
+      "name": "Colorado Eagles",
+      "conf": "25th",
+      "rec": "12-13-6 \u00b7 30 pts \u00b7 -5",
+      "gp": 31,
+      "score": 1,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "vals": [
+        "+0.06 #16",
+        "0.400 #26",
+        "0.400 #28",
+        "0.472 #20",
+        "0.500 #19"
+      ],
+      "index": 54.9,
+      "rtg": 0.06,
+      "reg": null,
+      "pos": 25,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.8,
+      "fair_odds": "+12246",
+      "read": null,
+      "mk": 2800,
+      "market": "+2800",
+      "ev": -77,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -77
       }
     },
     {
@@ -965,16 +965,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.4,
-      "fair_odds": "+27275",
+      "fair_pct": 0.5,
+      "fair_odds": "+21177",
       "read": null,
       "mk": 3500,
       "market": "+3500",
-      "ev": -87,
+      "ev": -83,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -87
+        "ev": -83
       }
     },
     {
@@ -1005,56 +1005,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.2,
-      "fair_odds": "+44777",
+      "fair_pct": 0.4,
+      "fair_odds": "+26567",
       "read": null,
       "mk": 5000,
       "market": "+5000",
-      "ev": -89,
+      "ev": -81,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -89
-      }
-    },
-    {
-      "name": "San Jose Barracuda",
-      "conf": "23rd",
-      "rec": "15-15-1 \u00b7 31 pts \u00b7 -14",
-      "gp": 31,
-      "score": 1,
-      "q": [
-        false,
-        true,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "-0.29 #25",
-        "0.750 #4",
-        "0.525 #20",
-        "0.533 #16",
-        "0.469 #25"
-      ],
-      "index": 34.4,
-      "rtg": -0.29,
-      "reg": null,
-      "pos": 23,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 5000,
-      "market": "+5000",
-      "ev": -93,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -93
+        "ev": -81
       }
     },
     {
@@ -1085,16 +1045,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.1,
-      "fair_odds": "+50000+",
+      "fair_pct": 0.2,
+      "fair_odds": "+47519",
       "read": null,
       "mk": 6500,
       "market": "+6500",
-      "ev": -93,
+      "ev": -86,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -93
+        "ev": -86
+      }
+    },
+    {
+      "name": "San Jose Barracuda",
+      "conf": "23rd",
+      "rec": "15-15-1 \u00b7 31 pts \u00b7 -14",
+      "gp": 31,
+      "score": 1,
+      "q": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "-0.29 #25",
+        "0.750 #4",
+        "0.525 #20",
+        "0.533 #16",
+        "0.469 #25"
+      ],
+      "index": 34.4,
+      "rtg": -0.29,
+      "reg": null,
+      "pos": 23,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.2,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 5000,
+      "market": "+5000",
+      "ev": -92,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -92
       }
     },
     {
@@ -1245,17 +1245,13 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
+      "fair_pct": null,
+      "fair_odds": null,
       "read": null,
       "mk": 5000,
       "market": "+5000",
-      "ev": -100,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -100
-      }
+      "ev": null,
+      "verdict": null
     },
     {
       "name": "Bakersfield Condors",
@@ -1285,17 +1281,13 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
+      "fair_pct": null,
+      "fair_odds": null,
       "read": null,
       "mk": 5000,
       "market": "+5000",
-      "ev": -100,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -100
-      }
+      "ev": null,
+      "verdict": null
     }
   ],
   "odds_remaining": null,
@@ -1311,7 +1303,7 @@
   "sig": 2.8,
   "prediction": {
     "pick": "Grand Rapids Griffins",
-    "why": "<b>Grand Rapids Griffins</b> is the model's #1: 15.2% to win the Calder Cup (fair +557). 669 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>Grand Rapids Griffins</b> is the model's #1: 13.5% to win the Calder Cup (fair +642). 669 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 42,
   "gp_min": 27,
@@ -1336,15 +1328,21 @@
   "value_plays": [
     {
       "name": "Rochester Americans",
-      "ev": 121,
+      "ev": 55,
       "market": "+1400",
-      "fair_odds": "+579"
+      "fair_odds": "+869"
     },
     {
       "name": "Grand Rapids Griffins",
-      "ev": 67,
+      "ev": 48,
       "market": "+1000",
-      "fair_odds": "+557"
+      "fair_odds": "+642"
+    },
+    {
+      "name": "Henderson Silver Knights",
+      "ev": 33,
+      "market": "+1400",
+      "fair_odds": "+1030"
     }
   ],
   "alias": {}
