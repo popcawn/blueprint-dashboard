@@ -1477,16 +1477,16 @@
    "Eisb\u00e4ren Berlin": {
     "sc": 1,
     "idx": 98.6,
-    "fp": 32.2,
+    "fp": 33.1,
     "mkt": "+175",
-    "ev": -11
+    "ev": -9
    },
    "EHC Munich": {
     "sc": 1,
     "idx": 93.7,
-    "fp": 27.6,
+    "fp": 26.9,
     "mkt": "+300",
-    "ev": 11
+    "ev": 8
    },
    "Adler Mannheim": {
     "sc": 1,
@@ -1498,30 +1498,30 @@
    "N\u00fcrnberg Ice Tigers": {
     "sc": 0,
     "idx": 57.8,
-    "fp": 7.5,
+    "fp": 7.7,
     "mkt": "+2800",
-    "ev": 118
+    "ev": 123
    },
    "ERC Ingolstadt": {
     "sc": 1,
     "idx": 60.4,
-    "fp": 6.5,
+    "fp": 6.7,
     "mkt": "+2000",
-    "ev": 37
+    "ev": 40
    },
    "Straubing Tigers": {
     "sc": 0,
     "idx": 50.1,
-    "fp": 4.6,
+    "fp": 4.3,
     "mkt": "+1800",
-    "ev": -13
+    "ev": -18
    },
    "Pinguins Bremerhaven": {
     "sc": 0,
     "idx": 42.8,
-    "fp": 3.5,
+    "fp": 3.4,
     "mkt": "+2000",
-    "ev": -27
+    "ev": -29
    },
    "K\u00f6lner Haie": {
     "sc": 0,
@@ -1533,48 +1533,47 @@
    "Augsburger Panther": {
     "sc": 0,
     "idx": 41.2,
-    "fp": 1.3,
+    "fp": 1.2,
     "mkt": "+2800",
-    "ev": -62
-   },
-   "Schwenninger Wild Wings": {
-    "sc": 0,
-    "idx": 25.1,
-    "fp": 0.1,
-    "mkt": "+5000",
-    "ev": -94
+    "ev": -65
    },
    "Grizzlys Wolfsburg": {
     "sc": 0,
     "idx": 25.3,
     "fp": 0.1,
     "mkt": "+5000",
-    "ev": -94
+    "ev": -92
    },
    "Iserlohn Roosters": {
     "sc": 0,
     "idx": 10.2,
     "fp": 0.1,
     "mkt": "+10000",
-    "ev": -93
+    "ev": -90
+   },
+   "Schwenninger Wild Wings": {
+    "sc": 0,
+    "idx": 25.1,
+    "fp": 0.1,
+    "mkt": "+5000",
+    "ev": -96
    },
    "Krefeld Pinguine": {
     "sc": 0,
     "idx": 22.5,
     "fp": 0.1,
     "mkt": "+10000",
-    "ev": -94
+    "ev": -92
    },
    "L\u00f6wen Frankfurt": {
     "sc": 0,
     "idx": 11.7,
-    "fp": 0.0,
+    "fp": null,
     "mkt": "+10000",
-    "ev": -99
+    "ev": null
    }
   },
   "top": "Eisb\u00e4ren Berlin",
-  "best": "EHC Munich",
   "asof": "Dec 26"
  }
 ]
