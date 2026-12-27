@@ -856,10 +856,7 @@
   "season_pct": 50,
   "gp_min": 2,
   "gp_max": 2,
-  "bet_url": [
-    "DraftKings",
-    "https://sportsbook.draftkings.com/leagues/rugbyunion/european-champions-cup"
-  ],
+  "bet_url": [["DraftKings", "https://sportsbook.draftkings.com/leagues/rugbyunion/european-champions-cup"], ["FanDuel", "https://sportsbook.fanduel.com/rugby-union/europe---champions-cup"]],
   "pools_end": "2027-01-17",
   "hist_off": false,
   "signal": {

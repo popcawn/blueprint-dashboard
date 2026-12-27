@@ -3190,7 +3190,7 @@ FOOTY["wjc"] = {"sport": "World Juniors", "eng": ["wjc.mjs", "live"], "title": "
                          "sweden u": "sweden", "czech republic u": "czechia", "czechia u": "czechia", "finland u": "finland", "slovakia u": "slovakia",
                          "switzerland u": "switzerland", "germany u": "germany", "norway u": "norway", "latvia u": "latvia"}}
 FOOTY["ecc"] = {"sport": "Champions Cup", "eng": ["rugbycups.mjs", "ecc", "live"], "title": "Champions Cup", "finals": "knockouts", "book": "ecc_book.json",
-               "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/rugbyunion/european-champions-cup"],   # link from the user, 2026-12-14
+               "bet_url": [["DraftKings", "https://sportsbook.draftkings.com/leagues/rugbyunion/european-champions-cup"], ["FanDuel", "https://sportsbook.fanduel.com/rugby-union/europe---champions-cup"]],   # links from the user, DK 2026-12-14, FD 2026-12-27
                "alias": {"toulouse": "stade toulousain", "bordeaux": "bordeaux begles", "bordeaux begles": "bordeaux begles", "northampton": "northampton saints",
                          "montpellier": "montpellier herault", "leicester": "leicester tigers", "gloucester": "gloucester rugby", "bristol": "bristol rugby",
                          "bristol bears": "bristol rugby", "stade francais": "stade francais paris", "clermont": "clermont auvergne", "cardiff": "cardiff blues",
