@@ -79,6 +79,14 @@ jobs:
           TMPDIR: /tmp                                      # the Node engines cache under os.tmpdir() -- pinned so the cache step below finds it
         run: python scripts/build.py
 
+      # 2026-12-27 (user: "pull testing up to A"): every rebuilt board is checked (odds add up, checks line up, a top pick exists, prices parse).
+      # Warnings only -- shown on the run page; it never blocks the commit. Rules: tools/TESTING.md
+      - name: Check the rebuilt boards
+        if: steps.pick.outputs.leagues != ''
+        env:
+          LEAGUES: ${{ steps.pick.outputs.leagues }}
+        run: python tools/check_boards.py || true
+
       # 2026-12-02: the site's Games calendar needs ESPN team ids (ESPN's team list sends no CORS header). Never fails the run.
       - name: ESPN team ids (Games calendar)
         if: steps.pick.outputs.leagues != ''
