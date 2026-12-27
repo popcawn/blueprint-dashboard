@@ -116,6 +116,11 @@
   .bkrow textarea{width:100%;min-height:90px;margin-top:6px;font-family:var(--mono);font-size:12px} .bkrow .r{color:var(--bad)} .bkrow .g{color:var(--good);font-weight:600}
   .ppbooks{font-size:12.5px;color:var(--ink2);margin:2px 0 4px} .ppbooks span.on b{color:var(--accent)} .ppbooks i{font-style:normal;color:var(--ink3)} .ppbooks i.g{color:var(--good);font-weight:600}
   .ppstat{font-size:12px;color:var(--ink2);min-height:16px;line-height:1.45}
+  /* (2026-12-27) auto book switch: the dropdown wears its book's colors; a note says when it switched (A) or couldn't tell (B) */
+  #ppbook.bk-dk,#ppbook.bk-fd{border:1.5px solid var(--bl);background:var(--bb);color:var(--bf);font-weight:600}
+  .ppbknote{font-size:12.5px;border-radius:9px;padding:7px 10px;margin:4px 0 6px;line-height:1.45} .ppbknote a{color:inherit;font-weight:600;text-decoration:underline;margin-left:6px;cursor:pointer}
+  .ppbknote.ok{background:var(--dkbg);border:1px solid var(--dkln);color:var(--dkfg)} .ppbknote.ok.f{background:var(--fdbg);border-color:var(--fdln);color:var(--fdfg)}
+  .ppbknote.warn{background:color-mix(in srgb,#e0a106 14%,transparent);border:1px solid color-mix(in srgb,#e0a106 45%,transparent);color:var(--ink)}
   .ppcheck{font-size:12px;color:var(--ink2);margin-bottom:10px;line-height:1.5}
   .ppfix{margin-top:6px} .ppfix>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px} .ppfix select{font:inherit;font-size:12px;max-width:100%}
   .ppcheck .g{color:var(--good)} .ppcheck .r,.ppstat .r{color:var(--bad)} .ppcheck .w{color:var(--warn)} .ppcheck .sub{color:var(--ink3)}
@@ -428,9 +433,10 @@
 </main><aside class="side" aria-label="Blends and season clock"><section class="bl" id="blends"></section><div class="clock" id="clock"></div></aside></div>
 <div class="pop" id="ppop"><div class="box wide">
   <b id="pptitle">Update prices</b>
-  <p>Add a <b>screenshot</b> of the sportsbook's title-odds board — tap Screenshot, <b>paste</b> it (Ctrl+V, or long-press the box → Paste), or drag it in — or paste prices as text, one per line (<code>Nashville SC: +350</code>). Check them before saving. Saving writes them to the site and rebuilds this board (~2–3 min). Prices count as current for 14 days. Each book is kept separately: add the FanDuel screenshot, switch the book to DraftKings and add that one too, then <b>one Save</b> keeps both — the board shows both and uses the better price.</p>
+  <p>Add a <b>screenshot</b> of the sportsbook's title-odds board — tap Screenshot, <b>paste</b> it (Ctrl+V, or long-press the box → Paste), or drag it in — or paste prices as text, one per line (<code>Nashville SC: +350</code>). Check them before saving. Saving writes them to the site and rebuilds this board (~2–3 min). Prices count as current for 14 days. Each book is kept separately: add the FanDuel screenshot, switch the book to DraftKings and add that one too, then <b>one Save</b> keeps both — the board shows both and uses the better price. The book switches on its own when the screenshot's colors make it clear (DraftKings green, FanDuel blue).</p>
   <div class="pprow"><select id="ppbook" aria-label="Sportsbook" onchange="ppSwitch()"><option>DraftKings</option><option>FanDuel</option></select>
     <label class="btn ghost sm">Screenshot<input id="ppimg" type="file" accept="image/*" hidden onchange="if(this.files[0])ocrPrices(this.files[0])"></label><a class="pplink" href="#" onclick="return chgTok()">Change token</a></div>
+  <div class="ppbknote" id="ppbknote" hidden></div>
   <div class="ppbooks" id="ppbooks"></div>
   <div class="ppstat" id="ppstat"></div>
   <div class="ppgrid"><textarea id="pptxt" rows="9" spellcheck="false" placeholder="Paste a screenshot here, or type prices:&#10;Nashville SC: +350&#10;Vancouver Whitecaps: +450" oninput="PPTOUCH.add(PPBK);checkPP()"></textarea><div class="ppimgwrap"><img id="ppprev" alt="your screenshot" hidden></div></div>
@@ -1011,7 +1017,15 @@ function ppBookText(b){ const d=DATA[cur]||{}, T=d.teams||[];
   return L.filter(x=>x[1]!=null).sort((x,y)=>_dec(y[1])<_dec(x[1])?1:-1).map(([n,o])=>`${n}: ${fmtA(o)}`).join("\n"); }
 function ppSwitch(){ const bk=document.getElementById("ppbook"), ta=document.getElementById("pptxt"); if(PPMODE==="dk") return;
   PPDRAFT[PPBK]=ta.value; PPBK=bk.value; ta.value=PPDRAFT[PPBK]!=null?PPDRAFT[PPBK]:ppBookText(PPBK);
-  const pv=document.getElementById("ppprev"); if(PPIMG[PPBK]){ pv.src=PPIMG[PPBK]; pv.hidden=false; } else pv.hidden=true; document.getElementById("ppstat").textContent=""; checkPP(); }
+  const pv=document.getElementById("ppprev"); if(PPIMG[PPBK]){ pv.src=PPIMG[PPBK]; pv.hidden=false; } else pv.hidden=true; document.getElementById("ppstat").textContent=""; ppBkNote(); ppBkColor(); checkPP(); }
+function ppBkColor(){ const bk=document.getElementById("ppbook"); bk.classList.remove("bk-dk","bk-fd"); const c=BKCL[bk.value]; if(c==="dk"||c==="fd") bk.classList.add("bk-"+c); }
+function ppBkNote(kind,html){ const n=document.getElementById("ppbknote"); n.className="ppbknote"+(kind?" "+kind:""); n.innerHTML=html||""; n.hidden=!html; }
+let PPUNDO=null;   // what "Keep <book>" puts back after an automatic switch
+function ppUndoSwitch(){ const u=PPUNDO; if(!u) return false; PPUNDO=null; const ta=document.getElementById("pptxt"), bk=document.getElementById("ppbook"), pv=document.getElementById("ppprev");
+  PPDRAFT[u.from]=ta.value; PPIMG[u.from]=PPIMG[u.to]; PPTOUCH.add(u.from);
+  if(u.draftTo===undefined) delete PPDRAFT[u.to]; else PPDRAFT[u.to]=u.draftTo; if(u.imgTo===undefined) delete PPIMG[u.to]; else PPIMG[u.to]=u.imgTo; if(!u.touchedTo) PPTOUCH.delete(u.to);
+  PPBK=u.from; bk.value=u.from; ta.value=PPDRAFT[u.from]; if(PPIMG[u.from]){ pv.src=PPIMG[u.from]; pv.hidden=false; }
+  ppBkColor(); ppBkNote("warn",`Kept <b>${esc(u.from)}</b> — these prices will save as ${esc(u.from)}.`); checkPP(); return false; }
 function ppSum(){ const el=document.getElementById("ppbooks"); if(!el) return; if(PPMODE==="dk"){ el.innerHTML=""; return; }
   const ta=document.getElementById("pptxt"); PPDRAFT[PPBK]=ta.value;
   el.innerHTML=PPBOOKS.map(b=>{ const n=parsePP(PPDRAFT[b]!=null?PPDRAFT[b]:ppBookText(b),ppTeams()).out.length, nw=PPTOUCH.has(b);
@@ -1026,9 +1040,9 @@ async function bulkAdd(files){ const fs=[...(files||[])].filter(f=>f.type&&f.typ
   for(const f of fs) BK.push({id:BK.length,file:f,url:URL.createObjectURL(f),state:"waiting"}); bulkDraw(); if(_bkBusy) return; _bkBusy=true;
   const st=document.getElementById("bkstat");
   try{ for(const it of BK.filter(x=>x.state==="waiting")){ it.state="reading"; bulkDraw();
-      try{ const {A,B,book}=await ocrRead(it.file,t=>{ st.textContent=`Screenshot ${it.id+1} of ${BK.length}: ${t}`; });
+      try{ const {A,B,C,book}=await ocrRead(it.file,t=>{ st.textContent=`Screenshot ${it.id+1} of ${BK.length}: ${t}`; });
         it.D={A,B}; it.book=book||"DraftKings"; it.bookGuess=!book; it.cand={};
-        for(const k of bulkBoards(null)) it.cand[k]=ocrPair(A,B,DATA[k].teams||[],k).rows;
+        for(const k of bulkBoards(null)) it.cand[k]=ocrPair(A,B,DATA[k].teams||[],k,C).rows;
         // women's lists tag every team "(W)" / "[W]": that decides men's vs women's college hoops (they share school names)
         const wTag=[A,B].some(D=>(D.words||[]).filter(w=>/^[(\[]w[)\]]$/i.test(String(w.text).trim())).length>=3||(D.words||[]).some(w=>/^women'?s?$/i.test(String(w.text).trim())));
         const best=Object.entries(it.cand).filter(([k])=>wTag?k!=="cbb":k!=="wcbb").sort((a,b)=>b[1].length-a[1].length), top=best[0], next=best[1];
@@ -1103,7 +1117,7 @@ function openPP(mode){ const d=DATA[cur]; PPMODE=mode==="dk"?"dk":"main"; if(!d|
   PPDRAFT={}; PPTOUCH=new Set(); PPBK=bk.value; PPIMG={};
   document.getElementById("pptxt").value=dk?(d.teams||[]).filter(t=>t.books&&t.books.DraftKings!=null).sort((a,b)=>a.books.DraftKings-b.books.DraftKings).map(t=>`${t.name}: ${fmtA(t.books.DraftKings)}`).join("\n")
     :ppBookText(PPBK)||(d.teams||[]).filter(t=>t.market).sort((a,b)=>(a.mk??0)-(b.mk??0)).map(t=>`${t.name}: ${t.market}`).join("\n");
-  document.getElementById("ppstat").textContent=""; document.getElementById("ppimg").value=""; document.getElementById("ppprev").hidden=true; checkPP();
+  document.getElementById("ppstat").textContent=""; document.getElementById("ppimg").value=""; document.getElementById("ppprev").hidden=true; PPUNDO=null; ppBkNote(); ppBkColor(); checkPP();
   document.getElementById("ppop").classList.add("on"); }
 // ---- simplified board head: one status line + one collapsed "how much to trust this board" line ----
 
@@ -1313,26 +1327,38 @@ function _unbox(src,h){ const cv=document.createElement("canvas"); cv.width=src.
 // (2026-12-07, user: "is there a faster, more effective way for me to paste the odds") the reader is split so the all-boards box can read a
 // screenshot once and try it against every board: ocrRead = text recognition (2 passes) + which book it is (by colour), ocrPair = names <-> prices
 // DraftKings prints odds as green text, FanDuel in blue-outlined buttons: count strongly green vs strongly blue pixels (null = can't tell)
-function _bookOf(bmp){ const sc=Math.min(1,400/bmp.width), cv=document.createElement("canvas"); cv.width=Math.max(1,Math.round(bmp.width*sc)); cv.height=Math.max(1,Math.round(bmp.height*sc));
-  const cx=cv.getContext("2d"); cx.drawImage(bmp,0,0,cv.width,cv.height); const p=cx.getImageData(0,0,cv.width,cv.height).data; let g=0,bl=0;
-  for(let i=0;i<p.length;i+=4){ const r=p[i],gg=p[i+1],b=p[i+2]; if(gg>130&&gg>r+60&&gg>b+40) g++; else if(b>160&&b>r+80&&b>gg+15) bl++; }
-  return g>=40&&g>2*bl?"DraftKings":bl>=40&&bl>2*g?"FanDuel":null; }
+function _bookOf(bmp){ const W=bmp.width, H=bmp.height, cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  // (2026-12-27) count only the BRAND colours, at full size: DraftKings green #53D337, FanDuel blue #1493FF. Shrinking the image blended the thin
+  // green digits away (differently on each draw), and loose "bluish" pixels came from Windows ClearType fringes on white text (0.3% of a DK board)
+  const cx=cv.getContext("2d",{willReadFrequently:true}); cx.drawImage(bmp,0,0); const p=cx.getImageData(0,0,W,H).data, st=Math.max(1,Math.floor(Math.sqrt(W*H/400000))); let g=0,bl=0,n=0;
+  for(let y=0;y<H;y+=st) for(let x=0;x<W;x+=st){ const i=4*(y*W+x), r=p[i],gg=p[i+1],b=p[i+2]; n++;
+    if(Math.abs(r-83)<=40&&Math.abs(gg-211)<=40&&Math.abs(b-55)<=45) g++; else if(Math.abs(r-20)<=35&&Math.abs(gg-147)<=30&&b>=235) bl++; }
+  const pick=(a,b,f,m)=>a>=f*n&&a>=m*Math.max(1,b), bk=pick(g,bl,2e-4,4)?"DraftKings":pick(bl,g,2e-4,4)?"FanDuel":null;
+  // "sure" (switches the price box's dropdown) = clear-cut: >=0.1% of pixels and 20x the other brand. Tested: DK Liiga boards 0.47%/0, FD slip 0/0.21%, DK bet slip 0/0
+  return {book:bk,sure:bk==="DraftKings"?pick(g,bl,1e-3,20):bk==="FanDuel"?pick(bl,g,1e-3,20):false,g,bl,n}; }
+function _greenOnly(bmp,base){ const cv=document.createElement("canvas"); cv.width=base.width; cv.height=base.height; const cx=cv.getContext("2d"); cx.drawImage(bmp,0,0,cv.width,cv.height);
+  const im=cx.getImageData(0,0,cv.width,cv.height), p=im.data;
+  for(let i=0;i<p.length;i+=4){ const r=p[i],g=p[i+1],b=p[i+2], on=g>110&&g>r+45&&g>b+30; p[i]=p[i+1]=p[i+2]=on?0:255; }
+  cx.putImageData(im,0,0); return cv; }
 async function ocrRead(file,say){ let worker=null;
   try{ say("loading the text reader (first time takes a few seconds)…"); await loadTess();
-    const bmp=await createImageBitmap(file), base=_prepCanvas(bmp), book=_bookOf(bmp);
-    let pass=1; worker=await Tesseract.createWorker("eng",1,{logger:m=>{ if(m.status==="recognizing text") say(`reading the screenshot (${pass}/2)… ${Math.round(100*m.progress)}%`); }});
+    const bmp=await createImageBitmap(file), {book,sure:bookSure}=_bookOf(bmp), base=_prepCanvas(bmp);   // colours first: once the bitmap has been drawn big, Chrome's small redraw blends the green away
+    let pass=1; worker=await Tesseract.createWorker("eng",1,{logger:m=>{ if(m.status==="recognizing text") say(`reading the screenshot (${pass}/${book==="DraftKings"?3:2})… ${Math.round(100*m.progress)}%`); }});
     await worker.setParameters({tessedit_pageseg_mode:"12"});
     const A=(await worker.recognize(base)).data;
     const hs=(A.words||[]).filter(w=>/^[A-Za-z]{3,}$/.test(w.text)).map(w=>w.bbox.y1-w.bbox.y0).sort((a,b)=>a-b), h=hs.length?hs[hs.length>>1]:20;
     pass=2; const B=(await worker.recognize(_unbox(base,h))).data;
-    return {A,B,book}; }
+    // (2026-12-27) DraftKings: a 3rd read of ONLY the green odds (black on white, digits and +/- only). Both reads above missed K-Espoo +2500
+    // and Jukurit +2800 on a Liiga board; this pass finds them without the names and cell fills in the way
+    let C=null; if(book==="DraftKings"){ pass=3; await worker.setParameters({tessedit_char_whitelist:"+-0123456789"}); C=(await worker.recognize(_greenOnly(bmp,base))).data; }
+    return {A,B,C,book,bookSure}; }
   finally{ if(worker) worker.terminate(); } }
-function ocrPair(A,B,teams,sp){
+function ocrPair(A,B,teams,sp,C){
     const clean=t=>t.replace(/[^\w+\-−–—~]/g,""), ODD=/^[+\-−–—~]?\d{3,6}$|^even$/i, YEAR=/^(19|20)\d\d$/;
     const isOdd=t=>{ const c=clean(t); return ODD.test(c)&&!YEAR.test(c); };
     const ov=(a,b)=>Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)>0&&Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)>0;
     const names=[], odds=[];
-    for(const D of [B,A]) for(const L of (D.lines||[])){
+    for(const D of [B,A,C].filter(Boolean)) for(const L of (D.lines||[])){
       const W=(L.words||[]).map(w=>({t:w.text.trim(),x0:w.bbox.x0,x1:w.bbox.x1,y0:w.bbox.y0,y1:w.bbox.y1})).filter(w=>w.t); let i=0;
       let last=0;   // index after the last matched name / price on this line
       while(i<W.length){ if(isOdd(W[i].t)){ i++; last=i; continue; }
@@ -1363,8 +1389,18 @@ function ocrPair(A,B,teams,sp){
     const rows=[...byName].map(([nm,o])=>({nm,v:_parseOdds(o.t),guess:!!o.guess})).filter(x=>x.v!=null&&Math.abs(x.v)>=100).sort((a,b)=>a.v-b.v);
     return {rows,nOdds:odds.length}; }
 async function ocrPrices(file,teamsOverride){ const st=document.getElementById("ppstat"), pv=document.getElementById("ppprev");
-  try{ if(pv&&!teamsOverride){ pv.src=URL.createObjectURL(file); pv.hidden=false; PPIMG[PPBK]=pv.src; }
-    const {A,B}=await ocrRead(file,t=>{ st.textContent=t; }), {rows,nOdds}=ocrPair(A,B,teamsOverride||ppTeams(),teamsOverride?null:cur);
+  try{ const prevImg=PPIMG[PPBK]; if(pv&&!teamsOverride){ pv.src=URL.createObjectURL(file); pv.hidden=false; PPIMG[PPBK]=pv.src; }
+    const {A,B,C,book:bk0,bookSure}=await ocrRead(file,t=>{ st.textContent=t; }), book=bookSure?bk0:null, {rows,nOdds}=ocrPair(A,B,teamsOverride||ppTeams(),teamsOverride?null:cur,C);
+    // (2026-12-27, user: "i thought it auto recognized the book") the screenshot's colors pick the book: a clear DraftKings-green or FanDuel-blue
+    // screenshot switches the dropdown (one tap undoes it); unclear colors (bet slips, other books) keep the dropdown and say so
+    if(!teamsOverride&&PPMODE!=="dk"){ const bk=document.getElementById("ppbook"), ta=document.getElementById("pptxt"), from=PPBK; PPUNDO=null;
+      if(book&&book!==from&&PPBOOKS.includes(book)){
+        PPUNDO={from,to:book,draftTo:PPDRAFT[book],imgTo:PPIMG[book],touchedTo:PPTOUCH.has(book)};
+        PPDRAFT[from]=ta.value; if(prevImg===undefined) delete PPIMG[from]; else PPIMG[from]=prevImg; PPIMG[book]=pv.src;
+        PPBK=book; bk.value=book; ppBkColor();
+        ppBkNote(book==="FanDuel"?"ok f":"ok",`✓ Switched to <b>${book}</b> — this screenshot has ${book==="FanDuel"?"FanDuel's blue":"DraftKings' green"} odds. You had ${esc(from)} picked.<a onclick="return ppUndoSwitch()">Keep ${esc(from)}</a>`); }
+      else if(!book){ const other=PPBOOKS.find(b=>b!==from); ppBkNote("warn",`⚠ Couldn't tell the book from this screenshot. It's saved as <b>${esc(from)}</b> — change the dropdown if it's ${esc(other)}.`); }
+      else ppBkNote(); }
     document.getElementById("pptxt").value=rows.map(x=>`${x.nm}: ${x.v>0?"+":""}${x.v}${x.guess?"?":""}`).join("\n"); if(!teamsOverride) PPTOUCH.add(PPBK);
     const miss=Math.max(0,nOdds-rows.length);
     st.textContent=`Read ${rows.length} price${rows.length===1?"":"s"}${miss?` · ${miss} other number${miss===1?"":"s"} couldn't be tied to a team`:""}. Check each one against the screenshot before saving — text recognition can misread a digit.`;
