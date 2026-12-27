@@ -2122,6 +2122,7 @@ def playoff_alive(name, data, today=None):
     left = part - out
     last = max(g["date"] for g in done)   # an unplayed "if necessary" game sits before the last result; a scheduled one after it means more to play
     if len(left) == 1 and not any(not g["done"] and g["date"] >= last for g in games) and not data.get("champion"): data["champion"] = next(iter(left))
+    if data.get("champion") and data.get("stage") == "playoffs": data["stage"] = "done"   # (2026-12-27) the champion found here (the feed named none) also ends the season: the WNBA board fell back to "playoffs under way" in December
     for t in rows: t["alive"] = t["name"] not in out
     data.setdefault("first_playoff", min(g["date"] for g in games))
     return f"{len(left)} alive of {len(part)} playoff teams" + (f", champion {data['champion']}" if data.get("champion") else "")
@@ -2472,6 +2473,18 @@ def wnba_postseason(season):
                 if w: champ = w[0]["team"]["displayName"]
     except Exception:
         pass
+    if not champ:   # (2026-12-27) the default scoreboard drops the Finals weeks after they end (Dec: 3 offseason events) -> walk the playoff days
+        d = datetime.date.fromisoformat(first[:10])
+        while d <= min(now.date(), d0 + datetime.timedelta(days=70)) and not champ:
+            try: evs = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard?dates={d:%Y%m%d}").get("events", [])
+            except Exception: evs = []
+            for e in evs:
+                c = (e.get("competitions") or [{}])[0]; ser = c.get("series") or {}
+                h = " ".join(n.get("headline", "") for n in c.get("notes", [])).lower()
+                if ser.get("completed") and "finals" in h and "semi" not in h:
+                    w = [x for x in c.get("competitors", []) if x.get("winner")]
+                    if w: champ = w[0]["team"]["displayName"]
+            d += datetime.timedelta(days=1)
     return first, champ
 
 def mlb_postseason(season):
@@ -3033,7 +3046,7 @@ def build_nwsl():
     # EV only against pre-playoff prices: live while the window is open (<= 14 days old), and kept once the playoffs start so the
     # frozen board still shows what the value was going in (user 2026-11-07: "pull the nwsl odds i sent yesterday").
     fresh = (stage == "bracket" and bool(snap.get("odds")) and d0 is not None and (datetime.date.today() - d0).days <= 14) or (closed and pre_px)
-    rows = [{"name": t["name"], "conf": f"seed {t['seed']}", "rec": f"{t['w']}-{t['d']}-{t['l']} · {t['pts']} pts", "gp": t["gp"], "score": t["score"],
+    rows = [{"name": t["name"], "conf": f"seed {t['seed']}", "rec": f"{t['w']}-{t['l']}-{t['d']} · {t['pts']} pts", "gp": t["gp"], "score": t["score"],
              "q": t["q"], "vals": t["vals"], "index": t["idx"] if t["idx"] is not None else 0, "rtg": t["rtg"], "p": t["p"],
              "alive": t["alive"] if stage != "regular" else None, "next": t["next"], "seed": t["seed"],
              "bet_ok": stage == "bracket"} for t in E["teams"]]   # value play only while the window is open (bracket set, no playoff game yet)
@@ -3289,7 +3302,7 @@ def build_footy(key):
         rec = f"{t['w']}-{t['l']}" + (f"-{t['d']}" if t.get("d") else "") + (f" · {t['pts']} pts" if t.get("pts") is not None else "")
         if key == "afl" and t.get("pct"): rec += f" · {t['pct']:.1f}%"
         elif t.get("gp"): rec += f" · {t['pf'] - t['pa']:+d}"
-        if pre: rec = (rec + f" ({PY})") if t.get("gp") else f"new in {Y}"
+        if pre: rec = (rec + f" ({PY})") if t.get("gp") else ("no games yet" if t.get("idx") is not None else f"new in {Y}")   # (2026-12-27) Liga MX's engine carries no last-tournament record: every club read "new in 2027"
         if key == "wjc" and not t.get("gp"): rec = f"Group {t['grp']}"
         if key == "ecc" and t.get("pool"): rec = f"Pool {t['pool']} · " + rec
         if key == "ehfcl" and t.get("pool"): rec = f"Gr {t['pool']} · " + rec
