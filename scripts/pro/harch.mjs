@@ -68,14 +68,22 @@ const txt = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;?/g, ' ').replace(/&a
 const HDR = {'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', 'Accept-Language': 'cs,en;q=0.8'};
 async function get(u) { let why = ''; for (let a = 0; a < 3; a++) { try { const r = await fetch(u, {headers: HDR, signal: AbortSignal.timeout(60e3)}); if (r.ok) return await r.text(); why = `HTTP ${r.status}${r.headers.get('cf-mitigated') ? ' (Cloudflare challenge)' : r.headers.get('server') === 'cloudflare' ? ' (Cloudflare)' : ''}`; } catch (e) { why = e.name === 'TimeoutError' ? 'timed out' : e.message; } await new Promise(q => setTimeout(q, 1500 * (a + 1))); }
   console.error(`${new URL(u).host}: ${why}`); return null; }
-async function cachedJSON(name, hours, make) {   // a failed pull falls back to the saved copy for 4 days, then fails loudly (the site keeps its old board) -- never a board without the games left
+// (2026-12-27) REPO COPY: hokej.cz answers GitHub's servers with a Cloudflare challenge (HTTP 403), so the bot can never pull the Czech games.
+// Every successful pull (on the user's PC) also writes data/live/<name> = {pulled, games}; commit it and the bot falls back to it when its own pull
+// fails -- up to 14 days old, then it fails loudly again (the site keeps its last good board). Refresh: node scripts/pro/euhockey.mjs czech live, commit data/live/.
+const REPO_LIVE = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..', 'data', 'live');
+async function cachedJSON(name, hours, make, {repo = false} = {}) {   // a failed pull falls back to the saved copy for 4 days (or the repo copy), then fails loudly (the site keeps its old board) -- never a board without the games left
   const f = path.join(DIR, name), age = fs.existsSync(f) ? (Date.now() - fs.statSync(f).mtimeMs) / 3600e3 : Infinity, read = () => JSON.parse(fs.readFileSync(f, 'utf8'));
   if (age < hours) return read();
   let j = null; try { j = await make(); } catch (e) { console.error(`${name}: ${e.message}`); }
-  if (j?.length) { fs.writeFileSync(f, JSON.stringify(j)); return j; }
+  if (j?.length) { fs.writeFileSync(f, JSON.stringify(j));
+    if (repo) { fs.mkdirSync(REPO_LIVE, {recursive: true}); fs.writeFileSync(path.join(REPO_LIVE, name), JSON.stringify({pulled: new Date().toISOString(), games: j})); }
+    return j; }
+  const rf = path.join(REPO_LIVE, name), rc = repo && fs.existsSync(rf) ? JSON.parse(fs.readFileSync(rf, 'utf8')) : null, rAge = rc ? (Date.now() - Date.parse(rc.pulled)) / 3600e3 : Infinity;
+  if (rc && rAge < Math.min(age, 14 * 24) && rc.games?.length) { console.error(`${name}: pull failed, using the repo copy pulled ${rc.pulled.slice(0, 10)} (${Math.round(rAge / 24)} d ago; results after that are simulated)`); return rc.games; }
   if (age < 96) { console.error(`${name}: pull failed, using the copy from ${Math.round(age)} h ago`); return read(); }
   const m = new Date().getMonth(); if (m >= 6 && m <= 8) return [];   // July-September: next season's schedule may not be out yet
-  console.error(`${name}: no schedule data`); process.exit(1); }
+  console.error(`${name}: no schedule data${repo ? ` (repo copy ${rc ? `too old: ${rc.pulled.slice(0, 10)}` : 'missing'} -- run node scripts/pro/euhockey.mjs czech live on the PC and commit data/live/)` : ''}`); process.exit(1); }
 const inSeason = (Y, d) => d >= `${Y - 1}-08-01` && d <= `${Y}-06-30`;
 // playoff games = any game after a club's last regular-season one (the DEL pages carry no reliable round code)
 function flagFinals(G, R) { const n = {}; G.sort((x, y) => x.d.localeCompare(y.d)); for (const g of G) { n[g.h] = (n[g.h] || 0) + 1; n[g.a] = (n[g.a] || 0) + 1; g.final = n[g.h] > R || n[g.a] > R; } return G; }
@@ -89,7 +97,7 @@ export const liveCzech = (Y, names) => cachedJSON(`live_cz_${Y}.json`, 6, async 
     for (const b of h.split('<div class="body-match">').slice(1)) { const alt = [...b.matchAll(/ alt="([^"]+)"/g)].map(m => strip(m[1])), id = a => CZ.find(([, k]) => a?.includes(k))?.[0], H = id(alt[0]), A = id(alt[1]), dt = /(\d{1,2})\. ?(\d{1,2})\. ?(\d{4})/.exec(b.slice(0, 4000)); if (!H || !A || !dt || !inSeason(Y, `${dt[3]}-${dt[2].padStart(2, '0')}-${dt[1].padStart(2, '0')}`)) continue;
       const sc = [...b.matchAll(/class="match-score[^"]*">\s*(\d+)\s*</g)].map(m => +m[1]), t = strip(txt(b.slice(0, 4000))), fin = sc.length >= 2 && /konec|prodlouzeni|najezdech/.test(t);
       out.push({d: `${dt[3]}-${dt[2].padStart(2, '0')}-${dt[1].padStart(2, '0')}`, h: H, a: A, hn: names[H] || H, an: names[A] || A, hs: fin ? sc[0] : null, as: fin ? sc[1] : null, fin, final: /play/i.test(n), ot: fin && /prodlouzeni|najezdech/.test(t)}); } }
-  return out; });
+  return out; }, {repo: true});
 // penny-del.org team schedule pages (robots.txt allows /teams): date | round | home | away | "4 - 2" / "5 - 6 (SO)"
 const DE = [['eisbaren berlin', 'eisbaren'], ['munich', 'munchen'], ['mannheim', 'mannheim'], ['cologne', 'kolner'], ['straubing', 'straubing'], ['bremerhaven', 'bremerhaven'], ['ingolstadt', 'ingolstadt'], ['nuremberg', 'nurnberg'], ['augsbourg', 'augsburg'], ['schwenningen', 'schwenning'],
   ['wolfsburg', 'wolfsburg'], ['krefeld', 'krefeld'], ['iserlohn', 'iserlohn'], ['francfort', 'frankfurt'], ['dusseldorf', 'dusseldorf'], ['dresde', 'dresd'], ['bietigheim', 'bietigheim'], ['kassel', 'kassel']];
