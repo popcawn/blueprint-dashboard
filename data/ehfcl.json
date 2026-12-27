@@ -1,7 +1,7 @@
 {
   "sport": "Handball Champions League",
   "season": "2026-27",
-  "generated": "2026-12-20T13:51:12Z",
+  "generated": "2026-12-27T13:14:28Z",
   "cats": [
     "Rating"
   ],
@@ -22,15 +22,15 @@
         "+5.4 #1"
       ],
       "index": 100,
-      "rtg": 5.45,
+      "rtg": 5.44,
       "reg": null,
       "pos": 2,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 44.8,
-      "fair_odds": "+123",
+      "fair_pct": 44.7,
+      "fair_odds": "+124",
       "read": null,
       "mk": 350,
       "market": "+350",
@@ -55,7 +55,7 @@
         "+4.2 #2"
       ],
       "index": 79.3,
-      "rtg": 4.16,
+      "rtg": 4.15,
       "reg": null,
       "pos": 1,
       "minor_pct": null,
@@ -87,7 +87,7 @@
         "+3.9 #3"
       ],
       "index": 75.4,
-      "rtg": 3.92,
+      "rtg": 3.91,
       "reg": null,
       "pos": 1,
       "minor_pct": null,
@@ -119,7 +119,7 @@
         "+2.0 #6"
       ],
       "index": 44.9,
-      "rtg": 2.02,
+      "rtg": 2.01,
       "reg": null,
       "pos": 3,
       "minor_pct": null,
@@ -159,7 +159,7 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 2.8,
-      "fair_odds": "+3415",
+      "fair_odds": "+3421",
       "read": null,
       "mk": 2000,
       "market": "+2000",
@@ -191,15 +191,15 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 2.8,
-      "fair_odds": "+3510",
+      "fair_odds": "+3491",
       "read": null,
       "mk": 1500,
       "market": "+1500",
-      "ev": -56,
+      "ev": -55,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -56
+        "ev": -55
       }
     },
     {
@@ -214,7 +214,7 @@
       "vals": [
         "+1.8 #7"
       ],
-      "index": 40.9,
+      "index": 41,
       "rtg": 1.77,
       "reg": null,
       "pos": 2,
@@ -278,8 +278,8 @@
       "vals": [
         "+1.5 #8"
       ],
-      "index": 37.4,
-      "rtg": 1.55,
+      "index": 37.3,
+      "rtg": 1.54,
       "reg": null,
       "pos": 5,
       "minor_pct": null,
@@ -310,8 +310,8 @@
       "vals": [
         "+1.3 #9"
       ],
-      "index": 33.4,
-      "rtg": 1.3,
+      "index": 33.3,
+      "rtg": 1.29,
       "reg": null,
       "pos": 4,
       "minor_pct": null,
@@ -397,7 +397,7 @@
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 20",
+  "market_asof": "Dec 27",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -408,12 +408,15 @@
   "sig": 3.5,
   "prediction": {
     "pick": "Barcelona",
-    "why": "<b>Barcelona</b> is the model's #1: 44.8% to win the Champions League (fair +123). 24 group games left are simulated, then the quarter-finals (20,000 runs). Shortlist only until the main round ends (Mar 4): the format is new this season, and the ratings see only Champions League results \u2014 not transfers, injuries or league form. Value plays from then until the first quarter-final (Mar 24)."
+    "why": "<b>Barcelona</b> is the model's #1: 44.7% to win the Champions League (fair +124). 24 group games left are simulated, then the quarter-finals (20,000 runs). Shortlist only until the main round ends (Mar 4): the format is new this season, and the ratings see only Champions League results \u2014 not transfers, injuries or league form. Value plays from then until the first quarter-final (Mar 24)."
   },
   "season_pct": 80,
   "gp_min": 10,
   "gp_max": 10,
-  "bet_url": ["DraftKings", "https://sportsbook.draftkings.com/leagues/handball/champions-league"],
+  "bet_url": [
+    "DraftKings",
+    "https://sportsbook.draftkings.com/leagues/handball/champions-league"
+  ],
   "pools_end": "2027-03-04",
   "hist_off": false,
   "signal": {
