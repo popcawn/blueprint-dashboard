@@ -1329,9 +1329,25 @@ function _prepCanvas(bmp){ const sc=Math.min(3,Math.max(1,1600/bmp.width)), cv=d
   cv.width=Math.round(bmp.width*sc); cv.height=Math.round(bmp.height*sc); const cx=cv.getContext("2d"); cx.drawImage(bmp,0,0,cv.width,cv.height);
   const im=cx.getImageData(0,0,cv.width,cv.height), p=im.data; let sum=0;
   for(let i=0;i<p.length;i+=4) sum+=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];
-  const dark=sum/(p.length/4)<128;
+  const dark=sum/(p.length/4)<128, W=cv.width, H=cv.height, box=_fills(p,W,H,Math.round(12*sc)), O=box.length?p.slice():null;
   for(let i=0;i<p.length;i+=4){ let g=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2]; if(dark) g=255-g; p[i]=p[i+1]=p[i+2]=g; }
+  // a book's SELECTED price sits in a cell filled with its brand colour (FanDuel blue, DraftKings green) with white digits: in grey that is
+  // black-on-mid-grey and was misread (Benfica's +550 came out +860). Repaint those cells as dark digits on white, like every other cell
+  for(const b of box){ const [fr,fg,fb]=b.c; let D=1; const dist=i=>Math.hypot(O[i]-fr,O[i+1]-fg,O[i+2]-fb);
+    for(let y=b.y0;y<=b.y1;y++) for(let x=b.x0;x<=b.x1;x++) D=Math.max(D,dist(4*(y*W+x)));
+    for(let y=b.y0;y<=b.y1;y++) for(let x=b.x0;x<=b.x1;x++){ const i=4*(y*W+x), g=255-255*Math.min(1,dist(i)/(0.7*D)); p[i]=p[i+1]=p[i+2]=g; } }
   cx.putImageData(im,0,0); return cv; }
+// (2026-12-27) brand-filled cells: rectangles made of long runs of FanDuel-blue / DraftKings-green pixels (thin outlines and coloured digits
+// never make a tall rectangle of long runs; the white digits break the runs on their rows, so a gap up to minH is bridged). Each box carries its fill colour (c)
+function _fills(p,W,H,minH){ const brand=(r,g,b)=>(Math.abs(r-20)<=35&&Math.abs(g-147)<=30&&b>=235)||(Math.abs(r-83)<=40&&Math.abs(g-211)<=40&&Math.abs(b-55)<=45);
+  const L=Math.max(24,Math.round(W*0.025)), open=[], done=[];
+  for(let y=0;y<H;y++){ const runs=[]; let x=0;
+    while(x<W){ const i=4*(y*W+x); if(!brand(p[i],p[i+1],p[i+2])){x++;continue;} let e=x; while(e<W){ const j=4*(y*W+e); if(!brand(p[j],p[j+1],p[j+2])) break; e++; } if(e-x>=L) runs.push([x,e-1]); x=e; }
+    for(const [a,b] of runs){ const bx=open.find(q=>q.y1>=y-minH&&Math.min(q.x1,b)-Math.max(q.x0,a)>0.5*Math.min(q.x1-q.x0,b-a)); if(bx){ bx.x0=Math.min(bx.x0,a); bx.x1=Math.max(bx.x1,b); bx.y1=y; bx.n++; } else open.push({x0:a,x1:b,y0:y,y1:y,n:1}); }
+    for(let k=open.length-1;k>=0;k--) if(open[k].y1<y-minH){ done.push(open[k]); open.splice(k,1); } }
+  return done.concat(open).filter(q=>q.y1-q.y0+1>=minH&&q.x1-q.x0>=L).map(q=>{ let r=0,g=0,b=0,n=0;
+    for(let y=q.y0;y<=q.y1;y++) for(let x=q.x0;x<=q.x1;x++){ const i=4*(y*W+x); if(brand(p[i],p[i+1],p[i+2])){ r+=p[i]; g+=p[i+1]; b+=p[i+2]; n++; } }
+    return {...q,c:[r/n,g/n,b/n]}; }); }
 function _unbox(src,h){ const cv=document.createElement("canvas"); cv.width=src.width; cv.height=src.height; const cx=cv.getContext("2d"); cx.drawImage(src,0,0);
   const W=cv.width, H=cv.height, im=cx.getImageData(0,0,W,H), p=im.data, mid=new Uint8Array(W*H), kill=new Uint8Array(W*H);
   for(let i=0,j=0;i<p.length;i+=4,j++) mid[j]=p[i]>60&&p[i]<200?1:0;   // borders / button fills are mid-gray; text is dark
@@ -1395,12 +1411,13 @@ function ocrPair(A,B,teams,sp,C){
     odds.forEach((o,i)=>{ if(sgn(o.t)) return; let pv2=0,nx=0; for(let j=i-1;j>=0&&!pv2;j--) pv2=sgn(odds[j].t); for(let j=i+1;j<odds.length&&!nx;j++) nx=sgn(odds[j].t);
       o.t=((pv2<0&&nx<=0)||(nx<0&&pv2===0)?"-":"+")+o.t; o.guess=true; });
     const pairs=[];
-    for(const o of odds){ const oh=o.y1-o.y0, oc=(o.y0+o.y1)/2; let best=null,bd=1e9;
-      for(const n of names){ const nh=n.y1-n.y0, nc=(n.y0+n.y1)/2, Hh=Math.max(nh,oh); let d=null;
-        if(Math.abs(nc-oc)<0.8*Hh&&n.x1<=o.x0+8) d=o.x0-n.x1;
-        else if(n.y1<=o.y0+4&&o.y0-n.y1<3*Hh&&Math.min(n.x1,o.x1)-Math.max(n.x0,o.x0)>-0.5*(n.x1-n.x0)) d=2*(o.y0-n.y1)+Math.abs((n.x0+n.x1)/2-(o.x0+o.x1)/2)/4;
-        if(d!=null&&d<bd){bd=d;best=n;} }
-      if(best) pairs.push({n:best,o,d:bd}); }
+    // (2026-12-27) a name on the price's own line, to its left, wins over a name on the line above: in FanDuel's 3-column Europa League grid the
+    // name-above rule gave Juventus' +600 to Leverkusen (row above, next column) and Omonia's +40000 to NK Celje
+    for(const o of odds){ const oh=o.y1-o.y0, oc=(o.y0+o.y1)/2; let best=null,bd=1e9,up=null,ud=1e9;
+      for(const n of names){ const nh=n.y1-n.y0, nc=(n.y0+n.y1)/2, Hh=Math.max(nh,oh);
+        if(Math.abs(nc-oc)<0.8*Hh&&n.x1<=o.x0+8){ const d=o.x0-n.x1; if(d<bd){bd=d;best=n;} }
+        else if(n.y1<=o.y0+4&&o.y0-n.y1<3*Hh&&Math.min(n.x1,o.x1)-Math.max(n.x0,o.x0)>-0.5*(n.x1-n.x0)){ const d=2*(o.y0-n.y1)+Math.abs((n.x0+n.x1)/2-(o.x0+o.x1)/2)/4; if(d<ud){ud=d;up=n;} } }
+      if(best) pairs.push({n:best,o,d:bd}); else if(up) pairs.push({n:up,o,d:ud}); }
     const byName=new Map(); for(const pr of pairs.sort((a,b)=>a.d-b.d)) if(!byName.has(pr.n.t.name)) byName.set(pr.n.t.name,pr.o);
     const rows=[...byName].map(([nm,o])=>({nm,v:_parseOdds(o.t),guess:!!o.guess})).filter(x=>x.v!=null&&Math.abs(x.v)>=100).sort((a,b)=>a.v-b.v);
     return {rows,nOdds:odds.length}; }
