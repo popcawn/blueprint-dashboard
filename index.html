@@ -121,6 +121,11 @@
   .ppbknote{font-size:12.5px;border-radius:9px;padding:7px 10px;margin:4px 0 6px;line-height:1.45} .ppbknote a{color:inherit;font-weight:600;text-decoration:underline;margin-left:6px;cursor:pointer}
   .ppbknote.ok{background:var(--dkbg);border:1px solid var(--dkln);color:var(--dkfg)} .ppbknote.ok.f{background:var(--fdbg);border-color:var(--fdln);color:var(--fdfg)}
   .ppbknote.warn{background:color-mix(in srgb,#e0a106 14%,transparent);border:1px solid color-mix(in srgb,#e0a106 45%,transparent);color:var(--ink)}
+  .ppbknote .fl+.fl{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,#e0a106 45%,transparent)}
+  .ppbknote a.fb{text-decoration:none;margin-left:0}
+  .ppbknote .fb{display:inline-block;margin:5px 6px 0 0;border-radius:8px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--card,var(--bg));border:1px solid var(--ink)}
+  .ppbknote .fb.alt{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent);font-weight:600}
+  .bkrow .ppbknote{margin:6px 0 0}
   .ppcheck{font-size:12px;color:var(--ink2);margin-bottom:10px;line-height:1.5}
   .ppfix{margin-top:6px} .ppfix>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px} .ppfix select{font:inherit;font-size:12px;max-width:100%}
   .ppcheck .g{color:var(--good)} .ppcheck .r,.ppstat .r{color:var(--bad)} .ppcheck .w{color:var(--warn)} .ppcheck .sub{color:var(--ink3)}
@@ -439,6 +444,7 @@
   <div class="pprow"><select id="ppbook" aria-label="Sportsbook" onchange="ppSwitch()"><option>DraftKings</option><option>FanDuel</option></select>
     <label class="btn ghost sm">Screenshot<input id="ppimg" type="file" accept="image/*" hidden onchange="if(this.files[0])ocrPrices(this.files[0])"></label><a class="pplink" href="#" onclick="return chgTok()">Change token</a></div>
   <div class="ppbknote" id="ppbknote" hidden></div>
+  <div class="ppbknote warn" id="ppwarn" hidden></div>
   <div class="ppbooks" id="ppbooks"></div>
   <div class="ppstat" id="ppstat"></div>
   <div class="ppgrid"><textarea id="pptxt" rows="9" spellcheck="false" placeholder="Paste a screenshot here, or type prices:&#10;Nashville SC: +350&#10;Vancouver Whitecaps: +450" oninput="PPTOUCH.add(PPBK);checkPP()"></textarea><div class="ppimgwrap"><img id="ppprev" alt="your screenshot" hidden></div></div>
@@ -1016,7 +1022,7 @@ function checkPP(){ const {out,bad,unk}=parsePP(document.getElementById("pptxt")
   document.getElementById("ppcheck").innerHTML=`<b class="g">✓ ${out.length} price${out.length===1?"":"s"} matched to this board</b>`
     +(bad.length?` · <b class="r">✗ ${bad.length} line${bad.length===1?"":"s"} not understood</b> <span class="sub">(${bad.slice(0,4).map(esc).join(" · ")}${bad.length>4?" …":""})</span>`:"")
     +(g.length?`<br><b class="w">⚠ plus/minus sign guessed — check:</b> ${g.map(esc).join(", ")}`:"")+fix+ppDiff(out);
-  ppSum(); document.getElementById("ppsave").disabled=!out.length&&!PPTOUCH.size; return out; }
+  ppSum(); ppFlagDraw(out); document.getElementById("ppsave").disabled=!out.length&&!PPTOUCH.size; return out; }
 // safety net (added after a misread save dropped Nashville and put its +340 on Vancouver): compare with the prices the board
 // has now -- a team that would LOSE its price, or a price that moved a lot, is listed for a second look before saving
 function ppDiff(out){ const per=PPMODE!=="dk"&&ppTeams().some(t=>t.books), now=new Map(per?ppTeams().filter(t=>t.books&&t.books[PPBK]!=null).map(t=>[t.name,t.books[PPBK]]):ppTeams().filter(t=>t.market).map(t=>[t.name,_parseOdds(t.market)])); if(!now.size||!out.length) return "";
@@ -1025,6 +1031,46 @@ function ppDiff(out){ const per=PPMODE!=="dk"&&ppTeams().some(t=>t.books), now=n
   const moved=out.filter(x=>now.has(x.name)&&Math.abs(imp(x.odds)-imp(now.get(x.name)))>(dk?0.4:0.2)*imp(now.get(x.name))).map(x=>`${x.name} ${f(now.get(x.name))} → ${f(x.odds)}`);
   return (gone.length?`<br><b class="w">⚠ missing from your list (they'd lose their price):</b> ${gone.slice(0,6).map(esc).join(", ")}${gone.length>6?` +${gone.length-6} more`:""}`:"")
     +(moved.length?`<br><b class="w">⚠ ${PPMODE==="dk"?"far from the board's current price":"big moves vs the board now"} — double-check:</b> ${moved.slice(0,6).map(esc).join(" · ")}${moved.length>6?" …":""}`:""); }
+// ---- PRICE FLAGS (2026-12-28, user: "yes build it") a yellow line in the price box when a price just read looks wrong:
+//  SIGN: the mirrored price (+125 <-> -125) sits clearly closer to this book's last save AND to the other book than the price as read
+//        -- a favorite's minus sign missed by the screenshot reader (Canada -125 was saved as +125 on Dec 27). One tap fixes it.
+//  JUMP: more than 3x longer or shorter than the last save while the other book doesn't agree (long shots beyond +5000 are left alone)
+//        -- Finland +15000 between two +1200 saves on Dec 23.
+// "Keep" remembers the answer until the box closes. Nothing blocks the save. Both boxes use it (the one-board box and the all-boards box).
+let PPOK=new Set(), FLAGS={};
+const _imp=o=>o>0?100/(o+100):-o/(-o+100), _ret=o=>o>0?o/100:100/-o, fmtS=o=>(o>0?"+":"−")+Math.abs(o);
+function priceFlags(sp,book,mode,out,otherOdds){ const d=DATA[sp]||{}, T=new Map((d.teams||[]).map(t=>[t.name,t])), per=mode!=="dk"&&(d.teams||[]).some(t=>t.books), ob=mode==="dk"?"FanDuel":PPBOOKS.find(b=>b!==book), F=[];
+  for(const x of out){ const t=T.get(x.name); if(!t) continue; const o=x.odds;
+    const prev=per?(t.books&&t.books[book]!=null?t.books[book]:null):mode==="dk"?(t.books&&t.books.DraftKings!=null?t.books.DraftKings:null):(t.market?_parseOdds(t.market):null);
+    const other=otherOdds&&otherOdds[x.name]!=null?otherOdds[x.name]:(per||mode==="dk")&&t.books&&t.books[ob]!=null?t.books[ob]:null;   // the other book: this session's list, else the board's
+    const refs=[prev,other].filter(v=>v!=null); if(!refs.length||PPOK.has(`${sp}|${book}|${x.name}|${o}`)) continue;
+    const said=[prev!=null?(per||mode==="dk"?`Your last ${book} save had ${fmtS(prev)}`:`The board has ${fmtS(prev)} now`):null,other!=null?`${ob} has ${fmtS(other)}`:null].filter(Boolean).join(" and ");
+    if(Math.abs(o)>100&&refs.every(r=>Math.abs(_imp(-o)-_imp(r))+0.04<=Math.abs(_imp(o)-_imp(r)))){
+      F.push({kind:"sign",name:x.name,odds:o,fix:-o,html:`⚠ <b>${esc(x.name)} reads ${fmtS(o)}.</b> ${said}, so the ${o>0?"minus sign may have been missed":"sign may be wrong"}.`}); continue; }
+    const far=(r,k)=>{ const q=_ret(o)/_ret(r); return q>k||q<1/k; }, ref=prev!=null?prev:other;
+    if(Math.min(_ret(o),_ret(ref))<50&&far(ref,3)&&(prev==null||other==null||far(other,2)))
+      F.push({kind:"jump",name:x.name,odds:o,html:`⚠ <b>${esc(x.name)} reads ${fmtS(o)}.</b> ${said}. Check it against the screenshot, and fix the number in the list if it's wrong.`}); }
+  return F; }
+// put a team's corrected price back into the list as typed ("Team: +125", or the team and its price on two lines)
+function fixLine(text,teams,name,odds){ const NL=String.fromCharCode(10), L=String(text).split(NL), nw=fmtA(odds), TOK=/([+\-−–—]?\d{3,6}\??|even|ev)\s*$/i;
+  for(let k=0;k<L.length;k++){ const one=parsePP(L[k],teams).out[0]; if(one&&one.name===name){ L[k]=L[k].replace(TOK,nw); return L.join(NL); }
+    if(k+1<L.length){ const two=parsePP(L[k]+NL+L[k+1],teams).out; if(two.length===1&&two[0].name===name&&!parsePP(L[k+1],teams).out.length){ L[k+1]=nw; return L.join(NL); } } }
+  return `${name}: ${nw}`+NL+text; }
+function flagsHtml(ctx,F){ FLAGS[ctx]=F; return F.slice(0,4).map((f,i)=>`<div class="fl">${f.html}<br>`
+    +(f.kind==="sign"?`<a class="fb" onclick="return flagFix('${ctx}',${i})">Make it ${fmtS(f.fix)}</a><a class="fb alt" onclick="return flagKeep('${ctx}',${i})">Keep ${fmtS(f.odds)}</a>`
+                     :`<a class="fb alt" onclick="return flagKeep('${ctx}',${i})">It's right, keep ${fmtS(f.odds)}</a>`)+`</div>`).join("")
+    +(F.length>4?`<div class="fl">+ ${F.length-4} more price${F.length-4===1?"":"s"} to check after these.</div>`:""); }
+function flagCtx(ctx){ if(ctx==="pp") return {sp:cur,book:PPBK,teams:ppTeams(),get:()=>document.getElementById("pptxt").value,set:v=>{ document.getElementById("pptxt").value=v; PPTOUCH.add(PPBK); checkPP(); }};
+  const it=BK[+ctx.slice(2)]; return it&&it.sp?{sp:it.sp,book:it.book,teams:DATA[it.sp].teams||[],get:()=>it.text||"",set:v=>{ it.text=v; bulkDraw(); }}:null; }
+function flagFix(ctx,i){ const f=(FLAGS[ctx]||[])[i], c=flagCtx(ctx); if(f&&c&&f.fix!=null) c.set(fixLine(c.get(),c.teams,f.name,f.fix)); return false; }
+function flagKeep(ctx,i){ const f=(FLAGS[ctx]||[])[i], c=flagCtx(ctx); if(f&&c){ PPOK.add(`${c.sp}|${c.book}|${f.name}|${f.odds}`); c.set(c.get()); } return false; }
+function ppFlagDraw(out){ const el=document.getElementById("ppwarn"); if(!el) return; let oo=null;
+  if(PPMODE!=="dk"){ const b2=PPBOOKS.find(b=>b!==PPBK); if(PPTOUCH.has(b2)&&PPDRAFT[b2]!=null) oo=Object.fromEntries(parsePP(PPDRAFT[b2],ppTeams()).out.map(x=>[x.name,x.odds])); }
+  const F=out.length?priceFlags(cur,PPBK,PPMODE,out,oo):[]; el.innerHTML=flagsHtml("pp",F); el.hidden=!F.length; }
+function bulkFlags(i){ const it=BK[i]; if(!it||it.state!=="done"||!it.sp) return ""; const dk=!PRICE_FILES[it.sp], teams=DATA[it.sp].teams||[]; if(dk&&it.book!=="DraftKings") return "";
+  const oo={}; for(const o of BK) if(o!==it&&o.state==="done"&&o.sp===it.sp&&o.book!==it.book) for(const x of parsePP(o.text||"",teams).out) oo[x.name]=x.odds;
+  const F=priceFlags(it.sp,it.book,dk?"dk":"main",parsePP(it.text||"",teams).out,Object.keys(oo).length?oo:null);
+  return F.length?`<div class="ppbknote warn">${flagsHtml("bk"+i,F)}</div>`:""; }
 // (2026-12-03, user: "yes make it one save") both books in one Save: each book has its own draft list in the box; switching the book
 // keeps the other's list, a screenshot or an edit marks that book as new, and Save writes every new book at once (others keep theirs)
 let PPDRAFT={}, PPTOUCH=new Set(), PPBK="", PPIMG={};
@@ -1051,7 +1097,7 @@ function ppSum(){ const el=document.getElementById("ppbooks"); if(!el) return; i
 // ---- all boards at once (2026-12-07): screenshots -> board + book guessed per image -> one Save writes every price file, one rebuild
 let BK=[], _bkBusy=false;
 function bulkBoards(book){ return Object.keys(DATA).filter(k=>DATA[k]&&!DATA[k].window_closed&&((PRICE_FILES[k])||(book!=="FanDuel"&&DK_FILES[k]))); }
-function openBulk(){ BK=[]; document.getElementById("bklist").innerHTML=""; document.getElementById("bkstat").textContent=""; document.getElementById("bksave").disabled=true; document.getElementById("bkop").classList.add("on"); }
+function openBulk(){ BK=[]; PPOK=new Set(); document.getElementById("bklist").innerHTML=""; document.getElementById("bkstat").textContent=""; document.getElementById("bksave").disabled=true; document.getElementById("bkop").classList.add("on"); }
 function closeBulk(){ document.getElementById("bkop").classList.remove("on"); }
 async function bulkAdd(files){ const fs=[...(files||[])].filter(f=>f.type&&f.type.startsWith("image/")); if(!fs.length) return;
   for(const f of fs) BK.push({id:BK.length,file:f,url:URL.createObjectURL(f),state:"waiting"}); bulkDraw(); if(_bkBusy) return; _bkBusy=true;
@@ -1080,7 +1126,7 @@ function bulkDraw(keepOpen){ const el=document.getElementById("bklist"); if(!el)
     const warn=!it.sp?` <span class="r">pick the board</span>`:dkOnly&&it.book==="FanDuel"?` <span class="r">${esc(SPORTS[it.sp])}'s FanDuel prices come from the odds feed — this one is skipped</span>`:it.unsure?` <span class="r">check the board</span>`:"";
     return `<div class="bkrow"><div class="bkh"><img src="${it.url}" alt=""><select onchange="bulkSet(${i},'sp',this.value)"><option value="">board…</option>${opts}</select>`
       +`<select onchange="bulkSet(${i},'book',this.value)">${["FanDuel","DraftKings"].map(b=>`<option${b===it.book?" selected":""}>${b}</option>`).join("")}</select>${it.bookGuess?` <span class="r">book?</span>`:""}`
-      +`<span class="${n?"g":"r"}">${n} price${n===1?"":"s"}</span>${warn}</div>`
+      +`<span class="${n?"g":"r"}">${n} price${n===1?"":"s"}</span>${warn}</div>${bulkFlags(i)}`
       +`<details data-i="${i}"${open.has(i)?" open":""}><summary class="sub">see / fix the prices</summary><textarea spellcheck="false" oninput="bulkSet(${i},'text',this.value)" onchange="bulkDraw()">${esc(it.text||"")}</textarea></details></div>`; }).join("");
   const ok=BK.some(it=>it.state==="done"&&it.sp&&bulkCount(it)&&!(it.book==="FanDuel"&&!PRICE_FILES[it.sp]));
   document.getElementById("bksave").disabled=!ok||_bkBusy; }
@@ -1127,7 +1173,7 @@ async function bulkSave(){ const st=document.getElementById("bkstat"), btn=docum
   if(bad.length){ st.innerHTML=`<span class="r">${bad.map(esc).join("<br>")}</span>${lg.length?`<br>Saved ${lg.map(k=>esc(SPORTS[k])).join(", ")} — rebuilding those now.`:""}`; btn.disabled=false; }
   else closeBulk();
   if(lg.length) runBlueprint(lg,"rfmsg"); }
-function openPP(mode){ const d=DATA[cur]; PPMODE=mode==="dk"?"dk":"main"; if(!d||!ppPath()) return; PPLEARN={};
+function openPP(mode){ const d=DATA[cur]; PPMODE=mode==="dk"?"dk":"main"; if(!d||!ppPath()) return; PPLEARN={}; PPOK=new Set();
   const dk=PPMODE==="dk", bk=document.getElementById("ppbook");
   document.getElementById("pptitle").textContent=dk?`Add DraftKings prices — ${d.sport}`:`Update ${d.sport} prices`;
   bk.value=dk?"DraftKings":d.market_name==="FanDuel"?"FanDuel":"DraftKings"; bk.disabled=dk;   // this slot is DraftKings only: FanDuel comes from the odds feed
