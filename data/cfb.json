@@ -1,11 +1,11 @@
 {
   "sport": "CFB",
   "season": "2026",
-  "generated": "2026-12-17T18:34:16Z",
-  "odds_remaining": "19119",
+  "generated": "2026-12-28T16:58:33Z",
+  "odds_remaining": "18260",
   "prediction": {
     "pick": "Georgia Bulldogs",
-    "why": "<b>Georgia Bulldogs</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +203), the order that picked 10 of 12 CFP champions. Committee has it <b>#1</b> (99% to make the field). The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
+    "why": "<b>Georgia Bulldogs</b> is the pick \u2014 the model's #1 by index \u00d7 schedule \u00d7 playoff odds (fair +196), the order that picked 10 of 12 CFP champions. Committee has it <b>#1</b> (99% to make the field). The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
   },
   "gp_min": 12,
   "gp_max": 14,
@@ -30,7 +30,7 @@
       "conf": "SEC",
       "rec": "12-1",
       "score": 5,
-      "index": 97.2,
+      "index": 97.7,
       "q": [
         true,
         true,
@@ -38,7 +38,7 @@
         true,
         true
       ],
-      "sosrank": 59,
+      "sosrank": 54,
       "srsrank": 1,
       "srs_flag": "elite",
       "vals": [
@@ -49,35 +49,36 @@
         "+29.2 #1"
       ],
       "rtg": 42.4,
-      "fair_pct": 33.0,
-      "fair_odds": "+203",
-      "market": "+116",
+      "fair_pct": 33.7,
+      "fair_odds": "+196",
+      "market": "+100",
       "books": {
-        "FanDuel": 115,
-        "DraftKings": 116,
-        "BetMGM": 110
+        "FanDuel": 100,
+        "DraftKings": -105,
+        "BetMGM": 100
       },
-      "ev": -29,
+      "ev": -33,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -29
+        "ev": -33
       },
       "read": {
         "v": "trust",
         "why": "The genuine article \u2014 complete (worst spot: offense #2) and SRS #1 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
       },
-      "mw": 39.78,
-      "held": 1,
+      "mw": 40.06,
+      "held": 0,
       "cfp": 1,
-      "infield": 99
+      "infield": 99,
+      "alive": true
     },
     {
       "name": "Notre Dame Fighting Irish",
       "conf": "Ind",
       "rec": "11-1",
       "score": 5,
-      "index": 93.9,
+      "index": 94.3,
       "q": [
         true,
         true,
@@ -85,46 +86,47 @@
         true,
         true
       ],
-      "sosrank": 73,
+      "sosrank": 66,
       "srsrank": 4,
       "srs_flag": "elite",
       "vals": [
         "0.917",
-        "39.2 #6",
+        "39.2 #7",
         "13.2 #3",
         "257 #1",
         "+26.1 #2"
       ],
       "rtg": 35.5,
-      "fair_pct": 27.7,
-      "fair_odds": "+261",
-      "market": "+350",
+      "fair_pct": 28.1,
+      "fair_odds": "+256",
+      "market": "+330",
       "books": {
-        "FanDuel": 350,
-        "DraftKings": 335,
-        "BetMGM": 333
+        "FanDuel": 290,
+        "DraftKings": 330,
+        "BetMGM": 325
       },
-      "ev": 25,
+      "ev": 21,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 25
+        "ev": 21
       },
       "read": {
         "v": "trust",
-        "why": "The genuine article \u2014 complete (worst spot: offense #6) and SRS #4 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
+        "why": "The genuine article \u2014 complete (worst spot: offense #7) and SRS #4 proves it's earned against real teams, not padded. Exactly what wins a 12-team playoff."
       },
-      "mw": 33.42,
+      "mw": 33.32,
       "held": 0,
       "cfp": 3,
-      "infield": 99
+      "infield": 99,
+      "alive": true
     },
     {
       "name": "Wake Forest Demon Deacons",
       "conf": "ACC",
       "rec": "12-1",
       "score": 4,
-      "index": 90.8,
+      "index": 91.2,
       "q": [
         true,
         true,
@@ -132,47 +134,48 @@
         false,
         true
       ],
-      "sosrank": 93,
+      "sosrank": 88,
       "srsrank": 8,
       "srs_flag": "ok",
       "vals": [
         "0.923",
         "42.6 #1",
-        "16.7 #10",
+        "16.7 #9",
         "310 #24",
         "+25.9 #3"
       ],
       "rtg": 33.2,
-      "fair_pct": 22.2,
-      "fair_odds": "+350",
+      "fair_pct": 22.4,
+      "fair_odds": "+346",
       "market": "+2000",
       "books": {
-        "FanDuel": 2000,
-        "DraftKings": 1800,
-        "BetMGM": 1600
+        "FanDuel": 1700,
+        "DraftKings": 1850,
+        "BetMGM": 2000
       },
-      "ev": 367,
+      "ev": 371,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE \u00b7 price only",
-        "ev": 367,
+        "ev": 371,
         "norule": true
       },
       "read": {
         "v": "caution",
         "why": "Leads with its #1 offense; the #24 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #8 says the schedule hasn't fully tested it yet."
       },
-      "mw": 26.8,
+      "mw": 26.62,
       "held": 0,
       "cfp": 4,
-      "infield": 99
+      "infield": 99,
+      "alive": true
     },
     {
       "name": "Miami Hurricanes",
       "conf": "ACC",
-      "rec": "11-2",
+      "rec": "12-2",
       "score": 2,
-      "index": 84.9,
+      "index": 83.5,
       "q": [
         false,
         true,
@@ -180,46 +183,47 @@
         false,
         true
       ],
-      "sosrank": 10,
+      "sosrank": 11,
       "srsrank": 10,
       "srs_flag": "ok",
       "vals": [
-        "0.846",
-        "41.9 #3",
-        "20.2 #31",
-        "303 #22",
-        "+21.7 #4"
+        "0.857",
+        "41.4 #4",
+        "21.1 #36",
+        "310 #23",
+        "+20.3 #4"
       ],
-      "rtg": 30.7,
-      "fair_pct": 8.1,
-      "fair_odds": "+1139",
-      "market": "+1000",
+      "rtg": 30.0,
+      "fair_pct": 7.4,
+      "fair_odds": "+1259",
+      "market": "+1400",
       "books": {
-        "FanDuel": 1000,
-        "DraftKings": 950,
+        "FanDuel": 1400,
+        "DraftKings": 920,
         "BetMGM": 1000
       },
-      "ev": -11,
+      "ev": 10,
       "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -11
+        "kind": "value",
+        "label": "value",
+        "ev": 10
       },
       "read": {
         "v": "caution",
-        "why": "Leads with its #3 offense; the #31 scoring defense is the crack a playoff-caliber opponent widens \u2014 and SRS #10 says the schedule hasn't fully tested it yet."
+        "why": "Leads with its #4 offense; the #36 scoring defense is the crack a playoff-caliber opponent widens \u2014 and SRS #10 says the schedule hasn't fully tested it yet."
       },
       "mw": null,
       "held": 0,
       "cfp": 7,
-      "infield": 99
+      "infield": 99,
+      "alive": true
     },
     {
       "name": "New Mexico Lobos",
       "conf": "G5",
-      "rec": "11-2",
+      "rec": "12-2",
       "score": 2,
-      "index": 83.5,
+      "index": 83.3,
       "q": [
         false,
         false,
@@ -227,17 +231,17 @@
         true,
         false
       ],
-      "sosrank": 88,
+      "sosrank": 84,
       "srsrank": 51,
       "srs_flag": "mirage",
       "vals": [
-        "0.846",
-        "32.6 #29",
-        "14.0 #4",
-        "265 #4",
-        "+18.6 #6"
+        "0.857",
+        "32.7 #29",
+        "14.4 #4",
+        "273 #5",
+        "+18.3 #7"
       ],
-      "rtg": 19.7,
+      "rtg": 19.6,
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "market": null,
@@ -251,14 +255,15 @@
       "mw": null,
       "held": 0,
       "cfp": null,
-      "infield": 1
+      "infield": 1,
+      "alive": true
     },
     {
       "name": "Utah Utes",
       "conf": "Big 12",
       "rec": "13-0",
       "score": 2,
-      "index": 82.0,
+      "index": 82.4,
       "q": [
         true,
         true,
@@ -266,93 +271,47 @@
         false,
         false
       ],
-      "sosrank": 60,
+      "sosrank": 62,
       "srsrank": 9,
       "srs_flag": "ok",
       "vals": [
         "1.000",
-        "38.7 #8",
-        "20.3 #32",
-        "346 #42",
-        "+18.4 #7"
+        "38.7 #9",
+        "20.3 #29",
+        "346 #44",
+        "+18.4 #6"
       ],
       "rtg": 29.4,
-      "fair_pct": 4.9,
-      "fair_odds": "+1924",
-      "market": "+2000",
+      "fair_pct": 4.8,
+      "fair_odds": "+1994",
+      "market": "+2200",
       "books": {
-        "FanDuel": 1900,
-        "DraftKings": 1800,
+        "FanDuel": 1700,
+        "DraftKings": 2200,
         "BetMGM": 2000
       },
-      "ev": 4,
+      "ev": 10,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 4
+        "kind": "value",
+        "label": "value",
+        "ev": 10
       },
       "read": {
         "v": "caution",
-        "why": "Leads with its #7 margin; the #42 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #9 says the schedule hasn't fully tested it yet."
+        "why": "Leads with its #6 margin; the #44 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #9 says the schedule hasn't fully tested it yet."
       },
       "mw": null,
       "held": 0,
       "cfp": 2,
-      "infield": 99
-    },
-    {
-      "name": "Tennessee Volunteers",
-      "conf": "SEC",
-      "rec": "10-2",
-      "score": 2,
-      "index": 80.2,
-      "q": [
-        false,
-        false,
-        true,
-        true,
-        false
-      ],
-      "sosrank": 92,
-      "srsrank": 6,
-      "srs_flag": "elite",
-      "vals": [
-        "0.833",
-        "30.6 #41",
-        "14.0 #4",
-        "276 #7",
-        "+16.6 #13"
-      ],
-      "rtg": 29.7,
-      "fair_pct": 3.9,
-      "fair_odds": "+2483",
-      "market": "+2500",
-      "books": {
-        "FanDuel": 2500,
-        "DraftKings": 2300,
-        "BetMGM": 2200
-      },
-      "ev": 1,
-      "verdict": {
-        "kind": "fair",
-        "label": "\u2248 fair",
-        "ev": 1
-      },
-      "read": {
-        "v": "caution",
-        "why": "Leads with its #4 scoring defense; the #41 offense is the one soft spot \u2014 but SRS #6 says it's done this against a real schedule, not cupcakes."
-      },
-      "mw": null,
-      "held": 0,
-      "cfp": 6,
-      "infield": 99
+      "infield": 99,
+      "alive": true
     },
     {
       "name": "James Madison Dukes",
       "conf": "G5",
-      "rec": "9-3",
+      "rec": "10-3",
       "score": 2,
-      "index": 78.5,
+      "index": 79.0,
       "q": [
         false,
         true,
@@ -360,17 +319,17 @@
         false,
         true
       ],
-      "sosrank": 110,
+      "sosrank": 107,
       "srsrank": 49,
       "srs_flag": "mirage",
       "vals": [
-        "0.750",
-        "41.2 #5",
-        "20.8 #36",
-        "352 #50",
-        "+20.4 #5"
+        "0.769",
+        "40.4 #5",
+        "20.5 #30",
+        "348 #48",
+        "+19.9 #5"
       ],
-      "rtg": 20.8,
+      "rtg": 20.6,
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "market": null,
@@ -379,19 +338,20 @@
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "Leads with its #5 offense; the #50 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #49 says the schedule hasn't fully tested it yet."
+        "why": "Leads with its #5 offense; the #48 total defense is the crack a playoff-caliber opponent widens \u2014 and SRS #49 says the schedule hasn't fully tested it yet."
       },
       "mw": null,
       "held": 0,
       "cfp": null,
-      "infield": 1
+      "infield": 1,
+      "alive": true
     },
     {
-      "name": "North Dakota State Bison",
-      "conf": "G5",
+      "name": "Tennessee Volunteers",
+      "conf": "SEC",
       "rec": "10-3",
       "score": 2,
-      "index": 74.3,
+      "index": 77.6,
       "q": [
         false,
         false,
@@ -399,14 +359,54 @@
         true,
         false
       ],
-      "sosrank": 106,
+      "sosrank": 86,
+      "srsrank": 6,
+      "srs_flag": "elite",
+      "vals": [
+        "0.769",
+        "30.1 #42",
+        "14.8 #5",
+        "280 #9",
+        "+15.2 #13"
+      ],
+      "rtg": 29.0,
+      "fair_pct": 3.5,
+      "fair_odds": "+2727",
+      "market": null,
+      "books": null,
+      "ev": null,
+      "verdict": null,
+      "read": {
+        "v": "caution",
+        "why": "Leads with its #5 scoring defense; the #42 offense is the one soft spot \u2014 but SRS #6 says it's done this against a real schedule, not cupcakes."
+      },
+      "mw": null,
+      "held": 0,
+      "cfp": 6,
+      "infield": 99,
+      "alive": false
+    },
+    {
+      "name": "North Dakota State Bison",
+      "conf": "G5",
+      "rec": "10-3",
+      "score": 2,
+      "index": 74.8,
+      "q": [
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "sosrank": 101,
       "srsrank": 74,
       "srs_flag": "mirage",
       "vals": [
         "0.769",
-        "28.5 #62",
+        "28.5 #57",
         "15.8 #8",
-        "278 #8",
+        "278 #7",
         "+12.6 #21"
       ],
       "rtg": 13.0,
@@ -418,19 +418,20 @@
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "Leads with its #8 scoring defense; the #62 offense is the crack a playoff-caliber opponent widens \u2014 and SRS #74 says the schedule hasn't fully tested it yet."
+        "why": "Leads with its #7 total defense; the #57 offense is the crack a playoff-caliber opponent widens \u2014 and SRS #74 says the schedule hasn't fully tested it yet."
       },
       "mw": null,
       "held": 0,
       "cfp": null,
-      "infield": 1
+      "infield": 1,
+      "alive": true
     },
     {
       "name": "Wisconsin Badgers",
       "conf": "B1G",
       "rec": "8-4",
       "score": 2,
-      "index": 70.4,
+      "index": 70.8,
       "q": [
         false,
         false,
@@ -443,10 +444,10 @@
       "srs_flag": "mirage",
       "vals": [
         "0.667",
-        "25.9 #84",
-        "15.5 #7",
+        "25.9 #85",
+        "15.5 #6",
         "265 #3",
-        "+10.4 #33"
+        "+10.4 #32"
       ],
       "rtg": 20.8,
       "fair_pct": 0.0,
@@ -457,12 +458,13 @@
       "verdict": null,
       "read": {
         "v": "caution",
-        "why": "Leads with its #3 total defense; the #84 offense is the crack a playoff-caliber opponent widens \u2014 and SRS #26 says the schedule hasn't fully tested it yet."
+        "why": "Leads with its #3 total defense; the #85 offense is the crack a playoff-caliber opponent widens \u2014 and SRS #26 says the schedule hasn't fully tested it yet."
       },
       "mw": null,
       "held": 0,
       "cfp": 25,
-      "infield": 1
+      "infield": 1,
+      "alive": true
     }
   ],
   "gauntlet": [
@@ -532,136 +534,139 @@
     "name": "Georgia Bulldogs",
     "releases": 1
   },
+  "stage": "playoffs",
+  "window_closed": true,
+  "champion": null,
   "rtgs": {
     "Georgia Bulldogs": 42.4,
     "Notre Dame Fighting Irish": 35.5,
     "Wake Forest Demon Deacons": 33.2,
-    "Miami Hurricanes": 30.7,
-    "New Mexico Lobos": 19.7,
+    "Miami Hurricanes": 30.0,
+    "New Mexico Lobos": 19.6,
     "Utah Utes": 29.4,
-    "Tennessee Volunteers": 29.7,
-    "James Madison Dukes": 20.8,
+    "James Madison Dukes": 20.6,
+    "Tennessee Volunteers": 29.0,
     "North Dakota State Bison": 13.0,
     "Wisconsin Badgers": 20.8,
-    "Liberty Flames": 18.4,
-    "Indiana Hoosiers": 27.0,
-    "Iowa Hawkeyes": 26.9,
+    "Iowa Hawkeyes": 26.3,
+    "Indiana Hoosiers": 26.0,
     "Ohio State Buckeyes": 29.3,
     "LSU Tigers": 29.1,
+    "Georgia Southern Eagles": 17.5,
     "UCLA Bruins": 20.7,
-    "Boise State Broncos": 18.4,
-    "Texas Tech Red Raiders": 24.5,
     "Louisville Cardinals": 22.9,
     "Nebraska Cornhuskers": 21.4,
+    "Texas Tech Red Raiders": 23.9,
+    "Boise State Broncos": 17.0,
+    "Texas State Bobcats": 15.5,
     "Oklahoma State Cowboys": 20.5,
     "Memphis Tigers": 12.9,
-    "Oregon State Beavers": 16.6,
     "North Texas Mean Green": 12.9,
-    "Texas State Bobcats": 14.0,
-    "Florida Atlantic Owls": 8.7,
-    "Alabama Crimson Tide": 31.3,
-    "BYU Cougars": 23.6,
-    "Toledo Rockets": 9.2,
-    "Texas Longhorns": 29.2,
-    "Georgia Southern Eagles": 17.7,
+    "Oregon State Beavers": 15.6,
+    "Florida Atlantic Owls": 7.5,
+    "Alabama Crimson Tide": 31.0,
+    "Liberty Flames": 17.3,
+    "BYU Cougars": 23.5,
+    "Texas Longhorns": 29.7,
+    "Air Force Falcons": 11.5,
+    "Toledo Rockets": 8.5,
     "Oregon Ducks": 25.2,
     "Arizona Wildcats": 22.8,
-    "Air Force Falcons": 10.9,
     "Duke Blue Devils": 19.1,
-    "Jacksonville State Gamecocks": 8.0,
+    "Louisiana Ragin' Cajuns": 10.1,
     "Louisiana Tech Bulldogs": 12.8,
     "USC Trojans": 20.9,
     "Penn State Nittany Lions": 18.2,
-    "Louisiana Ragin' Cajuns": 10.3,
     "Houston Cougars": 19.8,
     "Ole Miss Rebels": 24.7,
-    "Western Michigan Broncos": 7.5,
+    "Jacksonville State Gamecocks": 7.5,
     "Oklahoma Sooners": 19.4,
     "Tulsa Golden Hurricane": 14.2,
-    "UTSA Roadrunners": 9.7,
-    "Northwestern Wildcats": 20.3,
+    "Northwestern Wildcats": 20.1,
+    "UConn Huskies": 10.4,
+    "Washington Huskies": 16.6,
     "Florida Gators": 20.4,
-    "Virginia Cavaliers": 14.9,
-    "UConn Huskies": 9.8,
-    "Washington Huskies": 16.1,
+    "Miami (OH) RedHawks": 3.8,
+    "Virginia Cavaliers": 14.4,
     "Ohio Bobcats": 3.6,
     "South Florida Bulls": 6.7,
     "Baylor Bears": 19.5,
     "Missouri Tigers": 20.4,
     "Army Black Knights": 8.7,
     "Auburn Tigers": 19.8,
-    "Miami (OH) RedHawks": 3.3,
+    "UTSA Roadrunners": 8.7,
     "SMU Mustangs": 12.5,
+    "UNLV Rebels": 6.4,
     "Clemson Tigers": 11.2,
-    "Pittsburgh Panthers": 9.9,
-    "UNLV Rebels": 5.7,
+    "App State Mountaineers": 3.8,
+    "Western Michigan Broncos": 5.4,
+    "UCF Knights": 12.4,
     "Kentucky Wildcats": 16.3,
     "Virginia Tech Hokies": 7.8,
-    "North Carolina Tar Heels": 14.8,
     "Buffalo Bulls": 1.6,
-    "South Carolina Gamecocks": 16.8,
     "Massachusetts Minutemen": -1.2,
-    "Fresno State Bulldogs": 9.4,
+    "South Carolina Gamecocks": 16.8,
     "TCU Horned Frogs": 13.6,
+    "Pittsburgh Panthers": 9.2,
+    "Fresno State Bulldogs": 9.4,
     "Georgia State Panthers": 5.6,
-    "App State Mountaineers": 2.5,
+    "Illinois Fighting Illini": 13.2,
     "UAB Blazers": 2.5,
-    "UCF Knights": 11.7,
+    "Wyoming Cowboys": 2.0,
     "Kansas Jayhawks": 15.4,
     "East Carolina Pirates": 0.8,
-    "Wyoming Cowboys": 1.7,
-    "Arizona State Sun Devils": 9.4,
+    "North Carolina Tar Heels": 13.8,
     "Texas A&M Aggies": 15.9,
     "Michigan Wolverines": 8.7,
-    "Illinois Fighting Illini": 12.5,
     "Iowa State Cyclones": 12.6,
-    "Central Michigan Chippewas": -0.9,
     "Florida International Panthers": -0.7,
     "Nevada Wolf Pack": 2.0,
-    "Delaware Blue Hens": 2.5,
     "Kennesaw State Owls": 1.8,
-    "Minnesota Golden Gophers": 8.1,
+    "Arizona State Sun Devils": 8.7,
     "South Alabama Jaguars": 2.6,
+    "Central Michigan Chippewas": -1.5,
     "NC State Wolfpack": 6.4,
     "Navy Midshipmen": 4.9,
-    "Middle Tennessee Blue Raiders": -1.3,
     "Syracuse Orange": 6.2,
     "Kansas State Wildcats": 7.6,
+    "Delaware Blue Hens": 1.7,
+    "Minnesota Golden Gophers": 7.3,
     "Florida State Seminoles": 9.3,
     "Arkansas State Red Wolves": -1.4,
+    "Marshall Thundering Herd": -2.5,
     "Hawai'i Rainbow Warriors": -1.9,
     "Utah State Aggies": 4.4,
     "Mississippi State Bulldogs": 10.0,
     "San Jos\u00e9 State Spartans": -0.3,
-    "Cincinnati Bearcats": 7.6,
+    "Middle Tennessee Blue Raiders": -2.6,
     "Maryland Terrapins": 5.6,
     "Colorado Buffaloes": 6.4,
     "Washington State Cougars": 3.8,
-    "Marshall Thundering Herd": -3.4,
     "Eastern Michigan Eagles": -6.2,
+    "Cincinnati Bearcats": 7.2,
     "Michigan State Spartans": 5.5,
-    "San Diego State Aztecs": 0.9,
-    "Tulane Green Wave": -1.4,
+    "Stanford Cardinal": 0.4,
+    "Tulane Green Wave": -1.5,
     "Coastal Carolina Chanticleers": -2.3,
     "West Virginia Mountaineers": 8.8,
     "Troy Trojans": -4.9,
     "Vanderbilt Commodores": 6.8,
+    "San Diego State Aztecs": 0.3,
     "Boston College Eagles": 0.0,
     "New Mexico State Aggies": -6.2,
-    "Stanford Cardinal": -0.5,
     "Arkansas Razorbacks": 8.9,
     "Temple Owls": -2.0,
     "Missouri State Bears": -5.3,
     "California Golden Bears": -2.5,
     "Old Dominion Monarchs": -7.0,
     "Southern Miss Golden Eagles": -5.4,
-    "Western Kentucky Hilltoppers": -6.7,
     "Bowling Green Falcons": -8.3,
+    "Western Kentucky Hilltoppers": -6.7,
     "Rutgers Scarlet Knights": 1.3,
     "Purdue Boilermakers": 4.8,
     "Sam Houston Bearkats": -10.1,
-    "Rice Owls": -6.2,
     "Sacramento State Hornets": -15.3,
+    "Rice Owls": -6.2,
     "Kent State Golden Flashes": -13.5,
     "Ball State Cardinals": -10.6,
     "Georgia Tech Yellow Jackets": -1.3,
@@ -673,10 +678,10 @@
     "UTEP Miners": -17.6
   },
   "signal": {
-    "status": "trust",
-    "emoji": "\ud83d\udfe2",
-    "label": "Trust the board",
-    "note": "14 games in \u2014 stats have stabilized, so the board is as reliable as it gets. Still a shortlist, not a lock."
+    "status": "closed",
+    "emoji": "\ud83d\udd12",
+    "label": "Window closed",
+    "note": "The playoffs are under way \u2014 you never bet within them. The fair odds are frozen at the start of the playoffs; nothing here is a bet now."
   },
   "sig_th": {
     "firm": 4,
@@ -685,5 +690,6 @@
   },
   "market_name": "FanDuel / DraftKings / BetMGM",
   "value_plays": [],
+  "first_playoff": "2026-12-19",
   "alias": {}
 }
