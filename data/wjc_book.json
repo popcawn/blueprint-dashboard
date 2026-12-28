@@ -1,20 +1,5 @@
 {
  "books": {
-  "FanDuel": {
-   "date": "2026-12-27",
-   "odds": {
-    "Canada": 125,
-    "USA": 340,
-    "Sweden": 600,
-    "Czechia": 850,
-    "Finland": 1000,
-    "Slovakia": 4000,
-    "Switzerland": 25000,
-    "Latvia": 40000,
-    "Germany": 75000,
-    "Norway": 100000
-   }
-  },
   "DraftKings": {
    "date": "2026-12-28",
    "odds": {
@@ -29,21 +14,36 @@
     "Latvia": 50000,
     "Norway": 80000
    }
+  },
+  "FanDuel": {
+   "date": "2026-12-28",
+   "odds": {
+    "Canada": -125,
+    "USA": 350,
+    "Sweden": 600,
+    "Czechia": 700,
+    "Finland": 900,
+    "Slovakia": 5500,
+    "Switzerland": 30000,
+    "Latvia": 35000,
+    "Germany": 100000,
+    "Norway": 100000
+   }
   }
  },
  "date": "2026-12-28",
- "book": "FanDuel / DraftKings",
+ "book": "DraftKings / FanDuel",
  "source": "user screenshots, saved from the site (World Juniors board)",
  "odds": {
-  "Canada": 125,
+  "Canada": -125,
   "USA": 400,
+  "Czechia": 700,
   "Sweden": 650,
-  "Czechia": 850,
-  "Finland": 1000,
-  "Slovakia": 4000,
-  "Switzerland": 25000,
+  "Finland": 900,
+  "Slovakia": 5500,
+  "Switzerland": 30000,
+  "Germany": 100000,
   "Latvia": 50000,
-  "Germany": 75000,
   "Norway": 100000
  }
 }
