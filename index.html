@@ -1638,6 +1638,8 @@ async function loadData(){ const t=Date.now(), J=async u=>{ try{ const r=await f
      - one of the board's own value plays (its betting rule; top 3 by fair odds) at EV >= +10% at that book,
      - STEADY: top 3 by fair odds after 2/3 of the rounds of games in the last 14 days (or the last 4 rounds this season),
      - LASTING (the season rule, seasonOf): best value today + a value play on half the season's days, or best value on half of them,
+       (since 2026-12-28 a FIRMING-UP board, or one before its own opening date, also gives one leg: its best-value team, steady, no
+        season rule -- see blendScan),
      - still a positive edge after the trust haircut below (no dead-weight legs carried by a better one).
    Chances = the board's own fair odds on every board (BL_TRUST0 1, no overrides, since 2026-11-25: the user's call).
    Stake = half Kelly on the expected log of (bankroll + what every live slip pays) over 40,000 simulated seasons; shown only at
@@ -1760,7 +1762,15 @@ function blendScan(){
     // a leg = one of the board's own value plays (its betting rule, top 3 by fair odds) at +10% or better -- never a price-only crown
     const VP=new Set((d.value_plays||[]).map(x=>x.name));
     const isVal=t=>t.ev!=null&&t.ev>=10&&VP.has(t.name)&&t.verdict&&!t.verdict.norule&&["best","value","longshot"].includes(t.verdict.kind);
-    if(st!=="open"){ const v=top.filter(isVal).sort((a,b)=>b.ev-a.ev); if(v.length) early.push({sp,st,pct:d.season_pct,v}); continue; }
+    if(st!=="open"){
+      // (2026-12-28, user: "yes make that change for all boards to be included") a board that is FIRMING UP, or still before its own
+      // opening date, gives the panel ONE leg: its best-value team (the crown, +10% or better). On real prices (13 seasons, NBA / MLB /
+      // men's college hoops, baseball-blueprint/study/rules-recheck.py) the best value before "trust" returned +395% a season, +135%
+      // without its two best -- the strongest rule tested; single bets on one team a board, which is why only the crown comes in and
+      // the "value most of the season" rule is not asked of it (the season is young). It must still be STEADY. "Too early" boards stay out.
+      let bv=null; if(st==="firming"||st==="wait"){ const t=d.teams.find(t=>t.verdict&&t.verdict.kind==="best"&&t.ev!=null&&t.ev>=10&&t.fair_pct>0&&t.alive!==false), bk=t?pxBooks(t,d):{};
+        if(t&&Object.keys(bk).length){ const sd=steadyOf(sp,t.name); bv=t; if(sd.ok) legs.push({sp,t,p:t.fair_pct/100,bk,sd,held:held.has(sp+"|"+t.name),firm:true}); else unsteady.push({sp,t,sd}); } }
+      const v=top.filter(t=>t!==bv&&isVal(t)).sort((a,b)=>b.ev-a.ev); if(v.length) early.push({sp,st,pct:d.season_pct,v}); continue; }
     for(const t of top){ const bk=pxBooks(t,d); if(!Object.keys(bk).length) continue; const p=t.fair_pct/100;
       if(isVal(t)){ const sd=steadyOf(sp,t.name), sv=sd.ok?seasonOf(sp,t,SVM):null; if(!sd.ok) unsteady.push({sp,t,sd}); else if(!sv.ok) brief.push({sp,t,sv}); else legs.push({sp,t,p,bk,sd,held:held.has(sp+"|"+t.name)}); }
       else if(t.verdict&&t.verdict.kind!=="trap"&&t.ev!=null&&t.ev>-25&&t.ev<10) watch.push({sp,t,need:Math.ceil(toAm(1.1/p)/10)*10}); } }
@@ -1807,25 +1817,31 @@ function blendScan(){
   const netOf=(st,ps)=>{ if(!ps.length) return null; const v=[...ps].sort((a,b)=>a-b), n=v.length, med=n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2; return {gross:med,net:med-st,eat:st/med}; };
   cov.net=netOf(staked,pays);
   // expected log of (money left + what every slip pays), over the simulated seasons; kelly = the stake that maximises it
-  const growth=(cash,dec,st,W)=>{ let m=0; for(let i=0;i<COV_N;i++) m+=Math.log(W-st+P[i]+(cash[i]?st*dec:0)); return m/COV_N; };
+  // (2026-12-28) the same sum, counted by GROUP: the live slips pay only a few hundred different totals across the 40,000 seasons, so
+  // each total's log is taken once and weighted by how many seasons have it (with / without this blend cashing). The plain loop made
+  // every Kelly search 2.5 million logs; with firming-up boards giving legs (150+ blends to size) the page froze for seconds.
+  const GID=new Int32Array(COV_N); let GV=[];
+  const regroup=()=>{ const m=new Map(); GV=[]; for(let i=0;i<COV_N;i++){ const v=P[i]; let g=m.get(v); if(g===undefined){ g=GV.length; m.set(v,g); GV.push(v); } GID[i]=g; } };
+  const tally=cash=>{ const n0=new Float64Array(GV.length), n1=new Float64Array(GV.length); for(let i=0;i<COV_N;i++) (cash[i]?n1:n0)[GID[i]]++; return {n0,n1}; };
+  const growth=(T,dec,st,W)=>{ let m=0; for(let g=0;g<GV.length;g++){ if(T.n0[g]) m+=T.n0[g]*Math.log(W-st+GV[g]); if(T.n1[g]) m+=T.n1[g]*Math.log(W-st+GV[g]+st*dec); } return m/COV_N; };
   const kelly=(cash,dec,W)=>{ let lo=0, hi=Math.min(W-1,0.25*W); for(let it=0;it<32;it++){ const a=lo+(hi-lo)/3, b=hi-(hi-lo)/3; if(growth(cash,dec,a,W)<growth(cash,dec,b,W)) lo=a; else hi=b; } return (lo+hi)/2; };
   const same=(p,c)=>p.legs.every(x=>c.legs.some(y=>y.sp===x.sp&&y.t.name===x.t.name))||c.legs.every(x=>p.legs.some(y=>y.sp===x.sp&&y.t.name===x.t.name));
   const pick=[]; let W=bank, bestStake=0, bestC=null; const payOnly=new Set();
-  while(pick.length<BL_MAXPICK&&W>BL_MINSTAKE){ let best=null;
+  while(pick.length<BL_MAXPICK&&W>BL_MINSTAKE){ let best=null; regroup();
     for(const c of all){ if(pick.includes(c)||c.ev<=0||pick.some(p=>same(p,c))) continue;   // not a picked blend plus/minus a team
       // (2026-11-25, user: "coverage") a blend must add a NEW way to cash: BL_MINCOV (+0.75 of a point since 2026-12-28; was +1) or more of "Something cashes". A blend that only
       // pays extra in seasons the slips already cash (e.g. a 3-leg made of teams held as 2-legs) is left out, whatever its price.
       { let nw=0; for(let i=0;i<COV_N;i++) if(c.cash[i]&&!cur[i]) nw++; c.add=nw/COV_N; if(c.add<BL_MINCOV){ payOnly.add(c); continue; } payOnly.delete(c); }
-      c.stake=Math.floor(kelly(c.cash,c.dec,W)/2); if(c.stake>bestStake){ bestStake=c.stake; bestC=c; }
+      c.T=tally(c.cash); c.stake=Math.floor(kelly(c.T,c.dec,W)/2); if(c.stake>bestStake){ bestStake=c.stake; bestC=c; }
       if(c.stake<c.min) continue;
-      c.gain=growth(c.cash,c.dec,c.stake,W)-growth(c.cash,c.dec,0,W);
+      c.gain=growth(c.T,c.dec,c.stake,W)-growth(c.T,c.dec,0,W);
       if(!best||c.gain>best.gain) best=c; }
     if(!best) break;
     // the shortest parlay price at which it is still a bet (half Kelly still BL_MINSTAKE): prices move between the board and the bet slip
-    { let lo=1/best.ch, hi=best.dec; for(let it=0;it<9;it++){ const m=(lo+hi)/2; if(Math.floor(kelly(best.cash,m,W)/2)>=best.min) hi=m; else lo=m; } best.floor=hi; }
+    { let lo=1/best.ch, hi=best.dec; for(let it=0;it<9;it++){ const m=(lo+hi)/2; if(Math.floor(kelly(best.T,m,W)/2)>=best.min) hi=m; else lo=m; } best.floor=hi; }
     best.cov={from:pct()}; for(let i=0;i<COV_N;i++) if(best.cash[i]){ cur[i]=1; P[i]+=best.stake*best.dec; } best.cov.to=pct();
     W-=best.stake; pick.push(best); }
-  for(const c of all) delete c.cash;
+  for(const c of all){ delete c.cash; delete c.T; }
   for(const w of watch) w.sd=steadyOf(w.sp,w.t.name);
   return {pick,disc:{staked,bank,bankSet,bestStake,bestName:!pick.length&&bestC?bestC.legs.map(x=>blNm(x.sp,x.t.name)).join(" + "):"",payOnly:payOnly.size},early,watch:watch.slice(0,4),unsteady,brief,thin:thin.filter(c=>!usable.has(c.sp+"|"+c.t.name)),legs,cov,slipCh,proj};
 }
