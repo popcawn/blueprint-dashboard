@@ -1641,7 +1641,7 @@ async function loadData(){ const t=Date.now(), J=async u=>{ try{ const r=await f
      - still a positive edge after the trust haircut below (no dead-weight legs carried by a better one).
    Chances = the board's own fair odds on every board (BL_TRUST0 1, no overrides, since 2026-11-25: the user's call).
    Stake = half Kelly on the expected log of (bankroll + what every live slip pays) over 40,000 simulated seasons; shown only at
-   BL_MINSTAKE or more, and only when it adds BL_MINCOV (1 point) or more to "Something cashes" (coverage, not extra payout: user 2026-11-25).
+   BL_MINSTAKE or more, and only when it adds BL_MINCOV (0.75 of a point since 2026-12-28, user: "lower to .75"; was 1 point) or more to "Something cashes" (coverage, not extra payout: user 2026-11-25).
    It changes no board's numbers. */
 let SLIPS={updated:null,slips:[]};
 const BL_BOOKS=["DraftKings","FanDuel","BetMGM","Caesars","Fanatics","theScore Bet"],   // the books after FanDuel/DraftKings since 2026-12-09 (BetRivers removed 2026-12-15) (feed prices; NFL/CFB/NHL/NBA/MLB boards)
@@ -1710,7 +1710,7 @@ function cashArr(legs,S,added){ const a=new Uint8Array(COV_N), need=[];
    stake out, removing a live one puts it back. Unset = BL_BANK0, and the panel asks for it. */
 // (2026-11-25, user: "you've only been giving 2 leg parlays ... I don't mind 2+") a 3-leg hits ~1 in 100, so its right stake is a
 // couple of dollars and the $5 minimum hid every one: 3+ legs show from BL_MINLONG.
-const BL_STEADY=14, BL_MINSTAKE=5, BL_MINLONG=2, BL_BANK0=400, BL_MAXPICK=3, BL_STALE=2, BL_MINCOV=0.01, BL_SEASON=0.5, BL_MAXCAND=400;   // BL_STALE = days before a price is called old
+const BL_STEADY=14, BL_MINSTAKE=5, BL_MINLONG=2, BL_BANK0=400, BL_MAXPICK=3, BL_STALE=2, BL_MINCOV=0.0075, BL_SEASON=0.5, BL_MAXCAND=400;   // BL_STALE = days before a price is called old
 // how old a board's prices are, in days (screenshot date if it has one, else the build time)
 function pxAge(d){ let t=Date.parse(d.generated||""); if(d.market_asof){ const y=new Date().getFullYear(); let dt=new Date(`${d.market_asof} ${y} 12:00`);
     if(dt-Date.now()>864e5) dt=new Date(`${d.market_asof} ${y-1} 12:00`); if(!isNaN(dt)) t=+dt; }
@@ -1813,7 +1813,7 @@ function blendScan(){
   const pick=[]; let W=bank, bestStake=0, bestC=null; const payOnly=new Set();
   while(pick.length<BL_MAXPICK&&W>BL_MINSTAKE){ let best=null;
     for(const c of all){ if(pick.includes(c)||c.ev<=0||pick.some(p=>same(p,c))) continue;   // not a picked blend plus/minus a team
-      // (2026-11-25, user: "coverage") a blend must add a NEW way to cash: +1 point or more of "Something cashes". A blend that only
+      // (2026-11-25, user: "coverage") a blend must add a NEW way to cash: BL_MINCOV (+0.75 of a point since 2026-12-28; was +1) or more of "Something cashes". A blend that only
       // pays extra in seasons the slips already cash (e.g. a 3-leg made of teams held as 2-legs) is left out, whatever its price.
       { let nw=0; for(let i=0;i<COV_N;i++) if(c.cash[i]&&!cur[i]) nw++; c.add=nw/COV_N; if(c.add<BL_MINCOV){ payOnly.add(c); continue; } payOnly.delete(c); }
       c.stake=Math.floor(kelly(c.cash,c.dec,W)/2); if(c.stake>bestStake){ bestStake=c.stake; bestC=c; }
