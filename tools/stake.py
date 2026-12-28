@@ -41,14 +41,22 @@ def board(k):
         w = {n: (m[n] if k in BOOKS_ONLY else p[n] * m[n]) for n in pr}; mass = sum(p[n] for n in pr); zw = sum(w.values()) or 1
         for n in pr: used[n] = min(mass * w[n] / zw, max(p[n], m[n]))   # the mix, capped at the more confident of board and books. What the cap
         # cuts off is NOT handed to other teams (that would push the long shots up): the chances used add up to less than 100% on purpose -- cautious.
-    _B[k] = dict(p=p, m=m, used=used, price=pr, closed=closed, fresh=fresh, champ=ch, names=list(p)); return _B[k]
+    out = {t["name"] for t in T if t.get("alive") is False}
+    _B[k] = dict(p=p, m=m, used=used, price=pr, closed=closed, fresh=fresh, champ=ch, names=list(p), out=out,
+                 next_season=(str(d.get("first_playoff"))[:10] if d.get("stage") == "done" and d.get("first_playoff") else None)); return _B[k]
+def leg_state(l, added=None):
+    """The site's rule (index.html legState): lost only when the board SAYS so -- a named champion that isn't this team, or the team marked
+       knocked out. A team that is simply not listed on an open board is still OPEN (2026-12-28: the NBA board lists only teams that pass a
+       check, so three slips with a Raptors leg were being counted as dead); its chance is counted as 0 because the board has no number."""
+    b = board(l["lg"]); r = l.get("res")
+    if r in ("won", "lost"): return r
+    if added and b["next_season"] and str(added)[:10] > b["next_season"]: return "open"   # placed after that season's playoffs began = next season
+    if b["champ"]: return "won" if b["champ"] == l["team"] else "lost"
+    return "lost" if l["team"] in b["out"] else "open"
 def slips():
     s = json.load(open(D("slips.json"), encoding="utf-8")); out = []
     for x in s["slips"]:
-        st = []
-        for l in x["legs"]:
-            b = board(l["lg"]); r = l.get("res")
-            st.append("won" if r == "won" or (b["champ"] and b["champ"] == l["team"]) else "lost" if r == "lost" or b["used"].get(l["team"], 0) <= 0 else "open")
+        st = [leg_state(l, x.get("added")) for l in x["legs"]]
         if "lost" not in st: out.append((x, st))
     return s, out
 def simulate(boards, n, seed=11):
@@ -85,11 +93,13 @@ def main(argv):
         for x, st in live:
             for l, s in zip(x["legs"], st):
                 if s == "open": t = team.setdefault((l["lg"], l["team"]), [0, 0.0]); t[0] += 1; t[1] += x["stake"]
-        ps = sorted(((math.prod(1.0 if s == "won" else board(l["lg"])["used"][l["team"]] for l, s in zip(x["legs"], st)), x) for x, st in live), key=lambda v: -v[0])
+        ps = sorted(((math.prod(1.0 if s == "won" else board(l["lg"])["used"].get(l["team"], 0.0) for l, s in zip(x["legs"], st)), x) for x, st in live), key=lambda v: -v[0])
         print("Most likely to cash: " + " · ".join(f"{x['id']} {100 * p_:.0f}% pays ${x.get('pays') or 0:,.0f}" for p_, x in ps[:6]))
         print("Most money riding on one team (if it goes out, these slips die together):")
         for (k, t), (c, m) in sorted(team.items(), key=lambda kv: -kv[1][1])[:8]:
-            b = board(k); print(f"  {t:26} {c:2} slips  ${m:7.2f}  {100 * m / staked:3.0f}% of open stakes · chance used {100 * b['used'][t]:4.1f}% (board {100 * b['p'][t]:.1f}%{', books %.1f%%' % (100 * b['m'][t]) if t in b['m'] else ', no fresh price'})")
+            b = board(k); print(f"  {t:26} {c:2} slips  ${m:7.2f}  {100 * m / staked:3.0f}% of open stakes · " + (f"chance used {100 * b['used'][t]:4.1f}% (board {100 * b['p'][t]:.1f}%{', books %.1f%%' % (100 * b['m'][t]) if t in b['m'] else ', no fresh price'})" if t in b["used"] else "not listed on the board: chance counted as 0%"))
+        off = sorted({f"{l['team']} ({x['id']})" for x, st in live for l, s_ in zip(x["legs"], st) if s_ == "open" and l["team"] not in board(l["lg"])["used"]})
+        if off: print("Open legs on teams the board doesn't list (still alive; chance counted as 0%): " + ", ".join(off))
         return 0
     if odds is None: sys.exit("give the ticket's odds: --odds +8300")
     d = dec(odds); pb = pu = pm = 1.0; why = []; q = 0.5; zero = None
