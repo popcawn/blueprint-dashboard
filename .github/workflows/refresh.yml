@@ -26,6 +26,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # the branch tip at checkout time, NOT the commit the trigger saw (2026-12-28): a price saved from the site is committed a
+          # second or two before its build is triggered, and the trigger sometimes still pointed at the commit before it -- the NBA
+          # build then ran without the DraftKings screenshot the user had just saved
+          ref: main
 
       - name: Pick leagues
         id: pick
