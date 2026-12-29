@@ -1999,5 +1999,117 @@
    "EV Zug"
   ],
   "asof": "Dec 26"
+ },
+ {
+  "date": "2026-12-29",
+  "gp": 34,
+  "mx": 5,
+  "teams": {
+   "ZSC Lions": {
+    "sc": 5,
+    "idx": 87.5,
+    "fp": 38.5,
+    "mkt": "+150",
+    "ev": -4
+   },
+   "EV Zug": {
+    "sc": 4,
+    "idx": 100,
+    "fp": 21.6,
+    "mkt": "+500",
+    "ev": 29
+   },
+   "Fribourg-Gott\u00e9ron": {
+    "sc": 0,
+    "idx": 44.9,
+    "fp": 10.4,
+    "mkt": "+2000",
+    "ev": 118
+   },
+   "SC Bern": {
+    "sc": 0,
+    "idx": 67.1,
+    "fp": 9.7,
+    "mkt": "+700",
+    "ev": -23
+   },
+   "SCL Tigers": {
+    "sc": 1,
+    "idx": 54.4,
+    "fp": 8.3,
+    "mkt": "+2000",
+    "ev": 74
+   },
+   "Lausanne HC": {
+    "sc": 0,
+    "idx": 29.8,
+    "fp": 2.5,
+    "mkt": "+1000",
+    "ev": -72
+   },
+   "HC Davos": {
+    "sc": 0,
+    "idx": 12.2,
+    "fp": 2.5,
+    "mkt": "+1600",
+    "ev": -58
+   },
+   "HC Ambri-Piotta": {
+    "sc": 1,
+    "idx": 56.7,
+    "fp": 2.4,
+    "mkt": "+2000",
+    "ev": -50
+   },
+   "HC Lugano": {
+    "sc": 0,
+    "idx": 34.6,
+    "fp": 2.3,
+    "mkt": "+2000",
+    "ev": -51
+   },
+   "Gen\u00e8ve-Servette HC": {
+    "sc": 0,
+    "idx": 34,
+    "fp": 1.9,
+    "mkt": "+1000",
+    "ev": -79
+   },
+   "HC Ajoie": {
+    "sc": 0,
+    "idx": 36.8,
+    "fp": 0.1,
+    "mkt": "+6500",
+    "ev": -96
+   },
+   "SC Rapperswil-Jona Lakers": {
+    "sc": 0,
+    "idx": 8.9,
+    "fp": 0.0,
+    "mkt": "+5000",
+    "ev": -99
+   },
+   "EHC Biel-Bienne": {
+    "sc": 0,
+    "idx": 3.1,
+    "fp": 0.0,
+    "mkt": "+3500",
+    "ev": -100
+   },
+   "EHC Kloten": {
+    "sc": 0,
+    "idx": 2,
+    "fp": null,
+    "mkt": "+6500",
+    "ev": null
+   }
+  },
+  "top": "ZSC Lions",
+  "best": "Fribourg-Gott\u00e9ron",
+  "vp": [
+   "Fribourg-Gott\u00e9ron",
+   "EV Zug"
+  ],
+  "asof": "Dec 29"
  }
 ]

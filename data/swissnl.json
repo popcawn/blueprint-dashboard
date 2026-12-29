@@ -1,18 +1,20 @@
 {
   "sport": "Swiss National League",
   "season": "2026-27",
-  "generated": "2026-12-27T01:01:44Z",
+  "generated": "2026-12-29T17:46:52Z",
   "cats": [
     "Standings position \u2264 2",
     "Points % top-2",
     "Goal diff/game top-2",
-    "Goals for/game top-4"
+    "Goals for/game top-4",
+    "Rating \u2265 +0.533"
   ],
   "labels": [
     "Standings position",
     "Points %",
     "Goal diff/game",
-    "Goals for/game"
+    "Goals for/game",
+    "Rating"
   ],
   "teams": [
     {
@@ -20,8 +22,9 @@
       "conf": "2nd",
       "rec": "24-8 \u00b7 69 pts \u00b7 +41",
       "gp": 32,
-      "score": 4,
+      "score": 5,
       "q": [
+        true,
         true,
         true,
         true,
@@ -31,26 +34,27 @@
         "2 #2",
         "0.719 #2",
         "+1.28 #2",
-        "3.84 #2"
+        "3.84 #2",
+        "+0.76"
       ],
       "index": 87.5,
       "rtg": 0.76,
       "reg": null,
       "pos": 2,
-      "minor_pct": 53.2,
+      "minor_pct": 53.4,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 38.6,
-      "fair_odds": "+159",
+      "fair_pct": 38.5,
+      "fair_odds": "+160",
       "read": null,
       "mk": 150,
       "market": "+150",
-      "ev": -3,
+      "ev": -4,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": -3
+        "ev": -4
       }
     },
     {
@@ -63,24 +67,26 @@
         true,
         true,
         true,
-        true
+        true,
+        false
       ],
       "vals": [
         "1 #1",
         "0.747 #1",
         "+1.76 #1",
-        "3.93 #1"
+        "3.93 #1",
+        "+0.47"
       ],
       "index": 100,
       "rtg": 0.47,
       "reg": null,
       "pos": 1,
-      "minor_pct": 43.4,
+      "minor_pct": 43.0,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 21.5,
-      "fair_odds": "+366",
+      "fair_pct": 21.6,
+      "fair_odds": "+364",
       "read": null,
       "mk": 500,
       "market": "+500",
@@ -101,13 +107,15 @@
         false,
         false,
         false,
+        false,
         false
       ],
       "vals": [
         "10 #10",
         "0.462 #10",
         "+0.39 #6",
-        "2.81 #10"
+        "2.81 #10",
+        "+0.41"
       ],
       "index": 44.9,
       "rtg": 0.41,
@@ -117,16 +125,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 10.7,
-      "fair_odds": "+835",
+      "fair_pct": 10.4,
+      "fair_odds": "+864",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": 125,
+      "ev": 118,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 125
+        "ev": 118
       }
     },
     {
@@ -139,32 +147,34 @@
         false,
         false,
         false,
+        false,
         false
       ],
       "vals": [
         "3 #3",
         "0.667 #3",
         "+0.53 #4",
-        "3.16 #6"
+        "3.16 #6",
+        "+0.17"
       ],
       "index": 67.1,
       "rtg": 0.17,
       "reg": null,
       "pos": 3,
-      "minor_pct": 3.4,
+      "minor_pct": 3.6,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 9.5,
-      "fair_odds": "+952",
+      "fair_pct": 9.7,
+      "fair_odds": "+935",
       "read": null,
       "mk": 700,
       "market": "+700",
-      "ev": -24,
+      "ev": -23,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -24
+        "ev": -23
       }
     },
     {
@@ -177,13 +187,15 @@
         false,
         false,
         false,
-        true
+        true,
+        false
       ],
       "vals": [
         "6 #6",
         "0.520 #6",
         "+0.59 #3",
-        "3.35 #4"
+        "3.35 #4",
+        "+0.20"
       ],
       "index": 54.4,
       "rtg": 0.2,
@@ -193,92 +205,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 8.0,
-      "fair_odds": "+1157",
+      "fair_pct": 8.3,
+      "fair_odds": "+1105",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": 67,
+      "ev": 74,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 67
-      }
-    },
-    {
-      "name": "HC Davos",
-      "conf": "11th",
-      "rec": "12-20 \u00b7 35 pts \u00b7 -24",
-      "gp": 32,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "11 #11",
-        "0.365 #11",
-        "-0.75 #11",
-        "2.31 #14"
-      ],
-      "index": 12.2,
-      "rtg": 0.32,
-      "reg": null,
-      "pos": 11,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 2.7,
-      "fair_odds": "+3645",
-      "read": null,
-      "mk": 1600,
-      "market": "+1600",
-      "ev": -55,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -55
-      }
-    },
-    {
-      "name": "HC Lugano",
-      "conf": "9th",
-      "rec": "14-19 \u00b7 46 pts \u00b7 -4",
-      "gp": 33,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "9 #9",
-        "0.465 #9",
-        "-0.12 #8",
-        "2.97 #8"
-      ],
-      "index": 34.6,
-      "rtg": 0.03,
-      "reg": null,
-      "pos": 9,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 2.4,
-      "fair_odds": "+4032",
-      "read": null,
-      "mk": 2000,
-      "market": "+2000",
-      "ev": -49,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -49
+        "ev": 74
       }
     },
     {
@@ -291,13 +227,15 @@
         false,
         false,
         false,
+        false,
         false
       ],
       "vals": [
         "8 #8",
         "0.469 #8",
         "-0.38 #9",
-        "2.84 #9"
+        "2.84 #9",
+        "+0.06"
       ],
       "index": 29.8,
       "rtg": 0.06,
@@ -307,16 +245,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 2.3,
-      "fair_odds": "+4267",
+      "fair_pct": 2.5,
+      "fair_odds": "+3892",
       "read": null,
       "mk": 1000,
       "market": "+1000",
-      "ev": -75,
+      "ev": -72,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -75
+        "ev": -72
+      }
+    },
+    {
+      "name": "HC Davos",
+      "conf": "11th",
+      "rec": "12-20 \u00b7 35 pts \u00b7 -24",
+      "gp": 32,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "11 #11",
+        "0.365 #11",
+        "-0.75 #11",
+        "2.31 #14",
+        "+0.32"
+      ],
+      "index": 12.2,
+      "rtg": 0.32,
+      "reg": null,
+      "pos": 11,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 2.5,
+      "fair_odds": "+3982",
+      "read": null,
+      "mk": 1600,
+      "market": "+1600",
+      "ev": -58,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -58
       }
     },
     {
@@ -329,13 +307,15 @@
         false,
         false,
         false,
-        true
+        true,
+        false
       ],
       "vals": [
         "4 #4",
         "0.586 #4",
         "+0.39 #5",
-        "3.42 #3"
+        "3.42 #3",
+        "-0.17"
       ],
       "index": 56.7,
       "rtg": -0.17,
@@ -345,16 +325,56 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 2.3,
-      "fair_odds": "+4315",
+      "fair_pct": 2.4,
+      "fair_odds": "+4084",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -52,
+      "ev": -50,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -52
+        "ev": -50
+      }
+    },
+    {
+      "name": "HC Lugano",
+      "conf": "9th",
+      "rec": "14-19 \u00b7 46 pts \u00b7 -4",
+      "gp": 33,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "9 #9",
+        "0.465 #9",
+        "-0.12 #8",
+        "2.97 #8",
+        "+0.03"
+      ],
+      "index": 34.6,
+      "rtg": 0.03,
+      "reg": null,
+      "pos": 9,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 2.3,
+      "fair_odds": "+4229",
+      "read": null,
+      "mk": 2000,
+      "market": "+2000",
+      "ev": -51,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -51
       }
     },
     {
@@ -367,13 +387,15 @@
         false,
         false,
         false,
+        false,
         false
       ],
       "vals": [
         "5 #5",
         "0.521 #5",
         "-0.41 #10",
-        "2.53 #12"
+        "2.53 #12",
+        "-0.09"
       ],
       "index": 34,
       "rtg": -0.09,
@@ -383,13 +405,57 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 2.1,
-      "fair_odds": "+4708",
+      "fair_pct": 1.9,
+      "fair_odds": "+5191",
       "read": null,
-      "mk": null,
-      "market": null,
-      "ev": null,
-      "verdict": null
+      "mk": 1000,
+      "market": "+1000",
+      "ev": -79,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -79
+      }
+    },
+    {
+      "name": "HC Ajoie",
+      "conf": "7th",
+      "rec": "18-15 \u00b7 47 pts \u00b7 -2",
+      "gp": 33,
+      "score": 0,
+      "q": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "vals": [
+        "7 #7",
+        "0.475 #7",
+        "-0.06 #7",
+        "3.21 #5",
+        "-0.66"
+      ],
+      "index": 36.8,
+      "rtg": -0.66,
+      "reg": null,
+      "pos": 7,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.1,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 6500,
+      "market": "+6500",
+      "ev": -96,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -96
+      }
     },
     {
       "name": "SC Rapperswil-Jona Lakers",
@@ -401,13 +467,15 @@
         false,
         false,
         false,
+        false,
         false
       ],
       "vals": [
         "12 #12",
         "0.364 #12",
         "-0.91 #12",
-        "2.64 #11"
+        "2.64 #11",
+        "-0.36"
       ],
       "index": 8.9,
       "rtg": -0.36,
@@ -430,44 +498,6 @@
       }
     },
     {
-      "name": "HC Ajoie",
-      "conf": "7th",
-      "rec": "18-15 \u00b7 47 pts \u00b7 -2",
-      "gp": 33,
-      "score": 0,
-      "q": [
-        false,
-        false,
-        false,
-        false
-      ],
-      "vals": [
-        "7 #7",
-        "0.475 #7",
-        "-0.06 #7",
-        "3.21 #5"
-      ],
-      "index": 36.8,
-      "rtg": -0.66,
-      "reg": null,
-      "pos": 7,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
-      "read": null,
-      "mk": 6500,
-      "market": "+6500",
-      "ev": -99,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -99
-      }
-    },
-    {
       "name": "EHC Biel-Bienne",
       "conf": "14th",
       "rec": "9-22 \u00b7 30 pts \u00b7 -31",
@@ -477,13 +507,15 @@
         false,
         false,
         false,
+        false,
         false
       ],
       "vals": [
         "14 #14",
         "0.323 #14",
         "-1.00 #13",
-        "3.00 #7"
+        "3.00 #7",
+        "-0.51"
       ],
       "index": 3.1,
       "rtg": -0.51,
@@ -493,13 +525,17 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": null,
-      "fair_odds": null,
+      "fair_pct": 0.0,
+      "fair_odds": "+50000+",
       "read": null,
       "mk": 3500,
       "market": "+3500",
-      "ev": null,
-      "verdict": null
+      "ev": -100,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -100
+      }
     },
     {
       "name": "EHC Kloten",
@@ -511,13 +547,15 @@
         false,
         false,
         false,
+        false,
         false
       ],
       "vals": [
         "13 #13",
         "0.343 #13",
         "-1.15 #14",
-        "2.39 #13"
+        "2.39 #13",
+        "-0.63"
       ],
       "index": 2,
       "rtg": -0.63,
@@ -538,7 +576,7 @@
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 26",
+  "market_asof": "Dec 29",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -549,7 +587,7 @@
   "sig": 2.2,
   "prediction": {
     "pick": "ZSC Lions",
-    "why": "<b>ZSC Lions</b> is the model's #1: 38.6% to win the Swiss championship (fair +159). 139 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>ZSC Lions</b> is the model's #1: 38.5% to win the Swiss championship (fair +160). 139 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 62,
   "gp_min": 29,
@@ -574,15 +612,15 @@
   "value_plays": [
     {
       "name": "Fribourg-Gott\u00e9ron",
-      "ev": 125,
+      "ev": 118,
       "market": "+2000",
-      "fair_odds": "+835"
+      "fair_odds": "+864"
     },
     {
       "name": "EV Zug",
       "ev": 29,
       "market": "+500",
-      "fair_odds": "+366"
+      "fair_odds": "+364"
     }
   ],
   "alias": {

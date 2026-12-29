@@ -1,7 +1,7 @@
 {
   "sport": "Czech Extraliga",
   "season": "2026-27",
-  "generated": "2026-12-27T02:41:44Z",
+  "generated": "2026-12-29T17:47:02Z",
   "cats": [
     "Goal diff/game top-4",
     "Rating top-4",
@@ -33,12 +33,12 @@
       "rtg": 0.92,
       "reg": null,
       "pos": 1,
-      "minor_pct": 87.5,
+      "minor_pct": 87.8,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 43.8,
-      "fair_odds": "+128",
+      "fair_pct": 43.6,
+      "fair_odds": "+130",
       "read": null,
       "mk": 115,
       "market": "+115",
@@ -69,20 +69,20 @@
       "rtg": 0.48,
       "reg": null,
       "pos": 2,
-      "minor_pct": 11.5,
+      "minor_pct": 11.3,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 17.0,
-      "fair_odds": "+489",
+      "fair_pct": 17.1,
+      "fair_odds": "+484",
       "read": null,
-      "mk": 350,
-      "market": "+350",
-      "ev": -24,
+      "mk": 300,
+      "market": "+300",
+      "ev": -32,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -24
+        "ev": -32
       }
     },
     {
@@ -105,56 +105,20 @@
       "rtg": 0.5,
       "reg": null,
       "pos": 3,
-      "minor_pct": 0.9,
+      "minor_pct": 0.8,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 14.3,
-      "fair_odds": "+599",
+      "fair_pct": 14.0,
+      "fair_odds": "+617",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": 272,
+      "ev": 263,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 272
-      }
-    },
-    {
-      "name": "Sparta Praha",
-      "conf": "8th",
-      "rec": "15-15 \u00b7 46 pts \u00b7 +9",
-      "gp": 30,
-      "score": 1,
-      "q": [
-        false,
-        true,
-        false
-      ],
-      "vals": [
-        "+0.30 #6",
-        "+0.37 #4",
-        "61 #5"
-      ],
-      "index": 60.6,
-      "rtg": 0.37,
-      "reg": null,
-      "pos": 8,
-      "minor_pct": 0.1,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 7.2,
-      "fair_odds": "+1285",
-      "read": null,
-      "mk": 550,
-      "market": "+550",
-      "ev": -53,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -53
+        "ev": 263
       }
     },
     {
@@ -181,16 +145,52 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 7.0,
-      "fair_odds": "+1327",
+      "fair_pct": 7.4,
+      "fair_odds": "+1247",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": 47,
+      "ev": 56,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 47
+        "ev": 56
+      }
+    },
+    {
+      "name": "Sparta Praha",
+      "conf": "8th",
+      "rec": "15-15 \u00b7 46 pts \u00b7 +9",
+      "gp": 30,
+      "score": 1,
+      "q": [
+        false,
+        true,
+        false
+      ],
+      "vals": [
+        "+0.30 #6",
+        "+0.37 #4",
+        "61 #5"
+      ],
+      "index": 60.6,
+      "rtg": 0.37,
+      "reg": null,
+      "pos": 8,
+      "minor_pct": 0.0,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 6.9,
+      "fair_odds": "+1348",
+      "read": null,
+      "mk": 600,
+      "market": "+600",
+      "ev": -52,
+      "verdict": {
+        "kind": "bigfade",
+        "label": "big fade",
+        "ev": -52
       }
     },
     {
@@ -217,16 +217,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 4.6,
-      "fair_odds": "+2081",
+      "fair_pct": 4.7,
+      "fair_odds": "+2023",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": 19,
+      "ev": 22,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 19
+        "ev": 22
       }
     },
     {
@@ -253,16 +253,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.6,
-      "fair_odds": "+2713",
+      "fair_pct": 3.7,
+      "fair_odds": "+2574",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": 3,
+      "ev": 8,
       "verdict": {
         "kind": "small",
         "label": "small value",
-        "ev": 3
+        "ev": 8
       }
     },
     {
@@ -289,16 +289,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.3,
-      "fair_odds": "+7868",
+      "fair_pct": 1.2,
+      "fair_odds": "+8303",
       "read": null,
       "mk": 3500,
       "market": "+3500",
-      "ev": -55,
+      "ev": -57,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -55
+        "ev": -57
       }
     },
     {
@@ -326,15 +326,15 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 0.7,
-      "fair_odds": "+15052",
+      "fair_odds": "+15167",
       "read": null,
       "mk": 1500,
       "market": "+1500",
-      "ev": -89,
+      "ev": -90,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -89
+        "ev": -90
       }
     },
     {
@@ -361,16 +361,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.5,
-      "fair_odds": "+19702",
+      "fair_pct": 0.6,
+      "fair_odds": "+16029",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": -89,
+      "ev": -87,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -89
+        "ev": -87
       }
     },
     {
@@ -386,27 +386,27 @@
       ],
       "vals": [
         "-0.71 #11",
-        "-0.48 #11",
+        "-0.47 #11",
         "15 #11"
       ],
       "index": 14.6,
-      "rtg": -0.48,
+      "rtg": -0.47,
       "reg": null,
       "pos": 13,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.1,
+      "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -94,
+      "ev": -95,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -94
+        "ev": -95
       }
     },
     {
@@ -438,11 +438,11 @@
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -97,
+      "ev": -95,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -97
+        "ev": -95
       }
     },
     {
@@ -520,7 +520,7 @@
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 26",
+  "market_asof": "Dec 29",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -531,7 +531,7 @@
   "sig": 2.4,
   "prediction": {
     "pick": "Pardubice",
-    "why": "<b>Pardubice</b> is the model's #1: 43.8% to win the Czech title (fair +128). 154 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>Pardubice</b> is the model's #1: 43.6% to win the Czech title (fair +130). 154 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 58,
   "gp_min": 29,
@@ -556,9 +556,9 @@
   "value_plays": [
     {
       "name": "Liberec",
-      "ev": 272,
+      "ev": 263,
       "market": "+2500",
-      "fair_odds": "+599"
+      "fair_odds": "+617"
     }
   ],
   "alias": {
