@@ -3,11 +3,17 @@
   "season": "2027",
   "generated": "2026-12-28T13:43:55Z",
   "cats": [
+    "Regulation wins/game \u2265 0.500",
     "Goal diff/game \u2265 +1.00",
+    "Goals for/game \u2265 3.00",
+    "Rating top-5",
     "Pre-tournament rating \u2265 +0.575"
   ],
   "labels": [
+    "Regulation wins/game",
     "Goal diff/game",
+    "Goals for/game",
+    "Rating",
     "Pre-tournament rating"
   ],
   "teams": [
@@ -16,13 +22,19 @@
       "conf": null,
       "rec": "1-0 \u00b7 +4",
       "gp": 1,
-      "score": 2,
+      "score": 5,
       "q": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "vals": [
+        "1.000 #1",
         "+4.00 #1",
+        "7.00 #1",
+        "+2.46 #1",
         "+2.37 #1"
       ],
       "index": 100,
@@ -54,13 +66,19 @@
       "conf": null,
       "rec": "1-0 \u00b7 +3",
       "gp": 1,
-      "score": 2,
+      "score": 5,
       "q": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "vals": [
+        "1.000 #1",
         "+3.00 #3",
+        "6.00 #2",
+        "+1.67 #3",
         "+1.85 #3"
       ],
       "index": 85.6,
@@ -92,13 +110,19 @@
       "conf": null,
       "rec": "2-0 \u00b7 +6",
       "gp": 2,
-      "score": 2,
+      "score": 5,
       "q": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "vals": [
+        "1.000 #1",
         "+3.00 #3",
+        "5.00 #4",
+        "+1.42 #5",
         "+1.13 #5"
       ],
       "index": 81,
@@ -130,13 +154,19 @@
       "conf": null,
       "rec": "1-1 \u00b7 +0",
       "gp": 2,
-      "score": 1,
+      "score": 4,
       "q": [
+        true,
         false,
+        true,
+        true,
         true
       ],
       "vals": [
+        "0.500 #5",
         "+0.00 #5",
+        "3.50 #5",
+        "+1.70 #2",
         "+2.12 #2"
       ],
       "index": 86.2,
@@ -168,13 +198,19 @@
       "conf": null,
       "rec": "2-0 \u00b7 +8",
       "gp": 2,
-      "score": 2,
+      "score": 5,
       "q": [
+        true,
+        true,
+        true,
         true,
         true
       ],
       "vals": [
+        "1.000 #1",
         "+4.00 #1",
+        "6.00 #2",
+        "+1.60 #4",
         "+1.62 #4"
       ],
       "index": 84.4,
@@ -209,10 +245,16 @@
       "score": 0,
       "q": [
         false,
+        false,
+        false,
+        false,
         false
       ],
       "vals": [
+        "0.000 #6",
         "-3.00 #7",
+        "2.00 #9",
+        "-0.67 #6",
         "-0.44 #6"
       ],
       "index": 43,
@@ -244,13 +286,19 @@
       "conf": null,
       "rec": "1-1 \u00b7 -3",
       "gp": 2,
-      "score": 0,
+      "score": 1,
       "q": [
+        false,
+        false,
+        true,
         false,
         false
       ],
       "vals": [
+        "0.000 #6",
         "-1.50 #6",
+        "3.00 #6",
+        "-1.06 #7",
         "-0.65 #7"
       ],
       "index": 35.9,
@@ -285,10 +333,16 @@
       "score": 0,
       "q": [
         false,
+        false,
+        false,
+        false,
         false
       ],
       "vals": [
+        "0.000 #6",
         "-3.00 #7",
+        "1.00 #10",
+        "-1.17 #8",
         "-1.11 #8"
       ],
       "index": 33.9,
@@ -323,10 +377,16 @@
       "score": 0,
       "q": [
         false,
+        false,
+        false,
+        false,
         false
       ],
       "vals": [
+        "0.000 #6",
         "-3.00 #7",
+        "2.50 #7",
+        "-2.10 #9",
         "-2.22 #9"
       ],
       "index": 16.9,
@@ -361,10 +421,16 @@
       "score": 0,
       "q": [
         false,
+        false,
+        false,
+        false,
         false
       ],
       "vals": [
+        "0.000 #6",
         "-3.00 #7",
+        "2.50 #7",
+        "-3.03 #10",
         "-3.56 #10"
       ],
       "index": 0,

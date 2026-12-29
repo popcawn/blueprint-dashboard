@@ -313,9 +313,11 @@ def site_tiers(name, data):
             t["q"] = list(t.get("q") or [])[:4] + [ok]; t["vals"] = list(t.get("vals") or [])[:4] + [f"{t['rtg']:+.2f}" if t.get("rtg") is not None else "—"]
             t["score"] = sum(t["q"])
         data["cats"] = list(data.get("cats") or [])[:4] + ["Rating ≥ +0.533"]; data["labels"] = list(data.get("labels") or [])[:4] + ["Rating"]
-    elif name in ("nwsl", "cfl", "del", "wjc"):   # one or two checks kept / one new
+    # World Juniors: the engine's own 5 checks since 2026-12-29 (user: "can you add more criteria", then "yes"). From 12-27 it kept only goal diff + pre-tournament
+    # rating; with goals for, regulation wins and top-5 rating back, the hidden champion still passes 30/31 and log-loss is lower in both halves
+    # (1.322 v 1.416 | 1.625 v 1.644), ~3.7 teams v ~4.0. Medals / opponent-adjusted margin / worst game / best win did not help (pro/wjc-more-checks.mjs).
+    elif name in ("nwsl", "cfl", "del"):   # one check kept / one new
         if name == "nwsl": keep = [3]   # goals against/game <= 1.09 (every champion; 8/8, ~3 teams a season)
-        elif name == "wjc": keep = [1, 4]   # goal diff/game >= +1.00 and pre-tournament rating >= +0.575 (30/31)
         else: keep = None
         if keep is not None:
             for t in T:
