@@ -5,16 +5,12 @@
   "cats": [
     "Goal diff/game top-4",
     "Rating top-4",
-    "Index top-3",
-    "Points % top-6",
-    "Goals against/game top-9"
+    "Index top-3"
   ],
   "labels": [
     "Goal diff/game",
     "Rating",
-    "Index",
-    "Points %",
-    "Goals against/game"
+    "Index"
   ],
   "teams": [
     {
@@ -22,10 +18,8 @@
       "conf": "1st",
       "rec": "23-7 \u00b7 68 pts \u00b7 +43",
       "gp": 30,
-      "score": 5,
+      "score": 3,
       "q": [
-        true,
-        true,
         true,
         true,
         true
@@ -33,9 +27,7 @@
       "vals": [
         "+1.43 #1",
         "+0.92 #1",
-        "100 #1",
-        "0.756 #1",
-        "2.27 #2"
+        "100 #1"
       ],
       "index": 100,
       "rtg": 0.92,
@@ -62,10 +54,8 @@
       "conf": "2nd",
       "rec": "21-9 \u00b7 62 pts \u00b7 +30",
       "gp": 30,
-      "score": 5,
+      "score": 3,
       "q": [
-        true,
-        true,
         true,
         true,
         true
@@ -73,9 +63,7 @@
       "vals": [
         "+1.00 #2",
         "+0.48 #3",
-        "78 #2",
-        "0.689 #2",
-        "2.60 #7"
+        "78 #2"
       ],
       "index": 78.2,
       "rtg": 0.48,
@@ -102,10 +90,8 @@
       "conf": "3rd",
       "rec": "16-14 \u00b7 52 pts \u00b7 +21",
       "gp": 30,
-      "score": 5,
+      "score": 3,
       "q": [
-        true,
-        true,
         true,
         true,
         true
@@ -113,9 +99,7 @@
       "vals": [
         "+0.70 #3",
         "+0.50 #2",
-        "73 #3",
-        "0.578 #3",
-        "2.47 #5"
+        "73 #3"
       ],
       "index": 72.5,
       "rtg": 0.5,
@@ -142,20 +126,16 @@
       "conf": "5th",
       "rec": "19-11 \u00b7 48 pts \u00b7 +11",
       "gp": 30,
-      "score": 3,
+      "score": 1,
       "q": [
         true,
         false,
-        false,
-        true,
-        true
+        false
       ],
       "vals": [
         "+0.37 #4",
         "+0.33 #5",
-        "61 #4",
-        "0.533 #5",
-        "2.27 #2"
+        "61 #4"
       ],
       "index": 60.7,
       "rtg": 0.33,
@@ -182,20 +162,16 @@
       "conf": "8th",
       "rec": "15-15 \u00b7 46 pts \u00b7 +9",
       "gp": 30,
-      "score": 2,
+      "score": 1,
       "q": [
         false,
         true,
-        false,
-        false,
-        true
+        false
       ],
       "vals": [
         "+0.30 #6",
         "+0.37 #4",
-        "61 #5",
-        "0.511 #7",
-        "2.50 #6"
+        "61 #5"
       ],
       "index": 60.6,
       "rtg": 0.37,
@@ -222,20 +198,16 @@
       "conf": "6th",
       "rec": "16-14 \u00b7 47 pts \u00b7 +11",
       "gp": 30,
-      "score": 3,
+      "score": 1,
       "q": [
         true,
         false,
-        false,
-        true,
-        true
+        false
       ],
       "vals": [
         "+0.37 #4",
         "+0.23 #6",
-        "58 #6",
-        "0.522 #6",
-        "2.07 #1"
+        "58 #6"
       ],
       "index": 57.8,
       "rtg": 0.23,
@@ -262,20 +234,16 @@
       "conf": "9th",
       "rec": "15-15 \u00b7 45 pts \u00b7 +7",
       "gp": 30,
-      "score": 1,
+      "score": 0,
       "q": [
         false,
         false,
-        false,
-        false,
-        true
+        false
       ],
       "vals": [
         "+0.23 #7",
         "+0.19 #7",
-        "54 #7",
-        "0.500 #9",
-        "2.40 #4"
+        "54 #7"
       ],
       "index": 53.7,
       "rtg": 0.19,
@@ -302,20 +270,16 @@
       "conf": "4th",
       "rec": "16-14 \u00b7 49 pts \u00b7 -4",
       "gp": 30,
-      "score": 2,
+      "score": 0,
       "q": [
         false,
         false,
-        false,
-        true,
-        true
+        false
       ],
       "vals": [
         "-0.13 #8",
         "-0.14 #8",
-        "36 #8",
-        "0.544 #4",
-        "2.80 #9"
+        "36 #8"
       ],
       "index": 36.2,
       "rtg": -0.14,
@@ -342,20 +306,16 @@
       "conf": "10th",
       "rec": "14-15 \u00b7 39 pts \u00b7 -8",
       "gp": 29,
-      "score": 1,
+      "score": 0,
       "q": [
         false,
         false,
-        false,
-        false,
-        true
+        false
       ],
       "vals": [
         "-0.28 #9",
         "-0.15 #9",
-        "33 #9",
-        "0.448 #10",
-        "2.69 #8"
+        "33 #9"
       ],
       "index": 33,
       "rtg": -0.15,
@@ -386,16 +346,12 @@
       "q": [
         false,
         false,
-        false,
-        false,
         false
       ],
       "vals": [
         "-0.40 #10",
         "-0.25 #10",
-        "28 #10",
-        "0.511 #7",
-        "3.00 #11"
+        "28 #10"
       ],
       "index": 27.5,
       "rtg": -0.25,
@@ -426,16 +382,12 @@
       "q": [
         false,
         false,
-        false,
-        false,
         false
       ],
       "vals": [
         "-0.71 #11",
         "-0.47 #11",
-        "15 #11",
-        "0.344 #13",
-        "3.06 #12"
+        "15 #11"
       ],
       "index": 14.6,
       "rtg": -0.47,
@@ -466,16 +418,12 @@
       "q": [
         false,
         false,
-        false,
-        false,
         false
       ],
       "vals": [
         "-1.03 #14",
         "-0.63 #12",
-        "3 #13",
-        "0.344 #12",
-        "3.13 #14"
+        "3 #13"
       ],
       "index": 3.4,
       "rtg": -0.63,
@@ -506,16 +454,12 @@
       "q": [
         false,
         false,
-        false,
-        false,
         false
       ],
       "vals": [
         "-0.97 #13",
         "-0.63 #13",
-        "5 #12",
-        "0.333 #14",
-        "3.10 #13"
+        "5 #12"
       ],
       "index": 4.8,
       "rtg": -0.63,
@@ -546,16 +490,12 @@
       "q": [
         false,
         false,
-        false,
-        false,
         false
       ],
       "vals": [
         "-0.87 #12",
         "-0.74 #14",
-        "3 #14",
-        "0.389 #11",
-        "2.90 #10"
+        "3 #14"
       ],
       "index": 3.4,
       "rtg": -0.74,
