@@ -1712,7 +1712,7 @@ function cashArr(legs,S,added){ const a=new Uint8Array(COV_N), need=[];
    stake out, removing a live one puts it back. Unset = BL_BANK0, and the panel asks for it. */
 // (2026-11-25, user: "you've only been giving 2 leg parlays ... I don't mind 2+") a 3-leg hits ~1 in 100, so its right stake is a
 // couple of dollars and the $5 minimum hid every one: 3+ legs show from BL_MINLONG.
-const BL_STEADY=14, BL_MINSTAKE=5, BL_MINLONG=2, BL_BANK0=400, BL_MAXPICK=3, BL_STALE=2, BL_MINCOV=0.0075, BL_SEASON=0.5, BL_MAXCAND=400;   // BL_STALE = days before a price is called old
+const BL_STEADY=14, BL_MINSTAKE=5, BL_MINLONG=2, BL_BANK0=400, BL_MAXPICK=3, BL_STALE=2, BL_MINCOV=0.0075, BL_SEASON=0.5, BL_MAXCAND=400, BL_TEAMCAP=0.20;   // BL_STALE = days before a price is called old
 // how old a board's prices are, in days (screenshot date if it has one, else the build time)
 function pxAge(d){ let t=Date.parse(d.generated||""); if(d.market_asof){ const y=new Date().getFullYear(); let dt=new Date(`${d.market_asof} ${y} 12:00`);
     if(dt-Date.now()>864e5) dt=new Date(`${d.market_asof} ${y-1} 12:00`); if(!isNaN(dt)) t=+dt; }
@@ -1775,6 +1775,12 @@ function blendScan(){
       if(isVal(t)){ const sd=steadyOf(sp,t.name), sv=sd.ok?seasonOf(sp,t,SVM):null; if(!sd.ok) unsteady.push({sp,t,sd}); else if(!sv.ok) brief.push({sp,t,sv}); else legs.push({sp,t,p,bk,sd,held:held.has(sp+"|"+t.name)}); }
       else if(t.verdict&&t.verdict.kind!=="trap"&&t.ev!=null&&t.ev>-25&&t.ev<10) watch.push({sp,t,need:Math.ceil(toAm(1.1/p)/10)*10}); } }
   const live=SLIPS.slips.filter(s=>slipState(s)==="live");
+  // THE TEAM LIMIT (2026-12-29, user: "yes" to adding it): no new money on a team that already carries BL_TEAMCAP or more of the live
+  // stakes -- the same rule as tools/stake.py. Such a team is no leg at all; the panel lists it under Not yet. The blends picked below
+  // count too, so a second pick never leans on a team the first one just filled up.
+  const carry={}; let riding=0; for(const s of live){ const st=+s.stake||0; riding+=st; for(const L of s.legs) if(legState(L,s.added)==="open"){ const k=L.lg+"|"+L.team; carry[k]=(carry[k]||0)+st; } }
+  const share=k=>riding>0?(carry[k]||0)/riding:0, heavy=[];
+  for(let i=legs.length-1;i>=0;i--){ const c=legs[i], q=share(c.sp+"|"+c.t.name); if(q>=BL_TEAMCAP){ heavy.unshift({...c,share:q,amt:carry[c.sp+"|"+c.t.name]}); legs.splice(i,1); } }
   const S=covSim(new Set(Object.keys(SPORTS).filter(k=>DATA[k]&&DATA[k].teams)));
   // every combination of 2+ legs at one book, one team per league; each leg worth +10% on the board's odds at THAT book and still
   // a positive edge on the haircut odds. Left out: a blend that is the same ticket as a live slip (same open teams). Until 2026-11-25
@@ -1828,7 +1834,7 @@ function blendScan(){
   const same=(p,c)=>p.legs.every(x=>c.legs.some(y=>y.sp===x.sp&&y.t.name===x.t.name))||c.legs.every(x=>p.legs.some(y=>y.sp===x.sp&&y.t.name===x.t.name));
   const pick=[]; let W=bank, bestStake=0, bestC=null; const payOnly=new Set();
   while(pick.length<BL_MAXPICK&&W>BL_MINSTAKE){ let best=null; regroup();
-    for(const c of all){ if(pick.includes(c)||c.ev<=0||pick.some(p=>same(p,c))) continue;   // not a picked blend plus/minus a team
+    for(const c of all){ if(pick.includes(c)||c.ev<=0||pick.some(p=>same(p,c))||c.legs.some(x=>share(x.sp+"|"+x.t.name)>=BL_TEAMCAP)) continue;   // not a picked blend plus/minus a team
       // (2026-11-25, user: "coverage") a blend must add a NEW way to cash: BL_MINCOV (+0.75 of a point since 2026-12-28; was +1) or more of "Something cashes". A blend that only
       // pays extra in seasons the slips already cash (e.g. a 3-leg made of teams held as 2-legs) is left out, whatever its price.
       { let nw=0; for(let i=0;i<COV_N;i++) if(c.cash[i]&&!cur[i]) nw++; c.add=nw/COV_N; if(c.add<BL_MINCOV){ payOnly.add(c); continue; } payOnly.delete(c); }
@@ -1840,10 +1846,10 @@ function blendScan(){
     // the shortest parlay price at which it is still a bet (half Kelly still BL_MINSTAKE): prices move between the board and the bet slip
     { let lo=1/best.ch, hi=best.dec; for(let it=0;it<9;it++){ const m=(lo+hi)/2; if(Math.floor(kelly(best.T,m,W)/2)>=best.min) hi=m; else lo=m; } best.floor=hi; }
     best.cov={from:pct()}; for(let i=0;i<COV_N;i++) if(best.cash[i]){ cur[i]=1; P[i]+=best.stake*best.dec; } best.cov.to=pct();
-    W-=best.stake; pick.push(best); }
+    W-=best.stake; pick.push(best); riding+=best.stake; for(const x of best.legs){ const k=x.sp+"|"+x.t.name; carry[k]=(carry[k]||0)+best.stake; } }
   for(const c of all){ delete c.cash; delete c.T; }
   for(const w of watch) w.sd=steadyOf(w.sp,w.t.name);
-  return {pick,disc:{staked,bank,bankSet,bestStake,bestName:!pick.length&&bestC?bestC.legs.map(x=>blNm(x.sp,x.t.name)).join(" + "):"",payOnly:payOnly.size},early,watch:watch.slice(0,4),unsteady,brief,thin:thin.filter(c=>!usable.has(c.sp+"|"+c.t.name)),legs,cov,slipCh,proj};
+  return {pick,disc:{staked,bank,bankSet,bestStake,bestName:!pick.length&&bestC?bestC.legs.map(x=>blNm(x.sp,x.t.name)).join(" + "):"",payOnly:payOnly.size},early,watch:watch.slice(0,4),unsteady,brief,heavy,thin:thin.filter(c=>!usable.has(c.sp+"|"+c.t.name)),legs,cov,slipCh,proj};
 }
 function blendWhy(c){ if(!c.fresh) return `New combo: you hold all ${c.legs.length} teams, but never together on one slip`;
   return "New for you: "+c.legs.filter(x=>!x.held).map(x=>{ const s=prevSnap(x.sp), w=s&&s.teams[x.t.name];
@@ -1865,10 +1871,11 @@ function blendsHTML(){
     <div class="blcov">Something cashes <b>${covP(c.cov.from)} → ${covP(c.cov.to)}</b></div>
     ${c.age>BL_STALE?`<div class="blcov old">Prices are ${Math.round(c.age)} days old. Check them against the floor first.</div>`:""}
     <button class="btn sm bllog" onclick="logBlend(${i})">Placed it — log this bet</button></div>`; }).join("");
-  else h+=`<div class="blst"><b>Nothing to place</b><span>${!R.legs.length?"No steady value play on an open board right now.":R.disc.bestStake>0?`The best blend left${R.disc.bestName?` (${esc(R.disc.bestName)})`:""} is worth ${money(R.disc.bestStake)} of your ${money(R.disc.bank)} bankroll, under the minimum (${money(BL_MINSTAKE)}, or ${money(BL_MINLONG)} for 3 or more legs).`:R.disc.payOnly?"Every blend left only adds payout to seasons your slips already cash. None adds a new way to cash.":"With the slips you already hold, no blend grows your bankroll."}</span></div>`;
+  else h+=`<div class="blst"><b>Nothing to place</b><span>${!R.legs.length?(R.heavy.length?`The only value plays left are over your ${Math.round(100*BL_TEAMCAP)}% team limit.`:"No steady value play on an open board right now."):R.disc.bestStake>0?`The best blend left${R.disc.bestName?` (${esc(R.disc.bestName)})`:""} is worth ${money(R.disc.bestStake)} of your ${money(R.disc.bank)} bankroll, under the minimum (${money(BL_MINSTAKE)}, or ${money(BL_MINLONG)} for 3 or more legs).`:R.disc.payOnly?"Every blend left only adds payout to seasons your slips already cash. None adds a new way to cash.":"With the slips you already hold, no blend grows your bankroll."}</span></div>`;
   // Not yet (2026-12-02, user: "this is hard to read"): grouped by reason; each team = name + league + number on one line, the reason below
   const wr=(sp,nm,num,why)=>`<div class="blw"><div class="blw1"><b title="${esc(nm)}">${esc(nm)}</b><i>${SPORTS[sp]}</i><span>${num}</span></div><div class="blw2">${why}</div></div>`;
   const WG=[
+    [`Over your ${Math.round(100*BL_TEAMCAP)}% team limit`,R.heavy.map(c=>wr(c.sp,blNm(c.sp,c.t.name),fmtEV(c.t.ev),`${money(Math.round(c.amt))} riding · ${Math.round(100*c.share)}% of your live stakes`))],
     ["Price too short",R.watch.map(w=>wr(w.sp,blNm(w.sp,w.t.name),w.t.market?`now ${w.t.market}`:"",`Needs ${fmtA(w.need)} or longer${w.sd&&w.sd.ok?" · steady":""}`))],
     ["Not steady yet",R.unsteady.map(u=>wr(u.sp,blNm(u.sp,u.t.name),fmtEV(u.t.ev),u.sd.n<4?`Only ${u.sd.n} round${u.sd.n===1?"":"s"} played · needs 4`:`Top 3 in only ${u.sd.k} of the last ${u.sd.n} rounds`))],
     ["Value today, not most of the season",R.brief.map(u=>wr(u.sp,blNm(u.sp,u.t.name),fmtEV(u.t.ev),u.sv.isBest?`Value play ${Math.round(100*u.sv.pct)}% of days · needs 50%`:`Best value ${Math.round(100*u.sv.best)}% of days · needs 50%`))],
