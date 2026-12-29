@@ -1,15 +1,15 @@
 {
   "sport": "NHL",
   "season": "2026-27",
-  "generated": "2026-12-27T16:03:01Z",
-  "odds_remaining": "18929",
+  "generated": "2026-12-29T10:53:08Z",
+  "odds_remaining": "18256",
   "prediction": {
     "pick": "Carolina Hurricanes",
-    "why": "<b>Carolina Hurricanes</b> is the pick \u2014 the best title odds on the board (fair +253). The Read: No goaltending asterisk, no possession hole \u2014 #1 driving play and #3 in net. The team you want when the games get low-scoring and tight. Trust it."
+    "why": "<b>Carolina Hurricanes</b> is the pick \u2014 the best title odds on the board (fair +251). The Read: No goaltending asterisk, no possession hole \u2014 #1 driving play and #3 in net. The team you want when the games get low-scoring and tight. Trust it."
   },
   "gp_min": 35,
   "gp_max": 41,
-  "season_pct": 45,
+  "season_pct": 46,
   "cats": [
     "Goal diff/game top-10",
     "Corsi top-14",
@@ -26,7 +26,7 @@
     {
       "name": "Carolina Hurricanes",
       "conf": "E",
-      "rec": "28-6-3",
+      "rec": "29-6-3",
       "score": 4,
       "index": 100.0,
       "q": [
@@ -43,11 +43,11 @@
       ],
       "rtg": 1.17,
       "sv5": "92.0% #3",
-      "fair_pct": 28.4,
-      "fair_odds": "+253",
+      "fair_pct": 28.5,
+      "fair_odds": "+251",
       "market": "+400",
       "books": {
-        "FanDuel": 340,
+        "FanDuel": 330,
         "BetMGM": 400,
         "theScore Bet": 400
       },
@@ -65,9 +65,9 @@
     {
       "name": "Colorado Avalanche",
       "conf": "W",
-      "rec": "22-9-5",
+      "rec": "22-10-5",
       "score": 4,
-      "index": 72.2,
+      "index": 71.1,
       "q": [
         true,
         true,
@@ -75,38 +75,38 @@
         true
       ],
       "vals": [
-        "+1.00 #3",
+        "+0.95 #3",
         "53.0 #4",
-        "56.3 #3",
-        "101 #3"
+        "56.5 #3",
+        "105 #3"
       ],
-      "rtg": 0.42,
-      "sv5": "90.7% #10",
-      "fair_pct": 19.3,
-      "fair_odds": "+418",
+      "rtg": 0.39,
+      "sv5": "90.6% #12",
+      "fair_pct": 19.2,
+      "fair_odds": "+421",
       "market": "+750",
       "books": {
         "FanDuel": 750,
         "BetMGM": 750,
         "theScore Bet": 700
       },
-      "ev": 64,
+      "ev": 63,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 64
+        "ev": 63
       },
       "read": {
         "v": "trust",
-        "why": "Drives play AND gets saves \u2014 underlying numbers (#4 Corsi) and goaltending (#10) both hold up, which is the rare combination that survives four rounds. The genuine Cup shape."
+        "why": "Drives play AND gets saves \u2014 underlying numbers (#4 Corsi) and goaltending (#12) both hold up, which is the rare combination that survives four rounds. The genuine Cup shape."
       }
     },
     {
       "name": "New Jersey Devils",
       "conf": "E",
-      "rec": "27-12-0",
+      "rec": "27-13-0",
       "score": 4,
-      "index": 70.7,
+      "index": 69.2,
       "q": [
         true,
         true,
@@ -114,36 +114,36 @@
         true
       ],
       "vals": [
-        "+1.03 #2",
+        "+0.93 #4",
         "54.0 #2",
-        "55.5 #4",
-        "111 #10"
+        "55.7 #4",
+        "115 #12"
       ],
-      "rtg": 0.53,
-      "sv5": "90.4% #15",
-      "fair_pct": 5.6,
-      "fair_odds": "+1689",
+      "rtg": 0.49,
+      "sv5": "90.2% #18",
+      "fair_pct": 5.3,
+      "fair_odds": "+1804",
       "market": "+950",
       "books": {
-        "FanDuel": 900,
+        "FanDuel": 950,
         "BetMGM": 950,
         "theScore Bet": 900
       },
-      "ev": -41,
+      "ev": -45,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -41
+        "ev": -45
       },
       "read": {
         "v": "caution",
-        "why": "Controls the puck (#2) but can't fully trust the net (#15). The dangerous kind of team: the process says contender, the goaltending says coin flip."
+        "why": "Controls the puck (#2) but can't fully trust the net (#18). The dangerous kind of team: the process says contender, the goaltending says coin flip."
       }
     },
     {
       "name": "Minnesota Wild",
       "conf": "W",
-      "rec": "24-9-7",
+      "rec": "25-9-7",
       "score": 4,
       "index": 67.5,
       "q": [
@@ -160,19 +160,19 @@
       ],
       "rtg": 0.39,
       "sv5": "91.6% #5",
-      "fair_pct": 10.6,
-      "fair_odds": "+843",
-      "market": "+1100",
+      "fair_pct": 10.8,
+      "fair_odds": "+825",
+      "market": "+1000",
       "books": {
         "FanDuel": 1000,
-        "BetMGM": 1100,
+        "BetMGM": 1000,
         "theScore Bet": 1000
       },
-      "ev": 27,
+      "ev": 19,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 27
+        "ev": 19
       },
       "read": {
         "v": "trust",
@@ -182,9 +182,9 @@
     {
       "name": "Dallas Stars",
       "conf": "W",
-      "rec": "22-12-2",
+      "rec": "22-12-3",
       "score": 4,
-      "index": 62.7,
+      "index": 61.4,
       "q": [
         true,
         true,
@@ -192,26 +192,26 @@
         true
       ],
       "vals": [
-        "+0.44 #8",
+        "+0.41 #8",
         "52.0 #6",
-        "52.5 #8",
-        "95 #2"
+        "52.3 #9",
+        "98 #2"
       ],
       "rtg": 0.2,
       "sv5": "89.8% #23",
-      "fair_pct": 6.3,
-      "fair_odds": "+1487",
+      "fair_pct": 6.0,
+      "fair_odds": "+1556",
       "market": "+1800",
       "books": {
         "FanDuel": 1800,
-        "BetMGM": 1700,
+        "BetMGM": 1800,
         "theScore Bet": 1600
       },
-      "ev": 20,
+      "ev": 15,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 20
+        "ev": 15
       },
       "read": {
         "v": "caution",
@@ -219,48 +219,9 @@
       }
     },
     {
-      "name": "Ottawa Senators",
-      "conf": "E",
-      "rec": "23-10-5",
-      "score": 4,
-      "index": 59.0,
-      "q": [
-        true,
-        true,
-        true,
-        true
-      ],
-      "vals": [
-        "+0.42 #9",
-        "51.0 #11",
-        "52.5 #7",
-        "104 #5"
-      ],
-      "rtg": 0.36,
-      "sv5": "92.1% #2",
-      "fair_pct": 3.3,
-      "fair_odds": "+2965",
-      "market": "+2000",
-      "books": {
-        "FanDuel": 1500,
-        "BetMGM": 1600,
-        "theScore Bet": 2000
-      },
-      "ev": -31,
-      "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -31
-      },
-      "read": {
-        "v": "trust",
-        "why": "No goaltending asterisk, no possession hole \u2014 #11 driving play and #2 in net. The team you want when the games get low-scoring and tight. Trust it."
-      }
-    },
-    {
       "name": "Vegas Golden Knights",
       "conf": "W",
-      "rec": "20-9-10",
+      "rec": "20-9-11",
       "score": 4,
       "index": 58.9,
       "q": [
@@ -273,23 +234,23 @@
         "+0.46 #7",
         "51.0 #11",
         "53.6 #5",
-        "112 #12"
+        "112 #11"
       ],
       "rtg": 0.06,
       "sv5": "89.7% #25",
-      "fair_pct": 5.8,
-      "fair_odds": "+1631",
+      "fair_pct": 5.9,
+      "fair_odds": "+1596",
       "market": "+1000",
       "books": {
         "FanDuel": 1000,
         "BetMGM": 1000,
         "theScore Bet": 1000
       },
-      "ev": -36,
+      "ev": -35,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -36
+        "ev": -35
       },
       "read": {
         "v": "caution",
@@ -299,7 +260,7 @@
     {
       "name": "Florida Panthers",
       "conf": "E",
-      "rec": "22-11-5",
+      "rec": "23-11-5",
       "score": 4,
       "index": 58.5,
       "q": [
@@ -312,33 +273,72 @@
         "+0.47 #6",
         "52.0 #6",
         "51.4 #12",
-        "109 #9"
+        "109 #8"
       ],
       "rtg": 0.21,
       "sv5": "90.4% #13",
       "fair_pct": 2.9,
-      "fair_odds": "+3396",
+      "fair_odds": "+3379",
       "market": "+1000",
       "books": {
         "FanDuel": 1000,
         "BetMGM": 1000,
         "theScore Bet": 1000
       },
-      "ev": -69,
+      "ev": -68,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -69
+        "ev": -68
       },
       "read": {
         "v": "caution",
-        "why": "No standout strength (#11 even-strength goal differential), and its weakest link \u2014 #13 in 5v5 save % (goaltending, not shown on the card) \u2014 is what a seven-game series exposes."
+        "why": "No standout strength (#12 even-strength goal differential), and its weakest link \u2014 #13 in 5v5 save % (goaltending, not shown on the card) \u2014 is what a seven-game series exposes."
+      }
+    },
+    {
+      "name": "Ottawa Senators",
+      "conf": "E",
+      "rec": "23-11-5",
+      "score": 4,
+      "index": 58.1,
+      "q": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "vals": [
+        "+0.38 #9",
+        "51.0 #11",
+        "52.4 #7",
+        "106 #5"
+      ],
+      "rtg": 0.34,
+      "sv5": "92.0% #2",
+      "fair_pct": 3.1,
+      "fair_odds": "+3099",
+      "market": "+2000",
+      "books": {
+        "FanDuel": 1700,
+        "BetMGM": 1600,
+        "theScore Bet": 2000
+      },
+      "ev": -34,
+      "verdict": {
+        "kind": "fade",
+        "label": "fade",
+        "ev": -34
+      },
+      "read": {
+        "v": "trust",
+        "why": "No goaltending asterisk, no possession hole \u2014 #11 driving play and #2 in net. The team you want when the games get low-scoring and tight. Trust it."
       }
     },
     {
       "name": "Tampa Bay Lightning",
       "conf": "E",
-      "rec": "20-13-5",
+      "rec": "20-14-5",
       "score": 3,
       "index": 59.3,
       "q": [
@@ -350,24 +350,24 @@
       "vals": [
         "+0.13 #14",
         "54.0 #2",
-        "52.3 #9",
+        "52.3 #8",
         "111 #10"
       ],
       "rtg": 0.36,
       "sv5": "90.3% #17",
       "fair_pct": 2.4,
-      "fair_odds": "+4093",
-      "market": "+1500",
+      "fair_odds": "+4073",
+      "market": "+1600",
       "books": {
-        "FanDuel": 1400,
-        "BetMGM": 1500,
+        "FanDuel": 1500,
+        "BetMGM": 1600,
         "theScore Bet": 1000
       },
-      "ev": -62,
+      "ev": -59,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -62
+        "ev": -59
       },
       "read": {
         "v": "caution",
@@ -377,7 +377,7 @@
     {
       "name": "Nashville Predators",
       "conf": "W",
-      "rec": "20-10-8",
+      "rec": "20-10-9",
       "score": 3,
       "index": 51.2,
       "q": [
@@ -395,30 +395,30 @@
       "rtg": -0.28,
       "sv5": "90.6% #11",
       "fair_pct": 2.4,
-      "fair_odds": "+4073",
+      "fair_odds": "+3985",
       "market": "+8000",
       "books": {
-        "FanDuel": 8000,
+        "FanDuel": 7500,
         "BetMGM": 8000,
         "theScore Bet": 7500
       },
-      "ev": 94,
+      "ev": 98,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 94
+        "ev": 98
       },
       "read": {
         "v": "caution",
-        "why": "No standout strength (#20 even-strength goal differential), and its weakest link \u2014 #27 in Corsi \u2014 is what a seven-game series exposes."
+        "why": "No standout strength (#21 even-strength goal differential), and its weakest link \u2014 #27 in Corsi \u2014 is what a seven-game series exposes."
       }
     },
     {
       "name": "Edmonton Oilers",
       "conf": "W",
-      "rec": "27-8-4",
+      "rec": "28-9-4",
       "score": 2,
-      "index": 59.2,
+      "index": 58.7,
       "q": [
         true,
         false,
@@ -426,26 +426,26 @@
         true
       ],
       "vals": [
-        "+0.95 #4",
+        "+0.95 #2",
         "49.0 #18",
-        "51.1 #13",
-        "102 #4"
+        "51.3 #13",
+        "105 #3"
       ],
-      "rtg": 0.04,
-      "sv5": "91.7% #4",
-      "fair_pct": 3.9,
-      "fair_odds": "+2469",
+      "rtg": 0.05,
+      "sv5": "91.8% #4",
+      "fair_pct": 4.0,
+      "fair_odds": "+2405",
       "market": "+1000",
       "books": {
         "FanDuel": 1000,
         "BetMGM": 750,
         "theScore Bet": 800
       },
-      "ev": -57,
+      "ev": -56,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -57
+        "ev": -56
       },
       "read": {
         "v": "caution",
@@ -455,7 +455,7 @@
     {
       "name": "Washington Capitals",
       "conf": "E",
-      "rec": "20-15-0",
+      "rec": "21-15-0",
       "score": 2,
       "index": 55.8,
       "q": [
@@ -473,18 +473,18 @@
       "rtg": 0.27,
       "sv5": "88.7% #30",
       "fair_pct": 1.4,
-      "fair_odds": "+7007",
-      "market": "+3000",
+      "fair_odds": "+6973",
+      "market": "+2800",
       "books": {
         "FanDuel": 2500,
-        "BetMGM": 3000,
+        "BetMGM": 2800,
         "theScore Bet": 2500
       },
-      "ev": -56,
+      "ev": -59,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -56
+        "ev": -59
       },
       "read": {
         "v": "caution",
@@ -512,18 +512,18 @@
       "rtg": 0.11,
       "sv5": "89.7% #24",
       "fair_pct": 1.9,
-      "fair_odds": "+5148",
+      "fair_odds": "+5043",
       "market": "+2500",
       "books": {
         "FanDuel": 2200,
         "BetMGM": 2500,
         "theScore Bet": 1800
       },
-      "ev": -50,
+      "ev": -49,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -50
+        "ev": -49
       },
       "read": {
         "v": "caution",
@@ -531,9 +531,48 @@
       }
     },
     {
+      "name": "Detroit Red Wings",
+      "conf": "E",
+      "rec": "15-19-5",
+      "score": 2,
+      "index": 46.1,
+      "q": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "vals": [
+        "-0.39 #24",
+        "51.0 #11",
+        "49.6 #17",
+        "115 #12"
+      ],
+      "rtg": -0.07,
+      "sv5": "89.3% #27",
+      "fair_pct": 0.7,
+      "fair_odds": "+14220",
+      "market": "+100000",
+      "books": {
+        "FanDuel": 50000,
+        "BetMGM": 100000,
+        "theScore Bet": 100000
+      },
+      "ev": 599,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 599
+      },
+      "read": {
+        "v": "caution",
+        "why": "No standout strength (#23 even-strength goal differential), and its weakest link \u2014 #27 in 5v5 save % (goaltending, not shown on the card) \u2014 is what a seven-game series exposes."
+      }
+    },
+    {
       "name": "Montreal Canadiens",
       "conf": "E",
-      "rec": "19-12-8",
+      "rec": "20-12-8",
       "score": 1,
       "index": 47.8,
       "q": [
@@ -543,15 +582,15 @@
         false
       ],
       "vals": [
-        "-0.13 #20",
+        "-0.10 #19",
         "51.0 #11",
-        "49.5 #18",
-        "117 #16"
+        "49.7 #16",
+        "119 #16"
       ],
       "rtg": 0.19,
-      "sv5": "91.5% #6",
+      "sv5": "91.4% #6",
       "fair_pct": 0.6,
-      "fair_odds": "+17894",
+      "fair_odds": "+17652",
       "market": null,
       "books": null,
       "ev": null,
@@ -562,50 +601,11 @@
       }
     },
     {
-      "name": "Detroit Red Wings",
-      "conf": "E",
-      "rec": "14-19-5",
-      "score": 1,
-      "index": 46.1,
-      "q": [
-        false,
-        true,
-        false,
-        false
-      ],
-      "vals": [
-        "-0.39 #25",
-        "51.0 #11",
-        "49.6 #17",
-        "115 #13"
-      ],
-      "rtg": -0.07,
-      "sv5": "89.3% #27",
-      "fair_pct": 0.5,
-      "fair_odds": "+21943",
-      "market": "+100000",
-      "books": {
-        "FanDuel": 50000,
-        "BetMGM": 100000,
-        "theScore Bet": 100000
-      },
-      "ev": 354,
-      "verdict": {
-        "kind": "longshot",
-        "label": "longshot value",
-        "ev": 354
-      },
-      "read": {
-        "v": "caution",
-        "why": "No standout strength (#24 even-strength goal differential), and its weakest link \u2014 #27 in 5v5 save % (goaltending, not shown on the card) \u2014 is what a seven-game series exposes."
-      }
-    },
-    {
       "name": "New York Islanders",
       "conf": "E",
-      "rec": "18-13-7",
+      "rec": "19-13-7",
       "score": 1,
-      "index": 44.8,
+      "index": 44.9,
       "q": [
         false,
         false,
@@ -613,26 +613,26 @@
         true
       ],
       "vals": [
-        "+0.05 #16",
+        "+0.08 #15",
         "50.0 #16",
-        "45.5 #28",
-        "108 #7"
+        "45.6 #28",
+        "109 #8"
       ],
-      "rtg": 0.04,
-      "sv5": "92.1% #1",
+      "rtg": 0.05,
+      "sv5": "92.2% #1",
       "fair_pct": 0.4,
-      "fair_odds": "+23928",
+      "fair_odds": "+23554",
       "market": "+12500",
       "books": {
         "FanDuel": 12500,
         "BetMGM": 12500,
         "theScore Bet": 10000
       },
-      "ev": -48,
+      "ev": -47,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -48
+        "ev": -47
       },
       "read": {
         "v": "caution",
@@ -642,9 +642,9 @@
     {
       "name": "Anaheim Ducks",
       "conf": "W",
-      "rec": "18-18-3",
+      "rec": "19-18-3",
       "score": 1,
-      "index": 44.3,
+      "index": 43.5,
       "q": [
         false,
         true,
@@ -652,26 +652,26 @@
         false
       ],
       "vals": [
-        "-0.03 #17",
+        "+0.00 #17",
         "52.0 #6",
-        "49.2 #21",
-        "141 #30"
+        "48.9 #22",
+        "144 #30"
       ],
-      "rtg": 0.05,
-      "sv5": "87.9% #32",
+      "rtg": 0.07,
+      "sv5": "88.2% #32",
       "fair_pct": 0.8,
-      "fair_odds": "+12432",
+      "fair_odds": "+12746",
       "market": "+12500",
       "books": {
-        "FanDuel": 12500,
+        "FanDuel": 10000,
         "BetMGM": 12500,
         "theScore Bet": 10000
       },
-      "ev": 1,
+      "ev": -2,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": 1
+        "ev": -2
       },
       "read": {
         "v": "caution",
@@ -693,24 +693,24 @@
       "vals": [
         "-0.53 #26",
         "51.0 #11",
-        "49.2 #20",
+        "49.2 #19",
         "134 #26"
       ],
       "rtg": -0.12,
       "sv5": "88.3% #31",
       "fair_pct": 0.3,
-      "fair_odds": "+29122",
+      "fair_odds": "+28984",
       "market": "+50000",
       "books": {
         "FanDuel": 50000,
         "BetMGM": 50000,
         "theScore Bet": 20000
       },
-      "ev": 71,
+      "ev": 72,
       "verdict": {
         "kind": "longshot",
         "label": "longshot value",
-        "ev": 71
+        "ev": 72
       },
       "read": {
         "v": "caution",
@@ -721,36 +721,36 @@
   "odds_model": "mix",
   "rtgs": {
     "Carolina Hurricanes": 1.17,
-    "Colorado Avalanche": 0.42,
-    "New Jersey Devils": 0.53,
+    "Colorado Avalanche": 0.39,
+    "New Jersey Devils": 0.49,
     "Minnesota Wild": 0.39,
     "Dallas Stars": 0.2,
-    "Ottawa Senators": 0.36,
     "Vegas Golden Knights": 0.06,
     "Florida Panthers": 0.21,
+    "Ottawa Senators": 0.34,
     "Tampa Bay Lightning": 0.36,
     "Nashville Predators": -0.28,
-    "Edmonton Oilers": 0.04,
+    "Edmonton Oilers": 0.05,
     "Washington Capitals": 0.27,
     "Utah Mammoth": 0.11,
-    "Montreal Canadiens": 0.19,
     "Detroit Red Wings": -0.07,
-    "New York Islanders": 0.04,
-    "Anaheim Ducks": 0.05,
+    "Montreal Canadiens": 0.19,
+    "New York Islanders": 0.05,
+    "Anaheim Ducks": 0.07,
     "Pittsburgh Penguins": -0.12,
     "Buffalo Sabres": 0.14,
     "Los Angeles Kings": -0.1,
-    "Boston Bruins": 0.01,
-    "St Louis Blues": -0.1,
+    "Boston Bruins": 0.04,
     "New York Rangers": -0.27,
+    "St Louis Blues": -0.1,
     "Winnipeg Jets": -0.23,
-    "Philadelphia Flyers": -0.32,
-    "Columbus Blue Jackets": -0.21,
+    "Philadelphia Flyers": -0.33,
+    "Columbus Blue Jackets": -0.22,
     "Toronto Maple Leafs": -0.31,
     "San Jose Sharks": -0.33,
     "Calgary Flames": -0.45,
     "Seattle Kraken": -0.45,
-    "Chicago Blackhawks": -0.73,
+    "Chicago Blackhawks": -0.71,
     "Vancouver Canucks": -0.63
   },
   "signal": {
@@ -768,21 +768,21 @@
   "value_plays": [
     {
       "name": "Colorado Avalanche",
-      "ev": 64,
+      "ev": 63,
       "market": "+750",
-      "fair_odds": "+418"
+      "fair_odds": "+421"
     },
     {
       "name": "Carolina Hurricanes",
       "ev": 42,
       "market": "+400",
-      "fair_odds": "+253"
+      "fair_odds": "+251"
     },
     {
       "name": "Minnesota Wild",
-      "ev": 27,
-      "market": "+1100",
-      "fair_odds": "+843"
+      "ev": 19,
+      "market": "+1000",
+      "fair_odds": "+825"
     }
   ],
   "alias": {}
