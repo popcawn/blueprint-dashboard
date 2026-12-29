@@ -897,10 +897,7 @@
   "season_pct": 50,
   "gp_min": 19,
   "gp_max": 19,
-  "bet_url": [
-    "FanDuel",
-    "https://sportsbook.fanduel.com/basketball/euroleague-men's?tab=futures"
-  ],
+  "bet_url": [["DraftKings", "https://sportsbook.draftkings.com/leagues/basketball/euroleague?category=futures&subcategory=champion"], ["FanDuel", "https://sportsbook.fanduel.com/basketball/euroleague-men's?tab=futures"]],
   "pools_end": null,
   "hist_off": false,
   "signal": {

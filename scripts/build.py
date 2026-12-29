@@ -3233,7 +3233,7 @@ FOOTY["del"] = {"sport": "German DEL", "eng": ["euhockey.mjs", "del", "live"], "
               "augsburg": "augsburger panther", "augsburg panther": "augsburger panther", "schwenningen": "schwenninger wild wings", "schwenningen wild wings": "schwenninger wild wings",
               "wolfsburg": "grizzlys wolfsburg", "grizzly wolfsburg": "grizzlys wolfsburg", "krefeld": "krefeld pinguine", "krefeld penguins": "krefeld pinguine", "iserlohn": "iserlohn roosters",
               "frankfurt lions": "lowen frankfurt", "frankfurt": "lowen frankfurt", "lowen": "lowen frankfurt"}}
-FOOTY["euroleague"]["bet_url"] = ["FanDuel", "https://sportsbook.fanduel.com/basketball/euroleague-men's?tab=futures"]   # link from the user, 2026-12-14 (back on the site)
+FOOTY["euroleague"]["bet_url"] = [["DraftKings", "https://sportsbook.draftkings.com/leagues/basketball/euroleague?category=futures&subcategory=champion"], ["FanDuel", "https://sportsbook.fanduel.com/basketball/euroleague-men's?tab=futures"]]   # links from the user, FD 2026-12-14, DK 2026-12-29
 FOOTY["nbl"]["bet_url"] = ["FanDuel", "https://sportsbook.fanduel.com/basketball/australian-nbl"]   # link from the user, 2026-11-24
 FOOTY["wjc"] = {"sport": "World Juniors", "eng": ["wjc.mjs", "live"], "title": "World Junior title", "finals": "knockout round", "book": "wjc_book.json",
                "bet_url": [["DraftKings", "https://sportsbook.draftkings.com/leagues/hockey/world-junior-championship"],
