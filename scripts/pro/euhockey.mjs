@@ -158,7 +158,11 @@ const TUNE = {
   // study/improve-criteria-test.mjs czech del): 3 FIXED checks, top 4 in goal diff/g + rating, top 3 in the index -> hidden champion passed all 3 in 21/25
   // (12/13 | 9/12; ~2.8 of 10 playoff teams), at least 2 in 24/25; log-loss 1.333 vs 2.200 | 1.995 vs 2.394; the doubly nested recipe pick passes too. Index: rating 50 + goal diff/g 50 (champ avg
   // rank #2.36, 1.92 | 2.83; top-3 23/25) beat the rating alone (#2.52, 2.15 | 2.92) in both halves.
-  czech: {P0: {half: 180, lam: 10, sig: 2.4}, FEATS: [{k: 'mgn', dir: 1, kind: 'rank', label: 'Goal diff/game', cut: 4}, {k: 'rtg', dir: 1, kind: 'rank', label: 'Rating', cut: 4}, {k: 'idx', dir: 1, kind: 'rank', label: 'Index', cut: 3}], IDXW: {rtg: 50, mgn: 50}},
+  czech: {P0: {half: 180, lam: 10, sig: 2.4}, FEATS: [{k: 'mgn', dir: 1, kind: 'rank', label: 'Goal diff/game', cut: 4}, {k: 'rtg', dir: 1, kind: 'rank', label: 'Rating', cut: 4}, {k: 'idx', dir: 1, kind: 'rank', label: 'Index', cut: 3},
+    // 2026-12-29 (user: "can you raise extraliga to 5"): points % top-6 and goals against top-9 added = the loosest champion on each. With the 3 cutoffs above held fixed the
+    // champion passes all in 22/25 with 3 or 5 checks; log-loss 1.482 v 1.514 (1.302 v 1.333 | 1.678 v 1.711). A pair picked without the hidden season did worse (17-19 of 25):
+    // pro/czech-more-checks.mjs in baseball-blueprint. They mostly spread the lower tiers.
+    {k: 'ppg', dir: 1, kind: 'rank', label: 'Points %', cut: 6}, {k: 'gapg', dir: -1, kind: 'rank', label: 'Goals against/game', cut: 9}], IDXW: {rtg: 50, mgn: 50}},
   // Slovak: checklist passed (hidden champion cleared all 4 in 21/25, 11/13 | 10/12; log-loss 1.796 vs 2.142, better in both halves; ~3.4 of ~8.6 playoff
   // teams clear it). Index: goal diff/g 60 + points % 40 (champ avg rank #1.84, 2.00 | 1.67) beat the rating alone (#2.04, 2.31 | 1.75) in both halves.
   slovak: {P0: {half: 120, lam: 1, sig: 2.4}, FEATS: [{k: 'mgn', dir: 1, kind: 'value', label: 'Goal diff/game'}, {k: 'gfpg', dir: 1, kind: 'rank', label: 'Goals for/game'},
