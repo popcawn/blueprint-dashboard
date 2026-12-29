@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -1298,7 +1298,28 @@
      "team": "Olympiacos"
     }
    ]
+  },
+  {
+   "id": "s56",
+   "book": "DraftKings",
+   "stake": 11.0,
+   "pays": 1721.61,
+   "added": "2026-12-29",
+   "legs": [
+    {
+     "lg": "nba",
+     "team": "Boston Celtics"
+    },
+    {
+     "lg": "liiga",
+     "team": "SaiPa"
+    },
+    {
+     "lg": "urc",
+     "team": "Leinster"
+    }
+   ]
   }
  ],
- "bankroll": 443.83
+ "bankroll": 432.83
 }
