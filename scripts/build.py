@@ -153,7 +153,7 @@ def _value_plays(teams, maxcat, sport=None):
         # EV >= +20%. NBL: chalky (the minor premier won 11/17; the model's #1 12/17) -> the board's #1 or #2 by fair odds, EV >= +20%,
         # before the play-in. Both <= +2500. No title-price history -> small stakes. Last-season rewind (baseball-blueprint/pro/weekly-2526.py):
         # EuroLeague champ Olympiacos #1 from 65% of the season on, NBL champ Sydney #1 from late December.
-        # (2026-11-25) NBL tiers = 3 fixed checks that pass the hidden-season test (scripts/pro/nbl.mjs FEATS), Super Rugby 2; the value rules here do not use them.
+        # (2026-11-25; 5 since 12-29) NBL tiers = 5 fixed checks that pass the hidden-season test (scripts/pro/nbl.mjs FEATS), Super Rugby 2; the value rules here do not use them.
         top2 = {t["name"] for t in sorted([t for t in teams if t.get("fair_pct")], key=lambda t: -t["fair_pct"])[:2]}
         for t in teams:
             p = _price_num(t.get("market"))

@@ -41,7 +41,10 @@ const L = {label: 'NBL', first: 2003, fmtFirst: 2009, P: {half: 120, lam: 3, sig
   // Misses: 2007-08 Melbourne (1/3), 2023-24 Tasmania (0/3). `cut` = fixed cutoff (tiers.mjs `cutoffs`), not re-derived from the champions.
   // Replaced the 5 every-champion checks (ladder position, points for, points against, rating, form), whose own hidden-season test FAILED:
   // champion 5/5 in only 16/23 (9/12 | 7/11), log-loss 1.51 v 1.71 | 1.87 v 1.53 (worse than a coin flip in the 2nd half).
-  FEATS: [{k: 'wp', dir: 1, kind: 'rank', cut: 2, label: 'Win%'}, {k: 'hwp', dir: 1, kind: 'rank', cut: 2, label: 'Home win%'}, {k: 'idx', dir: 1, kind: 'rank', cut: 2, label: 'Index'}],
+  FEATS: [{k: 'wp', dir: 1, kind: 'rank', cut: 2, label: 'Win%'}, {k: 'hwp', dir: 1, kind: 'rank', cut: 2, label: 'Home win%'}, {k: 'idx', dir: 1, kind: 'rank', cut: 2, label: 'Index'},
+    // 2026-12-29 (user: "can you bring nbl up to 5?"): rating and away win% top-4 added -- still 21/23, log-loss 0.773 v 0.833 (0.739 v 0.855 | 0.809 = 0.809); they
+    // spread the lower tiers. Any other pair picked by the hidden-season test did worse (14-18 of 23): pro/nbl-more-checks.mjs in baseball-blueprint.
+    {k: 'rtg', dir: 1, kind: 'rank', cut: 4, label: 'Rating'}, {k: 'awp', dir: 1, kind: 'rank', cut: 4, label: 'Away win%'}],
   // index (`node nbl.mjs index`): champion's rank inside the finals field avg #1.35, #1 in 16/23, top-3 23/23 (1st half #1.33 | 2nd #1.36);
   // rating alone #1.70 (#1.83 | #1.55), win% alone #1.48 (#1.25 | #1.73) -> beats the rating in both halves
   IDXW: {wp: 50, rtg: 25, hwp: 25}};
