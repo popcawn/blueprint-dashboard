@@ -29,10 +29,10 @@ It only counts picks that were saved, with real prices, before the playoffs star
 - Slips are logged with `python tools/slip.py` so the stake leaves the bankroll.
 - **Every stake comes from `python tools/stake.py <board>:<team> ... --odds +N`** (rules in its header; evidence in
   `baseball-blueprint/study/sizing-calibration.py` and `sizing-calib-check.py`):
-  1. The chance used is the board's % mixed with the books' %, never above the more confident of the two. On 18 seasons of real prices the
-     mix beat the board alone and the books alone in both halves; full trust in the board was the worse choice. NFL: the books' % only.
+  1. The chance used is the board's own %, on every board (user's call, 2026-12-29). On 18 seasons of real prices a board x books mix did
+     better in both halves, so these stakes run bigger than the tested version.
   2. Kelly with the open slips counted, and never more than Kelly on the ticket alone.
   3. Half of that on boards tested against real prices (NBA, NHL, MLB, men's college hoops), a quarter everywhere else.
-  4. $0 when there is no value on the chance used, when the board is in its playoffs, or when a team on the ticket already carries
+  4. $0 when there is no value on the board's chance, when the board is in its playoffs, or when a team on the ticket already carries
      20% or more of the open stakes.
 - `python tools/stake.py --exposure` shows what is riding on what.
