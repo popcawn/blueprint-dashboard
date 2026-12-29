@@ -316,7 +316,7 @@ def site_tiers(name, data):
     # World Juniors: the engine's own 5 checks since 2026-12-29 (user: "can you add more criteria", then "yes"). From 12-27 it kept only goal diff + pre-tournament
     # rating; with goals for, regulation wins and top-5 rating back, the hidden champion still passes 30/31 and log-loss is lower in both halves
     # (1.322 v 1.416 | 1.625 v 1.644), ~3.7 teams v ~4.0. Medals / opponent-adjusted margin / worst game / best win did not help (pro/wjc-more-checks.mjs).
-    elif name in ("nwsl", "cfl", "del"):   # one check kept / one new
+    elif name in ("nwsl", "cfl", "del"):   # one check kept / one new / one + the engine's own
         if name == "nwsl": keep = [3]   # goals against/game <= 1.09 (every champion; 8/8, ~3 teams a season)
         else: keep = None
         if keep is not None:
@@ -329,11 +329,14 @@ def site_tiers(name, data):
                 except (TypeError, ValueError): pl = None
                 t["q"] = [pl is not None and pl <= 2]; t["vals"] = [str(pl) if pl else "—"]; t["score"] = sum(t["q"])
             data["cats"], data["labels"] = ["Division place ≤ 2"], ["Division place"]
-        else:   # del: index >= 81.4 (the cutoff 80% of the 25 champions cleared; 20/25, ~2.6 teams)
+        else:   # del: index >= 81.4 (the cutoff 80% of the 25 champions cleared; 20/25, ~2.6 teams) + (2026-12-29, user: "can you raise del to 5") four of the
+            # engine's own every-champion checks. Hidden-season test: 5 of 5 = the same 20/25 and ~2.6 teams as the index alone, same log-loss in both halves
+            # (1.918 | 1.117); tighter extra cutoffs were worse (pro/del-more-checks.mjs). They only spread the teams below the top tier.
+            keep = [0, 1, 2, 4]   # goals for, rating, regulation wins, away pts% (home pts% left out)
+            data["cats"] = ["Index ≥ 81.4"] + [data["cats"][i] for i in keep]; data["labels"] = ["Index"] + [data["labels"][i] for i in keep]
             for t in T:
                 ok = t.get("index") is not None and t["index"] >= 81.4
-                t["q"] = [ok]; t["vals"] = [f"{t['index']:.1f}" if t.get("index") is not None else "—"]; t["score"] = int(ok)
-            data["cats"], data["labels"] = ["Index ≥ 81.4"], ["Index"]
+                t["q"] = [ok] + [t["q"][i] for i in keep]; t["vals"] = [f"{t['index']:.1f}" if t.get("index") is not None else "—"] + [t["vals"][i] for i in keep]; t["score"] = sum(t["q"])
 
 def signal_status(sport, gp):
     trust, firm = SIGNAL_THRESH[sport]
