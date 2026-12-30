@@ -1,7 +1,7 @@
 {
   "sport": "World Juniors",
   "season": "2027",
-  "generated": "2026-12-28T13:43:55Z",
+  "generated": "2026-12-30T11:04:05Z",
   "cats": [
     "Goal diff/game \u2265 +1.00",
     "Pre-tournament rating \u2265 +0.575"
@@ -14,209 +14,209 @@
     {
       "name": "Canada",
       "conf": null,
-      "rec": "1-0 \u00b7 +4",
-      "gp": 1,
+      "rec": "3-0 \u00b7 +17",
+      "gp": 3,
       "score": 2,
       "q": [
         true,
         true
       ],
       "vals": [
-        "+4.00 #1",
+        "+5.67 #1",
         "+2.37 #1"
       ],
       "index": 100,
-      "rtg": 2.46,
+      "rtg": 2.72,
       "reg": null,
       "pos": null,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 34.5,
-      "fair_odds": "+190",
+      "fair_pct": 43.0,
+      "fair_odds": "+133",
       "read": null,
-      "mk": -125,
-      "market": "-125",
-      "ev": -38,
+      "mk": -135,
+      "market": "-135",
+      "ev": -25,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -38
+        "ev": -25
       },
       "books": {
-        "DraftKings": -145,
-        "FanDuel": -125
+        "FanDuel": -135,
+        "DraftKings": -150
       }
     },
     {
       "name": "USA",
       "conf": null,
-      "rec": "1-0 \u00b7 +3",
-      "gp": 1,
+      "rec": "3-0 \u00b7 +5",
+      "gp": 3,
       "score": 2,
       "q": [
         true,
         true
       ],
       "vals": [
-        "+3.00 #3",
+        "+1.67 #3",
         "+1.85 #3"
       ],
-      "index": 85.6,
-      "rtg": 1.67,
+      "index": 80.5,
+      "rtg": 1.58,
       "reg": null,
       "pos": null,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 17.6,
-      "fair_odds": "+468",
+      "fair_pct": 16.8,
+      "fair_odds": "+494",
       "read": null,
-      "mk": 400,
-      "market": "+400",
-      "ev": -12,
+      "mk": 370,
+      "market": "+370",
+      "ev": -21,
       "verdict": {
         "kind": "fade",
         "label": "fade",
-        "ev": -12
+        "ev": -21
       },
       "books": {
-        "DraftKings": 400,
-        "FanDuel": 350
+        "FanDuel": 360,
+        "DraftKings": 370
       }
     },
     {
       "name": "Finland",
       "conf": null,
-      "rec": "2-0 \u00b7 +6",
-      "gp": 2,
+      "rec": "2-0-1 \u00b7 +5",
+      "gp": 3,
       "score": 2,
       "q": [
         true,
         true
       ],
       "vals": [
-        "+3.00 #3",
+        "+1.67 #3",
         "+1.13 #5"
       ],
-      "index": 81,
-      "rtg": 1.42,
+      "index": 75.5,
+      "rtg": 1.28,
       "reg": null,
       "pos": null,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 16.2,
-      "fair_odds": "+518",
+      "fair_pct": 13.9,
+      "fair_odds": "+619",
       "read": null,
-      "mk": 900,
-      "market": "+900",
-      "ev": 62,
+      "mk": 950,
+      "market": "+950",
+      "ev": 46,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 62
+        "ev": 46
       },
       "books": {
-        "DraftKings": 900,
-        "FanDuel": 900
+        "FanDuel": 950,
+        "DraftKings": 750
+      }
+    },
+    {
+      "name": "Czechia",
+      "conf": null,
+      "rec": "3-0 \u00b7 +11",
+      "gp": 3,
+      "score": 2,
+      "q": [
+        true,
+        true
+      ],
+      "vals": [
+        "+3.67 #2",
+        "+1.62 #4"
+      ],
+      "index": 79.8,
+      "rtg": 1.54,
+      "reg": null,
+      "pos": null,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 13.8,
+      "fair_odds": "+622",
+      "read": null,
+      "mk": 700,
+      "market": "+700",
+      "ev": 11,
+      "verdict": {
+        "kind": "value",
+        "label": "value",
+        "ev": 11
+      },
+      "books": {
+        "FanDuel": 700,
+        "DraftKings": 600
       }
     },
     {
       "name": "Sweden",
       "conf": null,
-      "rec": "1-1 \u00b7 +0",
-      "gp": 2,
+      "rec": "2-1 \u00b7 +1",
+      "gp": 3,
       "score": 1,
       "q": [
         false,
         true
       ],
       "vals": [
-        "+0.00 #5",
+        "+0.33 #5",
         "+2.12 #2"
       ],
-      "index": 86.2,
-      "rtg": 1.7,
+      "index": 77.4,
+      "rtg": 1.39,
       "reg": null,
       "pos": null,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 15.5,
-      "fair_odds": "+545",
+      "fair_pct": 11.6,
+      "fair_odds": "+761",
       "read": null,
-      "mk": 650,
-      "market": "+650",
-      "ev": 16,
+      "mk": 750,
+      "market": "+750",
+      "ev": -1,
       "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 16
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": -1
       },
       "books": {
-        "DraftKings": 650,
-        "FanDuel": 600
-      }
-    },
-    {
-      "name": "Czechia",
-      "conf": null,
-      "rec": "2-0 \u00b7 +8",
-      "gp": 2,
-      "score": 2,
-      "q": [
-        true,
-        true
-      ],
-      "vals": [
-        "+4.00 #1",
-        "+1.62 #4"
-      ],
-      "index": 84.4,
-      "rtg": 1.6,
-      "reg": null,
-      "pos": null,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 15.2,
-      "fair_odds": "+559",
-      "read": null,
-      "mk": 700,
-      "market": "+700",
-      "ev": 21,
-      "verdict": {
-        "kind": "value",
-        "label": "value",
-        "ev": 21
-      },
-      "books": {
-        "DraftKings": 550,
-        "FanDuel": 700
+        "FanDuel": 600,
+        "DraftKings": 750
       }
     },
     {
       "name": "Slovakia",
       "conf": null,
-      "rec": "0-1 \u00b7 -3",
-      "gp": 1,
+      "rec": "0-2 \u00b7 -4",
+      "gp": 2,
       "score": 0,
       "q": [
         false,
         false
       ],
       "vals": [
-        "-3.00 #7",
+        "-2.00 #6",
         "-0.44 #6"
       ],
-      "index": 43,
-      "rtg": -0.67,
+      "index": 43.6,
+      "rtg": -0.58,
       "reg": null,
       "pos": null,
       "minor_pct": null,
@@ -224,75 +224,37 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 0.5,
-      "fair_odds": "+18627",
+      "fair_odds": "+20143",
       "read": null,
-      "mk": 5500,
-      "market": "+5500",
-      "ev": -70,
+      "mk": 6500,
+      "market": "+6500",
+      "ev": -67,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -70
+        "ev": -67
       },
       "books": {
-        "DraftKings": 3500,
-        "FanDuel": 5500
+        "FanDuel": 6500,
+        "DraftKings": 5000
       }
     },
     {
       "name": "Switzerland",
       "conf": null,
-      "rec": "1-1 \u00b7 -3",
-      "gp": 2,
+      "rec": "1-2 \u00b7 -6",
+      "gp": 3,
       "score": 0,
       "q": [
         false,
         false
       ],
       "vals": [
-        "-1.50 #6",
+        "-2.00 #6",
         "-0.65 #7"
       ],
-      "index": 35.9,
-      "rtg": -1.06,
-      "reg": null,
-      "pos": null,
-      "minor_pct": null,
-      "premier": false,
-      "alive": null,
-      "bet_ok": true,
-      "fair_pct": 0.3,
-      "fair_odds": "+33457",
-      "read": null,
-      "mk": 30000,
-      "market": "+30000",
-      "ev": -10,
-      "verdict": {
-        "kind": "fade",
-        "label": "fade",
-        "ev": -10
-      },
-      "books": {
-        "DraftKings": 10000,
-        "FanDuel": 30000
-      }
-    },
-    {
-      "name": "Latvia",
-      "conf": null,
-      "rec": "0-1 \u00b7 -3",
-      "gp": 1,
-      "score": 0,
-      "q": [
-        false,
-        false
-      ],
-      "vals": [
-        "-3.00 #7",
-        "-1.11 #8"
-      ],
-      "index": 33.9,
-      "rtg": -1.17,
+      "index": 34.3,
+      "rtg": -1.12,
       "reg": null,
       "pos": null,
       "minor_pct": null,
@@ -300,37 +262,75 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 0.2,
-      "fair_odds": "+50000+",
+      "fair_odds": "+44543",
       "read": null,
       "mk": 50000,
       "market": "+50000",
-      "ev": -7,
+      "ev": 12,
+      "verdict": {
+        "kind": "longshot",
+        "label": "longshot value",
+        "ev": 12
+      },
+      "books": {
+        "FanDuel": 50000,
+        "DraftKings": 10000
+      }
+    },
+    {
+      "name": "Latvia",
+      "conf": null,
+      "rec": "0-2 \u00b7 -10",
+      "gp": 2,
+      "score": 0,
+      "q": [
+        false,
+        false
+      ],
+      "vals": [
+        "-5.00 #10",
+        "-1.11 #8"
+      ],
+      "index": 25.5,
+      "rtg": -1.64,
+      "reg": null,
+      "pos": null,
+      "minor_pct": null,
+      "premier": false,
+      "alive": null,
+      "bet_ok": true,
+      "fair_pct": 0.1,
+      "fair_odds": "+50000+",
+      "read": null,
+      "mk": 100000,
+      "market": "+100000",
+      "ev": -4,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": -7
+        "ev": -4
       },
       "books": {
-        "DraftKings": 50000,
-        "FanDuel": 35000
+        "FanDuel": 100000,
+        "DraftKings": 50000
       }
     },
     {
       "name": "Germany",
       "conf": null,
-      "rec": "0-2 \u00b7 -6",
-      "gp": 2,
+      "rec": "0-3 \u00b7 -7",
+      "gp": 3,
       "score": 0,
       "q": [
         false,
         false
       ],
       "vals": [
-        "-3.00 #7",
+        "-2.33 #8",
         "-2.22 #9"
       ],
-      "index": 16.9,
-      "rtg": -2.1,
+      "index": 21.3,
+      "rtg": -1.88,
       "reg": null,
       "pos": null,
       "minor_pct": null,
@@ -342,74 +342,70 @@
       "read": null,
       "mk": 100000,
       "market": "+100000",
-      "ev": -94,
+      "ev": -80,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -94
+        "ev": -80
       },
       "books": {
-        "DraftKings": 25000,
-        "FanDuel": 100000
+        "FanDuel": 100000,
+        "DraftKings": 80000
       }
     },
     {
       "name": "Norway",
       "conf": null,
-      "rec": "0-1-1 \u00b7 -6",
-      "gp": 2,
+      "rec": "0-2-1 \u00b7 -12",
+      "gp": 3,
       "score": 0,
       "q": [
         false,
         false
       ],
       "vals": [
-        "-3.00 #7",
+        "-4.00 #9",
         "-3.56 #10"
       ],
       "index": 0,
-      "rtg": -3.03,
+      "rtg": -3.13,
       "reg": null,
       "pos": null,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.0,
-      "fair_odds": "+50000+",
+      "fair_pct": null,
+      "fair_odds": null,
       "read": null,
       "mk": 100000,
       "market": "+100000",
-      "ev": -98,
-      "verdict": {
-        "kind": "bigfade",
-        "label": "big fade",
-        "ev": -98
-      },
+      "ev": null,
+      "verdict": null,
       "books": {
-        "DraftKings": 80000,
-        "FanDuel": 100000
+        "FanDuel": 100000,
+        "DraftKings": 80000
       }
     }
   ],
   "odds_remaining": null,
   "market_name": "FanDuel / DraftKings",
-  "market_asof": "Dec 28",
+  "market_asof": "Dec 30",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2027,
   "premier": null,
-  "games_left": 12,
+  "games_left": 6,
   "sims": 50000,
   "hfa2": null,
   "sig": 2.6,
   "prediction": {
     "pick": "Canada",
-    "why": "<b>Canada</b> is the model's #1: 34.5% to win the World Junior title (fair +190). 12 group games left are simulated, then the knockout round (50,000 runs). Bet window open until the first quarterfinal (Jan 2). Ratings see game results only, not rosters."
+    "why": "<b>Canada</b> is the model's #1: 43.0% to win the World Junior title (fair +133). 6 group games left are simulated, then the knockout round (50,000 runs). Bet window open until the first quarterfinal (Jan 2). Ratings see game results only, not rosters."
   },
-  "season_pct": 40,
-  "gp_min": 1,
-  "gp_max": 2,
+  "season_pct": 70,
+  "gp_min": 2,
+  "gp_max": 3,
   "bet_url": [
     [
       "DraftKings",
@@ -426,7 +422,7 @@
     "status": "firming",
     "emoji": "\ud83d\udfe1",
     "label": "Firming up",
-    "note": "2 of 4 group games in. Ratings come from past World Juniors (tested: beat simple baselines before a puck drops, #1 won 13 of 31); they don't see this year's rosters. Sharper after the group stage."
+    "note": "3 of 4 group games in. Ratings come from past World Juniors (tested: beat simple baselines before a puck drops, #1 won 13 of 31); they don't see this year's rosters. Sharper after the group stage."
   },
   "sig_th": {
     "firm": 0,
@@ -434,15 +430,15 @@
     "games": 4
   },
   "book_dates": {
-    "DraftKings": "2026-12-28",
-    "FanDuel": "2026-12-28"
+    "FanDuel": "2026-12-30",
+    "DraftKings": "2026-12-30"
   },
   "value_plays": [
     {
       "name": "Finland",
-      "ev": 62,
-      "market": "+900",
-      "fair_odds": "+518"
+      "ev": 46,
+      "market": "+950",
+      "fair_odds": "+619"
     }
   ],
   "alias": {
