@@ -133,6 +133,7 @@
   .ppimgwrap{max-height:260px;overflow:auto;border-radius:9px} .ppimgwrap img{width:100%;display:block;margin:8px 0}
   @media(max-width:620px){.ppgrid:has(img:not([hidden])){grid-template-columns:1fr}}
   .btn.sm{padding:6px 12px;font-size:12.5px}
+  @media(max-width:620px){.dropt{display:none}}
   label.btn{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 
   /* ---- Season clock (side panel) + each board's season timeline (2026-11-07) ---- */
@@ -440,9 +441,9 @@
 </main><aside class="side" aria-label="Blends and season clock"><section class="bl" id="blends"></section><div class="clock" id="clock"></div></aside></div>
 <div class="pop" id="ppop"><div class="box wide">
   <b id="pptitle">Update prices</b>
-  <p>Add a <b>screenshot</b> of the sportsbook's title-odds board — tap Screenshot, <b>paste</b> it (Ctrl+V, or long-press the box → Paste), or drag it in — or paste prices as text, one per line (<code>Nashville SC: +350</code>). Check them before saving. Saving writes them to the site and rebuilds this board (~2–3 min). Prices count as current for 14 days. Each book is kept separately: add the FanDuel screenshot, switch the book to DraftKings and add that one too, then <b>one Save</b> keeps both — the board shows both and uses the better price. The book switches on its own when the screenshot's colors make it clear (DraftKings green, FanDuel blue).</p>
+  <p>Add a <b>screenshot</b> of the sportsbook's title-odds board — tap Screenshot, or copy one and tap <b>Paste</b> (Ctrl+V works too), or drag it in — or paste prices as text, one per line (<code>Nashville SC: +350</code>). Check them before saving. Saving writes them to the site and rebuilds this board (~2–3 min). Prices count as current for 14 days. Each book is kept separately: add the FanDuel screenshot, switch the book to DraftKings and add that one too, then <b>one Save</b> keeps both — the board shows both and uses the better price. The book switches on its own when the screenshot's colors make it clear (DraftKings green, FanDuel blue).</p>
   <div class="pprow"><select id="ppbook" aria-label="Sportsbook" onchange="ppSwitch()"><option>DraftKings</option><option>FanDuel</option></select>
-    <label class="btn ghost sm">Screenshot<input id="ppimg" type="file" accept="image/*" hidden onchange="if(this.files[0])ocrPrices(this.files[0])"></label><a class="pplink" href="#" onclick="return chgTok()">Change token</a></div>
+    <label class="btn ghost sm">Screenshot<input id="ppimg" type="file" accept="image/*" hidden onchange="if(this.files[0])ocrPrices(this.files[0])"></label><button class="btn ghost sm" type="button" onclick="pasteShots('ppstat',fs=>ocrPrices(fs[0]))">Paste</button><a class="pplink" href="#" onclick="return chgTok()">Change token</a></div>
   <div class="ppbknote" id="ppbknote" hidden></div>
   <div class="ppbknote warn" id="ppwarn" hidden></div>
   <div class="ppbooks" id="ppbooks"></div>
@@ -458,7 +459,7 @@
 <div class="pop" id="bkop"><div class="box wide">
   <b>Update prices — all boards at once</b>
   <p>Pick <b>all</b> your sportsbook screenshots in one go — any leagues, FanDuel and DraftKings mixed, a long list split over several screenshots is fine. Each one is read, matched to its board and book, and listed below. Check the counts (open a row to see or fix its prices, or change its board/book), then <b>one Save</b> updates every board and rebuilds them together. Boards already in their playoffs are skipped (you never bet within them).</p>
-  <div class="pprow"><label class="btn sm">Pick screenshots<input id="bkimg" type="file" accept="image/*" multiple hidden onchange="bulkAdd(this.files);this.value=''"></label><span class="sub">or paste / drop images here</span></div>
+  <div class="pprow"><label class="btn sm">Pick screenshots<input id="bkimg" type="file" accept="image/*" multiple hidden onchange="bulkAdd(this.files);this.value=''"></label><button class="btn ghost sm" type="button" onclick="pasteShots('bkstat',bulkAdd)">Paste</button><span class="sub dropt">or drop images here</span></div>
   <div class="ppstat" id="bkstat"></div>
   <div id="bklist" class="bklist"></div>
   <div class="pfoot"><button class="btn ghost" onclick="closeBulk()">Cancel</button><button class="btn" id="bksave" onclick="bulkSave()" disabled>Save all &amp; rebuild</button></div>
@@ -1102,7 +1103,7 @@ function closeBulk(){ document.getElementById("bkop").classList.remove("on"); }
 async function bulkAdd(files){ const fs=[...(files||[])].filter(f=>f.type&&f.type.startsWith("image/")); if(!fs.length) return;
   for(const f of fs) BK.push({id:BK.length,file:f,url:URL.createObjectURL(f),state:"waiting"}); bulkDraw(); if(_bkBusy) return; _bkBusy=true;
   const st=document.getElementById("bkstat");
-  try{ for(const it of BK.filter(x=>x.state==="waiting")){ it.state="reading"; bulkDraw();
+  try{ for(let it;(it=BK.find(x=>x.state==="waiting"));){ it.state="reading"; bulkDraw();
       try{ const {A,B,C,book}=await ocrRead(it.file,t=>{ st.textContent=`Screenshot ${it.id+1} of ${BK.length}: ${t}`; });
         it.D={A,B}; it.book=book||"DraftKings"; it.bookGuess=!book; it.cand={};
         for(const k of bulkBoards(null)) it.cand[k]=ocrPair(A,B,DATA[k].teams||[],k,C).rows;
@@ -1348,6 +1349,12 @@ function trustDetails(d){
 function closePP(){ document.getElementById("ppop").classList.remove("on"); }
 document.addEventListener("paste",e=>{ const bk=document.getElementById("bkop"); if(!bk||!bk.classList.contains("on")) return;
   const fs=[...((e.clipboardData&&e.clipboardData.files)||[])].filter(f=>f.type.startsWith("image/")); if(fs.length){ e.preventDefault(); bulkAdd(fs); } });
+// (2026-12-30) Paste button: phones have no Ctrl+V. Reads the copied image(s) from the clipboard; the phone asks to allow it
+async function pasteShots(stId,add){ const st=document.getElementById(stId), say=t=>{ st.innerHTML=`<span class="r">${t}</span>`; };
+  if(!navigator.clipboard||!navigator.clipboard.read) return say("This browser can't paste from a button — use the screenshot button instead.");
+  let items; try{ items=await navigator.clipboard.read(); } catch(e){ return say("Paste wasn't allowed — tap Paste again and allow it, or use the screenshot button."); }
+  const fs=[]; try{ for(const it of items){ const t=it.types.find(x=>x.startsWith("image/")); if(t){ const b=await it.getType(t); fs.push(new File([b],"pasted",{type:b.type||t})); } } } catch(e){ return say("Couldn't read the copied image — copy it again, or use the screenshot button."); }
+  if(!fs.length) return say("No screenshot copied — copy one first, then tap Paste."); st.textContent=""; add(fs); }
 document.addEventListener("dragover",e=>{ const bk=document.getElementById("bkop"); if(bk&&bk.classList.contains("on")) e.preventDefault(); });
 document.addEventListener("drop",e=>{ const bk=document.getElementById("bkop"); if(!bk||!bk.classList.contains("on")) return; e.preventDefault(); bulkAdd((e.dataTransfer&&e.dataTransfer.files)||[]); });
 function chgTok(){ document.getElementById("tok").value=tok(); document.getElementById("pop").classList.add("on"); return false; }   // opens above the price box; prices stay put
