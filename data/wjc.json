@@ -1,7 +1,7 @@
 {
   "sport": "World Juniors",
   "season": "2027",
-  "generated": "2027-01-01T15:53:07Z",
+  "generated": "2027-01-01T20:58:05Z",
   "cats": [
     "Goal diff/game \u2265 +1.00",
     "Pre-tournament rating \u2265 +0.575"
@@ -33,7 +33,7 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 49.7,
+      "fair_pct": 49.9,
       "fair_odds": "+101",
       "read": null,
       "mk": -130,
@@ -71,8 +71,8 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 24.3,
-      "fair_odds": "+311",
+      "fair_pct": 24.1,
+      "fair_odds": "+315",
       "read": null,
       "mk": 280,
       "market": "+280",
@@ -110,7 +110,7 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 13.1,
-      "fair_odds": "+665",
+      "fair_odds": "+664",
       "read": null,
       "mk": 900,
       "market": "+900",
@@ -147,16 +147,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 7.1,
-      "fair_odds": "+1299",
+      "fair_pct": 7.0,
+      "fair_odds": "+1319",
       "read": null,
       "mk": 1400,
       "market": "+1400",
-      "ev": 7,
+      "ev": 6,
       "verdict": {
         "kind": "small",
         "label": "small value",
-        "ev": 7
+        "ev": 6
       },
       "books": {
         "DraftKings": 1200,
@@ -185,16 +185,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 5.1,
-      "fair_odds": "+1862",
+      "fair_pct": 5.2,
+      "fair_odds": "+1814",
       "read": null,
       "mk": 900,
       "market": "+900",
-      "ev": -49,
+      "ev": -48,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -49
+        "ev": -48
       },
       "books": {
         "DraftKings": 900,
@@ -224,15 +224,15 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 0.3,
-      "fair_odds": "+30203",
+      "fair_odds": "+29662",
       "read": null,
       "mk": 30000,
       "market": "+30000",
-      "ev": -1,
+      "ev": 1,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": -1
+        "ev": 1
       },
       "books": {
         "DraftKings": 25000,
@@ -262,15 +262,15 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 0.3,
-      "fair_odds": "+37494",
+      "fair_odds": "+33013",
       "read": null,
       "mk": 5000,
       "market": "+5000",
-      "ev": -86,
+      "ev": -85,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -86
+        "ev": -85
       },
       "books": {
         "DraftKings": 5000,
@@ -304,11 +304,11 @@
       "read": null,
       "mk": 100000,
       "market": "+100000",
-      "ev": -64,
+      "ev": -66,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -64
+        "ev": -66
       },
       "books": {
         "DraftKings": 100000,
@@ -389,7 +389,7 @@
   "sig": 2.6,
   "prediction": {
     "pick": "Canada",
-    "why": "<b>Canada</b> is the model's #1: 49.7% to win the World Junior title (fair +101). 0 group games left are simulated, then the knockout round (50,000 runs). Bet window open until the first quarterfinal (Jan 2). Ratings see game results only, not rosters."
+    "why": "<b>Canada</b> is the model's #1: 49.9% to win the World Junior title (fair +101). 0 group games left are simulated, then the knockout round (50,000 runs). Bet window open until the first quarterfinal (Jan 2). Ratings see game results only, not rosters."
   },
   "season_pct": 100,
   "gp_min": 4,
@@ -426,7 +426,7 @@
       "name": "Finland",
       "ev": 31,
       "market": "+900",
-      "fair_odds": "+665"
+      "fair_odds": "+664"
     }
   ],
   "alias": {
