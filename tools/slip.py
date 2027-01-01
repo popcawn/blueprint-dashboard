@@ -1,5 +1,6 @@
 """Log, remove or cash out a futures slip in data/slips.json AND move the money, so the two can't drift apart.
   python tools/slip.py add DraftKings 6 3024 swissnl:"EV Zug" liiga:SaiPa      stake leaves the bankroll
+  python tools/slip.py addfree DraftKings 4.35 10764.29 liiga:SaiPa ...         bonus / Crown Cash bet: stake 0 (nothing leaves the bankroll), "free" = the bonus used
   python tools/slip.py cashout s44 4.50        slip removed, the cash-out goes back in
   python tools/slip.py remove s44              slip was never placed: the stake goes back in
   python tools/slip.py check                   compares the staged file with HEAD (run by .git/hooks/pre-commit)
@@ -24,7 +25,7 @@ def main(a):
         g = lambda ref: json.loads(subprocess.run(["git", "show", ref + ":data/slips.json"], cwd=ROOT, capture_output=True, check=True).stdout.decode("utf-8"))
         e = check(g("HEAD"), g("")); print(e or "slips and bankroll agree"); return 1 if e else 0
     s = load()
-    if a[0] == "add":
+    if a[0] in ("add", "addfree"):
         book, stake, pays, legs = a[1], float(a[2]), float(a[3]), [dict(zip(("lg", "team"), x.split(":", 1))) for x in a[4:]]
         assert legs and stake > 0 and pays > stake, "need a stake, a bigger payout and at least one leg"
         for l in legs:
@@ -32,6 +33,7 @@ def main(a):
             assert l["team"] in names, f"{l['team']!r} is not on the {l['lg']} board: {names}"
         i = "s%02d" % (max(int(x["id"][1:]) for x in s["slips"]) + 1)
         s["slips"].append({"id": i, "book": book, "stake": stake, "pays": pays, "added": datetime.date.today().isoformat(), "legs": legs}); move = -stake
+        if a[0] == "addfree": s["slips"][-1].update(stake=0, free=stake); move = 0.0
     else:
         i = a[1]; x = next(x for x in s["slips"] if x["id"] == i); s["slips"].remove(x); move = float(a[2]) if a[0] == "cashout" else x["stake"]
     s["bankroll"] = round(s["bankroll"] + move, 2); save(s)
