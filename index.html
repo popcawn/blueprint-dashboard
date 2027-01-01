@@ -1284,9 +1284,14 @@ function timeline(d,pct){
     :p.k==="po"?`<span class="dot po"></span><span><b>Playoffs — your window is closed</b> · ${L.title} ${fD(L,"final")}${p.days>0?` (in ${plural(p.days,"day")})`:" (today)"}</span>`
     :p.over?`<span class="dot off"></span><span><b>Season over</b> · next season ${L.next?`starts ${fD(L,"next")} (in ${plural(p.days,"day")})`:"TBA"}</span>`
     :`<span class="dot off"></span><span><b>Offseason</b> · starts ${fD(L,"start")} (in ${plural(p.days,"day")})</span>`;
-  const sm=sigMarks(d,L,st,po||fi), z=sm?`<b class="tz e" style="width:${100*sm.f}%"></b><b class="tz f" style="left:${100*sm.f}%;width:${100*(sm.tr-sm.f)}%"></b><b class="tz t" style="left:${100*sm.tr}%;width:${100*(1-sm.tr)}%"></b>`:"";
-  const tk=sm?`<span class="tl-tk f" style="left:${regW*sm.f}%" title="Firming up from ${sm.fLab} (~${fMD(sm.fDate)})"></span><span class="tl-tk t" style="left:${regW*sm.tr}%" title="Trust the board from ${sm.trLab} (~${fMD(sm.tDate)})"></span>`:"";
-  const ck=sm?`<div class="tl-ck"><span><i class="e"></i>Too early</span> → <span><i class="f"></i>Firming up at ${sm.fLab} <b>~${fMD(sm.fDate)}</b></span> → <span><i class="t"></i>Trust at ${sm.trLab} <b>~${fMD(sm.tDate)}</b></span></div>`:"";
+  const sm=sigMarks(d,L,st,po||fi);
+  // (2027-01-01, user: "ahl bar still shows firming up") the signal counts the team with the MOST games, the bar fills by the league average: a mark the board has
+  // already passed is pulled back to the fill, so the bar never sits in an earlier zone than the chip says
+  if(sm&&p.k==="open"){ const g=d&&d.signal&&d.signal.status, q=played/100;
+    if(g==="trust"&&sm.tr>q){ sm.tr=q; sm.tNow=true; } if((g==="trust"||g==="firming")&&sm.f>q){ sm.f=q; sm.fNow=true; } }
+  const z=sm?`<b class="tz e" style="width:${100*sm.f}%"></b><b class="tz f" style="left:${100*sm.f}%;width:${100*(sm.tr-sm.f)}%"></b><b class="tz t" style="left:${100*sm.tr}%;width:${100*(1-sm.tr)}%"></b>`:"";
+  const tk=sm?`<span class="tl-tk f" style="left:${regW*sm.f}%" title="Firming up from ${sm.fLab}${sm.fNow?" (reached)":` (~${fMD(sm.fDate)})`}"></span><span class="tl-tk t" style="left:${regW*sm.tr}%" title="Trust the board from ${sm.trLab}${sm.tNow?" (reached)":` (~${fMD(sm.tDate)})`}"></span>`:"";
+  const ck=sm?`<div class="tl-ck"><span><i class="e"></i>Too early</span> → <span><i class="f"></i>Firming up at ${sm.fLab} <b>${sm.fNow?"reached":"~"+fMD(sm.fDate)}</b></span> → <span><i class="t"></i>Trust at ${sm.trLab} <b>${sm.tNow?"reached":"~"+fMD(sm.tDate)}</b></span></div>`:"";
   return `<div class="tl"><div class="tl-bar${po?"":" nopo"}"><span class="tl-reg" style="width:${regW}%">${z}<i style="width:${played}%"></i></span>`+tk
     +(po?`<span class="tl-po" style="width:${100-regW}%"><i style="width:${poFill}%"></i></span>`:"")
     +(p.k==="po"?`<span class="tl-now" style="left:${100*(now-st)/span}%" title="today"></span>`:"")
