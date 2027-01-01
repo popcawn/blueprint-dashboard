@@ -6563,5 +6563,114 @@
    "DraftKings": "2026-12-29",
    "FanDuel": "2026-12-29"
   }
+ },
+ {
+  "date": "2027-01-01",
+  "gp": 18,
+  "mx": 5,
+  "teams": {
+   "Michigan Wolverines": {
+    "sc": 5,
+    "idx": 98.8,
+    "fp": 22.1,
+    "mkt": "+500",
+    "ev": 32
+   },
+   "South Carolina Gamecocks": {
+    "sc": 5,
+    "idx": 98.3,
+    "fp": 21.0,
+    "mkt": "+140",
+    "ev": -50
+   },
+   "LSU Tigers": {
+    "sc": 5,
+    "idx": 96.8,
+    "fp": 18.0,
+    "mkt": "+1200",
+    "ev": 134
+   },
+   "Texas Longhorns": {
+    "sc": 5,
+    "idx": 94.4,
+    "fp": 14.0,
+    "mkt": "+1200",
+    "ev": 82
+   },
+   "USC Trojans": {
+    "sc": 5,
+    "idx": 92.2,
+    "fp": 11.0,
+    "mkt": "+780",
+    "ev": -3
+   },
+   "Kentucky Wildcats": {
+    "sc": 3,
+    "idx": 89.7,
+    "fp": 8.4,
+    "mkt": "+5000",
+    "ev": 328
+   },
+   "Iowa Hawkeyes": {
+    "sc": 3,
+    "idx": 86.1,
+    "fp": 5.6,
+    "mkt": "+5000",
+    "ev": 184
+   },
+   "Virginia Tech Hokies": {
+    "sc": 2,
+    "idx": 83.4,
+    "fp": null,
+    "mkt": "+15000",
+    "ev": null
+   },
+   "UConn Huskies": {
+    "sc": 2,
+    "idx": 82.0,
+    "fp": null,
+    "mkt": "+700",
+    "ev": null
+   },
+   "Washington Huskies": {
+    "sc": 2,
+    "idx": 81.7,
+    "fp": null,
+    "mkt": "+11000",
+    "ev": null
+   },
+   "Louisville Cardinals": {
+    "sc": 2,
+    "idx": 80.8,
+    "fp": null,
+    "mkt": "+5000",
+    "ev": null
+   },
+   "Arizona State Sun Devils": {
+    "sc": 2,
+    "idx": 80.5,
+    "fp": null,
+    "mkt": "+15000",
+    "ev": null
+   },
+   "Butler Bulldogs": {
+    "sc": 2,
+    "idx": 76.8,
+    "fp": null,
+    "mkt": null,
+    "ev": null
+   }
+  },
+  "top": "Michigan Wolverines",
+  "best": "LSU Tigers",
+  "vp": [
+   "LSU Tigers",
+   "Michigan Wolverines"
+  ],
+  "asof": "Jan 1",
+  "book_dates": {
+   "DraftKings": "2027-01-01",
+   "FanDuel": "2027-01-01"
+  }
  }
 ]

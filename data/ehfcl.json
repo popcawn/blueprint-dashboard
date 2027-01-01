@@ -1,7 +1,7 @@
 {
   "sport": "Handball Champions League",
   "season": "2026-27",
-  "generated": "2026-12-29T14:39:08Z",
+  "generated": "2027-01-01T18:14:29Z",
   "cats": [
     "Goal diff/g \u2265 +1.07",
     "Goals for/g \u2265 28.85",
@@ -78,7 +78,7 @@
         "+4.15",
         "+2.92 #2"
       ],
-      "index": 79.3,
+      "index": 79.4,
       "rtg": 4.15,
       "reg": null,
       "pos": 1,
@@ -118,7 +118,7 @@
         "+3.91",
         "+2.65 #4"
       ],
-      "index": 75.4,
+      "index": 75.5,
       "rtg": 3.91,
       "reg": null,
       "pos": 1,
@@ -158,7 +158,7 @@
         "+2.01",
         "+1.05 #7"
       ],
-      "index": 44.9,
+      "index": 45,
       "rtg": 2.01,
       "reg": null,
       "pos": 3,
@@ -167,7 +167,7 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 3.5,
-      "fair_odds": "+2761",
+      "fair_odds": "+2757",
       "read": null,
       "mk": 2500,
       "market": "+2500",
@@ -198,7 +198,7 @@
         "+2.31",
         "+2.16 #6"
       ],
-      "index": 49.7,
+      "index": 49.9,
       "rtg": 2.31,
       "reg": null,
       "pos": 3,
@@ -207,7 +207,7 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 2.8,
-      "fair_odds": "+3415",
+      "fair_odds": "+3427",
       "read": null,
       "mk": 2000,
       "market": "+2000",
@@ -238,7 +238,7 @@
         "+2.83",
         "+2.89 #3"
       ],
-      "index": 58,
+      "index": 58.1,
       "rtg": 2.83,
       "reg": null,
       "pos": 6,
@@ -247,15 +247,15 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 2.8,
-      "fair_odds": "+3491",
+      "fair_odds": "+3530",
       "read": null,
       "mk": 1500,
       "market": "+1500",
-      "ev": -55,
+      "ev": -56,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -55
+        "ev": -56
       }
     },
     {
@@ -315,11 +315,11 @@
         "+0.50",
         "31.70",
         "31.20",
-        "+1.04",
+        "+1.03",
         "+0.70 #9"
       ],
-      "index": 29.3,
-      "rtg": 1.04,
+      "index": 29.4,
+      "rtg": 1.03,
       "reg": null,
       "pos": 4,
       "minor_pct": null,
@@ -355,27 +355,27 @@
         "+0.60",
         "29.20",
         "28.60",
-        "+1.54",
+        "+1.55",
         "+0.37 #11"
       ],
-      "index": 37.3,
-      "rtg": 1.54,
+      "index": 37.7,
+      "rtg": 1.55,
       "reg": null,
       "pos": 5,
       "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": false,
-      "fair_pct": 0.5,
-      "fair_odds": "+18082",
+      "fair_pct": 0.6,
+      "fair_odds": "+17599",
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -44,
+      "ev": -43,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -44
+        "ev": -43
       }
     },
     {
@@ -398,7 +398,7 @@
         "+1.29",
         "-3.00 #18"
       ],
-      "index": 33.3,
+      "index": 33.4,
       "rtg": 1.29,
       "reg": null,
       "pos": 4,
@@ -407,15 +407,15 @@
       "alive": null,
       "bet_ok": false,
       "fair_pct": 0.4,
-      "fair_odds": "+24290",
+      "fair_odds": "+24900",
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -59,
+      "ev": -60,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -59
+        "ev": -60
       }
     },
     {
@@ -438,7 +438,7 @@
         "-0.22",
         "-1.26 #14"
       ],
-      "index": 9,
+      "index": 9.4,
       "rtg": -0.22,
       "reg": null,
       "pos": 5,
@@ -475,11 +475,11 @@
         "-2.40",
         "28.30",
         "30.70",
-        "-0.78",
+        "-0.80",
         "-1.09 #13"
       ],
       "index": 0,
-      "rtg": -0.78,
+      "rtg": -0.8,
       "reg": null,
       "pos": 6,
       "minor_pct": null,
@@ -501,7 +501,7 @@
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 29",
+  "market_asof": "Jan 1",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,

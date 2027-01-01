@@ -1,7 +1,7 @@
 {
   "sport": "Czech Extraliga",
   "season": "2026-27",
-  "generated": "2026-12-29T17:47:02Z",
+  "generated": "2027-01-01T18:14:02Z",
   "cats": [
     "Goal diff/game top-4",
     "Rating top-4",
@@ -26,27 +26,27 @@
       ],
       "vals": [
         "+1.43 #1",
-        "+0.92 #1",
+        "+0.91 #1",
         "100 #1"
       ],
       "index": 100,
-      "rtg": 0.92,
+      "rtg": 0.91,
       "reg": null,
       "pos": 1,
-      "minor_pct": 87.8,
+      "minor_pct": 87.1,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 43.6,
-      "fair_odds": "+130",
+      "fair_pct": 44.4,
+      "fair_odds": "+125",
       "read": null,
       "mk": 115,
       "market": "+115",
-      "ev": -6,
+      "ev": -5,
       "verdict": {
         "kind": "fair",
         "label": "\u2248 fair",
-        "ev": -6
+        "ev": -5
       }
     },
     {
@@ -69,12 +69,12 @@
       "rtg": 0.48,
       "reg": null,
       "pos": 2,
-      "minor_pct": 11.3,
+      "minor_pct": 11.9,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 17.1,
-      "fair_odds": "+484",
+      "fair_pct": 17.0,
+      "fair_odds": "+488",
       "read": null,
       "mk": 300,
       "market": "+300",
@@ -109,16 +109,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 14.0,
-      "fair_odds": "+617",
+      "fair_pct": 13.9,
+      "fair_odds": "+621",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": 263,
+      "ev": 260,
       "verdict": {
         "kind": "best",
         "label": "BEST VALUE",
-        "ev": 263
+        "ev": 260
       }
     },
     {
@@ -145,16 +145,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 7.4,
-      "fair_odds": "+1247",
+      "fair_pct": 7.2,
+      "fair_odds": "+1287",
       "read": null,
       "mk": 2000,
       "market": "+2000",
-      "ev": 56,
+      "ev": 51,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 56
+        "ev": 51
       }
     },
     {
@@ -181,16 +181,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 6.9,
-      "fair_odds": "+1348",
+      "fair_pct": 7.0,
+      "fair_odds": "+1338",
       "read": null,
       "mk": 600,
       "market": "+600",
-      "ev": -52,
+      "ev": -51,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -52
+        "ev": -51
       }
     },
     {
@@ -217,16 +217,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 4.7,
-      "fair_odds": "+2023",
+      "fair_pct": 4.6,
+      "fair_odds": "+2072",
       "read": null,
       "mk": 2500,
       "market": "+2500",
-      "ev": 22,
+      "ev": 20,
       "verdict": {
         "kind": "value",
         "label": "value",
-        "ev": 22
+        "ev": 20
       }
     },
     {
@@ -249,20 +249,20 @@
       "rtg": 0.19,
       "reg": null,
       "pos": 9,
-      "minor_pct": 0.0,
+      "minor_pct": null,
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 3.7,
-      "fair_odds": "+2574",
+      "fair_pct": 3.5,
+      "fair_odds": "+2761",
       "read": null,
       "mk": 2800,
       "market": "+2800",
-      "ev": 8,
+      "ev": 1,
       "verdict": {
-        "kind": "small",
-        "label": "small value",
-        "ev": 8
+        "kind": "fair",
+        "label": "\u2248 fair",
+        "ev": 1
       }
     },
     {
@@ -289,16 +289,16 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 1.2,
-      "fair_odds": "+8303",
+      "fair_pct": 1.1,
+      "fair_odds": "+9290",
       "read": null,
       "mk": 3500,
       "market": "+3500",
-      "ev": -57,
+      "ev": -62,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -57
+        "ev": -62
       }
     },
     {
@@ -326,15 +326,15 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 0.7,
-      "fair_odds": "+15167",
+      "fair_odds": "+14499",
       "read": null,
       "mk": 1500,
       "market": "+1500",
-      "ev": -90,
+      "ev": -89,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -90
+        "ev": -89
       }
     },
     {
@@ -362,7 +362,7 @@
       "alive": null,
       "bet_ok": true,
       "fair_pct": 0.6,
-      "fair_odds": "+16029",
+      "fair_odds": "+15773",
       "read": null,
       "mk": 2000,
       "market": "+2000",
@@ -397,22 +397,22 @@
       "premier": false,
       "alive": null,
       "bet_ok": true,
-      "fair_pct": 0.0,
+      "fair_pct": 0.1,
       "fair_odds": "+50000+",
       "read": null,
       "mk": 10000,
       "market": "+10000",
-      "ev": -95,
+      "ev": -92,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -95
+        "ev": -92
       }
     },
     {
-      "name": "Mlad\u00e1 Boleslav",
-      "conf": "12th",
-      "rec": "9-21 \u00b7 31 pts \u00b7 -31",
+      "name": "Litv\u00ednov",
+      "conf": "11th",
+      "rec": "12-18 \u00b7 35 pts \u00b7 -26",
       "gp": 30,
       "score": 0,
       "q": [
@@ -421,14 +421,14 @@
         false
       ],
       "vals": [
-        "-1.03 #14",
-        "-0.63 #12",
-        "3 #13"
+        "-0.87 #12",
+        "-0.74 #14",
+        "3 #14"
       ],
       "index": 3.4,
-      "rtg": -0.63,
+      "rtg": -0.74,
       "reg": null,
-      "pos": 12,
+      "pos": 11,
       "minor_pct": null,
       "premier": false,
       "alive": null,
@@ -436,13 +436,13 @@
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 10000,
-      "market": "+10000",
-      "ev": -95,
+      "mk": 6500,
+      "market": "+6500",
+      "ev": -98,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -95
+        "ev": -98
       }
     },
     {
@@ -482,9 +482,9 @@
       }
     },
     {
-      "name": "Litv\u00ednov",
-      "conf": "11th",
-      "rec": "12-18 \u00b7 35 pts \u00b7 -26",
+      "name": "Mlad\u00e1 Boleslav",
+      "conf": "12th",
+      "rec": "9-21 \u00b7 31 pts \u00b7 -31",
       "gp": 30,
       "score": 0,
       "q": [
@@ -493,14 +493,14 @@
         false
       ],
       "vals": [
-        "-0.87 #12",
-        "-0.74 #14",
-        "3 #14"
+        "-1.03 #14",
+        "-0.62 #12",
+        "3 #13"
       ],
       "index": 3.4,
-      "rtg": -0.74,
+      "rtg": -0.62,
       "reg": null,
-      "pos": 11,
+      "pos": 12,
       "minor_pct": null,
       "premier": false,
       "alive": null,
@@ -508,19 +508,19 @@
       "fair_pct": 0.0,
       "fair_odds": "+50000+",
       "read": null,
-      "mk": 6500,
-      "market": "+6500",
-      "ev": -99,
+      "mk": 10000,
+      "market": "+10000",
+      "ev": -98,
       "verdict": {
         "kind": "bigfade",
         "label": "big fade",
-        "ev": -99
+        "ev": -98
       }
     }
   ],
   "odds_remaining": null,
   "market_name": "DraftKings",
-  "market_asof": "Dec 29",
+  "market_asof": "Jan 1",
   "stage": "regular",
   "window_closed": false,
   "profile_season": 2026,
@@ -531,7 +531,7 @@
   "sig": 2.4,
   "prediction": {
     "pick": "Pardubice",
-    "why": "<b>Pardubice</b> is the model's #1: 43.6% to win the Czech title (fair +130). 154 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
+    "why": "<b>Pardubice</b> is the model's #1: 44.4% to win the Czech title (fair +125). 154 regular-season games left are simulated, then the playoffs (20,000 runs). Bet window open until the first final."
   },
   "season_pct": 58,
   "gp_min": 29,
@@ -556,9 +556,9 @@
   "value_plays": [
     {
       "name": "Liberec",
-      "ev": 263,
+      "ev": 260,
       "market": "+2500",
-      "fair_odds": "+617"
+      "fair_odds": "+621"
     }
   ],
   "alias": {
