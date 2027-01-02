@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:40:32.522Z",
+ "updated": "2027-01-02T01:41:38.075Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -1520,7 +1520,24 @@
      "team": "Liberec"
     }
    ]
+  },
+  {
+   "id": "s65",
+   "book": "DraftKings",
+   "stake": 17,
+   "pays": 535.5,
+   "added": "2027-01-01",
+   "legs": [
+    {
+     "lg": "ehfcl",
+     "team": "Barcelona"
+    },
+    {
+     "lg": "uel",
+     "team": "Benfica"
+    }
+   ]
   }
  ],
- "bankroll": 361.89
+ "bankroll": 344.89
 }
