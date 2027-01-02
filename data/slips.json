@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02T01:40:32.522Z",
  "note": "Open futures parlays for the Blends panel. No bet IDs (public repo). Leg 'res' is set only when known; otherwise the board decides (champion = won, eliminated = lost).",
  "slips": [
   {
@@ -1041,7 +1041,7 @@
    "id": "s46",
    "book": "DraftKings",
    "stake": 74,
-   "pays": 6216.0,
+   "pays": 6216,
    "added": "2026-12-27",
    "legs": [
     {
@@ -1079,7 +1079,7 @@
    "id": "s48",
    "book": "DraftKings",
    "stake": 5,
-   "pays": 368550.0,
+   "pays": 368550,
    "added": "2026-12-27",
    "legs": [
     {
@@ -1108,7 +1108,7 @@
    "id": "s49",
    "book": "DraftKings",
    "stake": 6,
-   "pays": 3024.0,
+   "pays": 3024,
    "added": "2026-12-27",
    "legs": [
     {
@@ -1128,7 +1128,7 @@
   {
    "id": "s50",
    "book": "DraftKings",
-   "stake": 10.0,
+   "stake": 10,
    "pays": 5727.29,
    "added": "2026-12-28",
    "legs": [
@@ -1153,7 +1153,7 @@
   {
    "id": "s51",
    "book": "DraftKings",
-   "stake": 6.0,
+   "stake": 6,
    "pays": 3772.03,
    "added": "2026-12-28",
    "legs": [
@@ -1302,7 +1302,7 @@
   {
    "id": "s56",
    "book": "DraftKings",
-   "stake": 11.0,
+   "stake": 11,
    "pays": 1721.61,
    "added": "2026-12-29",
    "legs": [
@@ -1323,7 +1323,7 @@
   {
    "id": "s57",
    "book": "DraftKings",
-   "stake": 36.0,
+   "stake": 36,
    "pays": 380.7,
    "added": "2026-12-29",
    "legs": [
@@ -1402,7 +1402,7 @@
   {
    "id": "s60",
    "book": "DraftKings",
-   "stake": 1.0,
+   "stake": 1,
    "pays": 10659.6,
    "added": "2026-12-30",
    "legs": [
@@ -1503,7 +1503,24 @@
     }
    ],
    "free": 4.35
+  },
+  {
+   "id": "s64",
+   "book": "DraftKings",
+   "stake": 21,
+   "pays": 1283.1,
+   "added": "2027-01-01",
+   "legs": [
+    {
+     "lg": "urc",
+     "team": "Leinster"
+    },
+    {
+     "lg": "czech",
+     "team": "Liberec"
+    }
+   ]
   }
  ],
- "bankroll": 382.89
+ "bankroll": 361.89
 }
